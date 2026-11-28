@@ -41,6 +41,7 @@ log = logging.getLogger(__name__)
 
 ITUNES = "http://www.itunes.com/dtds/podcast-1.0.dtd"
 ATOM = "http://www.w3.org/2005/Atom"
+PODCAST = "https://podcastindex.org/namespace/1.0"
 ARQUIVO_FEED = "feed.xml"
 # As show notes abrem com o mesmo aviso que o áudio fala (#112), lido de `roteiro.aviso_ia`.
 # Esta frase só vale para uma config sem os textos fixos.
@@ -341,6 +342,7 @@ def gerar_feed(projeto: Projeto) -> str:
 
     ET.register_namespace("itunes", ITUNES)
     ET.register_namespace("atom", ATOM)
+    ET.register_namespace("podcast", PODCAST)
     rss = ET.Element("rss", {"version": "2.0"})
     canal = ET.SubElement(rss, "channel")
     _sub(canal, "title", nome_nos_apps(meta))
@@ -360,6 +362,10 @@ def gerar_feed(projeto: Projeto) -> str:
     ET.SubElement(canal, f"{{{ITUNES}}}image", {"href": url_capa})
     _sub(canal, f"{{{ITUNES}}}explicit", "false")
     ET.SubElement(canal, f"{{{ITUNES}}}category", {"text": meta["categoria"]})
+    _sub(canal, f"{{{ITUNES}}}type", "episodic")
+    if meta.get("guid"):
+        _sub(canal, f"{{{PODCAST}}}guid", meta["guid"])
+    _sub(canal, f"{{{PODCAST}}}locked", "yes").set("owner", meta["email_dono"])
 
     itens = sorted(_episodios_publicados(projeto), key=lambda item: item["publicacao"]["publicado_em"], reverse=True)
     for item in itens:

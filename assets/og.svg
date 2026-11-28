@@ -46,7 +46,7 @@
   <text class="titulo" x="261" y="500" text-anchor="middle" font-size="46">Pebacast</text>
 
   <!-- Chamada -->
-  <text class="rotulo" x="536" y="128" font-size="24">PODCAST DIÁRIO DE ARQUITETURA</text>
+  <text class="rotulo" x="536" y="128" font-size="24">PODCAST DE ARQUITETURA DE SOFTWARE</text>
   <text class="titulo" x="532" y="222" font-size="84">Cava até</text>
   <text class="titulo" x="532" y="312" font-size="84">achar o</text>
   <rect x="538" y="410" width="296" height="9" fill="#f2c53d"/>

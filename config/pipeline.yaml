@@ -188,11 +188,14 @@ feed:
     sete frentes da arquitetura (software, soluções, sistemas, dados,
     infraestrutura, segurança e corporativa) e termina com um desafio prático.
   autor: Lucas Fernandes
+  # Identidade do programa no Podcast Index e nos apps (podcast:guid, PSP-1): UUIDv5 da URL do feed sem o
+  # https://, calculado uma vez. Não muda nunca, nem se o feed sair do github.io: é ele que diz que é o mesmo programa.
+  guid: e7fa4c5c-074a-5565-a1d5-2b2dee0ddd7b
   # Público no feed: o Spotify e o Apple mandam o código de verificação para cá.
   email_dono: lucas.jdev1@gmail.com
   # Relativa ao url_site; gerada de assets/capa.svg por scripts/gerar_imagens.sh.
   # O nome muda junto com a arte: apps de podcast guardam a capa em cache pela URL.
-  capa: capa-kraft.jpg
+  capa: capa-software.jpg
   url_site: https://lucas-jdev.github.io/pebacast/
   url_repositorio: https://github.com/lucas-jdev/pebacast
   idioma: pt-br

@@ -40,7 +40,7 @@
   <rect x="150" y="150" width="2620" height="2620" fill="url(#hachura)" stroke="#15110c" stroke-width="40"/>
   <rect x="270" y="270" width="2380" height="2380" fill="none" stroke="#15110c" stroke-width="14"/>
 
-  <text class="lema" x="1460" y="560" text-anchor="middle" font-size="118">PODCAST DE ARQUITETURA</text>
+  <text class="lema" x="1460" y="560" text-anchor="middle" font-size="118">ARQUITETURA DE SOFTWARE</text>
 
   <!-- O peba em xilogravura, sobre o chão -->
   <use href="#peba" x="400" y="640" width="2120" height="1325"/>
