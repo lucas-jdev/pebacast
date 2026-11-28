@@ -17,6 +17,7 @@ from podcast.site import (
 from tests.test_publicacao import _publicar
 from tests.test_roteiro import (  # noqa: F401 (fixture)
     CONFIG,
+    CONFIG,
     SAGA,
     _escrever_episodio,
     _gravar,
@@ -1237,3 +1238,13 @@ def test_player_diz_de_onde_vem_a_retomada(projeto):
     pagina = gerar_pagina_do_episodio(projeto, "feed.xml", "sw-001")
 
     assert '<span data-retomar-motivo>Você parou em</span> <span data-retomar-tempo></span>' in pagina
+
+
+def test_titulo_da_home_usa_o_nome_nos_apps_e_cai_para_a_marca_sem_ele(projeto):
+    _tres_publicados(projeto)
+    assert "<title>Pebacast · um porquê por dia</title>" in gerar_index(projeto, "feed.xml")
+
+    _gravar(projeto.raiz / "config" / "pipeline.yaml",
+            {**CONFIG, "feed": {**CONFIG["feed"], "nome_nos_apps": "Pebacast: arquitetura de software"}})
+
+    assert "<title>Pebacast: arquitetura de software · um porquê por dia</title>" in gerar_index(projeto, "feed.xml")

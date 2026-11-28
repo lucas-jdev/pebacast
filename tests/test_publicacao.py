@@ -242,6 +242,7 @@ def test_feed_lista_episodios_publicados_com_enclosure_e_guid(projeto, tmp_path)
     itens = canal.findall("item")
 
     assert canal.find("title").text == "Pebacast"
+    assert canal.find("image/title").text == "Pebacast"
     assert len(itens) == 1
     item = itens[0]
     assert item.find("title").text == "Saga Software · ep. 1 — Um"
@@ -502,3 +503,13 @@ def test_qa_de_texto_que_nao_roda_nao_segura_a_publicacao_nem_vira_aviso_de_fall
     assert resultado.texto_nao_rodou["sw-001"].startswith("QA de texto não rodou")
     assert resultado.avisos == []
     assert "QA de texto não rodou" in resumo_da_qualidade(resultado)
+
+
+def test_nome_nos_apps_vai_para_o_titulo_do_feed_e_da_capa(projeto):
+    _gravar(projeto.raiz / "config" / "pipeline.yaml",
+            {**CONFIG, "feed": {**CONFIG["feed"], "nome_nos_apps": "Pebacast: arquitetura de software"}})
+
+    canal = ET.fromstring(gerar_feed(projeto)).find("channel")
+
+    assert canal.find("title").text == "Pebacast: arquitetura de software"
+    assert canal.find("image/title").text == "Pebacast: arquitetura de software"
