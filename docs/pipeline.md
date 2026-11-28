@@ -160,7 +160,7 @@ O `publicar.yml` também roda agendado, às 08:15 UTC, depois da renovação da 
 
 As IAs que respondem com busca na web só acham o que está no índice do Google (Gemini, AI Overviews) ou do Bing (ChatGPT, Copilot). O site mora numa subpasta do `github.io`, então não dá para pôr arquivo de verificação nem `robots.txt` na raiz do domínio. Por isso, a verificação vai por meta tag e o IndexNow usa uma chave publicada dentro da subpasta.
 
-Depois de cada deploy, `publicar.yml` e `site.yml` rodam `python -m podcast.indexacao --site _site avisar`. O comando manda ao IndexNow as URLs do `sitemap.xml` com `lastmod` nos últimos 2 dias. Sem chave configurada, não faz nada. Resposta de erro ou falha de rede viram um `::warning::` no log, e a publicação segue.
+Depois de cada deploy, `publicar.yml` e `site.yml` rodam `python -m podcast.indexacao --site _site avisar`. O comando manda ao IndexNow as URLs do `sitemap.xml` com `lastmod` nos últimos 2 dias. Sem chave configurada, não faz nada. O mesmo comando chama o `pubnotify` do Podcast Index (público, sem chave), que marca o feed para releitura imediata: sem ele, um episódio, nome ou capa nova levam horas para aparecer lá. Resposta de erro ou falha de rede viram um `::warning::` no log, e a publicação segue.
 
 Configuração, feita uma vez pelo Lucas:
 
@@ -168,7 +168,8 @@ Configuração, feita uma vez pelo Lucas:
 2. **Bing Webmaster Tools.** Em [bing.com/webmasters](https://www.bing.com/webmasters), use **Importar do Google Search Console**, que reaproveita a verificação. Se preferir verificar à parte, use a meta tag e ponha o valor em `site.verificacao.bing`. Confira se o sitemap apareceu.
 3. **Chave do IndexNow.** No Bing Webmaster Tools, em *IndexNow*, gere uma chave e ponha em `site.indexnow`. A chave não é segredo: o próprio site a publica em `<url_site>/<chave>.txt`, por desenho do protocolo.
 4. **Primeiro aviso.** Rode o `site.yml` à mão (*Actions → Publicar site → Run workflow*) com **todas** marcado. Isso avisa todas as URLs do sitemap de uma vez, inclusive as que não têm `lastmod`, como a `sobre/`. Daí em diante, cada publicação avisa só o que mudou.
-5. **Conferir.** Na inspeção de URL do Search Console e do Bing, `sobre/` deve aparecer como indexada. Isso leva de dias a semanas.
+5. **Podcast Index.** Cadastre o feed uma vez em [podcastindex.org](https://podcastindex.org) (*Add*). O Pebacast já está lá ([8133563](https://podcastindex.org/podcast/8133563)); daí em diante, o `pubnotify` de cada deploy mantém o índice em dia.
+6. **Conferir.** Na inspeção de URL do Search Console e do Bing, `sobre/` deve aparecer como indexada. Isso leva de dias a semanas.
 
 ## QA do áudio
 

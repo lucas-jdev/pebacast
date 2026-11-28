@@ -3,7 +3,9 @@ from datetime import date
 
 from podcast.indexacao import (
     API_INDEXNOW,
+    API_PODCAST_INDEX,
     avisar,
+    avisar_podcast_index,
     chave_indexnow,
     corpo_do_aviso,
     escrever_chave,
@@ -157,3 +159,20 @@ def test_meta_de_verificacao_so_aparece_com_codigo_valido(projeto):
             {**CONFIG, "site": {"verificacao": {"google": 'x" onload="alert(1)', "bing": ""}}})
     pagina = gerar_index(projeto, "feed.xml")
     assert "google-site-verification" not in pagina and "msvalidate.01" not in pagina
+
+
+def test_podcast_index_recebe_o_endereco_do_feed_codificado(projeto):
+    pedidos = []
+
+    linha = avisar_podcast_index(projeto, buscar=lambda url: pedidos.append(url) or 200)
+
+    assert pedidos == [f"{API_PODCAST_INDEX}?url=https%3A%2F%2Fx.github.io%2Fpebacast%2Ffeed.xml"]
+    assert linha == "Podcast Index: 200, feed marcado para releitura: https://x.github.io/pebacast/feed.xml"
+
+
+def test_podcast_index_fora_do_ar_vira_aviso_e_nao_derruba_a_publicacao(projeto):
+    def sem_rede(url):
+        raise OSError("sem rede")
+
+    assert avisar_podcast_index(projeto, buscar=lambda url: 503).startswith("::warning::Podcast Index respondeu 503")
+    assert avisar_podcast_index(projeto, buscar=sem_rede).startswith("::warning::Podcast Index: falha de rede")
