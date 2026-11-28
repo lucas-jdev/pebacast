@@ -247,8 +247,8 @@ def _secao_do_episodio(item: Mapping[str, Any], publicados: Sequence[Mapping[str
         vizinho(proximo, "Próximo →", "proximo") if proximo else _proximo_que_nao_saiu(item, publicados))
     return f"""<section class="secao" id="episodio">
   <div class="largura">
-    <p class="apresenta"><strong>{escape(meta['titulo'])}</strong> · podcast diário de arquitetura em diálogo,
-      15 a 20 min · <a href="../../{PAGINA_SOBRE}">O que é →</a></p>
+    <p class="apresenta"><strong>{escape(meta['titulo'])}</strong> · podcast diário de arquitetura de software,
+      em diálogos de 15 a 20 min · <a href="../../{PAGINA_SOBRE}">O que é →</a></p>
     <p class="voltar"><a href="../../{PAGINA_EPISODIOS}?saga={escape(saga.id)}">← Episódios da saga {escape(saga.nome_curto)}</a></p>
     {_antes_ouca(item, publicados)}
     {_episodio_destaque(item, personas, votos, na_propria_pagina=True)}
@@ -588,7 +588,7 @@ def _hero(ultimo: Mapping[str, Any] | None) -> str:
     return f"""<section class="hero" id="inicio">
   <div class="largura hero__grade">
     <div class="hero__texto">
-      <p class="sobretitulo">Podcast diário de arquitetura</p>
+      <p class="sobretitulo">Podcast diário de arquitetura de software</p>
       <h1>Cava até achar o <em>porquê</em>.</h1>
       <p class="hero__lead">Uma conversa de 15 a 20 minutos por dia sobre como sistemas são pensados.
         Cada episódio parte de um caso (real quando há notícia boa, hipotético e avisado quando não há),

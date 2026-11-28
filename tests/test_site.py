@@ -1005,7 +1005,7 @@ def test_pagina_do_episodio_se_apresenta_e_leva_a_sobre(projeto):
 
     pagina = gerar_pagina_do_episodio(projeto, "feed.xml", "sw-001")
 
-    assert '<p class="apresenta"><strong>Pebacast</strong> · podcast diário de arquitetura em diálogo' in pagina
+    assert '<p class="apresenta"><strong>Pebacast</strong> · podcast diário de arquitetura de software' in pagina
     assert '<a href="../../sobre/">O que é →</a>' in pagina
 
 

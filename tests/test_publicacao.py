@@ -292,7 +292,7 @@ def test_feed_tem_capa_dono_e_link_do_site(projeto):
 
 
 def test_capa_publicada_e_quadrada_e_grande_o_bastante():
-    capa = Path(__file__).parent.parent / "site" / "capa-kraft.jpg"
+    capa = Path(__file__).parent.parent / "site" / "capa-software.jpg"
     dados = capa.read_bytes()
     assert dados[:3] == bytes([0xFF, 0xD8, 0xFF])  # JPEG
     assert len(dados) < 512 * 1024  # o Apple recomenda capas de até 512 KB
@@ -513,3 +513,22 @@ def test_nome_nos_apps_vai_para_o_titulo_do_feed_e_da_capa(projeto):
 
     assert canal.find("title").text == "Pebacast: arquitetura de software"
     assert canal.find("image/title").text == "Pebacast: arquitetura de software"
+
+
+def test_feed_declara_tipo_trava_e_guid_do_programa(projeto):
+    _gravar(projeto.raiz / "config" / "pipeline.yaml",
+            {**CONFIG, "feed": {**CONFIG["feed"], "guid": "e7fa4c5c-074a-5565-a1d5-2b2dee0ddd7b"}})
+    podcast = "{https://podcastindex.org/namespace/1.0}"
+
+    canal = ET.fromstring(gerar_feed(projeto)).find("channel")
+
+    assert canal.find("{http://www.itunes.com/dtds/podcast-1.0.dtd}type").text == "episodic"
+    assert canal.find(f"{podcast}guid").text == "e7fa4c5c-074a-5565-a1d5-2b2dee0ddd7b"
+    trava = canal.find(f"{podcast}locked")
+    assert trava.text == "yes" and trava.get("owner") == "lucas@exemplo.com"
+
+
+def test_feed_sem_guid_configurado_nao_inventa_um(projeto):
+    canal = ET.fromstring(gerar_feed(projeto)).find("channel")
+
+    assert canal.find("{https://podcastindex.org/namespace/1.0}guid") is None
