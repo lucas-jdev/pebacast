@@ -38,14 +38,14 @@ flowchart TD
         aprovado{Aprovado?}
         limite{Ainda cabe outra revisão?}
         correcao[Corrige só as falas apontadas]
-        validar_local{"<code>roteiro validar</code><br/>formato ok?"}
+        validar_local{"<code>roteiro validar</code><br/>formato ok? cabe no teto<br/>de requisições ao TTS?"}
         commit["Commit de <code>episodios/&lt;id&gt;/</code><br/>e push na main"]
         nada([Nada a escrever hoje]):::fim
         reprovado_rotina([Commit da tentativa reprovada:<br/>o episódio não sai hoje]):::falha
     end
 
     subgraph A["2 · GitHub Actions (código): gera e publica"]
-        validar_ci{Valida de novo:<br/>não confia na rotina}
+        validar_ci{Valida de novo,<br/>com o teto de requisições:<br/>não confia na rotina}
         pronuncia[Aplica o dicionário de pronúncia]
         tts["Voz no Gemini TTS<br/>até 2 vozes por requisição"]
         erro_tts{Erro do Gemini?}
@@ -141,6 +141,10 @@ flowchart TD
     class aguardando,selecao,elegivel,noticia,relevante,hipotetico,roteiro,revisao,aprovado,limite,correcao,validar_local,commit rotina
     class validar_ci,pronuncia,tts,erro_tts,retry,kokoro,espera,agendado,mix,release,registro,qa,qa_texto,qa_pronuncia,qa_voz,disparo,feed,pages,indexnow actions
 ```
+
+## Teto de requisições ao TTS
+
+A validação, na rotina e de novo no Actions, conta quantas requisições o roteiro vai custar ao Gemini, com a pronúncia aplicada e o mesmo agrupamento em blocos do TTS, e reprova acima de `tts.gemini.max_requisicoes_por_episodio` (6 no free tier). Um roteiro que custe mais do que a cota livre do dia nunca sairia: a cota acabaria no meio, os blocos se perderiam e ele recomeçaria do zero no dia seguinte, travando a fila. A mensagem diz quantas requisições deram, o teto e quantos blocos fecharam por causa de uma terceira voz ([ADR 0013](adr/0013-formato-com-tres-vozes.md)).
 
 ## QA do áudio
 

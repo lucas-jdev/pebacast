@@ -21,11 +21,14 @@ from typing import Any
 import yaml
 
 from podcast.curriculo import Episodio, Saga, carregar_sagas
+from podcast.personas import carregar_personas
+from podcast.pronuncia import carregar_pronuncias
 from podcast.validacao import (
     ESPERA_DE_COTA,
     NOTICIA,
     PUBLICACAO,
     ROTEIRO,
+    OrcamentoDoTts,
     Orientacao,
     Regras,
     hash_do_roteiro,
@@ -151,6 +154,21 @@ def proximo_da_saga(saga: Saga, episodio_id: str) -> Episodio | None:
     return saga.episodios[posicao] if posicao < len(saga.episodios) else None
 
 
+def orcamento_para(projeto: Projeto, config: Mapping[str, Any]) -> OrcamentoDoTts | None:
+    """O teto de requisições da chave da esteira diária (ADR 0013). Sem `tts.gemini.max_requisicoes_por_episodio`
+    na config, não há orçamento a conferir."""
+    config_tts = config["tts"]
+    teto = (config_tts.get("gemini") or {}).get("max_requisicoes_por_episodio")
+    if teto is None:
+        return None
+    return OrcamentoDoTts(
+        max_requisicoes=teto,
+        max_caracteres_por_bloco=config_tts["max_caracteres_por_bloco"],
+        personas=carregar_personas(projeto.raiz / "curriculum" / "personas"),
+        pronuncias=tuple(carregar_pronuncias(config_tts)),
+    )
+
+
 def orientacao_para(config: Mapping[str, Any], saga: Saga, episodio_id: str) -> Orientacao | None:
     textos = config.get("roteiro")
     if not textos:
@@ -183,6 +201,7 @@ def regras_para(projeto: Projeto, saga: Saga, episodio_id: str) -> Regras:
         nota_minima_relevancia=config["noticias"]["nota_minima_relevancia"],
         urls_ja_usadas=urls_ja_usadas(projeto.episodios, exceto=episodio_id),
         orientacao=None if publicado else orientacao_para(config, saga, episodio_id),
+        orcamento=orcamento_para(projeto, config),
     )
 
 

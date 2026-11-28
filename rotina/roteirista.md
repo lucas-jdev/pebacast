@@ -111,6 +111,8 @@ python -m podcast.roteiro validar $ID
 
 Se houver problema de formato (tamanho, campos, aviso de IA, apresentação do Pebacast ou do expert, saga e posição, próximo da saga, pedido de retorno), corrija e peça uma nova revisão, já que o roteiro mudou, desde que ainda haja revisões no limite.
 
+O roteiro também tem um orçamento de requisições ao TTS (`tts.gemini.max_requisicoes_por_episodio`). Se a validação disser que ele passou do teto, junte falas curtas seguidas da mesma persona e enxugue o texto; num episódio de saga, com duas vozes e dentro da faixa de palavras, isso não deveria acontecer.
+
 Commite a pasta inteira, aprovada ou não. A tentativa reprovada também é registro, e é o Actions que abre a issue em caso de falha.
 
 ```bash

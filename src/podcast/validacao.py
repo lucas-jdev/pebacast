@@ -9,9 +9,14 @@ import hashlib
 import json
 import re
 import unicodedata
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+
+from podcast.dominio import Fala, Persona
+from podcast.pronuncia import Pronuncia, aplicar_pronuncias
+from podcast.tts.blocos import MAX_FALANTES_POR_REQUISICAO, agrupar_em_blocos
 
 ROTEIRO = "roteiro.json"
 NOTICIA = "noticia.json"
@@ -51,6 +56,25 @@ class Orientacao:
 
 
 @dataclass(frozen=True)
+class OrcamentoDoTts:
+    """Quantas requisições ao TTS um roteiro pode custar (#39, ADR 0013).
+
+    No free tier do Gemini, um roteiro que custe mais do que a cota livre do dia nunca sai: a cota acaba
+    no meio, os blocos já sintetizados se perdem e ele recomeça do zero no dia seguinte (ADR 0011). A conta
+    é a do TTS, com a pronúncia aplicada e o mesmo agrupamento em blocos.
+    """
+
+    max_requisicoes: int
+    max_caracteres_por_bloco: int
+    personas: Mapping[str, Persona]
+    pronuncias: tuple[Pronuncia, ...] = ()
+
+    def blocos(self, falas: Sequence[Mapping[str, Any]]) -> list[list[Fala]]:
+        para_o_tts = [Fala(self.personas[fala["persona"]], fala["texto"]) for fala in falas]
+        return agrupar_em_blocos(aplicar_pronuncias(para_o_tts, self.pronuncias), self.max_caracteres_por_bloco)
+
+
+@dataclass(frozen=True)
 class Regras:
     episodio_id: str
     nome_podcast: str
@@ -67,6 +91,8 @@ class Regras:
     # None para roteiro já publicado: a regra vale do próximo episódio em diante e não pode
     # reprovar a regravação de um episódio que saiu antes dela.
     orientacao: Orientacao | None = None
+    # None quando a config não define o teto: sem ele, a validação não conta requisições.
+    orcamento: OrcamentoDoTts | None = None
 
     @property
     def max_revisoes(self) -> int:
@@ -159,7 +185,30 @@ def _validar_roteiro(roteiro: Any, regras: Regras) -> list[str]:
             problemas.append(
                 f"{ROTEIRO}: {palavras} palavras, fora da faixa {regras.palavras_min}-{regras.palavras_max}"
             )
+        if regras.orcamento is not None:
+            problemas += _validar_orcamento(falas, regras.orcamento)
     return problemas
+
+
+def _validar_orcamento(falas: list[Any], orcamento: OrcamentoDoTts) -> list[str]:
+    blocos = orcamento.blocos(falas)
+    if len(blocos) <= orcamento.max_requisicoes:
+        return []
+    problema = f"{ROTEIRO}: o roteiro dá {len(blocos)} requisições ao TTS (teto {orcamento.max_requisicoes})"
+    cortes = cortes_por_terceira_voz(blocos)
+    if cortes:
+        blocos_fecharam = "bloco fechou" if cortes == 1 else "blocos fecharam"
+        problema += f": {cortes} {blocos_fecharam} porque entrou uma terceira voz"
+    return [problema + ". Junte falas curtas seguidas da mesma persona ou enxugue o roteiro."]
+
+
+def cortes_por_terceira_voz(blocos: Sequence[Sequence[Fala]]) -> int:
+    """Quantas divisas entre blocos vêm do limite de vozes: o bloco já tinha duas e a fala seguinte traz outra."""
+    cortes = 0
+    for bloco, seguinte in zip(blocos, blocos[1:]):
+        vozes = {fala.persona.id for fala in bloco} | {seguinte[0].persona.id}
+        cortes += len(vozes) > MAX_FALANTES_POR_REQUISICAO
+    return cortes
 
 
 def _validar_apresentacao_do_expert(inicio: list[Any], regras: Regras) -> list[str]:
