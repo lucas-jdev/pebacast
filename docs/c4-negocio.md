@@ -41,7 +41,7 @@ flowchart TB
 | Ouvinte | Aprende arquitetura em doses diárias, a partir de casos reais e com o raciocínio dos trade-offs. |
 | Lucas | Controla o que é ensinado (currículo e referências) sem escrever cada episódio. |
 | Claude | Escala a escrita, e a revisão independente reduz o risco de afirmação errada. |
-| Gemini API | Dá vozes distintas às personas. Sem ela, o fallback local sustenta a publicação, com qualidade menor. |
+| Gemini API | Dá vozes distintas às personas. Sem ela, o episódio espera, em vez de sair com vozes piores ([ADR 0014](adr/0014-falha-do-gemini-espera.md)). |
 | Apps de podcast | Distribuição sem custo, pelo padrão RSS. |
 | Buscadores | Quem pergunta a uma IA sobre o Pebacast só recebe resposta se o site estiver no índice do Google (Gemini) e do Bing (ChatGPT, Copilot). |
 | Release do sherpa-onnx | Hospeda o modelo de voz (WeSpeaker ResNet34-LM, CC BY 4.0) com que o QA de voz pega a troca de timbre. Se ele sumir, o QA de voz deixa de rodar, e nada é segurado ([ADR 0012](adr/0012-qa-de-voz.md)). |

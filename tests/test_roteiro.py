@@ -42,7 +42,7 @@ CONFIG = {
     "noticias": {"janelas_dias": [7, 30, 60], "nota_minima_relevancia": 7, "fallback": "cenario_hipotetico"},
     "revisao": {"max_ciclos": 2, "vereditos_reprovam": ["incorreta", "imprecisa"], "falhar_fechado": True},
     "feedback": {"ultimos_por_saga": 2},
-    "tts": {"principal": "gemini-falso", "fallback": "kokoro-falso"},
+    "tts": {"principal": "gemini-falso"},
     "audio": {"bitrate_kbps": 64},
     "feed": {
         "titulo": "Pebacast", "descricao": "Podcast de teste.", "autor": "Lucas", "email_dono": "lucas@exemplo.com", "capa": "capa-kraft.jpg", "url_site": "https://x.github.io/pebacast/",

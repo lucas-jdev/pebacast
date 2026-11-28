@@ -113,7 +113,7 @@ A rotina commita a pasta do episódio, aprovada ou não. O Actions roda `python 
 
 Roda no GitHub Actions (`.github/workflows/publicar.yml`), com `python -m podcast.publicacao publicar`, só depois de o `validar` aprovar o roteiro de novo.
 
-Cada fala é sintetizada pelo `TtsProvider` configurado, com no máximo dois falantes por requisição. No Gemini, as falas vão no menor número de blocos que o limite de `tts.max_caracteres_por_bloco` permite, com tamanhos parecidos: encher um bloco de cada vez deixava a despedida sozinha num bloco de poucas centenas de caracteres, e sem contexto o Gemini mudava o timbre na última troca de voz (co-002). O silêncio que o TTS deixa nas bordas de cada bloco é aparado (abaixo de −50 dBFS, com 30 ms de folga) antes de os blocos serem emendados com a pausa fixa de 300 ms; sem isso, a troca de bloco chegava a 1,1 s de silêncio. A montagem guarda onde fica cada troca, para o QA medir. Cada bloco do Gemini tem até 4 tentativas, com espera exponencial a partir de 15 s, porque o free tier devolve 429 por minuto com frequência. Essa é a única camada de retentativa: o cliente do SDK é criado com a retentativa própria desligada (`HttpRetryOptions(attempts=1)`), para que cada tentativa apareça no log, e com um teto de tempo por requisição (`tts.gemini.timeout_s`, 180 s). Um 429 de cota **diária** esgotada (o `quotaId` cita `PerDay`; no free tier, 10 requisições por dia, e um episódio usa de 4 a 5) não é repetido, porque só renova no dia seguinte: vira `CotaDiariaEsgotada`, e o episódio aguarda a renovação em vez de ir para o fallback ([ADR 0011](adr/0011-cota-esgotada-espera.md)). Se o provedor principal ainda assim falhar, a pipeline usa o fallback e abre uma issue avisando. A decisão está em [ADR 0001](adr/0001-tts-gemini-com-fallback-kokoro.md).
+Cada fala é sintetizada pelo `TtsProvider` configurado, com no máximo dois falantes por requisição. No Gemini, as falas vão no menor número de blocos que o limite de `tts.max_caracteres_por_bloco` permite, com tamanhos parecidos: encher um bloco de cada vez deixava a despedida sozinha num bloco de poucas centenas de caracteres, e sem contexto o Gemini mudava o timbre na última troca de voz (co-002). O silêncio que o TTS deixa nas bordas de cada bloco é aparado (abaixo de −50 dBFS, com 30 ms de folga) antes de os blocos serem emendados com a pausa fixa de 300 ms; sem isso, a troca de bloco chegava a 1,1 s de silêncio. A montagem guarda onde fica cada troca, para o QA medir. Cada bloco do Gemini tem até 4 tentativas, com espera exponencial a partir de 15 s, porque o free tier devolve 429 por minuto com frequência. Essa é a única camada de retentativa: o cliente do SDK é criado com a retentativa própria desligada (`HttpRetryOptions(attempts=1)`), para que cada tentativa apareça no log, e com um teto de tempo por requisição (`tts.gemini.timeout_s`, 180 s). Um 429 de cota **diária** esgotada (o `quotaId` cita `PerDay`; no free tier, 10 requisições por dia, e um episódio usa de 4 a 5) não é repetido, porque só renova no dia seguinte: vira `CotaDiariaEsgotada`, e o episódio aguarda a renovação ([ADR 0011](adr/0011-cota-esgotada-espera.md)). Qualquer outra falha do Gemini depois das tentativas também faz o episódio aguardar: não há fallback na publicação ([ADR 0014](adr/0014-falha-do-gemini-espera.md), que revisa o [ADR 0001](adr/0001-tts-gemini-com-fallback-kokoro.md)). O pedido recusado (`RequisicaoRecusada`: voz, modelo ou texto inválidos) é a exceção, e reprova o roteiro.
 
 ## 7. Montagem
 
@@ -139,22 +139,21 @@ Decisão de hospedagem em [ADR 0002](adr/0002-hospedagem-pages-releases.md).
 
 ### Avisos da publicação
 
-O que sai diferente do normal sem segurar o episódio vira um aviso (`src/podcast/avisos.py`), e cada aviso diz se é de fallback de voz:
+O que sai diferente do normal sem segurar o episódio vira um aviso (`src/podcast/avisos.py`):
 
 | Aviso | Vai para |
 |---|---|
-| Sintetizado com o fallback (Kokoro) | `avisos.md` → o `publicar.yml` abre "Episódio publicado com fallback de voz (<data>)" |
 | Publicado sem vinheta | issue `incidente` "Avisos na publicação do <id>" |
 | QA do áudio não rodou até o fim | idem |
-| Issue da cota esgotada não foi aberta ou fechada | idem |
+| Issue da espera pelo Gemini não foi aberta ou fechada | idem |
 
-A issue de avisos é uma por episódio: um novo aviso no mesmo episódio só comenta nela. O título não termina em ": <id>" de propósito, para o passo "Atualizar issues" não fechá-la quando o episódio sai; quem fecha é o Lucas. O `relatorio.json` também separa os dois tipos (`avisos.fallback` e `avisos.outros`). O "QA de texto não rodou" fica fora dos avisos: vai só para o resumo e para um `::warning::`.
+A issue de avisos é uma por episódio: um novo aviso no mesmo episódio só comenta nela. O título não termina em ": <id>" de propósito, para o passo "Atualizar issues" não fechá-la quando o episódio sai; quem fecha é o Lucas. O `relatorio.json` também traz a lista (`avisos`). O "QA de texto não rodou" fica fora dos avisos: vai só para o resumo e para um `::warning::`.
 
-### Cota diária do Gemini esgotada
+### Gemini sem cota ou fora do ar
 
-Com a cota do dia esgotada, o episódio não é publicado nem vai para o Kokoro ([ADR 0011](adr/0011-cota-esgotada-espera.md)). `src/podcast/espera_de_cota.py` grava `episodios/<id>/aguardando_cota.json` (`{"desde": ...}`, que não muda numa nova falha) e abre a issue `incidente` "Cota do Gemini esgotada: <id> aguardando", ou comenta na que já está aberta. O workflow commita o arquivo, e o site é publicado com o card "Próximo" avisando que o episódio sai em breve (o estado `AGUARDANDO_COTA` vale só para o site: para a seleção da rotina, o episódio continua aguardando publicação).
+Com a cota do dia esgotada ([ADR 0011](adr/0011-cota-esgotada-espera.md)) ou o Gemini falhando por outro motivo depois das tentativas ([ADR 0014](adr/0014-falha-do-gemini-espera.md)), o episódio não é publicado nem vai para o Kokoro. `src/podcast/espera_de_cota.py` grava `episodios/<id>/aguardando_cota.json` (`{"desde": ..., "motivo": "cota" | "indisponivel", "erro": ...}`: o `desde` não muda numa nova falha, o motivo e o erro são os da última) e abre a issue `incidente` do motivo, "Cota do Gemini esgotada: <id> aguardando" ou "Gemini indisponível: <id> aguardando", ou comenta na que já está aberta. A de indisponibilidade lembra que um 401 ou 403 não se resolve sozinho. O nome do arquivo ainda cita a cota, de quando ela era o único motivo. O workflow commita o arquivo, e o site é publicado com o card "Próximo" avisando que o episódio sai em breve (o estado `AGUARDANDO_COTA` vale só para o site: para a seleção da rotina, o episódio continua aguardando publicação).
 
-O `publicar.yml` também roda agendado, às 08:15 UTC, depois da renovação da cota. No agendamento, um job `verificar` roda `python -m podcast.publicacao aguardando`, que lista os episódios com `aguardando_cota.json` e sem `publicacao.json`, e a publicação só roda se houver algum. Um roteiro reprovado parado na pasta fica de fora: ele é tratado pelo push da rotina, e tentar de novo todo dia só repetiria o comentário na issue dele e publicaria o site sem nada novo. O `push` e o `workflow_dispatch` não passam pela verificação. Quando o episódio sai, o arquivo é apagado no mesmo commit do `publicacao.json`, e a issue fecha. Falhar ao abrir ou fechar a issue vira aviso e não segura nada.
+O `publicar.yml` também roda agendado, às 08:15 UTC, depois da renovação da cota. No agendamento, um job `verificar` roda `python -m podcast.publicacao aguardando`, que lista os episódios com `aguardando_cota.json` e sem `publicacao.json`, e a publicação só roda se houver algum. Um roteiro reprovado parado na pasta fica de fora: ele é tratado pelo push da rotina, e tentar de novo todo dia só repetiria o comentário na issue dele e publicaria o site sem nada novo. O `push` e o `workflow_dispatch` não passam pela verificação. Quando o episódio sai, o arquivo é apagado no mesmo commit do `publicacao.json`, e a issue de cada motivo que estiver aberta fecha. Falhar ao abrir ou fechar a issue vira aviso e não segura nada.
 
 ### Entrar no índice dos buscadores
 
@@ -245,7 +244,6 @@ O TTS às vezes muda o timbre de uma voz no meio do episódio ou deixa o Davi e 
 
 O laudo vai para o resumo da execução (`qualidade.md`), com as medidas por persona e por bloco e o F0 de cada persona. Se reprovar, o Python abre a issue `incidente` "Voz do <id> fora do padrão", no padrão do QA do áudio: reprovar de novo só comenta, e a issue fecha sozinha quando a voz do episódio passa. Na fase aviso, o Lucas marca em cada issue se o aviso acertou ou foi alarme falso. Isso calibra os limites antes de ligar o modo regravar.
 
-**Não roda no fallback.** No Kokoro, as personas dividem vozes. O laudo diz "não aplicável", e nada é aberto (#28).
 
 **Modelo.** Vem da URL fixa de `qa_voz.modelo.url`, um release do `k2-fsa/sherpa-onnx`.
 

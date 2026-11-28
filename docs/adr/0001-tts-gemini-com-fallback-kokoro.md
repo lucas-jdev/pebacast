@@ -4,6 +4,7 @@
 - Data: 2026-11-05
 - Revisado: 2026-11-06, troca do modelo preview pela família Gemini 3.8
 - Revisado: 2026-11-20, a cota diária esgotada espera a renovação em vez de cair no Kokoro ([ADR 0011](0011-cota-esgotada-espera.md))
+- Revisado: 2026-11-28, nenhuma falha do Gemini cai no Kokoro: o episódio espera, e o fallback sai da publicação ([ADR 0014](0014-falha-do-gemini-espera.md))
 
 ## Contexto
 
