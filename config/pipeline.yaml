@@ -174,10 +174,15 @@ publicacao:
 
 feed:
   titulo: Pebacast
+  # O nome do programa nos apps de podcast (o <title> do feed). A marca vem com um descritor, e só um:
+  # há outros "PebaCast" no Spotify e no Apple Podcasts, e uma lista de palavras-chave no título faz o
+  # Apple tirar o programa do diretório. Vazio, vale o titulo.
+  nome_nos_apps: "Pebacast: arquitetura de software"
   descricao: >-
     Podcast diário para estudar arquitetura de software, soluções, sistemas,
     dados, infraestrutura, segurança e arquitetura corporativa. Cada episódio
     é um diálogo de 15 a 20 minutos que termina com um desafio prático.
+    Criado por Lucas Fernandes, desenvolvedor full stack em Natal (RN).
     Conteúdo gerado por inteligência artificial, com fontes escolhidas à mão e
     afirmações revisadas por uma segunda IA.
   autor: Lucas Fernandes

@@ -96,7 +96,7 @@ def gerar_index(projeto: Projeto, arquivo_feed: str, data: date | None = None) -
     ]
     return _documento(
         config, arquivo_feed,
-        titulo=f"{meta['titulo']} · arquitetura, um porquê por dia",
+        titulo=f"{meta['titulo']} · arquitetura de software, um porquê por dia",
         descricao=_config_do_site(config)["descricao"],
         url=meta["url_site"],
         estaticos=projeto.raiz / ARQUIVOS_ESTATICOS,
