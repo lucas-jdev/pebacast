@@ -42,6 +42,7 @@ PAGINA_EPISODIOS = "episodios.html"
 PAGINA_SOBRE = "sobre/"
 PASTA_DOS_EPISODIOS = "episodios"
 SITEMAP = "sitemap.xml"
+ARQUIVO_FEED = "feed.xml"
 # Gerada de assets/og.svg por scripts/gerar_imagens.sh; o tamanho vai nas meta tags de Open Graph.
 IMAGEM_COMPARTILHAMENTO = "og.jpg"
 TAMANHO_DA_IMAGEM_COMPARTILHAMENTO = (1200, 630)

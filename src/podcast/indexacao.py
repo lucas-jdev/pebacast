@@ -1,4 +1,5 @@
-"""Avisa os buscadores quando o site muda, para o Pebacast entrar no índice do Bing (ChatGPT, Copilot).
+"""Avisa os buscadores quando o site muda, para o Pebacast entrar no índice do Bing (ChatGPT, Copilot),
+e o Podcast Index quando o feed muda, para o episódio novo aparecer nos apps que leem o índice dele.
 
 O IndexNow pede uma chave publicada no próprio site. Como o site mora numa subpasta do github.io,
 a chave fica em <url_site>/<chave>.txt e vai no `keyLocation`: assim o IndexNow aceita as URLs que
@@ -6,6 +7,9 @@ estão dentro dessa subpasta, que são todas as do Pebacast.
 
     python -m podcast.indexacao --site _site avisar            (URLs do sitemap que mudaram há pouco)
     python -m podcast.indexacao --site _site avisar --todas    (todas as URLs do sitemap)
+
+O Podcast Index relê o feed de tempos em tempos; o `pubnotify` (público, sem chave) pede que releia
+agora. Sem ele, um nome ou uma capa nova levam horas para aparecer lá.
 
 Avisar nunca derruba a publicação: qualquer falha vira um aviso no log e o comando sai com 0.
 """
@@ -20,13 +24,14 @@ from collections.abc import Callable, Mapping, Sequence
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 from xml.etree import ElementTree as ET
 
 from podcast.roteiro import FUSO_BRASILIA, Projeto
+from podcast.site import ARQUIVO_FEED, SITEMAP
 
 API_INDEXNOW = "https://api.indexnow.org/indexnow"
-SITEMAP = "sitemap.xml"
+API_PODCAST_INDEX = "https://api.podcastindex.org/api/1.0/hub/pubnotify"
 JANELA_PADRAO_DIAS = 2
 MAX_URLS = 10_000
 TEMPO_LIMITE_S = 20
@@ -35,6 +40,7 @@ _NS_SITEMAP = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 _RE_CHAVE = re.compile(r"[A-Za-z0-9-]{8,128}")
 
 Enviar = Callable[[str, bytes], int]
+Buscar = Callable[[str], int]
 
 
 def chave_indexnow(config: Mapping[str, Any]) -> str | None:
@@ -86,6 +92,27 @@ def _enviar_por_http(url: str, corpo: bytes) -> int:
         return erro.code
 
 
+def _buscar_por_http(url: str) -> int:
+    pedido = urllib.request.Request(url, headers={"User-Agent": "Pebacast/1.0 (+https://github.com/lucas-jdev/pebacast)"})
+    try:
+        with urllib.request.urlopen(pedido, timeout=TEMPO_LIMITE_S) as resposta:
+            return resposta.status
+    except urllib.error.HTTPError as erro:
+        return erro.code
+
+
+def avisar_podcast_index(projeto: Projeto, buscar: Buscar = _buscar_por_http) -> str:
+    """Pede ao Podcast Index que releia o feed agora. Devolve uma linha para o log; nunca levanta exceção."""
+    url_feed = projeto.config()["feed"]["url_site"].rstrip("/") + "/" + ARQUIVO_FEED
+    try:
+        status = buscar(f"{API_PODCAST_INDEX}?{urlencode({'url': url_feed})}")
+    except (OSError, urllib.error.URLError) as erro:
+        return f"::warning::Podcast Index: falha de rede ({erro}); a publicação segue."
+    if status == 200:
+        return f"Podcast Index: 200, feed marcado para releitura: {url_feed}"
+    return f"::warning::Podcast Index respondeu {status}; a publicação segue. Feed: {url_feed}"
+
+
 def avisar(projeto: Projeto, site: Path, hoje: date | None = None, dias: int = JANELA_PADRAO_DIAS,
            todas: bool = False, enviar: Enviar = _enviar_por_http) -> str:
     """Devolve uma linha para o log. Nunca levanta exceção: o aviso é um extra da publicação."""
@@ -119,7 +146,8 @@ def _criar_parser() -> argparse.ArgumentParser:
     parser.add_argument("--raiz", type=Path, default=Path.cwd())
     parser.add_argument("--site", type=Path, default=Path("_site"), help="Site já gerado, com o sitemap.xml.")
     comandos = parser.add_subparsers(dest="comando", required=True)
-    aviso = comandos.add_parser("avisar", help="Manda ao IndexNow as URLs do sitemap que mudaram.")
+    aviso = comandos.add_parser("avisar", help="Manda ao IndexNow as URLs do sitemap que mudaram e pede ao "
+                                                 "Podcast Index que releia o feed.")
     aviso.add_argument("--dias", type=int, default=JANELA_PADRAO_DIAS, help="Janela do lastmod, em dias.")
     aviso.add_argument("--todas", action="store_true", help="Manda todas as URLs do sitemap.")
     return parser
@@ -129,7 +157,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = _criar_parser().parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    print(avisar(Projeto(args.raiz), args.site, dias=args.dias, todas=args.todas))
+    projeto = Projeto(args.raiz)
+    print(avisar(projeto, args.site, dias=args.dias, todas=args.todas))
+    print(avisar_podcast_index(projeto))
     return 0
 
 
