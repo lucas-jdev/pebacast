@@ -68,6 +68,11 @@ def escrever_pagina(projeto: Projeto, site: Path, arquivo_feed: str) -> None:
     (site / SITEMAP).write_text(gerar_sitemap(projeto), encoding="utf-8")
 
 
+def nome_nos_apps(meta: Mapping[str, Any]) -> str:
+    """O nome do programa nos apps e na home: a marca com o descritor que a separa dos homônimos; sem ele, só a marca."""
+    return meta.get("nome_nos_apps") or meta["titulo"]
+
+
 def caminho_do_episodio(episodio_id: str) -> str:
     """URL permanente do episódio, relativa ao url_site: não muda nunca (ADR 0010)."""
     return f"{PASTA_DOS_EPISODIOS}/{episodio_id}/"
@@ -96,7 +101,7 @@ def gerar_index(projeto: Projeto, arquivo_feed: str, data: date | None = None) -
     ]
     return _documento(
         config, arquivo_feed,
-        titulo=f"{meta['titulo']} · arquitetura de software, um porquê por dia",
+        titulo=f"{nome_nos_apps(meta)} · um porquê por dia",
         descricao=_config_do_site(config)["descricao"],
         url=meta["url_site"],
         estaticos=projeto.raiz / ARQUIVOS_ESTATICOS,

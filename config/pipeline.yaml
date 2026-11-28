@@ -178,13 +178,15 @@ feed:
   # há outros "PebaCast" no Spotify e no Apple Podcasts, e uma lista de palavras-chave no título faz o
   # Apple tirar o programa do diretório. Vazio, vale o titulo.
   nome_nos_apps: "Pebacast: arquitetura de software"
+  # O Spotify mostra só os primeiros 250 caracteres antes do "ver mais": tema, criador e como é feito vêm
+  # antes do formato. O aviso de beta é acrescentado pelo código (site.beta), não entra aqui.
   descricao: >-
-    Podcast diário para estudar arquitetura de software, soluções, sistemas,
-    dados, infraestrutura, segurança e arquitetura corporativa. Cada episódio
-    é um diálogo de 15 a 20 minutos que termina com um desafio prático.
-    Criado por Lucas Fernandes, desenvolvedor full stack em Natal (RN).
-    Conteúdo gerado por inteligência artificial, com fontes escolhidas à mão e
-    afirmações revisadas por uma segunda IA.
+    Podcast diário de arquitetura de software, criado por Lucas Fernandes,
+    desenvolvedor full stack em Natal (RN). Roteiro e vozes por inteligência
+    artificial, com fontes escolhidas à mão e afirmações revisadas por uma
+    segunda IA. Cada episódio é um diálogo de 15 a 20 minutos sobre uma das
+    sete frentes da arquitetura (software, soluções, sistemas, dados,
+    infraestrutura, segurança e corporativa) e termina com um desafio prático.
   autor: Lucas Fernandes
   # Público no feed: o Spotify e o Apple mandam o código de verificação para cá.
   email_dono: lucas.jdev1@gmail.com

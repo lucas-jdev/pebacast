@@ -33,7 +33,7 @@ from podcast.qualidade_pronuncia import IncidentesDePronuncia, LaudoDePronuncia,
 from podcast.qualidade_texto import IncidentesDeTexto, LaudoDeTexto, QaDeTexto
 from podcast.qualidade_voz import REFERENCIA, IncidentesDeVoz, LaudoDeVoz, QaDeVoz, a_regravar
 from podcast.roteiro import Projeto, regras_para
-from podcast.site import caminho_do_episodio, escrever_pagina
+from podcast.site import caminho_do_episodio, escrever_pagina, nome_nos_apps
 from podcast.tts.provedor import CotaDiariaEsgotada, RequisicaoRecusada, TtsProvider
 from podcast.validacao import ESPERA_DE_COTA, NOTICIA, PASTA_REVISOES, PUBLICACAO, ROTEIRO, validar_episodio
 
@@ -327,11 +327,6 @@ def _avisar_sem_segurar(avisos: list[Aviso], episodio_id: str, falha: str, acao:
 AVISO_BETA = "Em beta: o formato, as vozes e o visual ainda podem mudar."
 
 
-def _nome_nos_apps(meta: Mapping[str, Any]) -> str:
-    """A marca com o descritor que a separa dos homônimos na busca dos apps; sem ele, só a marca."""
-    return meta.get("nome_nos_apps") or meta["titulo"]
-
-
 def _descricao_do_canal(config: Mapping[str, Any]) -> str:
     descricao = " ".join(config["feed"]["descricao"].split())
     return f"{descricao} {AVISO_BETA}" if (config.get("site") or {}).get("beta") else descricao
@@ -348,7 +343,7 @@ def gerar_feed(projeto: Projeto) -> str:
     ET.register_namespace("atom", ATOM)
     rss = ET.Element("rss", {"version": "2.0"})
     canal = ET.SubElement(rss, "channel")
-    _sub(canal, "title", _nome_nos_apps(meta))
+    _sub(canal, "title", nome_nos_apps(meta))
     _sub(canal, "link", url_site)
     _sub(canal, "description", _descricao_do_canal(config))
     _sub(canal, "language", meta["idioma"])
@@ -356,7 +351,7 @@ def gerar_feed(projeto: Projeto) -> str:
     ET.SubElement(canal, f"{{{ATOM}}}link", {"href": url_feed, "rel": "self", "type": "application/rss+xml"})
     imagem = ET.SubElement(canal, "image")
     _sub(imagem, "url", url_capa)
-    _sub(imagem, "title", _nome_nos_apps(meta))
+    _sub(imagem, "title", nome_nos_apps(meta))
     _sub(imagem, "link", url_site)
     _sub(canal, f"{{{ITUNES}}}author", meta["autor"])
     dono = ET.SubElement(canal, f"{{{ITUNES}}}owner")
