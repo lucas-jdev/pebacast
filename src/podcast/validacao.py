@@ -9,7 +9,7 @@ import hashlib
 import json
 import re
 import unicodedata
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -75,6 +75,20 @@ class OrcamentoDoTts:
 
 
 @dataclass(frozen=True)
+class VozesDasExperts:
+    """Duas experts no mesmo episódio precisam soar diferentes (#40).
+
+    A semelhança vem das impressões de referência do QA de voz, com a conta e o limite dele
+    (`qa_voz.limites.vozes_confundiveis_max`); quem monta é o `regras_para`, para esta validação não
+    depender do QA. Uma expert sem impressão (estreia) não barra: o QA de voz mede depois de publicar.
+    """
+
+    nomes: Mapping[str, str]
+    limite: float
+    semelhanca: Callable[[str, str], float | None]
+
+
+@dataclass(frozen=True)
 class Regras:
     episodio_id: str
     nome_podcast: str
@@ -93,6 +107,8 @@ class Regras:
     orientacao: Orientacao | None = None
     # None quando a config não define o teto: sem ele, a validação não conta requisições.
     orcamento: OrcamentoDoTts | None = None
+    # None quando a config não define o limite de vozes confundíveis.
+    vozes: VozesDasExperts | None = None
 
     @property
     def max_revisoes(self) -> int:
@@ -187,7 +203,27 @@ def _validar_roteiro(roteiro: Any, regras: Regras) -> list[str]:
             )
         if regras.orcamento is not None:
             problemas += _validar_orcamento(falas, regras.orcamento)
+        if regras.vozes is not None:
+            problemas += _validar_dupla_de_experts(falas, regras.apresentador, regras.vozes)
     return problemas
+
+
+def _validar_dupla_de_experts(falas: list[Any], apresentador: str, vozes: VozesDasExperts) -> list[str]:
+    experts = list(dict.fromkeys(fala["persona"] for fala in falas if fala["persona"] != apresentador))
+    problemas = []
+    for i, uma in enumerate(experts):
+        for outra in experts[i + 1:]:
+            valor = vozes.semelhanca(uma, outra)
+            if valor is not None and valor > vozes.limite:
+                problemas.append(
+                    f"{ROTEIRO}: {vozes.nomes[uma]} e {vozes.nomes[outra]} soam parecidas demais para o mesmo "
+                    f"episódio: {_numero(valor)} (máx. {_numero(vozes.limite)}). Escolha outra dupla."
+                )
+    return problemas
+
+
+def _numero(valor: float) -> str:
+    return f"{valor:.2f}".replace(".", ",")
 
 
 def _validar_orcamento(falas: list[Any], orcamento: OrcamentoDoTts) -> list[str]:

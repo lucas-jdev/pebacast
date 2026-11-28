@@ -248,6 +248,8 @@ O laudo vai para o resumo da execução (`qualidade.md`), com as medidas por per
 
 **Não roda no fallback.** No Kokoro, as personas dividem vozes. O laudo diz "não aplicável", e nada é aberto (#28).
 
+**A referência também serve à validação.** A semelhança entre as impressões de referência de duas experts é a mesma conta do laudo (`semelhanca_de_voz`). A validação do roteiro reprova duas experts acima de `vozes_confundiveis_max` no mesmo episódio, antes de gastar TTS (#40).
+
 **Modelo.** Vem da URL fixa de `qa_voz.modelo.url`, um release do `k2-fsa/sherpa-onnx`.
 
 - O SHA-256 de `qa_voz.modelo.sha256` é conferido **antes** de carregar.

@@ -23,6 +23,7 @@ import yaml
 from podcast.curriculo import Episodio, Saga, carregar_sagas
 from podcast.personas import carregar_personas
 from podcast.pronuncia import carregar_pronuncias
+from podcast.qualidade_voz import REFERENCIA, Referencia
 from podcast.validacao import (
     ESPERA_DE_COTA,
     NOTICIA,
@@ -31,6 +32,7 @@ from podcast.validacao import (
     OrcamentoDoTts,
     Orientacao,
     Regras,
+    VozesDasExperts,
     hash_do_roteiro,
     roteiro_aprovado,
     validar_episodio,
@@ -169,6 +171,16 @@ def orcamento_para(projeto: Projeto, config: Mapping[str, Any]) -> OrcamentoDoTt
     )
 
 
+def vozes_para(projeto: Projeto, config: Mapping[str, Any],
+               personas: Mapping[str, Mapping[str, Any]]) -> VozesDasExperts | None:
+    """A dupla de experts confere as impressões de referência do QA de voz (#40). Sem o limite na config, nada."""
+    limite = ((config.get("qa_voz") or {}).get("limites") or {}).get("vozes_confundiveis_max")
+    if limite is None:
+        return None
+    referencia = Referencia.ler(projeto.raiz / REFERENCIA)
+    return VozesDasExperts({id_: persona["nome"] for id_, persona in personas.items()}, limite, referencia.semelhanca)
+
+
 def orientacao_para(config: Mapping[str, Any], saga: Saga, episodio_id: str) -> Orientacao | None:
     textos = config.get("roteiro")
     if not textos:
@@ -202,6 +214,7 @@ def regras_para(projeto: Projeto, saga: Saga, episodio_id: str) -> Regras:
         urls_ja_usadas=urls_ja_usadas(projeto.episodios, exceto=episodio_id),
         orientacao=None if publicado else orientacao_para(config, saga, episodio_id),
         orcamento=orcamento_para(projeto, config),
+        vozes=vozes_para(projeto, config, personas),
     )
 
 

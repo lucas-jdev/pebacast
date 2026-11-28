@@ -74,6 +74,7 @@ O TTS erra palavras curtas e sons parecidos. O dicionário de pronúncia (`tts.p
 
 - **Siglas e termos curtos que o TTS confunde:** escreva por extenso ou em português ("product owner" e não "PO"; "portão" e não "gate"; "otimização para busca" e não "SEO"). Uma interjeição isolada vira frase completa ("E aí?" e não "E?").
 - **Quase homófonos que mudam o sentido:** quando a frase admite as duas leituras ("o agente" / "a gente", "vende" / "vem de"), reescreva para que só uma faça sentido.
+- **Duas experts no mesmo episódio** (só em especial): as vozes delas ficam perto, e o ouvinte não sabe quem fala. Toda troca direta entre as duas começa com uma chamando a outra pelo nome ("E você, Beatriz?"). A dupla em si é conferida pela validação, que reprova duas experts com vozes parecidas demais (#40).
 
 Grave `$PASTA/roteiro.json`:
 
