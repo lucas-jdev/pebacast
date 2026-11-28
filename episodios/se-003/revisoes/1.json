@@ -1,0 +1,258 @@
+{
+  "aprovado": true,
+  "roteiro_sha256": "1ab2fb033097fc31708c6f10536c6c144b068b9904ec1f0052644748626964e5",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "No primeiro, a gente aprendeu a pensar como atacante e a modelar ameaças. No segundo, usou o STRIDE pra classificar o que pode dar errado num caso real",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/seguranca.yaml (se-001, se-002) e episodios/se-002/noticia.json"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "lidera segurança de aplicações num banco digital e um dia achou uma chave de produção num repositório público duas horas antes de alguém usá-la",
+      "veredito": "correta",
+      "fonte": "curriculum/personas/yasmin.yaml"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "Em novembro entrou lá um alerta crítico sobre o GPUStack",
+      "veredito": "correta",
+      "fonte": "GitHub Advisory Database, GHSA-gj9m-f8ph-pmhr (https://github.com/advisories/GHSA-gj9m-f8ph-pmhr): publicado no GitHub Advisory Database em 9 nov. 2026, severidade crítica"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "uma ferramenta de código aberto pra gerenciar clusters de GPU e servir modelos de inteligência artificial",
+      "veredito": "correta",
+      "fonte": "repositório gpustack/gpustack (descrição do projeto: gerenciador de clusters de GPU de código aberto para rodar modelos de IA)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "A nota de gravidade é nove ponto oito, de dez.",
+      "veredito": "correta",
+      "fonte": "GitHub Advisory Database, GHSA-gj9m-f8ph-pmhr (https://github.com/advisories/GHSA-gj9m-f8ph-pmhr): CVSS 3.1 9.8"
+    },
+    {
+      "fala": 4,
+      "afirmacao": "Nas versões anteriores à dois ponto dois, a API olhava de onde vinha o pedido. Se o pedido parecesse vir da própria máquina, do endereço de loopback, ela tratava quem chamava como o administrador embutido, sem pedir credencial nenhuma. E isso vinha ligado por padrão.",
+      "veredito": "correta",
+      "fonte": "GitHub Advisory Database, GHSA-gj9m-f8ph-pmhr (https://github.com/advisories/GHSA-gj9m-f8ph-pmhr): versões < 2.2.0; get_current_user promove pedido de loopback ao admin embutido quando force_auth_localhost é False, o padrão"
+    },
+    {
+      "fala": 6,
+      "afirmacao": "O primeiro é a coisa mais comum do mundo: colocar um proxy reverso na mesma máquina. O proxy recebe o pedido da internet e repassa pro GPUStack pelo loopback. Resultado: pro GPUStack, qualquer pessoa da internet chegava como se fosse a própria máquina.",
+      "veredito": "correta",
+      "fonte": "GitHub Advisory Database, GHSA-gj9m-f8ph-pmhr (https://github.com/advisories/GHSA-gj9m-f8ph-pmhr): proxy_pass http://127.0.0.1:<porta> faz todo pedido remoto chegar com par TCP de loopback"
+    },
+    {
+      "fala": 8,
+      "afirmacao": "a aplicação aceitava um cabeçalho HTTP que informa qual é o IP real do cliente. Só que quem preenche esse cabeçalho é o próprio cliente.",
+      "veredito": "correta",
+      "fonte": "GitHub Advisory Database, GHSA-gj9m-f8ph-pmhr (https://github.com/advisories/GHSA-gj9m-f8ph-pmhr): cabeçalho X-GPUStack-Real-IP: 127.0.0.1 forjado pelo cliente"
+    },
+    {
+      "fala": 10,
+      "afirmacao": "O alerta registra exploração ativa contra uma instalação da versão dois ponto um ponto um, em que os atacantes criaram backends de inferência que abriam um reverse shell",
+      "veredito": "correta",
+      "fonte": "GitHub Advisory Database, GHSA-gj9m-f8ph-pmhr (https://github.com/advisories/GHSA-gj9m-f8ph-pmhr): exploração observada contra v2.1.1, backends customizados que rodavam reverse shells"
+    },
+    {
+      "fala": 10,
+      "afirmacao": "mexer em usuários, modelos e configuração, criar chaves de API de administrador que funcionavam de qualquer endereço, e ler credenciais dos workers e segredos de provedores de nuvem",
+      "veredito": "correta",
+      "fonte": "GitHub Advisory Database, GHSA-gj9m-f8ph-pmhr (https://github.com/advisories/GHSA-gj9m-f8ph-pmhr), seção de impacto"
+    },
+    {
+      "fala": 12,
+      "afirmacao": "a aplicação confiava na origem de rede do pedido como sinal de autenticação",
+      "veredito": "correta",
+      "fonte": "GitHub Advisory Database, GHSA-gj9m-f8ph-pmhr (https://github.com/advisories/GHSA-gj9m-f8ph-pmhr): causa raiz descrita como confiar na origem de rede como sinal de autenticação"
+    },
+    {
+      "fala": 12,
+      "afirmacao": "A correção da versão nova tira esse caminho automático de administrador e endurece o tratamento dos cabeçalhos de encaminhamento.",
+      "veredito": "correta",
+      "fonte": "GitHub Advisory Database, GHSA-gj9m-f8ph-pmhr (https://github.com/advisories/GHSA-gj9m-f8ph-pmhr): a 2.2.0 remove o caminho de admin automático e endurece o tratamento de IP do cliente e dos cabeçalhos de encaminhamento"
+    },
+    {
+      "fala": 14,
+      "afirmacao": "até o alerta cita isso como paliativo: manter a API longe de redes não confiáveis",
+      "veredito": "correta",
+      "fonte": "GitHub Advisory Database, GHSA-gj9m-f8ph-pmhr (https://github.com/advisories/GHSA-gj9m-f8ph-pmhr), workarounds: manter a API fora de redes não confiáveis, por exemplo atrás de VPN"
+    },
+    {
+      "fala": 22,
+      "afirmacao": "Isso tem nome: segurança baseada em perímetro. Você desenha um muro, e tudo que está dentro é considerado confiável.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), seção 1; conhecimento consolidado"
+    },
+    {
+      "fala": 22,
+      "afirmacao": "Quando ele passa, se move lateralmente de máquina em máquina, porque lá dentro ninguém pergunta mais nada.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), seção 1 (movimento lateral depois de atravessar o perímetro)"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "a NIST SP oitocentos duzentos e sete, chamada Zero Trust Architecture, de dois mil e vinte, escrita por Scott Rose, Oliver Borchert, Stu Mitchell e Sean Connelly. É um documento público e gratuito",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), https://csrc.nist.gov/pubs/sp/800/207/final; referencias_base nist-zt"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "zero trust tira a defesa de perímetros estáticos, baseados em rede, e coloca o foco em usuários, ativos e recursos",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), Abstract: 'move defenses from static, network-based perimeters to focus on users, assets, and resources'"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "não existe confiança implícita concedida a um ativo ou a uma conta só por causa da localização física ou de rede, nem por causa de quem é o dono do equipamento",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), Abstract: 'no implicit trust granted to assets or user accounts based solely on their physical or network location [...] or based on asset ownership'"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "a rede privada da empresa inteira não deve ser tratada como uma zona de confiança implícita",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), seção 2.2, primeira premissa"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "O documento trata zero trust como um conjunto de princípios, e a arquitetura zero trust como o plano de segurança da empresa que aplica esses princípios.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), Abstract e seção 2: ZTA é o 'enterprise's cybersecurity plan that utilizes zero trust concepts'"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "O NIST lista sete, que ele chama de tenets. O primeiro diz que toda fonte de dados e todo serviço de computação são considerados recursos.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), seção 2.1, princípio 1"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "Toda comunicação é protegida, não importa a localização na rede. O pedido que sai de um serviço interno pra outro precisa da mesma proteção que um pedido vindo da internet.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), seção 2.1, princípio 2"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "o acesso a cada recurso é concedido por sessão. Ter entrado ontem não te garante nada hoje, e ter acesso a um recurso não te dá acesso automático a outro.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), seção 2.1, princípio 3"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "o acesso é decidido por uma política dinâmica, que olha a identidade de quem pede, a aplicação ou serviço, o estado do dispositivo que faz o pedido, e pode olhar outros atributos de comportamento e de ambiente",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), seção 2.1, princípio 4"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "a empresa monitora e mede a integridade e a postura de segurança de todos os ativos que tem ou que se conectam a ela",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), seção 2.1, princípio 5"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "O sexto diz que toda autenticação e autorização é dinâmica e aplicada com rigor antes de o acesso ser liberado.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), seção 2.1, princípio 6"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "o sétimo pede que a empresa colete o máximo de informação que puder sobre o estado dos ativos, da infraestrutura de rede e das comunicações, e use isso pra melhorar a postura de segurança",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), seção 2.1, princípio 7"
+    },
+    {
+      "fala": 38,
+      "afirmacao": "Identidade é o novo perímetro é um bordão do mercado, não uma frase do NIST. O documento é mais rico do que isso: a política combina a identidade com o estado do dispositivo e outros atributos.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/seguranca.yaml (nota de se-003); NIST SP 800-207, princípio 4"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "Tem o policy engine, o motor de política, que é quem decide se o acesso é liberado. Tem o policy administrator, que executa a decisão, abrindo ou fechando o caminho de comunicação entre quem pede e o recurso. Juntos, esses dois formam o ponto de decisão de política. E tem o policy enforcement point, o ponto de aplicação, que fica no caminho e habilita, monitora e encerra a conexão.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), seção 3.1 (PE, PA, PDP, PEP)"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "O documento desenha a área logo atrás do ponto de aplicação como uma zona de confiança implícita, e a ideia é que essa zona seja a menor possível.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), seção 2, Figura 1 (implicit trust zone)"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "A seção três chama isso de algoritmo de confiança. As entradas são o próprio pedido de acesso, o que se sabe sobre quem pede, o estado do dispositivo, os requisitos daquele recurso e informação sobre ameaças.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), seção 3.3.1 (entradas do trust algorithm)"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "o algoritmo pode funcionar como uma lista de critérios que precisam ser cumpridos, ou como uma pontuação de confiança que precisa passar de um limite",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), seção 3.3.2 (criteria-based e score-based)"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "O NIST fala em sujeito, que pode ser uma pessoa, uma aplicação ou outra entidade que não é uma pessoa.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), seção 2: 'subject (user, application, or other nonperson entity)'"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "O NIST fala em conceder o acesso com o menor privilégio necessário pra cumprir a tarefa, e em tornar o controle de acesso o mais granular possível.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), princípio 3 ('least privileges needed to complete the task') e seção 2 ('access control enforcement as granular as possible')"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "tudo que vinha do loopback virava o administrador embutido",
+      "veredito": "correta",
+      "fonte": "GitHub Advisory Database, GHSA-gj9m-f8ph-pmhr (https://github.com/advisories/GHSA-gj9m-f8ph-pmhr)"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "A gente chama isso de blast radius, o raio de explosão, e o menor privilégio é o que encolhe esse raio.",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "Se toda chamada passa por uma decisão de política, o motor de política vira uma peça crítica, e cada decisão acrescenta um pouco de latência.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), seção 5 (ameaças à ZTA, como negação de serviço do PDP); conhecimento consolidado"
+    },
+    {
+      "fala": 69,
+      "afirmacao": "O GPUStack fez isso em miniatura: confiou no loopback, e um proxy reverso ou um cabeçalho que o próprio cliente preenche bastavam pra virar administrador.",
+      "veredito": "correta",
+      "fonte": "GitHub Advisory Database, GHSA-gj9m-f8ph-pmhr (https://github.com/advisories/GHSA-gj9m-f8ph-pmhr)"
+    },
+    {
+      "fala": 71,
+      "afirmacao": "Tudo é recurso, toda comunicação é protegida independentemente da rede, o acesso é dado por sessão e decidido por uma política dinâmica, a autorização é aplicada com rigor antes do acesso, e a empresa monitora os ativos e coleta informação pra melhorar.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), seção 2.1"
+    },
+    {
+      "fala": 71,
+      "afirmacao": "tem o motor de política que decide, o administrador de política que executa, e o ponto de aplicação no caminho",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-207 (2020), seção 3.1"
+    },
+    {
+      "fala": 73,
+      "afirmacao": "abra o código do Worker de votos, na pasta votos do repositório do Pebacast no GitHub, liste quem consegue chamar cada rota e com base em quê o Worker decide, e diga se alguma dessas decisões depende de um dado que o próprio cliente informa",
+      "veredito": "correta",
+      "fonte": "votos/src/index.js existe no repositório público lucas-jdev/pebacast; rotas GET/POST /votos e POST /recados decidem por método, cabeçalho Origin (informado pelo cliente) e cf-connecting-ip; dá para fazer sem emprego, só com o código aberto"
+    },
+    {
+      "fala": 77,
+      "afirmacao": "O próximo episódio da saga Segurança é sobre segredos: como gerenciar, como rotacionar e o que fazer quando um deles vaza.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/seguranca.yaml (se-004)"
+    }
+  ]
+}
