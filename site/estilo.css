@@ -85,7 +85,7 @@ button { font: inherit; }
 .pular { position: absolute; left: 16px; top: -80px; background: var(--texto); color: var(--fundo); padding: 10px 14px; border-radius: 10px; z-index: 30; }
 .pular:focus { top: 12px; }
 
-.sobretitulo { font-size: 0.85rem; font-weight: 650; letter-spacing: 0.08em; color: var(--acento); margin-bottom: 0.75rem; }
+.sobretitulo { font-size: 0.85rem; font-weight: 650; letter-spacing: 0.08em; color: var(--acento); margin-bottom: 0.75rem; text-wrap: balance; }
 
 .botao {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
