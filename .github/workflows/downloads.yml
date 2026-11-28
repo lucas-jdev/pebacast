@@ -1,0 +1,72 @@
+# Downloads semanais do MP3 no ar de cada episódio (#114). Acrescenta as linhas da semana em
+# metricas/downloads.csv, no branch órfão `metricas`, para não sujar o histórico do main.
+# Falha da API do GitHub não quebra nada: o run termina com aviso e a próxima semana conta de novo.
+name: Downloads
+
+on:
+  schedule:
+    # Segunda-feira, 08:43 em Natal: fora do horário da publicação e da renovação da cota.
+    - cron: "43 11 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: metricas
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  contar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - run: pip install -e .
+
+      - name: Ler os releases
+        id: releases
+        run: |
+          if gh api --paginate "repos/$GITHUB_REPOSITORY/releases" \
+               --jq '.[] | {tag_name, assets: [.assets[] | {id, name, download_count}]}' > "$RUNNER_TEMP/releases.jsonl"; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::A API do GitHub falhou ao listar os releases; a contagem fica para a próxima semana."
+          fi
+
+      - name: Abrir o branch metricas
+        if: ${{ steps.releases.outputs.ok == 'true' }}
+        run: |
+          if git ls-remote --exit-code --heads origin metricas >/dev/null; then
+            git fetch --depth=1 origin metricas
+            git worktree add --detach ramo-metricas FETCH_HEAD
+          else
+            git worktree add --orphan -b metricas ramo-metricas
+          fi
+
+      - name: Registrar e publicar
+        if: ${{ steps.releases.outputs.ok == 'true' }}
+        run: |
+          python -m podcast.downloads registrar --releases "$RUNNER_TEMP/releases.jsonl" --csv ramo-metricas/downloads.csv \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+          cd ramo-metricas
+          git add downloads.csv
+          if git diff --cached --quiet; then
+            echo "Nada novo para registrar."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Downloads de $(date -u +%F)"
+          # Só este workflow escreve no metricas, e o grupo de concorrência põe os runs em fila: não há corrida.
+          git push origin HEAD:metricas \
+            || echo "::warning::Não deu para publicar no branch metricas; a próxima semana registra de novo."

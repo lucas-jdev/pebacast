@@ -64,6 +64,7 @@ flowchart TB
     watchdog["<b>Watchdog</b><br/>[GitHub Actions, a cada 6 h]<br/>avisa se a rotina parar"]:::conteiner
     capturar["<b>Capturar prints</b><br/>[GitHub Actions, PR que muda o site]<br/>fotografa as seções do main e do PR,<br/>só com leitura"]:::conteiner
     comentar["<b>Comentar prints</b><br/>[GitHub Actions, código do main]<br/>valida o artefato e comenta<br/>antes e depois no PR"]:::conteiner
+    downloads["<b>Downloads</b><br/>[GitHub Actions, toda segunda]<br/>soma os downloads do MP3 no ar<br/>de cada episódio"]:::conteiner
     pronuncia["<b>Teste de pronúncia</b><br/>[GitHub Actions, manual]<br/>amostras cegas, num pré-release,<br/>das variantes de pronúncia"]:::conteiner
     motion["<b>Pebamotion</b><br/>[CLI local: Python + Chromium + ffmpeg]<br/>trailers animados dos episódios<br/>para as redes"]:::conteiner
 
@@ -99,6 +100,8 @@ flowchart TB
     pipeline -- "baixa o modelo do QA de voz<br/>(cache pelo SHA-256)" --> sherpa
     pipeline -. "modo regravar do QA de voz:<br/>dispara a regravação" .-> pipeline
     pipeline -- "sobe o MP3" --> audio
+    downloads -- "lê o download_count" --> audio
+    downloads -- "CSV no branch metricas" --> repo
     pipeline -- "gera e publica" --> site
     pipeline -. "avisa as URLs que mudaram,<br/>sem bloquear" .-> indexnow
     indexnow -. "busca a chave e as páginas" .-> site
@@ -110,7 +113,7 @@ flowchart TB
     ouvinte -- "navega" --> site
 ```
 
-Lilás é IA (Claude), azul é código (GitHub Actions, site estático e o Pebamotion, que roda na máquina do Lucas), verde é onde os dados ficam e bege são serviços de terceiros. O único humano no desenho é o Lucas, que entra pelo repositório (currículo e referências), pelo retorno e, quando um áudio sai ruim, disparando a regravação no Actions ([ADR 0008](adr/0008-regravacao-em-dois-passos.md)). No modo `regravar` do QA de voz, o próprio Pipeline dispara a candidata quando a voz reprova; substituir continua com o Lucas ([ADR 0012](adr/0012-qa-de-voz.md)). Para divulgar um episódio, ele gera o trailer no Pebamotion ([ADR 0010](adr/0010-pebamotion.md)). O Lucas lê os recados pelo console do D1 ([votos.md](votos.md)), e o Pipeline registra o `publicacao.json` de volta no repositório. Depois de cada deploy, o Pipeline avisa o IndexNow das URLs que mudaram. O Lucas acompanha a indexação no Search Console e no Bing Webmaster Tools, que ficam fora do desenho porque não fazem parte da entrega ([pipeline.md](pipeline.md#entrar-no-índice-dos-buscadores)).
+Lilás é IA (Claude), azul é código (GitHub Actions, site estático e o Pebamotion, que roda na máquina do Lucas), verde é onde os dados ficam e bege são serviços de terceiros. O único humano no desenho é o Lucas, que entra pelo repositório (currículo e referências), pelo retorno e, quando um áudio sai ruim, disparando a regravação no Actions ([ADR 0008](adr/0008-regravacao-em-dois-passos.md)). No modo `regravar` do QA de voz, o próprio Pipeline dispara a candidata quando a voz reprova; substituir continua com o Lucas ([ADR 0012](adr/0012-qa-de-voz.md)). Para divulgar um episódio, ele gera o trailer no Pebamotion ([ADR 0010](adr/0010-pebamotion.md)). O Lucas lê os recados pelo console do D1 ([votos.md](votos.md)), e o Pipeline registra o `publicacao.json` de volta no repositório. Depois de cada deploy, o Pipeline avisa o IndexNow das URLs que mudaram. Toda segunda, o **Downloads** soma os downloads do MP3 no ar de cada episódio e guarda a série num CSV no branch `metricas`, fora do histórico do `main` ([pipeline.md](pipeline.md#downloads-dos-mp3)). O Lucas acompanha a indexação no Search Console e no Bing Webmaster Tools, que ficam fora do desenho porque não fazem parte da entrega ([pipeline.md](pipeline.md#entrar-no-índice-dos-buscadores)).
 
 Nos PRs que mudam o visual do site, o **Capturar prints** roda o código do PR, inclusive de fork, só com leitura, e entrega um artefato; o **Comentar prints** roda com o código do `main`, valida esse artefato e só então escreve no branch `prints` e no PR ([ADR 0009](adr/0009-prints-automaticos-nos-prs.md)).
 
