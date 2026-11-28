@@ -20,7 +20,9 @@ VOZES = frozenset({
     "Sadaltager", "Schedar", "Sulafat", "Umbriel", "Vindemiatrix", "Zephyr", "Zubenelgenubi",
 })
 STATUS_TRANSITORIOS = frozenset({408, 429})
-STATUS_DE_ACESSO = frozenset({401, 403})
+# O acesso à API, não o pedido: credencial (401, 403) ou crédito pré-pago esgotado (402). Repetir não adianta,
+# e reprovar o episódio estaria errado: o roteiro está certo, e a rotina reescreveria do zero um roteiro aprovado.
+STATUS_DE_ACESSO = frozenset({401, 402, 403})
 TIMEOUT_PADRAO_S = 180.0
 
 
