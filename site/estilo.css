@@ -457,7 +457,7 @@ button { font: inherit; }
 .assinar { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
 @media (max-width: 860px) { .assinar { grid-template-columns: 1fr; } }
 .feed { background: var(--fundo-2); border: var(--borda) solid var(--linha); border-radius: var(--raio); padding: 1.6rem; }
-.assinar__acoes { margin-top: 1.5rem; }
+.assinar__acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 .feed__rotulo { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; color: var(--texto-suave); margin-bottom: 0.6rem; }
 .feed__linha { display: flex; gap: 0.5rem; }
 .feed__url { flex: 1; min-width: 0; min-height: 48px; display: flex; align-items: center; padding: 0.55rem 1rem; line-height: 1.45; overflow-wrap: anywhere; user-select: all; border: var(--borda) solid var(--linha); border-radius: calc(var(--raio) * 0.66); background: var(--fundo); color: var(--texto); font: 0.95rem var(--fonte-mono); }
@@ -519,6 +519,9 @@ body { line-height: 1.7; }
 .botao { border-width: 3px; }
 .botao--contorno { background: var(--destaque); color: var(--texto); border-color: var(--texto); }
 .botao--contorno:hover { background: var(--texto); color: var(--destaque); }
+/* Na assinatura, o Spotify é a ação principal (#116): o AntennaPod fica só no contorno, sem o amarelo.
+   Some quando a #153 der esse papel ao secundário no site todo. */
+.assinar__acoes .botao--contorno:not(:hover) { background: transparent; }
 
 .faixa { height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14' viewBox='0 0 20 14'%3E%3Cpath d='M0 11L10 3l10 8' fill='none' stroke='%2315110c' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") left top / auto 14px repeat-x; }
 .faixa--fina { height: 10px; background-size: auto 10px; }

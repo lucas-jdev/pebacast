@@ -13,6 +13,7 @@ from podcast.site import (
     gerar_pagina_episodios,
     gerar_pagina_sobre,
     gerar_sitemap,
+    link_do_antennapod,
 )
 from tests.test_publicacao import _publicar
 from tests.test_roteiro import (  # noqa: F401 (fixture)
@@ -926,6 +927,37 @@ def test_com_o_spotify_a_assinatura_comeca_por_ele_e_o_em_breve_some(projeto):
     assert '<a class="botao" href="https://open.spotify.com/show/5EMHP24shu7Y7fhfRbLkUz">Ouvir no Spotify</a>' in index
     assert "Spotify em breve" not in _texto(index)
     assert "Ainda não está no Spotify" not in _texto(gerar_pagina_sobre(projeto, "feed.xml"))
+
+
+def test_link_do_antennapod_leva_feed_e_titulo_codificados():
+    assert (link_do_antennapod("https://x.github.io/pebacast/feed.xml", "Pebacast: arquitetura de software")
+            == "https://antennapod.org/deeplink/subscribe?url=https%3A%2F%2Fx.github.io%2Fpebacast%2Ffeed.xml"
+               "&title=Pebacast%3A+arquitetura+de+software")
+
+
+def test_assinar_no_antennapod_vem_depois_do_spotify_em_contorno(projeto):
+    _com_spotify(projeto, "https://open.spotify.com/show/5EMHP24shu7Y7fhfRbLkUz")
+
+    acoes = gerar_index(projeto, "feed.xml").split('<p class="assinar__acoes">')[1].split("</p>")[0]
+
+    assert acoes.index("Ouvir no Spotify") < acoes.index("Assinar no AntennaPod")
+    assert ('<a class="botao botao--contorno" href="https://antennapod.org/deeplink/subscribe?url=https%3A%2F%2Fx.github.io'
+            '%2Fpebacast%2Ffeed.xml&amp;title=') in acoes
+
+
+def test_sem_spotify_o_antennapod_continua_e_o_feed_tambem(projeto):
+    index = gerar_index(projeto, "feed.xml")
+
+    assert "Assinar no AntennaPod</a>" in index
+    assert "Ouvir no Spotify" not in index
+    assert 'data-copiar="url-feed"' in index
+    assert "No AntennaPod é um toque." in _texto(index)
+
+
+def test_o_xml_do_feed_e_para_quem_ja_usa_rss(projeto):
+    extra = gerar_index(projeto, "feed.xml").split('<p class="feed__extra">')[1].split("</p>")[0]
+    assert ">Feed em XML, para quem já usa RSS</a>" in extra
+    assert "Abrir o XML" not in extra
 
 
 def test_icone_do_spotify_entra_so_com_o_arquivo_oficial_colocado(projeto):
