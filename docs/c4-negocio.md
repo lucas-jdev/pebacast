@@ -79,6 +79,7 @@ flowchart TB
     apps["<b>Apps de podcast</b><br/>[externo]"]:::externo
     goat["<b>GoatCounter</b><br/>[externo]<br/>visitas, sem cookie"]:::externo
     indexnow["<b>IndexNow</b><br/>[externo]<br/>repassa ao Bing as URLs novas"]:::externo
+    podcastindex["<b>Podcast Index</b><br/>[externo]<br/>diretório aberto de podcasts"]:::externo
     sherpa["<b>Release do sherpa-onnx</b><br/>[externo]<br/>modelo de voz, baixado<br/>e conferido por hash"]:::externo
 
     lucas -- "edita currículo,<br/>verifica referências" --> repo
@@ -102,6 +103,8 @@ flowchart TB
     pipeline -- "gera e publica" --> site
     pipeline -. "avisa as URLs que mudaram,<br/>sem bloquear" .-> indexnow
     indexnow -. "busca a chave e as páginas" .-> site
+    pipeline -. "pede que releia o feed,<br/>sem bloquear" .-> podcastindex
+    podcastindex -.-> site
     site -- "voto e recado" --> votos
     site -- "visitas" --> goat
     apps -- "leem o feed" --> site
@@ -110,7 +113,7 @@ flowchart TB
     ouvinte -- "navega" --> site
 ```
 
-Lilás é IA (Claude), azul é código (GitHub Actions, site estático e o Pebamotion, que roda na máquina do Lucas), verde é onde os dados ficam e bege são serviços de terceiros. O único humano no desenho é o Lucas, que entra pelo repositório (currículo e referências), pelo retorno e, quando um áudio sai ruim, disparando a regravação no Actions ([ADR 0008](adr/0008-regravacao-em-dois-passos.md)). No modo `regravar` do QA de voz, o próprio Pipeline dispara a candidata quando a voz reprova; substituir continua com o Lucas ([ADR 0012](adr/0012-qa-de-voz.md)). Para divulgar um episódio, ele gera o trailer no Pebamotion ([ADR 0010](adr/0010-pebamotion.md)). O Lucas lê os recados pelo console do D1 ([votos.md](votos.md)), e o Pipeline registra o `publicacao.json` de volta no repositório. Depois de cada deploy, o Pipeline avisa o IndexNow das URLs que mudaram. O Lucas acompanha a indexação no Search Console e no Bing Webmaster Tools, que ficam fora do desenho porque não fazem parte da entrega ([pipeline.md](pipeline.md#entrar-no-índice-dos-buscadores)).
+Lilás é IA (Claude), azul é código (GitHub Actions, site estático e o Pebamotion, que roda na máquina do Lucas), verde é onde os dados ficam e bege são serviços de terceiros. O único humano no desenho é o Lucas, que entra pelo repositório (currículo e referências), pelo retorno e, quando um áudio sai ruim, disparando a regravação no Actions ([ADR 0008](adr/0008-regravacao-em-dois-passos.md)). No modo `regravar` do QA de voz, o próprio Pipeline dispara a candidata quando a voz reprova; substituir continua com o Lucas ([ADR 0012](adr/0012-qa-de-voz.md)). Para divulgar um episódio, ele gera o trailer no Pebamotion ([ADR 0010](adr/0010-pebamotion.md)). O Lucas lê os recados pelo console do D1 ([votos.md](votos.md)), e o Pipeline registra o `publicacao.json` de volta no repositório. Depois de cada deploy, o Pipeline avisa o IndexNow das URLs que mudaram e pede ao Podcast Index que releia o feed. O Lucas acompanha a indexação no Search Console e no Bing Webmaster Tools, que ficam fora do desenho porque não fazem parte da entrega ([pipeline.md](pipeline.md#entrar-no-índice-dos-buscadores)).
 
 Nos PRs que mudam o visual do site, o **Capturar prints** roda o código do PR, inclusive de fork, só com leitura, e entrega um artefato; o **Comentar prints** roda com o código do `main`, valida esse artefato e só então escreve no branch `prints` e no PR ([ADR 0009](adr/0009-prints-automaticos-nos-prs.md)).
 

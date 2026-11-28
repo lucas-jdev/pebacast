@@ -33,7 +33,7 @@ from podcast.qualidade_pronuncia import IncidentesDePronuncia, LaudoDePronuncia,
 from podcast.qualidade_texto import IncidentesDeTexto, LaudoDeTexto, QaDeTexto
 from podcast.qualidade_voz import REFERENCIA, IncidentesDeVoz, LaudoDeVoz, QaDeVoz, a_regravar
 from podcast.roteiro import Projeto, regras_para
-from podcast.site import caminho_do_episodio, escrever_pagina, nome_nos_apps
+from podcast.site import ARQUIVO_FEED, caminho_do_episodio, escrever_pagina, nome_nos_apps
 from podcast.tts.provedor import CotaDiariaEsgotada, RequisicaoRecusada, TtsProvider
 from podcast.validacao import ESPERA_DE_COTA, NOTICIA, PASTA_REVISOES, PUBLICACAO, ROTEIRO, validar_episodio
 
@@ -42,7 +42,6 @@ log = logging.getLogger(__name__)
 ITUNES = "http://www.itunes.com/dtds/podcast-1.0.dtd"
 ATOM = "http://www.w3.org/2005/Atom"
 PODCAST = "https://podcastindex.org/namespace/1.0"
-ARQUIVO_FEED = "feed.xml"
 # As show notes abrem com o mesmo aviso que o áudio fala (#112), lido de `roteiro.aviso_ia`.
 # Esta frase só vale para uma config sem os textos fixos.
 AVISO_IA_SEM_TEXTOS_FIXOS = ("Conteúdo gerado por inteligência artificial, com fontes escolhidas à mão e "
