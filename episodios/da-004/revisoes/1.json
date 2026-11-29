@@ -1,0 +1,217 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "47f3a38ee84e34ef0ea5ee6b69054de5d409f7d137827f38bbaa43eddbd4449c",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Este é o quarto episódio da saga Dados e Informação. No último, a gente discutiu governança",
+      "veredito": "imprecisa",
+      "correcao": "No currículo, o episódio anterior a este (o terceiro, da-003) é sobre qualidade, metadados e linhagem; governança foi o segundo. Diga 'No segundo episódio, a gente discutiu governança' ou lembre o tema do terceiro.",
+      "fonte": "curriculum/sagas/dados.yaml (ordem da-001 a da-004); src/podcast/curriculo.py posicao_do"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "arquiteta de dados há treze anos, que começou como administradora de banco de dados numa operadora de telecom e montou o primeiro data lake de uma rede de farmácias",
+      "veredito": "correta",
+      "fonte": "curriculum/personas/camila.yaml"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "uma issue aberta no dia vinte e um de novembro num projeto chamado ai-power-rankings. É um site que publica notícias e rankings de ferramentas de programação com inteligência artificial",
+      "veredito": "correta",
+      "fonte": "https://github.com/bobmatnyc/ai-power-rankings/issues/476 e README do repositório (rankings de ferramentas de programação com IA e notícias do setor)"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "Todo dia, às seis da manhã no horário universal, roda um job agendado. Ele busca artigos candidatos em serviços de busca, dá uma nota de relevância e de qualidade pra cada um e publica na página de notícias os que passam.",
+      "veredito": "correta",
+      "fonte": "https://github.com/bobmatnyc/ai-power-rankings/issues/476: cron /api/cron/daily-news às 06:00Z, descoberta pelo Tavily com Brave de reserva, nota de um LLM com corte de qualidade e relevância >= 7"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "O job rodou e terminou com status de concluído. [...] Só que com zero artigos ingeridos. E a notícia mais nova da página era do dia dezenove.",
+      "veredito": "correta",
+      "fonte": "https://github.com/bobmatnyc/ai-power-rankings/issues/476: status='completed', 0 ingeridos, nada mais novo que 19/11 em /api/news"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "a regra dele só trata zero como problema depois de um certo número de execuções seguidas sem nada",
+      "veredito": "correta",
+      "fonte": "https://github.com/bobmatnyc/ai-power-rankings/issues/476: o detector considera ok até atingir CONSECUTIVE_ZERO_YIELD_RUNS"
+    },
+    {
+      "fala": 11,
+      "afirmacao": "No dia dezenove, o job achou vinte e nove candidatos e publicou três. No dia vinte, achou dezoito e publicou um. No dia vinte e um, achou vinte e dois e publicou zero. E a conclusão dele foi que não tinha código quebrado.",
+      "veredito": "correta",
+      "fonte": "https://github.com/bobmatnyc/ai-power-rankings/issues/476: 29/3, 18/1, 22/0 e 'No code break'"
+    },
+    {
+      "fala": 11,
+      "afirmacao": "Os candidatos eram quase todos fora do assunto, ou eram aqueles links de redirecionamento do Google que, na hora de ler, viravam só uma frase de chamada. O filtro de qualidade rejeitava, com razão.",
+      "veredito": "correta",
+      "fonte": "https://github.com/bobmatnyc/ai-power-rankings/issues/476: rejeições por stubs fora do assunto, teasers de uma frase de redirecionamento do Google e matérias rasas; o autor descartou o rigor do filtro como causa"
+    },
+    {
+      "fala": 12,
+      "afirmacao": "E quem percebeu primeiro foi quem estava na última, olhando a página e vendo que nada de novo aparecia.",
+      "veredito": "imprecisa",
+      "correcao": "Na issue, o dono percebeu pela execução do cron e pelo log do detector de lacunas, e não por alguém olhando a página. Diga que o problema era mais visível no fim (a página sem nada novo desde 19/11) e que o status de concluído não acusava nada, sem afirmar que quem percebeu foi quem olhava a página.",
+      "fonte": "https://github.com/bobmatnyc/ai-power-rankings/issues/476: o corpo abre com a execução de 21/11 'completed with 0 articles ingested' e cita a linha do detector de lacunas; nenhum leitor relatou"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "No capítulo dois, eles descrevem o ciclo de vida da engenharia de dados em cinco etapas: generation, storage, ingestion, transformation e serving.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Data Engineering (Reis e Housley, 2022), sumário e prévia da O'Reilly; nota de curadoria em curriculum/sagas/dados.yaml"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "Porque o livro fala de serving, de servir o dado.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Data Engineering (Reis e Housley, 2022), sumário e prévia da O'Reilly; nota de curadoria em curriculum/sagas/dados.yaml"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "A ingestão grava em algum lugar, a transformação lê e grava de novo, o consumo lê do resultado. Toda etapa pisa nele.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Data Engineering (Reis e Housley, 2022), sumário e prévia da O'Reilly; nota de curadoria em curriculum/sagas/dados.yaml; o livro descreve o armazenamento como presente em várias etapas do ciclo"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "Lá no primeiro episódio desta saga a gente falou de modelos de dados, relacional, documento e grafo.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/dados.yaml (da-001) e episodios/da-001/roteiro.json"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "O capítulo sete do livro trata disso e usa uma distinção que eu acho esclarecedora: bounded versus unbounded data.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Data Engineering (Reis e Housley, 2022), sumário e prévia da O'Reilly; nota de curadoria em curriculum/sagas/dados.yaml: cap. 7, seção 'Bounded Versus Unbounded Data'"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "Processamento em lote: você junta, processa o conjunto e entrega o resultado de uma vez. Processamento em fluxo: cada evento é tratado logo que chega, ou em janelas bem pequenas. [...] Muita gente usa micro-lotes de minutos, que ficam no meio do caminho.",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado; FDE caps. 7 e 8"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "O capítulo oito fala de transformações em lote e de transformações e processamento em fluxo",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Data Engineering (Reis e Housley, 2022), sumário e prévia da O'Reilly; nota de curadoria em curriculum/sagas/dados.yaml: cap. 8, 'Batch Transformations' e 'Streaming Transformations and Processing'"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "Cada etapa tem a sua latência, e a latência que o usuário sente é a da etapa mais lenta.",
+      "veredito": "incorreta",
+      "correcao": "Num caminho em sequência, as latências se somam: o atraso que o usuário sente é a soma das etapas (incluindo a espera até o lote rodar), e a etapa mais lenta costuma dominar essa soma. O que fica limitado pela etapa mais lenta é a vazão, não a latência. Diga 'as latências se somam, e a etapa mais lenta costuma pesar mais'.",
+      "fonte": "Conhecimento consolidado (latência ponta a ponta de um pipeline é a soma das etapas; o gargalo limita a vazão)"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "Aqui é tempo, então é tão rápida quanto o elo mais demorado.",
+      "veredito": "imprecisa",
+      "correcao": "Mesma correção da fala 44: o tempo total é a soma dos elos, dominado pelo mais demorado. Ajuste a frase para algo como 'aqui é tempo, e o tempo de cada elo se soma; o mais demorado pesa mais'.",
+      "fonte": "Conhecimento consolidado"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "A corrente de verdade é tão forte quanto o elo mais fraco.",
+      "veredito": "correta",
+      "fonte": "Provérbio conhecido"
+    },
+    {
+      "fala": 47,
+      "afirmacao": "Que é onde o leitor do site percebeu que nada novo saía.",
+      "veredito": "imprecisa",
+      "correcao": "A issue não relata leitor nenhum: o dono notou pela execução do cron e pelo detector de lacunas. Diga 'que é onde o leitor do site veria que nada novo saía' ou 'onde o sintoma aparecia'.",
+      "fonte": "https://github.com/bobmatnyc/ai-power-rankings/issues/476"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "A origem mudou de comportamento, devolvendo link fora do assunto e chamada de uma frase.",
+      "veredito": "imprecisa",
+      "correcao": "A issue não diz que as fontes mudaram de comportamento; atribui a queda à qualidade dos candidatos (fora do assunto, links de redirecionamento do Google e do Tavily) e à precisão das consultas, que eram do próprio projeto. Diga 'A busca devolvia link fora do assunto e chamada de uma frase, em parte por causa das próprias consultas'.",
+      "fonte": "https://github.com/bobmatnyc/ai-power-rankings/issues/476: o dono suspeita das consultas de descoberta, não de mudança nas fontes"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "E só no consumo apareceu o sintoma.",
+      "veredito": "imprecisa",
+      "correcao": "O sintoma também apareceu no registro da execução (0 ingeridos) e no log do detector de lacunas, que foi por onde o dono percebeu; o problema é que nada ali tratou o zero como alarme. Diga que o sintoma só ficava óbvio no consumo, porque nenhuma etapa anterior tratou o zero como falha.",
+      "fonte": "https://github.com/bobmatnyc/ai-power-rankings/issues/476"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "Reis e Housley listam preocupações que atravessam todas as etapas: segurança, gestão de dados, DataOps, arquitetura de dados, orquestração e engenharia de software.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Data Engineering (Reis e Housley, 2022), sumário e prévia da O'Reilly; nota de curadoria em curriculum/sagas/dados.yaml: cap. 2, 'Major Undercurrents Across the Data Engineering Lifecycle'"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "Orquestração é coordenar o trabalho: o que roda, em que ordem, o que depende do quê, o que fazer quando algo falha. O agendador só diz quando começa.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Data Engineering (Reis e Housley, 2022), sumário e prévia da O'Reilly; nota de curadoria em curriculum/sagas/dados.yaml (orquestração como coordenação de jobs com dependências, monitoramento e alertas, em contraste com um agendador simples como o cron)"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "no caso, o job terminou, e o sistema chamou de concluído.",
+      "veredito": "correta",
+      "fonte": "https://github.com/bobmatnyc/ai-power-rankings/issues/476: status='completed'"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "É aí que entra o DataOps, que traz pra dados a cultura de observar e testar que a gente já tem em software.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Data Engineering (Reis e Housley, 2022), sumário e prévia da O'Reilly; nota de curadoria em curriculum/sagas/dados.yaml: DataOps aplica práticas de DevOps e ágil a dados (automação, observabilidade e monitoramento, resposta a incidentes)"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "Ele tinha uma regra de esperar algumas execuções seguidas com zero antes de gritar.",
+      "veredito": "correta",
+      "fonte": "https://github.com/bobmatnyc/ai-power-rankings/issues/476: CONSECUTIVE_ZERO_YIELD_RUNS"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "Lá, o dado que nasce na consulta é dado pessoal de saúde.",
+      "veredito": "correta",
+      "fonte": "LGPD, art. 5º, II (dado referente à saúde é dado pessoal sensível); persona em curriculum/personas/camila.yaml"
+    },
+    {
+      "fala": 70,
+      "afirmacao": "esse é o caso clássico de fluxo: quando a decisão perde valor em minutos",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado (detecção de fraude como exemplo típico de processamento em fluxo)"
+    },
+    {
+      "fala": 72,
+      "afirmacao": "evento que chega atrasado, evento que chega duas vezes, ordem trocada, reprocessar um período quando você descobre um erro na regra. Tudo isso é mais difícil numa esteira que não para.",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado; FDE caps. 7 e 8 (late-arriving data, entrega pelo menos uma vez, ordem, replay)"
+    },
+    {
+      "fala": 78,
+      "afirmacao": "passou a lembrar os links que já tinham sido rejeitados, a buscar o texto completo quando o candidato era só uma chamada e, depois, a restringir a busca a uma lista de sites de tecnologia e de fabricantes. Também passou a guardar os números de cada execução",
+      "veredito": "correta",
+      "fonte": "https://github.com/bobmatnyc/ai-power-rankings/issues/476: PR #479 (URLs rejeitadas e expansão de teasers), #481 (contagens persistidas), #501 (include_domains com 22 sites de tecnologia e 35 de fabricantes)"
+    },
+    {
+      "fala": 80,
+      "afirmacao": "a issue continuava aberta, porque o critério de pronto, que pedia pelo menos um artigo publicado em três execuções seguidas, ainda não tinha sido cumprido",
+      "veredito": "correta",
+      "fonte": "https://github.com/bobmatnyc/ai-power-rankings/issues/476: aberta em 29/11, barra 1 (>= 1 ingestão em 3 execuções seguidas) ainda não cumprida"
+    },
+    {
+      "fala": 85,
+      "afirmacao": "abra, no repositório do Pebacast no GitHub, o documento de votos da pasta docs e o código da pasta votos, desenhe o caminho de um voto do clique no site até o placar da rota de votos",
+      "veredito": "correta",
+      "fonte": "docs/votos.md e votos/ existem; site/app.js faz POST em /votos; votos/src/index.js atende a rota /votos e o GET devolve o placar"
+    },
+    {
+      "fala": 89,
+      "afirmacao": "O próximo episódio da saga Dados e Informação é sobre data mesh e a ideia de tratar o dado como produto.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/dados.yaml (da-005, 'Data mesh: dado como produto')"
+    }
+  ]
+}
