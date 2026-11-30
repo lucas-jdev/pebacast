@@ -1030,16 +1030,18 @@ def test_com_o_youtube_music_ele_vem_depois_do_spotify_e_antes_do_antennapod(pro
     index = gerar_index(projeto, "feed.xml")
     acoes = index.split('<p class="assinar__acoes">')[1].split("</p>")[0]
 
-    assert f'<a class="botao" href="{YOUTUBE_MUSIC}">Ouvir no YouTube Music</a>' in acoes
+    assert '<a class="botao" href="https://open.spotify.com/show/5EMHP24shu7Y7fhfRbLkUz">' in acoes
+    assert f'<a class="botao botao--contorno" href="{YOUTUBE_MUSIC}">Ouvir no YouTube Music</a>' in acoes
     assert acoes.index("Ouvir no Spotify") < acoes.index("Ouvir no YouTube Music") < acoes.index("Assinar no AntennaPod")
     assert "Assine no Spotify, no YouTube Music ou pelo feed" in index
     assert "No Spotify, no YouTube Music e no AntennaPod é um toque." in _texto(index)
 
 
-def test_so_com_o_youtube_music_o_em_breve_do_spotify_some(projeto):
+def test_so_com_o_youtube_music_ele_vira_o_principal_e_o_em_breve_do_spotify_some(projeto):
     _com_os_apps(projeto, youtube_music=YOUTUBE_MUSIC)
 
     index = gerar_index(projeto, "feed.xml")
+    assert f'<a class="botao" href="{YOUTUBE_MUSIC}">Ouvir no YouTube Music</a>' in index
     assert "Assine no YouTube Music ou pelo feed" in index
     assert "No YouTube Music e no AntennaPod é um toque." in _texto(index)
     assert "Spotify em breve" not in _texto(index)

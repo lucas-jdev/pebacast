@@ -1196,8 +1196,9 @@ def link_do_antennapod(url_feed: str, titulo: str) -> str:
 
 def _secao_assinar(url_feed: str, meta: Mapping[str, Any], beta: bool = False,
                    apps: Sequence[AppDeUmToque] = ()) -> str:
-    """Os apps de um toque vêm primeiro e cheios: são os únicos caminhos que não pedem saber o que é RSS.
-    O AntennaPod vem em contorno, depois deles: é um toque também, mas só no Android."""
+    """Os apps de um toque vêm primeiro: são os únicos caminhos que não pedem saber o que é RSS. Só o primeiro
+    é cheio, porque uma ação principal só aponta para um lugar; os outros e o AntennaPod, que é um toque mas só
+    no Android, vêm em contorno."""
     antennapod = (f'<a class="botao botao--contorno" href="{escape(link_do_antennapod(url_feed, nome_nos_apps(meta)))}">'
                   "Assinar no AntennaPod</a>")
     outros_apps = ("Em qualquer outro app de podcast que aceite RSS, como Pocket Casts, Apple Podcasts\n"
@@ -1207,7 +1208,8 @@ def _secao_assinar(url_feed: str, meta: Mapping[str, Any], beta: bool = False,
         titulo = f"Assine {_lista(nos_apps + ['pelo feed'], 'ou')}"
         um_toque = _lista(nos_apps + ["no AntennaPod"], "e")
         lead = f"{um_toque[0].upper()}{um_toque[1:]} é um toque. {outros_apps}"
-        botoes = "\n        ".join([_botao_do_app(app) for app in apps] + [antennapod])
+        botoes = "\n        ".join([_botao_do_app(app, principal=posicao == 0) for posicao, app in enumerate(apps)]
+                                   + [antennapod])
     else:
         titulo = "Assine pelo feed"
         em_breve = " No Spotify em breve; por enquanto, pelo feed." if beta else ""
@@ -1234,11 +1236,12 @@ def _secao_assinar(url_feed: str, meta: Mapping[str, Any], beta: bool = False,
 </section>"""
 
 
-def _botao_do_app(app: AppDeUmToque) -> str:
+def _botao_do_app(app: AppDeUmToque, principal: bool) -> str:
     # alt vazio: o texto do botão já diz a marca, e o leitor de tela não precisa ouvi-la duas vezes.
     icone = (f'<img class="botao__marca" src="{app.icone}" alt="" width="{app.largura_do_icone}" height="22">'
              if app.icone else "")
-    return f'<a class="botao" href="{escape(app.url)}">{icone}Ouvir no {escape(app.nome)}</a>'
+    classe = "botao" if principal else "botao botao--contorno"
+    return f'<a class="{classe}" href="{escape(app.url)}">{icone}Ouvir no {escape(app.nome)}</a>'
 
 
 def _lista(itens: Sequence[str], conjuncao: str) -> str:
