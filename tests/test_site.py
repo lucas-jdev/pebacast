@@ -410,6 +410,32 @@ def test_filtro_le_e_grava_a_saga_na_url_sem_criar_historico():
     assert "history.pushState" not in js
 
 
+# ---------------------------------------------------------------- varal com puxão
+
+
+def test_so_a_pagina_inicial_carrega_o_varal(projeto):
+    inicial = gerar_index(projeto, "feed.xml")
+
+    assert '<script defer src="varal.js"></script>' in inicial
+    assert '<div class="varal">\n      <ol class="sagas">' in inicial
+    assert "varal.js" not in gerar_pagina_episodios(projeto, "feed.xml")
+    assert "varal.js" not in gerar_pagina_sobre(projeto, "feed.xml")
+
+
+def test_hover_do_card_nao_sobe_a_folha_e_o_varal_por_card_fica_so_sem_js():
+    assert not re.search(r"\.saga--ativa:hover \{[^}]*translate", CSS)
+    assert ".varal--vivo .saga::before { display: none; }" in CSS
+    assert re.search(r"\.saga::before \{[^}]*left: calc\(var\(--vao\) / -2 - 3px\)", CSS)
+
+
+def test_varal_so_puxa_com_mouse_ou_foco_de_teclado_e_respeita_menos_movimento():
+    js = (Path(__file__).resolve().parents[1] / "site" / "varal.js").read_text(encoding="utf-8")
+
+    assert 'matchMedia("(prefers-reduced-motion: reduce)")' in js
+    assert 'evento.pointerType !== "mouse"' in js
+    assert 'matches(":focus-visible")' in js
+
+
 # ---------------------------------------------------------------- regra da ordem (#11)
 
 

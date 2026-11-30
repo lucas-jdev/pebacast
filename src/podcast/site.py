@@ -112,6 +112,7 @@ def gerar_index(projeto: Projeto, arquivo_feed: str, data: date | None = None) -
         pular_para="episodios",
         cabecalho=_cabecalho(meta, atual="inicio", beta=_config_do_site(config)["beta"]),
         conteudo="\n".join(s for s in secoes if s),
+        scripts=("varal.js",),
     )
 
 
@@ -457,8 +458,9 @@ def _versionada(url: str, arquivo: Path) -> str:
 
 def _documento(config: Mapping[str, Any], arquivo_feed: str, *, titulo: str, descricao: str, url: str, estaticos: Path,
                dados_estruturados: Mapping[str, Any], pular_para: str, cabecalho: str, conteudo: str,
-               pular_texto: str = "Pular para os episódios", raiz: str = "") -> str:
-    """`raiz` leva das páginas em subpasta (sobre/) aos arquivos da raiz do site: CSS, JS, fontes e ícones."""
+               pular_texto: str = "Pular para os episódios", raiz: str = "", scripts: Sequence[str] = ()) -> str:
+    """`raiz` leva das páginas em subpasta (sobre/) aos arquivos da raiz do site: CSS, JS, fontes e ícones.
+    `scripts` são os JS que só uma página usa, carregados depois do app.js."""
     meta = config["feed"]
     site = _config_do_site(config)
     largura, altura = TAMANHO_DA_IMAGEM_COMPARTILHAMENTO
@@ -480,6 +482,7 @@ def _documento(config: Mapping[str, Any], arquivo_feed: str, *, titulo: str, des
         pular_para=pular_para,
         pular_texto=escape(pular_texto),
         raiz=raiz,
+        scripts="".join(f'<script defer src="{raiz}{escape(nome)}"></script>\n' for nome in scripts),
         cabecalho=cabecalho,
         conteudo=conteudo,
         rodape=_rodape(meta, config, raiz),
@@ -1098,7 +1101,9 @@ def _secao_sagas(sagas: Mapping[str, Any], publicados: Sequence[Mapping[str, Any
       <p class="secao__lead">Do código à estratégia da empresa. Cada saga tem seu currículo, suas referências
         e sua convidada, e um tema pertence à saga cuja pergunta ele responde.</p>
     </div>
-    <ol class="sagas">{''.join(cartoes)}</ol>
+    <div class="varal">
+      <ol class="sagas">{''.join(cartoes)}</ol>
+    </div>
   </div>
 </section>"""
 
@@ -1474,7 +1479,7 @@ _PAGINA = """<!doctype html>
 <link rel="preload" href="{raiz}amarracao-frente.svg" as="image" fetchpriority="high">
 <link rel="stylesheet" href="{raiz}estilo.css">
 <script defer src="{raiz}app.js"></script>
-<script type="application/ld+json">{dados_estruturados}</script>
+{scripts}<script type="application/ld+json">{dados_estruturados}</script>
 {analytics}
 </head>
 <body>
