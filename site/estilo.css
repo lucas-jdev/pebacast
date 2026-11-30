@@ -628,26 +628,32 @@ body { line-height: 1.7; }
 .voz[data-saga] { --chapa: var(--capa-fundo); }
 .voz__papel { color: var(--texto); font-style: italic; }
 
-.sagas { row-gap: 3rem; padding-top: 30px; }
+/* O vão entre colunas cabe a moldura das duas folhas (7px cada) e o giro de ±0.7° no pé dos cards de 2 colunas. */
+.sagas { --vao: 1.75rem; column-gap: var(--vao); row-gap: 3rem; padding-top: 30px; }
 .saga { border: 3px solid var(--texto); border-radius: 2px; background: var(--capa-fundo); overflow: visible; transform-origin: top center; }
 .saga:nth-child(odd) { rotate: -0.7deg; }
 .saga:nth-child(even) { rotate: 0.6deg; }
-.saga::before { content: ""; position: absolute; top: -21px; left: calc(-0.5rem - 3px); right: calc(-0.5rem - 3px); height: 3px; background: var(--texto); }
+.saga::before { content: ""; position: absolute; top: -21px; left: calc(var(--vao) / -2 - 3px); right: calc(var(--vao) / -2 - 3px); height: 3px; background: var(--texto); }
 .saga::after { content: ""; position: absolute; top: -33px; left: 0; right: 0; height: 40px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='40' viewBox='0 0 16 40'%3E %3Cpath d='M3 2h10v34l-5 2-5-2z' fill='%23b9a67d' stroke='%2315110c' stroke-width='2.5' stroke-linejoin='round'/%3E %3Cpath d='M3 15h10' stroke='%2315110c' stroke-width='3'/%3E %3Cpath d='M8 22v12' stroke='%2315110c' stroke-width='1.5'/%3E %3C/svg%3E") 18% 0 / 16px 40px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='40' viewBox='0 0 16 40'%3E %3Cpath d='M3 2h10v34l-5 2-5-2z' fill='%23b9a67d' stroke='%2315110c' stroke-width='2.5' stroke-linejoin='round'/%3E %3Cpath d='M3 15h10' stroke='%2315110c' stroke-width='3'/%3E %3Cpath d='M8 22v12' stroke='%2315110c' stroke-width='1.5'/%3E %3C/svg%3E") 82% 0 / 16px 40px no-repeat; }
-.saga--ativa { outline: 3px solid var(--texto); outline-offset: 4px; }
+/* A margem da moldura é opaca: se duas folhas se encostam, a da frente cobre a de trás em vez de mostrar a moldura dela por dentro. */
+.saga--ativa { box-shadow: 0 0 0 4px var(--fundo), 0 0 0 7px var(--texto); }
 .saga__numero { font-weight: 400; color: var(--texto); }
 .saga__estado--ativa { color: var(--texto); }
 .saga__progresso { border: 2px solid var(--texto); height: 12px; border-radius: 0; background: #fff; }
 .saga__progresso::before { background: var(--texto); border-radius: 0; }
 /* O link do título cobre o card inteiro; ::before e ::after do card já são o varal e os prendedores. */
 .saga__link { color: inherit; text-decoration: underline 3px; text-underline-offset: 0.15em; }
-.saga__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.saga__link::after { content: ""; position: absolute; inset: 0; top: calc(-3px - var(--puxao, 0px)); z-index: 1; }
 .saga__link:focus-visible { outline: none; }
 .saga__link:focus-visible::after { outline: 3px solid var(--foco); outline-offset: 10px; }
-.saga__ver { align-self: flex-start; font-weight: 700; font-size: 0.95rem; text-decoration: underline 2px; text-underline-offset: 0.2em; }
-.saga--ativa { transition: translate 0.15s ease, box-shadow 0.15s ease; }
-.saga--ativa:hover { translate: 0 -3px; box-shadow: 4px 6px 0 var(--texto); }
-@media (prefers-reduced-motion: reduce) { .saga--ativa { transition: none; } .saga--ativa:hover { translate: none; } }
+.saga__ver { align-self: flex-start; font-weight: 700; font-size: 0.95rem; text-decoration: underline 2px; text-underline-offset: 0.2em; transition: text-decoration-thickness 0.15s ease; }
+.saga--ativa:hover .saga__ver, .saga[data-puxado] .saga__ver { text-decoration-thickness: 4px; }
+/* Com JS, varal.js troca o varal de cada card por uma corda só por fileira, que o card puxa ao descer. */
+.varal { position: relative; }
+.varal__corda { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.varal__corda path { fill: none; stroke: var(--texto); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.varal--vivo .saga::before { display: none; }
+.saga[data-frente] { z-index: 3; }
 .feed { border: 4px solid var(--texto); background: #fffaf0; box-shadow: 8px 8px 0 var(--destaque), 8px 8px 0 3px var(--texto); }
 .feed__url { border: 3px solid var(--texto); }
 .feed__copiar { min-width: 7.4rem; }
