@@ -120,7 +120,14 @@ episodios:
     pre_requisitos: [sl-001]
     referencias:
       - fonte: c4
-    referencias_verificadas: false
+    # Conferido em 2026-11-29 no site, em c4model.com/diagrams/system-context, /container e
+    # /notation. Contexto (um sistema, com as pessoas e os sistemas externos ligados a ele) e
+    # contêineres (as aplicações e os armazenamentos de dados dentro dele), base do objetivo 1; o
+    # público de cada um, "todo mundo" no de contexto e pessoas técnicas no de contêineres, base do
+    # objetivo 2; a página de notação (título com tipo e escopo, legenda em todo diagrama, toda linha
+    # rotulada e sem verbo genérico como "usa"), base do objetivo 3. O site não condena caixas e
+    # setas, que chama de abordagem padrão: o problema é o diagrama que não se explica sozinho.
+    referencias_verificadas: true
     desafio: >-
       Desenhe o diagrama de contexto de um sistema que você mantém, com os
       usuários e os sistemas externos, e mostre para alguém de fora do time.

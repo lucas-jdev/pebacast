@@ -119,7 +119,15 @@ episodios:
     referencias:
       - fonte: ddia
         capitulos: [9]
-    referencias_verificadas: false
+    # Conferido em 2026-11-29 por notas de leitura com as quatro seções do capítulo, por destaques de
+    # leitores com a posição no livro e por resumos independentes, e não no livro. Cap. 9:
+    # "Consistency Guarantees" e "Linearizability", em contraste com a consistência eventual, base do
+    # objetivo 1; o CAP dentro de "Linearizability", com o quadro "The Unhelpful CAP Theorem" (com a
+    # rede funcionando dá para ter as duas; na partição, escolhe-se entre linearizabilidade e
+    # disponibilidade total), base do objetivo 2; "Distributed Transactions and Consensus", base do
+    # objetivo 3. Na 2ª edição (2026) o tema virou o cap. 10. Não apresentar o CAP como "escolha 2
+    # de 3": o livro critica essa leitura.
+    referencias_verificadas: true
     desafio: >-
       Liste três dados de um sistema que você mantém e decida, para cada um,
       se ele precisa de consistência forte ou se aceita consistência

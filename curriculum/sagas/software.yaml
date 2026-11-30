@@ -127,7 +127,15 @@ episodios:
       - fonte: fosa
         capitulos: [8]
     # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+    # Conferido em 2026-11-29 pelo sumário da 1ª edição na O'Reilly (cap. 8, "Component-Based
+    # Thinking"), pelo índice de Software Architecture: The Hard Parts ("Technical versus domain
+    # partitioning: Chapter 8") e por notas de leitura com as seções do capítulo, e não no livro.
+    # "Component Identification Flow" (componentes iniciais, atribuir requisitos, analisar papéis e
+    # responsabilidades), base do objetivo 1; "Architecture Partitioning", com particionamento
+    # técnico e por domínio e a lei de Conway, base do objetivo 2; "Entity Trap", em "Discovering
+    # Components", base do objetivo 3. Citar só a 1ª edição: a numeração da 2ª (2025) não foi
+    # conferida.
+    referencias_verificadas: true
     desafio: >-
       Liste os componentes de um sistema que você mantém e diga se ele está
       particionado por camada técnica ou por domínio. Aponte um componente que

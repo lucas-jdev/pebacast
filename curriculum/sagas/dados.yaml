@@ -95,7 +95,15 @@ episodios:
     referencias:
       - fonte: dmbok
         capitulos: [12, 13]
-    referencias_verificadas: false
+    # Conferido em 2026-11-29 pela lista de mudanças da edição revisada em dama.org, por uma wiki do
+    # governo canadense que cita o cap. 13 com seção e página, por materiais de preparação para a
+    # CDMP e pelo sumário do livro, e não no livro. Cap. 13 (Data Quality), seção 1.3.3 "Data
+    # Quality Dimensions" (p. 455), base do objetivo 1. Cap. 12 (Metadata Management): metadados de
+    # negócio, técnicos e operacionais, base do objetivo 2, e a linhagem documentada como metadado,
+    # com análise de impacto, base do objetivo 3. "Currency" como dimensão só entrou na edição
+    # revisada: na 2ª edição de 2017, falar em "timeliness". Não afirmar que o livro traz a lista
+    # das seis dimensões da DAMA UK (white paper de 2013): isso não foi conferido.
+    referencias_verificadas: true
     desafio: >-
       Escolha um número de um relatório que você usa e rastreie de onde ele
       vem, passo a passo, até o sistema de origem. Anote cada transformação
