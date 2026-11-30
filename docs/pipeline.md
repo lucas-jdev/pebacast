@@ -295,6 +295,16 @@ Qualquer falha abre uma issue no repositório, o que gera notificação por e-ma
 
 Os arquivos em `feedback/<saga>/` entram no prompt do roteirista nos episódios seguintes da mesma saga. A pipeline só lê esses arquivos, nunca os altera.
 
+## Downloads dos MP3
+
+Toda segunda, às 08:43 em Natal, o `downloads.yml` lê o `download_count` do MP3 no ar de cada episódio nos releases e acrescenta uma linha por episódio em `downloads.csv`, no branch órfão `metricas` (`data,episodio,asset_id,downloads`), como o `prints` faz com as imagens ([ADR 0009](adr/0009-prints-automaticos-nos-prs.md)): o histórico do `main` fica só com o que muda o podcast. Também roda sob demanda. É a aproximação de "quantos ouvem pelo app", que o GoatCounter do site não enxerga (#114).
+
+- **O MP3 no ar** é o do `url_audio` do `publicacao.json`, o mesmo que o feed aponta. O `-anterior.mp3` e as candidatas da regravação ficam de fora.
+- **Downloads, não ouvintes:** um app que baixa de novo conta duas vezes. Serve para ver tendência.
+- **Regravação zera a série:** o `substituir` sobe um asset novo, e o GitHub começa a contagem dele do zero. Um `asset_id` diferente na série explica a queda.
+- **Rodar de novo no mesmo dia** troca as linhas daquele dia, em vez de duplicar.
+- **Falha da API** não quebra nada: o run termina com aviso e a semana seguinte conta de novo.
+
 ## Critério de go/no-go para o Spotify
 
 O feed vai para o Spotify quando, ao mesmo tempo:
