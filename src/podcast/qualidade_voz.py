@@ -43,7 +43,7 @@ import numpy as np
 from podcast.audio import Trechos, Vinheta, duracao_mp3
 from podcast.dominio import Fala, Persona
 from podcast.issues import IssuesDeIncidente
-from podcast.tts.gemini import agrupar_em_blocos
+from podcast.tts.blocos import agrupar_em_blocos
 
 log = logging.getLogger(__name__)
 
@@ -690,12 +690,8 @@ class QaDeVoz:
             self._embedder = self.criar_embedder(self.obter(self.modelo))
         return self._embedder
 
-    def rodar(self, episodio_id: str, mp3: Path, trechos: Trechos, falas: Sequence[Fala],
-              fallback: bool = False) -> LaudoDeVoz:
+    def rodar(self, episodio_id: str, mp3: Path, trechos: Trechos, falas: Sequence[Fala]) -> LaudoDeVoz:
         """`falas`: as que foram ao TTS (com o dicionário de pronúncia), porque o tamanho de cada turno conta."""
-        if fallback:
-            return LaudoDeVoz(nao_aplicavel="Narrado no fallback (Kokoro), em que as personas dividem vozes: o QA "
-                                            "de voz só vale para o TTS principal (#28).")
         laudo = self.medir(mp3, trechos, falas)
         if self.incidentes is not None:
             self.incidentes.registrar(episodio_id, laudo)

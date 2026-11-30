@@ -20,11 +20,18 @@ from pathlib import Path
 from typing import Any, Protocol
 from xml.etree import ElementTree as ET
 
-from podcast.audio import Audio, Vinheta, duracao_mp3, exportar_mp3
+from podcast.audio import Vinheta, duracao_mp3, exportar_mp3
 from podcast.avisos import Aviso, IncidentesDeAvisos, encaminhar_avisos
 from podcast.curriculo import Saga
 from podcast.dominio import Fala, Persona
-from podcast.espera_de_cota import IncidentesDeCota, RegistroDeEspera, encerrar_espera, marcar_espera
+from podcast.espera_de_cota import (
+    MOTIVO_COTA,
+    MOTIVO_INDISPONIVEL,
+    IncidentesDeEspera,
+    RegistroDeEspera,
+    encerrar_espera,
+    marcar_espera,
+)
 from podcast.indexacao import escrever_chave
 from podcast.personas import carregar_personas
 from podcast.pronuncia import aplicar_pronuncias, carregar_pronuncias
@@ -168,23 +175,6 @@ def carregar_falas(roteiro: Mapping[str, Any], personas: Mapping[str, Persona]) 
     ]
 
 
-def sintetizar_com_fallback(
-    falas: Sequence[Fala],
-    criar_principal: Callable[[], TtsProvider],
-    criar_fallback: Callable[[], TtsProvider],
-) -> tuple[Audio, str, str | None]:
-    """Devolve o áudio, o provedor usado e, se houve fallback, o erro do principal."""
-    try:
-        principal = criar_principal()
-        return principal.sintetizar(falas), principal.nome, None
-    except (RequisicaoRecusada, CotaDiariaEsgotada):
-        raise
-    except Exception as erro:
-        log.exception("Provedor principal falhou; usando o fallback.")
-        fallback = criar_fallback()
-        return fallback.sintetizar(falas), fallback.nome, f"{type(erro).__name__}: {erro}"
-
-
 def carregar_vinheta(projeto: Projeto, config_audio: Mapping[str, Any]) -> tuple[Vinheta | None, str | None]:
     """Devolve a vinheta configurada ou, se o arquivo decifrado não estiver lá, um aviso."""
     dados = config_audio.get("vinheta")
@@ -228,27 +218,25 @@ def publicar_pendentes(
             continue
 
         falas = falas_do_episodio(pasta, personas, config["tts"])
+        provedor = config["tts"]["principal"]
+        # Voz ruim fica para sempre no feed; um dia de atraso some no dia seguinte. Nenhuma falha do Gemini
+        # vai para o Kokoro: a cota esgotada (ADR 0011) e qualquer outra (ADR 0014) esperam a próxima tentativa.
         try:
-            audio, provedor, erro_principal = sintetizar_com_fallback(
-                falas,
-                lambda: criar_provedor(config["tts"]["principal"]),
-                lambda: criar_provedor(config["tts"]["fallback"]),
-            )
+            audio = criar_provedor(provedor).sintetizar(falas)
         except RequisicaoRecusada as erro:
             reprovados[episodio_id] = [f"o TTS principal recusou o pedido (configuração?): {erro}"]
             continue
-        except CotaDiariaEsgotada as erro:
-            # Voz ruim fica para sempre no feed; um dia de atraso some no dia seguinte (ADR 0011).
-            marcar_espera(pasta, agora())
+        except Exception as erro:
+            motivo = MOTIVO_COTA if isinstance(erro, CotaDiariaEsgotada) else MOTIVO_INDISPONIVEL
+            if motivo == MOTIVO_INDISPONIVEL:
+                log.exception("O Gemini falhou com %s; o episódio aguarda a próxima tentativa.", episodio_id)
+            detalhe = f"{type(erro).__name__}: {erro}"
+            marcar_espera(pasta, agora(), motivo, detalhe)
             aguardando.append(episodio_id)
             if esperas is not None:
-                motivo = str(erro)
-                _avisar_sem_segurar(avisos, episodio_id, "a issue da cota esgotada não foi aberta",
-                                    lambda: esperas.registrar(episodio_id, motivo))
+                _avisar_sem_segurar(avisos, episodio_id, "a issue da espera pelo Gemini não foi aberta",
+                                    lambda: esperas.registrar(episodio_id, motivo, detalhe))
             continue
-        if erro_principal:
-            avisos.append(Aviso(episodio_id, f"sintetizado com o fallback {provedor}. Erro do principal: {erro_principal}",
-                                fallback=True))
 
         vinheta, aviso_vinheta = carregar_vinheta(projeto, config["audio"])
         if aviso_vinheta:
@@ -264,13 +252,14 @@ def publicar_pendentes(
             "url_audio": url,
             **medir_mp3(mp3),
             "publicado_em": agora().isoformat(timespec="seconds"),
-            "tts": {"provedor": provedor, "fallback": erro_principal is not None},
+            # O Kokoro não publica mais (ADR 0014); o campo fica igual ao dos episódios antigos.
+            "tts": {"provedor": provedor, "fallback": False},
             "vinheta": vinheta is not None,
         }
         (pasta / PUBLICACAO).write_text(json.dumps(publicacao, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         publicados.append(episodio_id)
         if encerrar_espera(pasta) and esperas is not None:
-            _avisar_sem_segurar(avisos, episodio_id, "a issue da cota esgotada não foi fechada",
+            _avisar_sem_segurar(avisos, episodio_id, "a issue da espera pelo Gemini não foi fechada",
                                 lambda: esperas.resolver(episodio_id))
 
         # Depois de publicar: o QA não segura o episódio, nem quando ele próprio quebra.
@@ -296,7 +285,7 @@ def publicar_pendentes(
         if qa_voz is not None:
             # As falas que foram ao TTS, com a pronúncia: o tamanho de cada turno guia a separação.
             _rodar_qa_sem_segurar("voz", episodio_id, voz, voz_nao_rodou,
-                                  lambda: qa_voz.rodar(episodio_id, mp3, trechos, falas, fallback=erro_principal is not None))
+                                  lambda: qa_voz.rodar(episodio_id, mp3, trechos, falas))
 
     regravar = a_regravar(qa_voz.modo, publicados, aguardando, voz) if qa_voz is not None else []
     return Resultado(publicados, reprovados, avisos, qualidade, aguardando, texto, texto_nao_rodou,
@@ -486,10 +475,7 @@ def relatorio(resultado: Resultado) -> dict[str, Any]:
         "publicados": resultado.publicados,
         "aguardando_cota": resultado.aguardando,
         "regravar_automatico": resultado.regravar_automatico,
-        "avisos": {
-            "fallback": [str(aviso) for aviso in resultado.avisos if aviso.fallback],
-            "outros": [str(aviso) for aviso in resultado.avisos if not aviso.fallback],
-        },
+        "avisos": [str(aviso) for aviso in resultado.avisos],
         "reprovados": {
             episodio_id: "\n".join([
                 "O roteiro não passou na validação e o episódio não foi publicado.",
@@ -513,14 +499,12 @@ def _criar_parser() -> argparse.ArgumentParser:
     publicar.add_argument("--repo", required=True, help="dono/repositorio do GitHub Releases.")
     publicar.add_argument("--trabalho", type=Path, default=Path("_trabalho"), help="Pasta temporária dos MP3.")
     publicar.add_argument("--relatorio", type=Path, default=Path("relatorio.json"), help="Publicados e reprovados, para as issues.")
-    publicar.add_argument("--avisos", type=Path, default=Path("avisos.md"),
-                          help="Avisos de fallback de voz, para a issue de fallback. Os outros abrem a issue de avisos.")
     publicar.add_argument("--qualidade", type=Path, default=Path("qualidade.md"),
                           help="Laudos dos QAs de áudio, texto, pronúncia e voz, para o resumo da execução.")
     publicar.add_argument("--execucao", help="URL da execução, citada nas issues de incidente.")
 
     comandos.add_parser("feed", help="Só regenera o feed.")
-    comandos.add_parser("aguardando", help="Lista, separados por espaço, os episódios que aguardam a cota do Gemini.")
+    comandos.add_parser("aguardando", help="Lista, separados por espaço, os episódios que aguardam o Gemini.")
     return parser
 
 
@@ -541,7 +525,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     from podcast.tts.fabrica import fabrica_da_config
 
     incidentes = IncidentesDeAudio(args.repo, args.execucao)
-    esperas = IncidentesDeCota(args.repo, args.execucao)
+    esperas = IncidentesDeEspera(args.repo, args.execucao)
     config = projeto.config()
     criar_provedor = fabrica_da_config(config["tts"])
     qa_texto = (QaDeTexto.de_config(config["qualidade_texto"], IncidentesDeTexto(args.repo, args.execucao))
@@ -567,7 +551,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     for episodio_id, motivo in [*resultado.texto_nao_rodou.items(), *resultado.pronuncia_nao_rodou.items(),
                                 *resultado.voz_nao_rodou.items()]:
         print(f"::warning::{episodio_id}: {motivo}")
-    encaminhar_avisos(resultado.avisos, args.avisos, IncidentesDeAvisos(args.repo, args.execucao))
+    encaminhar_avisos(resultado.avisos, IncidentesDeAvisos(args.repo, args.execucao))
     if resultado.reprovados:
         print(f"Reprovados: {', '.join(resultado.reprovados)}")
         return 1

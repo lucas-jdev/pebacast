@@ -556,7 +556,7 @@ def _cabecalho(meta: Mapping[str, Any], atual: str, raiz: str = "", beta: bool =
     âncoras ficam na própria página. `beta` põe o carimbo ao lado da marca, levando à explicação na Sobre."""
     inicial = "" if atual == "inicio" else (raiz or "./")
     carimbo = (f'<a class="carimbo-beta" href="{raiz}{PAGINA_SOBRE}#beta" '
-               'aria-label="Versão beta: o que isso quer dizer">beta</a>' if beta else "")
+               'aria-label="Versão beta: o que isso quer dizer"><span class="carimbo-beta__tinta">beta</span></a>' if beta else "")
 
     def corrente(pagina: str) -> str:
         if atual == pagina:
@@ -1367,7 +1367,7 @@ def _rodape(meta: Mapping[str, Any], config: Mapping[str, Any], raiz: str = "") 
         uma segunda IA.
         Episódios e roteiros sob {escape(meta['licenca'])}; código sob MIT.</p>
       {credito_html}
-      <p><a href="{escape(meta['url_repositorio'])}" data-repositorio>Repositório</a> · <a href="{raiz}feed.xml">RSS</a>
+      <p class="rodape__links"><a href="{escape(meta['url_repositorio'])}" data-repositorio>Repositório</a> · <a href="{raiz}feed.xml">RSS</a>
         · <a href="{raiz}{PAGINA_SOBRE}">{escape(_config_do_site(config)["criador"]["nome"])}</a></p>
     </div>
   </div>

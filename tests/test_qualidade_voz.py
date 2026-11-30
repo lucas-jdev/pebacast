@@ -25,7 +25,7 @@ from podcast.qualidade_voz import (
 )
 from podcast.regravacao import COMENTARIO_DE_COTA, RegravacaoInvalida, regravar, substituir
 from podcast.tts.provedor import CotaDiariaEsgotada
-from tests.conftest import ProvedorFalso, ProvedorQuebrado
+from tests.conftest import ProvedorFalso
 from tests.test_qualidade_audio import GhFalso
 from tests.test_regravacao import ReleasesFalso, _fabrica, _ja_publicado, precisa_ffmpeg
 from tests.test_roteiro import _escrever_episodio, projeto  # noqa: F401 (fixture)
@@ -245,30 +245,6 @@ def test_sha_errado_na_publicacao_vira_qa_de_voz_nao_rodou_e_o_episodio_sai(proj
     assert carregados == []
 
 
-# Kokoro
-
-
-@precisa_ffmpeg
-def test_episodio_no_fallback_tem_laudo_nao_aplicavel_e_nada_e_aberto(projeto, tmp_path):
-    _escrever_episodio(projeto, "sw-001")
-    gh = GhFalso()
-
-    def obter(modelo):
-        raise AssertionError("o fallback não pode nem baixar o modelo")
-
-    qa = _qa(obter=obter, incidentes=IncidentesDeVoz("dono/repo", None, gh))
-
-    def criar(nome):
-        return ProvedorQuebrado() if nome == "gemini-falso" else ProvedorFalso(nome)
-
-    resultado = publicar_pendentes(projeto, ReleasesFalso(), criar, tmp_path, qa_voz=qa)
-
-    laudo = resultado.voz["sw-001"]
-    assert not laudo.aplicavel and "fallback" in laudo.markdown("Voz do sw-001")
-    assert "não aplicável" in laudo.markdown("Voz do sw-001")
-    assert gh.comandos == []
-
-
 # Incidente
 
 TITULO = "Voz do sw-002 fora do padrão"
@@ -367,9 +343,9 @@ class QaDeVozFalso:
     def __init__(self, laudo: LaudoDeVoz, modo: str = "regravar") -> None:
         self.laudo, self.modo, self.medidos = laudo, modo, []
 
-    def rodar(self, episodio_id, mp3, trechos, falas, fallback=False):
+    def rodar(self, episodio_id, mp3, trechos, falas):
         self.medidos.append(episodio_id)
-        return LaudoDeVoz(nao_aplicavel="fallback") if fallback else self.laudo
+        return self.laudo
 
     def medir(self, mp3, trechos, falas):
         self.medidos.append(mp3.name)

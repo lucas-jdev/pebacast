@@ -42,12 +42,16 @@ feedback:
   ultimos_por_saga: 5
 
 tts:
+  # Sem fallback: nenhuma falha do Gemini publica no Kokoro; o episódio espera a próxima tentativa (ADR 0014).
   principal: gemini-3.8-flash-tts
-  fallback: kokoro
   idioma: pt-BR
   max_caracteres_por_bloco: 4000
   gemini:
     timeout_s: 180   # teto por requisição; um bloco de 4.000 caracteres leva bem menos
+    # Teto de requisições por episódio na chave do free tier (10 por dia), conferido na validação do roteiro
+    # com o mesmo agrupamento do TTS (ADR 0013). Um episódio de saga dá 4 ou 5; sobram 4 para retentativa
+    # ou uma regravação.
+    max_requisicoes_por_episodio: 6
   # Só para o TTS: o roteiro e o feed mantêm a grafia original (src/podcast/pronuncia.py).
   pronuncia:
     - termo: Pebacast
@@ -146,7 +150,7 @@ qualidade_pronuncia:
   janela_maxima_s: 300
 
 # QA de voz (#21, ADR 0012, src/podcast/qualidade_voz.py): depois de publicar, separa os turnos pelo
-# roteiro e mede o timbre de cada persona com o WeSpeaker ResNet34-LM (ONNX). Não roda no fallback.
+# roteiro e mede o timbre de cada persona com o WeSpeaker ResNet34-LM (ONNX).
 # Limites e segmentação do spike #27 (docs/spikes/qa-de-voz.md, no branch spike/qa-de-voz).
 qa_voz:
   modo: aviso                     # aviso: só a issue; regravar: a publicação também dispara o regravar.yml
