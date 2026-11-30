@@ -1,0 +1,325 @@
+{
+  "episodio": "se-003",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Bom dia, boa tarde, boa noite, seja lá a hora em que você está ouvindo! Bem-vindos ao Pebacast, o podcast pra quem quer entender arquitetura de verdade. Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. E o tema de hoje é zero trust, a ideia de que quem você é importa mais do que de onde você está chamando."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o terceiro episódio da saga Segurança. No primeiro, a gente aprendeu a pensar como atacante e a modelar ameaças. No segundo, usou o STRIDE pra classificar o que pode dar errado num caso real. E quem volta pra conversar comigo é a Yasmin, que lidera segurança de aplicações num banco digital e um dia achou uma chave de produção num repositório público duas horas antes de alguém usá-la. Yasmin, bem-vinda de volta!"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Oi, Davi! Oi, você que está ouvindo. Hoje a gente vai desconfiar de tudo, inclusive da sua rede interna."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o caso de hoje veio do GitHub Advisory Database. Em novembro entrou lá um alerta crítico sobre o GPUStack, uma ferramenta de código aberto pra gerenciar clusters de GPU e servir modelos de inteligência artificial. A nota de gravidade é nove ponto oito, de dez."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E o motivo é lindo de tão simples. Nas versões anteriores à dois ponto dois, a API olhava de onde vinha o pedido. Se o pedido parecesse vir da própria máquina, do endereço de loopback, ela tratava quem chamava como o administrador embutido, sem pedir credencial nenhuma. E isso vinha ligado por padrão."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí. Mas isso não é razoável? Se o pedido vem da própria máquina, quem está ali já tem acesso ao servidor. Eu confesso que já escrevi um if parecido."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Beleza. Agora finge que eu sou o atacante. O alerta descreve dois jeitos de parecer que se está dentro. O primeiro é a coisa mais comum do mundo: colocar um proxy reverso na mesma máquina. O proxy recebe o pedido da internet e repassa pro GPUStack pelo loopback. Resultado: pro GPUStack, qualquer pessoa da internet chegava como se fosse a própria máquina."
+    },
+    {
+      "persona": "davi",
+      "texto": "Nossa. Então o proxy, que estava ali pra proteger, virou a porta da frente.",
+      "estilo": "surpreso"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Exato. E o segundo jeito é que a aplicação aceitava um cabeçalho HTTP que informa qual é o IP real do cliente. Só que quem preenche esse cabeçalho é o próprio cliente. É como o porteiro perguntar pro visitante se ele mora no prédio e acreditar na resposta."
+    },
+    {
+      "persona": "davi",
+      "texto": "E isso foi explorado de verdade, ou ficou só na teoria?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Foi explorado. O alerta registra exploração ativa contra uma instalação da versão dois ponto um ponto um, em que os atacantes criaram backends de inferência que abriam um reverse shell, um acesso remoto à máquina. E o acesso de administrador dava muita coisa: mexer em usuários, modelos e configuração, criar chaves de API de administrador que funcionavam de qualquer endereço, e ler credenciais dos workers e segredos de provedores de nuvem.",
+      "estilo": "séria"
+    },
+    {
+      "persona": "davi",
+      "texto": "E o próprio alerta diz qual é a raiz do problema?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Diz, e é a frase que resume o episódio de hoje: a aplicação confiava na origem de rede do pedido como sinal de autenticação. A correção da versão nova tira esse caminho automático de administrador e endurece o tratamento dos cabeçalhos de encaminhamento. Guarda isso: origem de rede não é identidade."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas aí eu tenho uma proposta, e falo de boa-fé, porque é o que a gente faz lá na empresa. Coloca essa API numa rede privada, atrás da VPN, com um firewall bonito na frente. Ninguém de fora alcança, então ninguém de fora ataca. Problema resolvido, né?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Olha, até o alerta cita isso como paliativo: manter a API longe de redes não confiáveis. Como remendo de emergência, ótimo. Mas deixa eu te fazer umas perguntas. Quem está dentro da sua VPN hoje?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Os devs, o pessoal de operações, alguns fornecedores. E os servidores, claro."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E se o notebook de um desses fornecedores for comprometido, o que acontece?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Aí o atacante entra na VPN com a credencial dele. E está dentro."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E, uma vez dentro, o que separa ele da sua API de administrador?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Nada. Se a API confia em quem está na rede interna, ele virou alguém de casa."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Pergunta três. Tudo que roda na sua rede interna é seu, e está saudável? Aquela biblioteca que você atualizou semana passada, aquele container de terceiro que alguém subiu pra testar?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. A minha VPN é o mesmo erro do GPUStack, só que maior. Em vez de confiar em quem vem do loopback, eu confio em quem vem da rede interna."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "É exatamente o mesmo modelo mental, numa escala diferente. Isso tem nome: segurança baseada em perímetro. Você desenha um muro, e tudo que está dentro é considerado confiável. O problema é que o muro tem um monte de portas, e o atacante só precisa de uma. Quando ele passa, se move lateralmente de máquina em máquina, porque lá dentro ninguém pergunta mais nada. E repara que, no perímetro, a pergunta é feita uma vez só, na entrada."
+    },
+    {
+      "persona": "davi",
+      "texto": "E é aí que entra o zero trust."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "É aí. A referência de hoje é a NIST SP oitocentos duzentos e sete, chamada Zero Trust Architecture, de dois mil e vinte, escrita por Scott Rose, Oliver Borchert, Stu Mitchell e Sean Connelly. É um documento público e gratuito, e as três primeiras seções são uma leitura excelente pra quem está começando."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como o NIST define zero trust? Porque eu vejo esse nome em todo slide de fornecedor."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "A ideia central é que zero trust tira a defesa de perímetros estáticos, baseados em rede, e coloca o foco em usuários, ativos e recursos. E o documento diz com todas as letras que não existe confiança implícita concedida a um ativo ou a uma conta só por causa da localização física ou de rede, nem por causa de quem é o dono do equipamento. Ele também diz que a rede privada da empresa inteira não deve ser tratada como uma zona de confiança implícita. Estar na rede da empresa não te dá nada de graça."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então zero trust não é um produto que eu compro e instalo?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Se alguém te vender uma caixa chamada zero trust, desconfia, que é coerente com o tema. O documento trata zero trust como um conjunto de princípios, e a arquitetura zero trust como o plano de segurança da empresa que aplica esses princípios. É desenho, não é instalação.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "E quais são os princípios?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "O NIST lista sete, que ele chama de tenets. O primeiro diz que toda fonte de dados e todo serviço de computação são considerados recursos. A sua API interna é um recurso, o banco é um recurso, a fila de mensagens é um recurso."
+    },
+    {
+      "persona": "davi",
+      "texto": "Até a fila? Tá bom. E o segundo?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Toda comunicação é protegida, não importa a localização na rede. O pedido que sai de um serviço interno pra outro precisa da mesma proteção que um pedido vindo da internet. O terceiro: o acesso a cada recurso é concedido por sessão. Ter entrado ontem não te garante nada hoje, e ter acesso a um recurso não te dá acesso automático a outro."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso eu entendi. É tipo o crachá que só abre a sala que você precisa, e só durante o seu turno."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Boa analogia. O quarto diz que o acesso é decidido por uma política dinâmica, que olha a identidade de quem pede, a aplicação ou serviço, o estado do dispositivo que faz o pedido, e pode olhar outros atributos de comportamento e de ambiente. O quinto: a empresa monitora e mede a integridade e a postura de segurança de todos os ativos que tem ou que se conectam a ela."
+    },
+    {
+      "persona": "davi",
+      "texto": "E os dois últimos?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "O sexto diz que toda autenticação e autorização é dinâmica e aplicada com rigor antes de o acesso ser liberado. E o sétimo pede que a empresa colete o máximo de informação que puder sobre o estado dos ativos, da infraestrutura de rede e das comunicações, e use isso pra melhorar a postura de segurança."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi o essencial. No GPUStack, a pergunta era: de onde você vem? No zero trust, a pergunta é: quem é você, de que dispositivo, pedindo o quê, e isso faz sentido agora?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Perfeito. E aqui vale uma honestidade sobre o título do episódio. Identidade é o novo perímetro é um bordão do mercado, não uma frase do NIST. O documento é mais rico do que isso: a política combina a identidade com o estado do dispositivo e outros atributos. Mas o bordão acerta numa coisa. O muro não some, ele encolhe até ficar colado em cada recurso, e a pergunta passa a ser feita a cada sessão, perto do que se quer proteger."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas como isso fica na prática? Quem faz essa pergunta toda vez?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Na seção três, o NIST descreve os componentes lógicos. Tem o policy engine, o motor de política, que é quem decide se o acesso é liberado. Tem o policy administrator, que executa a decisão, abrindo ou fechando o caminho de comunicação entre quem pede e o recurso. Juntos, esses dois formam o ponto de decisão de política. E tem o policy enforcement point, o ponto de aplicação, que fica no caminho e habilita, monitora e encerra a conexão."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o ponto de aplicação é o porteiro, e o motor de política é quem tem a lista de convidados e sabe o que está acontecendo na festa."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso. E tem um detalhe que eu acho genial. O documento desenha a área logo atrás do ponto de aplicação como uma zona de confiança implícita, e a ideia é que essa zona seja a menor possível. Agora lembra do GPUStack. Na minha leitura, ali a zona de confiança implícita era o loopback, e o proxy reverso esticou essa zona até a internet inteira."
+    },
+    {
+      "persona": "davi",
+      "texto": "Nossa, essa ligação eu não tinha feito. E o motor de política decide com base em quê?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "A seção três chama isso de algoritmo de confiança. As entradas são o próprio pedido de acesso, o que se sabe sobre quem pede, o estado do dispositivo, os requisitos daquele recurso e informação sobre ameaças. E o algoritmo pode funcionar como uma lista de critérios que precisam ser cumpridos, ou como uma pontuação de confiança que precisa passar de um limite."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas isso tudo me parece pensado pra pessoa usando notebook. E o que eu mais quero entender hoje é serviço falando com serviço. O meu serviço de pedidos chama o de estoque, que chama o de pagamento. Ali não tem ninguém digitando senha."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E é aí que muita empresa ainda vive no perímetro. A pessoa passa por login com segundo fator, e lá dentro os serviços se chamam pela rede interna sem perguntar nada. Na minha opinião, o próximo GPUStack de uma empresa costuma estar justamente nessa conversa entre serviços. Só que serviço também tem identidade. O NIST fala em sujeito, que pode ser uma pessoa, uma aplicação ou outra entidade que não é uma pessoa."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como um serviço prova quem ele é?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Na minha prática, com uma credencial do próprio serviço, de preferência de curta duração. Pode ser um certificado com TLS mútuo, em que os dois lados se apresentam, ou um token assinado que diz qual serviço está chamando. A tecnologia é escolha de implementação. O que importa é que a decisão olhe essa identidade, e não o endereço IP de onde o pedido saiu."
+    },
+    {
+      "persona": "davi",
+      "texto": "Beleza, agora cada serviço tem identidade. Aí é só liberar pra todos os serviços da empresa?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Aí entra o menor privilégio. Ter identidade não basta, se toda identidade pode tudo. Pergunta: o serviço de estoque precisa chamar o endpoint que estorna um pagamento?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Não. Ele só precisa consultar se o pagamento foi aprovado."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Então é só isso que ele recebe: leitura do status, naquele recurso, e nada mais. O NIST fala em conceder o acesso com o menor privilégio necessário pra cumprir a tarefa, e em tornar o controle de acesso o mais granular possível. Agora compara com o GPUStack: tudo que vinha do loopback virava o administrador embutido. Não tinha meio-termo, era tudo ou nada."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então, se alguém roubar a credencial do serviço de estoque..."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Consegue consultar status de pagamento, e só. O estrago fica do tamanho da permissão. A gente chama isso de blast radius, o raio de explosão, e o menor privilégio é o que encolhe esse raio."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. Mas como eu descubro quem precisa de quê? Lá na empresa ninguém sabe direito quem chama quem."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Começa olhando o tráfego e os logs de verdade, não o diagrama da wiki, que sempre está desatualizado. Lista quem chama cada serviço hoje. Depois pergunta, pra cada chamador, quais operações ele realmente usa. O que sobrar, e que ninguém justifica, você fecha. E aqui o sétimo princípio volta: coletar informação sobre as comunicações não é burocracia, é como você descobre o que restringir."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, eu estou convencido. Mas eu sou o cara que já derrubou a produção num deploy, então eu preciso perguntar: o que eu perco com isso? Porque nada é de graça."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Adorei a pergunta, porque zero trust tem custo real. O primeiro é dependência. Se toda chamada passa por uma decisão de política, o motor de política vira uma peça crítica, e cada decisão acrescenta um pouco de latência. Se ele cai, ou você bloqueia tudo, ou libera tudo, e as duas escolhas doem."
+    },
+    {
+      "persona": "davi",
+      "texto": "Falhar fechado ou falhar aberto."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso. Eu tendo a preferir falhar fechado, mas aí esse componente precisa da mesma disponibilidade que o seu banco de dados. O segundo custo é complexidade operacional. Credencial de serviço precisa ser emitida, rotacionada e revogada. Política precisa ser escrita, revisada e testada. É muita peça nova pra quem só tinha uma VPN."
+    },
+    {
+      "persona": "davi",
+      "texto": "E dá pra errar a política e bloquear o próprio sistema."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Dá, e acontece. Uma permissão apertada demais derruba um fluxo de negócio às três da manhã. Por isso eu gosto de começar em modo de observação: você registra o que seria negado, sem negar, ajusta, e só depois passa a aplicar de verdade."
+    },
+    {
+      "persona": "davi",
+      "texto": "E do outro lado? O perímetro tem alguma vantagem, ou é só coisa do passado?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Tem vantagem, e eu não vou fingir que não. É simples de entender, simples de operar, e uma rede privada bem cuidada ainda corta muito ruído da internet. Pra um time pequeno, com três serviços, colocar tudo atrás de uma rede privada é melhor do que deixar exposto. O problema é tratar isso como a única camada. O perímetro pode continuar existindo, só não pode ser o que decide quem você é."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então não é jogar a VPN fora amanhã."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Não. Na minha experiência, é uma migração. Você começa pelo recurso mais valioso, coloca um ponto de aplicação na frente dele, aprende com isso e vai expandindo. Por um bom tempo, vão conviver as duas coisas."
+    },
+    {
+      "persona": "davi",
+      "texto": "E tem um custo humano também, né? Desenvolvedor reclamando que agora tudo precisa de credencial."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Tem, e ele é sério. Se a experiência for ruim, as pessoas contornam. Aquele token de serviço com permissão de administrador, criado numa sexta à tarde pra destravar um deploy, é exatamente o atalho que o atacante procura. Segurança que atrapalha demais acaba desligada. Por isso automatizar a emissão de credenciais no pipeline faz parte do desenho, não é detalhe."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu resumir com as minhas palavras, pra ver se ficou. Segurança de perímetro pergunta de onde você vem, uma vez, na entrada, e depois confia em tudo que está dentro. O GPUStack fez isso em miniatura: confiou no loopback, e um proxy reverso ou um cabeçalho que o próprio cliente preenche bastavam pra virar administrador. Segurança baseada em identidade pergunta quem você é, de que dispositivo, pedindo o quê, a cada sessão e o mais perto possível do recurso."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Até aqui, perfeito."
+    },
+    {
+      "persona": "davi",
+      "texto": "Os princípios do NIST giram em torno disso. Tudo é recurso, toda comunicação é protegida independentemente da rede, o acesso é dado por sessão e decidido por uma política dinâmica, a autorização é aplicada com rigor antes do acesso, e a empresa monitora os ativos e coleta informação pra melhorar. Na prática, tem o motor de política que decide, o administrador de política que executa, e o ponto de aplicação no caminho. Entre serviços, cada serviço tem identidade própria e recebe só a permissão da tarefa, pra que uma credencial roubada cause o menor estrago possível. E o preço é uma peça crítica nova, mais complexidade e o risco de bloquear o próprio sistema, então se começa observando e se migra aos poucos."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Eu só acrescentaria uma coisa. Zero trust não quer dizer que você não confia em nada. Quer dizer que nenhuma confiança é de graça: ela é verificada, limitada e tem prazo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos ao desafio. Escolha um serviço interno que você mantém e liste quem consegue chamá-lo hoje. Proponha como restringir o acesso só a quem precisa. E se você ainda não trabalha na área, abra o código do Worker de votos, na pasta votos do repositório do Pebacast no GitHub, liste quem consegue chamar cada rota e com base em quê o Worker decide, e diga se alguma dessas decisões depende de um dado que o próprio cliente informa."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "É um bom exercício, porque é pequeno e é real. E, se você achar alguma coisa, conta pra gente."
+    },
+    {
+      "persona": "davi",
+      "texto": "Yasmin, muito obrigado. Eu nunca mais vou escrever aquele if de loopback."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Eu que agradeço, Davi. E você que ouviu até aqui, lembra: origem de rede não é identidade."
+    },
+    {
+      "persona": "davi",
+      "texto": "O próximo episódio da saga Segurança é sobre segredos: como gerenciar, como rotacionar e o que fazer quando um deles vaza. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Esse foi o Pebacast. Obrigado por ouvir, e até a próxima!"
+    }
+  ],
+  "desafio": "Escolha um serviço interno que você mantém e liste quem consegue chamá-lo hoje. Proponha como restringir o acesso só a quem precisa.",
+  "desafio_iniciante": "Abra votos/src/index.js no repositório do Pebacast, liste quem consegue chamar cada rota do Worker de votos e com base em quê ele decide, e diga se alguma dessas decisões depende de um dado que o próprio cliente informa.",
+  "fontes": [
+    "NIST SP 800-207: Zero Trust Architecture, Scott Rose, Oliver Borchert, Stu Mitchell e Sean Connelly, 2020, seções 1, 2 e 3"
+  ]
+}

@@ -903,6 +903,7 @@ def test_beta_poe_o_carimbo_em_todas_as_paginas_levando_a_sobre(projeto):
     assert '<a class="carimbo-beta" href="sobre/#beta"' in gerar_pagina_episodios(projeto, "feed.xml")
     assert '<a class="carimbo-beta" href="../sobre/#beta"' in gerar_pagina_sobre(projeto, "feed.xml")
     assert '<a class="carimbo-beta" href="../../sobre/#beta"' in gerar_pagina_do_episodio(projeto, "feed.xml", "sw-001")
+    assert '<span class="carimbo-beta__tinta">beta</span></a>' in gerar_index(projeto, "feed.xml")
 
 
 def test_beta_explica_na_sobre_e_avisa_do_spotify(projeto):

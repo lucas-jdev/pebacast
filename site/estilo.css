@@ -96,14 +96,22 @@ button { font: inherit; }
   text-decoration: none; cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
-.botao:hover { background: var(--acento-forte); border-color: var(--acento-forte); }
+.botao:hover:not(:disabled) { background: var(--acento-forte); border-color: var(--acento-forte); }
+.botao:active:not(:disabled) { translate: 1px 1px; }
+.botao:disabled { opacity: 0.55; cursor: not-allowed; }
 .botao svg { width: 18px; height: 18px; flex: none; }
 /* Ícone de marca do jeito que veio do kit oficial, sem filtro nem recolorir. As regras do Spotify pedem no mínimo
    21 px no digital e um respiro de metade da altura (11 px): o gap de 0.55rem mais 3 px chega lá até o texto. */
 .botao__marca { width: auto; height: 22px; flex: none; margin-right: 3px; }
 .botao--contorno { background: transparent; color: var(--texto); border-color: currentColor; }
-.botao--contorno:hover { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
+.botao--contorno:hover:not(:disabled) { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
 .botao--pequeno { min-height: 44px; padding: 0 1rem; font-size: 0.95rem; }
+
+/* Controle solto, fora de frase, tem no mínimo 44 × 44 px no toque (#152). Link no meio de frase fica de fora,
+   como no WCAG 2.5.8. Quem confere é o scripts/alvos.py, no workflow Capturar prints. */
+.marca, .topo__nav a:not(.botao), .voltar a, .episodio__links a, .feed__extra a, .rodape__links a {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
+}
 
 .faixa { height: 32px; background: var(--acento-2); }
 .faixa--fina { height: 12px; }
@@ -116,7 +124,7 @@ button { font: inherit; }
 .marca__peba { width: 46px; height: 29px; color: var(--texto); }
 .marca__nome { font-family: var(--fonte-titulo); font-weight: 750; font-size: 1.4rem; }
 .topo__nav { display: flex; align-items: center; gap: 1.5rem; font-size: 0.95rem; font-weight: 550; }
-.topo__nav a:not(.botao) { text-decoration: none; color: var(--texto-suave); padding-block: 0.6rem; }
+.topo__nav a:not(.botao) { text-decoration: none; color: var(--texto-suave); }
 .topo__nav a:not(.botao):hover { color: var(--texto); text-decoration: underline; }
 @media (max-width: 720px) {
   .topo__linha { flex-wrap: wrap; row-gap: 0; padding-top: 6px; }
@@ -124,7 +132,7 @@ button { font: inherit; }
   .topo__nav { display: contents; }
   .topo__marca { order: 1; flex: 1 0 calc(100% - 9rem); }
   .topo__nav .botao { order: 2; }
-  .topo__nav a:not(.botao) { order: 3; white-space: nowrap; padding-block: 0.5rem; }
+  .topo__nav a:not(.botao) { order: 3; white-space: nowrap; }
 }
 
 /* hero */
@@ -213,7 +221,7 @@ button { font: inherit; }
 .player__icone-pausa, .player--tocando .player__icone-play { display: none; }
 .player--tocando .player__icone-pausa { display: block; }
 .player__trilha { min-width: 0; }
-.player__barra { --progresso: 0%; width: 100%; height: 24px; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.player__barra { --progresso: 0%; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
 .player__barra::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--acento) var(--progresso), var(--fundo-3) var(--progresso)); }
 .player__barra::-moz-range-track { height: 6px; border-radius: 999px; background: var(--fundo-3); }
 .player__barra::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--acento); }
@@ -275,7 +283,6 @@ button { font: inherit; }
 .fala__quem--davi { color: var(--acento); }
 .fontes { margin: 0 0 1rem; padding-left: 1.2rem; display: grid; gap: 0.4rem; color: var(--texto-suave); font-size: 0.97rem; }
 .episodio__links { margin-top: 1rem; font-size: 0.95rem; color: var(--texto-suave); padding-top: 1rem; border-top: var(--borda) solid var(--linha); }
-.episodio__links a { display: inline-block; padding-block: 0.4rem; }
 
 /* próximo episódio */
 .proximo { display: grid; grid-template-columns: 220px 1fr; border: var(--borda) dashed var(--linha); border-radius: var(--raio-cartao); background: var(--fundo-2); }
@@ -463,17 +470,19 @@ button { font: inherit; }
 .feed__url { flex: 1; min-width: 0; min-height: 48px; display: flex; align-items: center; padding: 0.55rem 1rem; line-height: 1.45; overflow-wrap: anywhere; user-select: all; border: var(--borda) solid var(--linha); border-radius: calc(var(--raio) * 0.66); background: var(--fundo); color: var(--texto); font: 0.95rem var(--fonte-mono); }
 .feed__copiar { border-radius: calc(var(--raio) * 0.66); }
 .feed__extra { display: flex; flex-wrap: wrap; column-gap: 1.25rem; margin-top: 1rem; font-size: 0.95rem; color: var(--texto-suave); }
-.feed__extra a { display: inline-block; padding-block: 0.4rem; }
 @media (max-width: 420px) { .feed__linha { flex-direction: column; } .feed__url { flex: none; } }
 
 /* rodapé */
 .rodape { padding-bottom: 3rem; }
 .rodape__grade { display: grid; grid-template-columns: auto 1fr; gap: 2rem 3rem; padding-top: 2.5rem; font-size: 0.95rem; color: var(--texto-suave); }
 .rodape__marca { display: flex; gap: 1rem; align-items: center; }
+/* Respiro igual nos três links do rodapé, para o RSS chegar aos 44 px sem espaço sobrando só nele;
+   a margem negativa mantém o primeiro alinhado ao texto de cima. */
+.rodape__links { margin-inline: -0.5rem; }
+.rodape__links a { padding-inline: 0.5rem; }
 .rodape__marca svg { width: 64px; height: 40px; color: var(--texto); flex: none; }
 .rodape__marca strong { color: var(--texto); font-family: var(--fonte-titulo); font-size: 1.1rem; }
 .rodape__texto { display: grid; gap: 0.5rem; max-width: 40rem; justify-self: end; }
-.rodape__texto a { display: inline-block; padding-block: 0.3rem; }
 @media (max-width: 760px) { .rodape__grade { grid-template-columns: 1fr; } .rodape__texto { justify-self: start; } }
 
 
@@ -518,7 +527,7 @@ body { line-height: 1.7; }
 .sobretitulo { color: var(--texto); font-family: var(--fonte-titulo); font-weight: 400; font-size: 1rem; letter-spacing: 0.04em; }
 .botao { border-width: 3px; }
 .botao--contorno { background: var(--destaque); color: var(--texto); border-color: var(--texto); }
-.botao--contorno:hover { background: var(--texto); color: var(--destaque); }
+.botao--contorno:hover:not(:disabled) { background: var(--texto); color: var(--destaque); }
 
 .faixa { height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14' viewBox='0 0 20 14'%3E%3Cpath d='M0 11L10 3l10 8' fill='none' stroke='%2315110c' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") left top / auto 14px repeat-x; }
 .faixa--fina { height: 10px; background-size: auto 10px; }
@@ -575,6 +584,7 @@ body { line-height: 1.7; }
 
 /* Arquivo: folhetos menores empilhados, separados por mês como a banca organiza a corda. */
 .chamada-arquivo .botao { box-shadow: 5px 5px 0 var(--texto); }
+.chamada-arquivo .botao:active { translate: 3px 3px; box-shadow: 2px 2px 0 var(--texto); }
 .filtro__opcao { border: 3px solid var(--texto); border-radius: 2px; background: #fffaf0; }
 .filtro__opcao:hover { background: var(--fundo-2); }
 .filtro__opcao[aria-pressed="true"] { background: var(--destaque); color: var(--texto); border-color: var(--texto); box-shadow: 3px 3px 0 var(--texto); }
@@ -586,7 +596,9 @@ body { line-height: 1.7; }
 @media (max-width: 760px) { .votos__pergunta { flex-basis: 100%; } }
 .votos__opcao { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0 0.85rem; border: 3px solid var(--texto); border-radius: 2px; background: #fffaf0; color: var(--texto); font: inherit; font-weight: 650; font-size: 0.95rem; cursor: pointer; }
 .votos__opcao svg { width: 18px; height: 18px; flex: none; }
-.votos__opcao:hover { background: var(--fundo-2); }
+.votos__opcao:hover:not(:disabled) { background: var(--fundo-2); }
+.votos__opcao:active:not(:disabled) { translate: 1px 1px; }
+.votos__opcao:disabled { opacity: 0.55; cursor: not-allowed; }
 .votos__opcao[aria-pressed="true"] { background: var(--destaque); box-shadow: 3px 3px 0 var(--texto); }
 .recado { flex-basis: 100%; display: grid; gap: 0.55rem; justify-items: start; margin-top: 0.4rem; }
 .recado[hidden] { display: none; }
@@ -777,10 +789,12 @@ h1.episodio__titulo { font-size: clamp(1.9rem, 4vw, 2.8rem); }
 
 /* Carimbo "beta" ao lado da marca: tinta da paleta que não é cor de saga, girado como um carimbo de cordel. */
 .topo__marca { display: flex; align-items: center; gap: 0.5rem; }
-.carimbo-beta { padding: 0.05rem 0.4rem; border: 2px solid #b0154f; border-radius: 2px;
-  color: #b0154f; font: 400 0.72rem/1.3 var(--fonte-titulo); letter-spacing: 0.08em; text-transform: uppercase;
-  text-decoration: none; rotate: -4deg; background: rgba(255, 250, 240, 0.6); }
-.carimbo-beta:hover, .carimbo-beta:focus-visible { background: #b0154f; color: #fffaf0; }
+.carimbo-beta { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
+  text-decoration: none; }
+.carimbo-beta__tinta { padding: 0.05rem 0.4rem; border: 2px solid #b0154f; border-radius: 2px;
+  color: #b0154f; font: 400 0.75rem/1.3 var(--fonte-titulo); letter-spacing: 0.08em; text-transform: uppercase;
+  rotate: -4deg; background: rgba(255, 250, 240, 0.6); }
+.carimbo-beta:hover .carimbo-beta__tinta, .carimbo-beta:focus-visible .carimbo-beta__tinta { background: #b0154f; color: #fffaf0; }
 
 /* Abaixo de 400 px o cabeçalho fixo cabe em duas linhas: marca, carimbo e Assinar na primeira, os links na segunda. */
 @media (max-width: 400px) {
@@ -789,7 +803,7 @@ h1.episodio__titulo { font-size: clamp(1.9rem, 4vw, 2.8rem); }
   .marca__peba { width: 34px; height: 21px; }
   .marca__nome { font-size: 1.3rem; }
   .topo__marca { gap: 0.35rem; }
-  .carimbo-beta { padding: 0.25rem; font-size: 0.62rem; letter-spacing: 0.05em; }
+  .carimbo-beta__tinta { padding: 0.25rem; letter-spacing: 0.05em; }
   .topo__nav .botao--pequeno { padding-inline: 0.75rem; font-size: 0.9rem; }
   .topo__nav a:not(.botao) { font-size: 0.88rem; }
   .player { gap: 0.6rem; padding: 0.6rem; }

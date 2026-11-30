@@ -1,0 +1,371 @@
+{
+  "episodio": "da-004",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Salve, salve, pessoal! Bem-vindos ao Pebacast, o podcast pra quem quer entender arquitetura de verdade. Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. E o tema de hoje é a viagem que um dado faz desde o momento em que nasce até a tela de quem vai usá-lo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o quarto episódio da saga Dados e Informação. No segundo, a gente discutiu governança e aquela pergunta que não sai da cabeça: quem é o dono desse número? Hoje a gente sai do dono e vai pro caminho. E pra isso quem volta é a Camila, arquiteta de dados há treze anos, que começou como administradora de banco de dados numa operadora de telecom e montou o primeiro data lake de uma rede de farmácias. Camila, bem-vinda de volta!"
+    },
+    {
+      "persona": "camila",
+      "texto": "Oi, Davi! Oi, você que está ouvindo. Hoje é dia de seguir o dado como quem segue uma encomenda, de parada em parada."
+    },
+    {
+      "persona": "davi",
+      "texto": "Encomenda é comigo, eu trabalho com logística. Então bora pro caso. Ele veio do GitHub, de uma issue aberta no dia vinte e um de novembro num projeto chamado ai-power-rankings. É um site que publica notícias e rankings de ferramentas de programação com inteligência artificial."
+    },
+    {
+      "persona": "camila",
+      "texto": "E de onde vêm essas notícias? Porque ninguém lá escreve as matérias, imagino."
+    },
+    {
+      "persona": "davi",
+      "texto": "Exato, ninguém escreve. Todo dia, às seis da manhã no horário universal, roda um job agendado. Ele busca artigos candidatos em serviços de busca, dá uma nota de relevância e de qualidade pra cada um e publica na página de notícias os que passam."
+    },
+    {
+      "persona": "camila",
+      "texto": "E o que deu errado no dia vinte e um?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Aí que tá. O job rodou e terminou com status de concluído. Concluído, sem erro nenhum. Só que com zero artigos ingeridos. E a notícia mais nova da página era do dia dezenove."
+    },
+    {
+      "persona": "camila",
+      "texto": "Zero artigos e status de sucesso. E alguém foi avisado?",
+      "estilo": "intrigada"
+    },
+    {
+      "persona": "davi",
+      "texto": "Não. O projeto tem um detector de lacunas, que olha justamente as execuções. Ele viu a execução, viu o zero e considerou normal, porque a regra dele só trata zero como problema depois de um certo número de execuções seguidas sem nada."
+    },
+    {
+      "persona": "camila",
+      "texto": "E quando o dono foi olhar, o que ele encontrou?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ele consultou os registros das três últimas execuções. No dia dezenove, o job achou vinte e nove candidatos e publicou três. No dia vinte, achou dezoito e publicou um. No dia vinte e um, achou vinte e dois e publicou zero. E a conclusão dele foi que não tinha código quebrado. Os candidatos eram quase todos fora do assunto, ou eram aqueles links de redirecionamento do Google que, na hora de ler, viravam só uma frase de chamada. O filtro de qualidade rejeitava, com razão."
+    },
+    {
+      "persona": "camila",
+      "texto": "Repara numa coisa aqui, Davi. O dado estava ruim desde a primeira parada, lá na busca. Mas o status de concluído não acusava nada, e o sintoma só ficava óbvio na última, na página parada desde o dia dezenove."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. O erro nasce no começo do caminho e só aparece no final?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Isso. E é por isso que esse caso é ótimo pra falar de ciclo de vida. Quando o problema só aparece no fim, a tentação é consertar o fim."
+    },
+    {
+      "persona": "davi",
+      "texto": "Bom, então deixa eu fazer o papel de quem conserta o fim. A minha proposta é a seguinte: o problema aí é ser um job diário. Rodou de manhã, deu zero, e só amanhã a gente fica sabendo de novo. Eu trocaria tudo por streaming. Cada artigo que sai no mundo entra na hora, passa pelo filtro na hora e aparece na hora. Tempo real. Aí o buraco nunca ficaria dois dias aberto."
+    },
+    {
+      "persona": "camila",
+      "texto": "Gostei da coragem. Agora me responde umas perguntas antes. Se fosse streaming, quantos artigos bons teriam chegado no dia vinte e um?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Os mesmos, né? Os candidatos continuariam sendo os mesmos links fora do assunto."
+    },
+    {
+      "persona": "camila",
+      "texto": "Então o streaming entregaria zero artigos, só que mais rápido. Segunda pergunta: com o fluxo contínuo, como você saberia que zero é um problema? Num job diário, zero num dia inteiro chama atenção. Num fluxo, zero nos últimos cinco minutos é normal. Quanto tempo de silêncio vira alarme?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Eu ia dizer que o tempo real resolve a percepção, mas pelo jeito ele só muda a pergunta. Em vez de perguntar se o job rodou, eu tenho que perguntar há quanto tempo não chega nada bom."
+    },
+    {
+      "persona": "camila",
+      "texto": "Exatamente. E terceira pergunta: quem é o dono desse dado? Quem decide se três artigos por dia é saudável e se um por dia já é doença?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Você não ia deixar passar o bordão."
+    },
+    {
+      "persona": "camila",
+      "texto": "Nunca! Mas é sério. Antes de escolher entre lote e fluxo, a gente precisa enxergar o caminho inteiro. Então deixa eu montar o mapa, e aí a gente volta pra sua proposta."
+    },
+    {
+      "persona": "davi",
+      "texto": "Fechado."
+    },
+    {
+      "persona": "camila",
+      "texto": "A referência de hoje é Fundamentals of Data Engineering, de Joe Reis e Matt Housley. No capítulo dois, eles descrevem o ciclo de vida da engenharia de dados em cinco etapas: generation, storage, ingestion, transformation e serving. Em português, geração, armazenamento, ingestão, transformação e disponibilização para consumo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Por que você não falou só consumo?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Porque o livro fala de serving, de servir o dado. A gente costuma chamar de consumo, olhando do lado de quem usa. Os dois olhares são úteis, mas eu gosto de lembrar que servir é um trabalho de quem cuida do dado, e não algo que só acontece."
+    },
+    {
+      "persona": "davi",
+      "texto": "Começa pela geração, então."
+    },
+    {
+      "persona": "camila",
+      "texto": "Geração é onde o dado nasce: o sistema de origem. Pode ser o banco do sistema de pedidos, um sensor, um aplicativo, o clique de alguém. No caso do site, a origem são os veículos de notícia que publicam os artigos. E o detalhe que mais importa, na minha opinião, é que quem cuida do dado quase nunca manda no sistema de origem."
+    },
+    {
+      "persona": "davi",
+      "texto": "No caso deles, ninguém do projeto manda em portal de notícia nenhum."
+    },
+    {
+      "persona": "camila",
+      "texto": "Nenhum. Se o portal muda o formato, se a busca passa a devolver link de redirecionamento, o dado muda sem pedir licença. Na geração, a pergunta que eu faço é: de onde vem, com que frequência e o que acontece quando a origem muda?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Próxima parada: armazenamento."
+    },
+    {
+      "persona": "camila",
+      "texto": "Armazenamento é onde o dado fica. Eu gosto de pensar nele como o chão do galpão, e não como uma parada só. A ingestão grava em algum lugar, a transformação lê e grava de novo, o consumo lê do resultado. Toda etapa pisa nele. E a escolha de onde guardar depende de como o dado vai ser lido, de quanto tempo ele precisa ficar e de quanto custa guardar."
+    },
+    {
+      "persona": "davi",
+      "texto": "No meu trabalho, a gente guarda tudo num banco relacional e pronto."
+    },
+    {
+      "persona": "camila",
+      "texto": "E pode ser a escolha certa! Lá no primeiro episódio desta saga a gente falou de modelos de dados, relacional, documento e grafo. O armazenamento é onde essa escolha mora. Mas a pergunta continua sendo de leitura: quem lê, com que frequência e esperando o quê."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ingestão."
+    },
+    {
+      "persona": "camila",
+      "texto": "Ingestão é trazer o dado da origem pra dentro. É a etapa que mais quebra, na minha experiência, porque é a fronteira entre o que você controla e o que você não controla. E é aqui que mora a sua pergunta de lote ou fluxo, Davi. O capítulo sete do livro trata disso e usa uma distinção que eu acho esclarecedora: bounded versus unbounded data. Dado limitado e dado ilimitado."
+    },
+    {
+      "persona": "davi",
+      "texto": "Explica com encomenda."
+    },
+    {
+      "persona": "camila",
+      "texto": "Com encomenda, então. O dado ilimitado é a esteira do centro de distribuição: os pacotes não param de chegar e não existe o último pacote. O dado limitado é quando você fecha um recorte: todos os pacotes que chegaram ontem. Na minha visão, quase todo dado nasce como esteira. O lote é uma decisão nossa de cortar a esteira em pedaços, porque um pedaço fechado é mais fácil de contar, conferir e reprocessar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o job das seis da manhã é alguém olhando a esteira uma vez por dia e pegando um pedaço."
+    },
+    {
+      "persona": "camila",
+      "texto": "Isso. Processamento em lote: você junta, processa o conjunto e entrega o resultado de uma vez. Processamento em fluxo: cada evento é tratado logo que chega, ou em janelas bem pequenas. E não é tudo ou nada. Muita gente usa micro-lotes de minutos, que ficam no meio do caminho."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a transformação, como fica nisso?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Transformação é mudar o dado pra ele servir a alguém: limpar, juntar, calcular, filtrar, modelar. No caso do site, a nota de relevância e de qualidade é uma transformação. Ela pega um candidato cru e decide se ele vira notícia publicada. O capítulo oito fala de transformações em lote e de transformações e processamento em fluxo, que é a mesma escolha aparecendo de novo, agora na hora de calcular."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então eu posso ingerir em fluxo e transformar em lote?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Pode, e é muito comum. Os eventos chegam o tempo todo, ficam guardados, e o cálculo pesado roda de hora em hora. Ou o contrário, raramente. Cada etapa tem a sua latência. Elas se somam, e a etapa mais lenta costuma pesar mais nessa soma."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso é bom. A corrente é tão rápida quanto o elo mais lento."
+    },
+    {
+      "persona": "camila",
+      "texto": "Quase isso, mas cuidado com a frase. A corrente de verdade é tão forte quanto o elo mais fraco. Aqui é tempo, e o tempo de cada elo se soma. O mais demorado é o que pesa mais. E por fim vem o serving: o dado chega a quem usa. Um painel, um relatório, uma página de notícias, um modelo de aprendizado de máquina, outro sistema."
+    },
+    {
+      "persona": "davi",
+      "texto": "Que é onde o leitor do site veria que nada novo saía."
+    },
+    {
+      "persona": "camila",
+      "texto": "Exato. E agora olha o mapa inteiro com o caso em cima. A busca devolvia link fora do assunto e chamada de uma frase, em parte pelas consultas do próprio projeto. A ingestão trouxe isso sem reclamar. A transformação rejeitou, corretamente. O armazenamento guardou um registro de execução com status de concluído. O zero estava no registro e no detector, mas ninguém o tratou como falha, e o sintoma só ficava óbvio no consumo. Cada etapa fez o seu trabalho, e o resultado final foi errado."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso é meio assustador. Ninguém errou e deu errado."
+    },
+    {
+      "persona": "camila",
+      "texto": "Ninguém errou dentro da própria etapa. O erro estava entre as etapas: ninguém olhava o caminho inteiro. E isso me leva pra parte que eu mais gosto do livro."
+    },
+    {
+      "persona": "davi",
+      "texto": "Qual?"
+    },
+    {
+      "persona": "camila",
+      "texto": "As undercurrents, as correntes por baixo. Reis e Housley listam preocupações que atravessam todas as etapas: segurança, gestão de dados, DataOps, arquitetura de dados, orquestração e engenharia de software. Elas não são uma etapa a mais. Elas estão em todas."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí. Orquestração não é só o agendador que dispara o job às seis?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Essa é a definição frouxa, e eu vou corrigir com carinho. Orquestração é coordenar o trabalho: o que roda, em que ordem, o que depende do quê, o que fazer quando algo falha. O agendador só diz quando começa. A orquestração deveria responder se terminou bem. E repara: no caso, o job terminou, e o sistema chamou de concluído. Concluído e certo são coisas diferentes."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então a orquestração deles respondeu a pergunta errada."
+    },
+    {
+      "persona": "camila",
+      "texto": "Respondeu se o processo rodou, e não se o dado chegou. É aí que entra o DataOps, que traz pra dados a cultura de observar e testar que a gente já tem em software. Pra mim, a pergunta que faltava era simples: quantos itens novos saíram hoje e há quanto tempo saiu o último?"
+    },
+    {
+      "persona": "davi",
+      "texto": "E o detector de lacunas? Ele existia!"
+    },
+    {
+      "persona": "camila",
+      "texto": "Existia, e isso merece justiça. Ele tinha uma regra de esperar algumas execuções seguidas com zero antes de gritar. Isso é uma escolha consciente: se ele gritasse a cada dia fraco, ia virar barulho, e alarme que toca todo dia ninguém escuta. O custo dessa escolha é que o buraco fica aberto mais tempo. Não tem resposta grátis."
+    },
+    {
+      "persona": "davi",
+      "texto": "E segurança, onde entra num site de notícia?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Num site de notícia pública, imagino que entre pouco no dado em si e mais nas chaves de acesso aos serviços de busca que o job usa. Mas deixa eu falar de onde eu trabalho, numa healthtech. Lá, o dado que nasce na consulta é dado pessoal de saúde. Ele é sensível na geração, no armazenamento, na ingestão, na transformação e no painel. Se a segurança só existir no banco, o painel vaza. Se só existir no painel, a cópia intermediária vaza."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então a segurança acompanha o dado de parada em parada."
+    },
+    {
+      "persona": "camila",
+      "texto": "De parada em parada. Eu nunca trato dado pessoal como um dado qualquer só porque ele está numa etapa intermediária. A cópia de trabalho de uma transformação tem o mesmo nome, o mesmo CPF e a mesma doença do original."
+    },
+    {
+      "persona": "davi",
+      "texto": "Você já viu dado dar errado lá no fim assim, como no caso do site?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Já, e o susto foi grande. Numa empresa em que eu trabalhei, dois relatórios oficiais mostravam números diferentes pra mesma coisa. A diretoria achou que um dos dois estava quebrado. Quando a gente seguiu o caminho, os dois estavam corretos dentro das suas regras: um puxava os dados de madrugada, em lote, e o outro lia quase em tempo real. Mesma origem, latências diferentes, e ninguém tinha escrito isso em lugar nenhum."
+    },
+    {
+      "persona": "davi",
+      "texto": "E quanto tempo levou pra descobrir?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Semanas de reunião discutindo qual número era o verdadeiro. E a resposta estava no mapa do caminho, que ninguém tinha desenhado. Por isso eu insisto: o problema raramente é a ferramenta. É não saber por onde o dado passou."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, então voltando pra minha proposta de streaming. Ela morreu?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Não morreu, ela só precisa de motivo. Vamos aos trade-offs. O que você ganha com fluxo?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Latência baixa. O dado aparece logo. E, num caso como de fraude no cartão, isso é a diferença entre bloquear e pagar o prejuízo."
+    },
+    {
+      "persona": "camila",
+      "texto": "Perfeito, esse é o caso clássico de fluxo: quando a decisão perde valor em minutos. E o que você perde?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Pelo que você falou, eu perco a noção de fim. Fica difícil dizer quando o dia acabou e se faltou alguma coisa."
+    },
+    {
+      "persona": "camila",
+      "texto": "Isso. E mais: evento que chega atrasado, evento que chega duas vezes, ordem trocada, reprocessar um período quando você descobre um erro na regra. Tudo isso é mais difícil numa esteira que não para. A operação também custa mais: o sistema precisa estar de pé o tempo todo, e alguém precisa acordar quando ele cai."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o lote?"
+    },
+    {
+      "persona": "camila",
+      "texto": "O lote ganha em simplicidade. Um pedaço fechado você conta, compara com o de ontem e, se a regra estava errada, roda de novo. Ele perde em latência: o dado só chega quando o pedaço fecha. Pra um site que publica notícias do dia, pra mim, um lote diário é razoável. O problema dele não era ser lote."
+    },
+    {
+      "persona": "davi",
+      "texto": "Era não perguntar se o pedaço veio vazio."
+    },
+    {
+      "persona": "camila",
+      "texto": "Exatamente. E aqui tem um trade-off que eu acho mais importante que o de lote ou fluxo: onde você coloca a conferência. Se você confere só no fim, descobre tarde, mas com pouco esforço. Se você confere em cada etapa, descobre cedo, mas cada verificação é código pra manter e alarme pra calibrar."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o dono do projeto, conferiu onde?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Ele foi pro começo do caminho, que é o certo. Pelas mudanças que ele descreve na issue, passou a lembrar os links que já tinham sido rejeitados, a buscar o texto completo quando o candidato era só uma chamada e, depois, a restringir a busca a uma lista de sites de tecnologia e de fabricantes. Também passou a guardar os números de cada execução, pra medir em vez de adivinhar."
+    },
+    {
+      "persona": "davi",
+      "texto": "E resolveu?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Não do jeito simples. Na última atualização que eu vi, a issue continuava aberta, porque o critério de pronto, que pedia pelo menos um artigo publicado em três execuções seguidas, ainda não tinha sido cumprido. E eu gosto que ele registrou isso em vez de declarar vitória. Corrigir a origem é o caminho certo, e também é o mais lento."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu tentar resumir com as minhas palavras, pra ver se ficou."
+    },
+    {
+      "persona": "camila",
+      "texto": "Vai lá."
+    },
+    {
+      "persona": "davi",
+      "texto": "O dado faz um caminho de cinco paradas: nasce na origem, que quase nunca é nossa; entra pela ingestão; fica guardado num armazenamento que todo mundo usa; é transformado pra servir a alguém; e chega a quem consome. Lote é cortar a esteira em pedaços e processar o pedaço; fluxo é tratar cada pacote quando ele chega. Fluxo ganha em latência e perde em simplicidade, em reprocessamento e em saber quando algo faltou. Lote é o contrário. E por baixo de tudo correm preocupações que não são etapa, como segurança e orquestração. No caso do site, cada etapa funcionou, mas ninguém olhava o caminho inteiro, e o status de concluído escondeu que nenhum dado novo tinha chegado."
+    },
+    {
+      "persona": "camila",
+      "texto": "Ótimo resumo. Eu só acrescentaria uma frase: trocar lote por fluxo não conserta uma pergunta que ninguém está fazendo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Anotado. E agora o desafio. Desenhe o caminho de um dado da sua empresa, do momento em que ele é gerado até o painel em que alguém o consome, e marque a etapa em que um erro seria percebido mais tarde. Se você ainda não trabalha na área, faça o mesmo com o voto do Pebacast: abra, no repositório do Pebacast no GitHub, o documento de votos da pasta docs e o código da pasta votos, desenhe o caminho de um voto do clique no site até o placar da rota de votos e marque onde um erro seria percebido mais tarde."
+    },
+    {
+      "persona": "camila",
+      "texto": "Com as cinco paradas. Vale até guardanapo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Camila, muito obrigado. Eu entrei querendo streaming e saio querendo um mapa."
+    },
+    {
+      "persona": "camila",
+      "texto": "Eu que agradeço, Davi. E você que ouviu até aqui, lembra: concluído não quer dizer certo."
+    },
+    {
+      "persona": "davi",
+      "texto": "O próximo episódio da saga Dados e Informação é sobre data mesh e a ideia de tratar o dado como produto. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Esse foi o Pebacast. Obrigado por ouvir, e até a próxima!"
+    }
+  ],
+  "desafio": "Desenhe o caminho de um dado da sua empresa, do momento em que é gerado até o painel em que alguém o consome. Marque a etapa em que um erro seria percebido mais tarde.",
+  "desafio_iniciante": "Abra docs/votos.md e a pasta votos/ no repositório do Pebacast, github.com/lucas-jdev/pebacast, e desenhe o caminho de um voto, do clique no botão do site até o placar devolvido pela rota /votos do Worker. Marque a etapa em que um erro seria percebido mais tarde.",
+  "fontes": [
+    "Fundamentals of Data Engineering, Joe Reis e Matt Housley, 1ª edição, 2022, caps. 2, 7 e 8"
+  ]
+}
