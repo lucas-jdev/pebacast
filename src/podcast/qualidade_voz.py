@@ -43,7 +43,7 @@ import numpy as np
 from podcast.audio import Trechos, Vinheta, duracao_mp3
 from podcast.dominio import Fala, Persona
 from podcast.issues import IssuesDeIncidente
-from podcast.tts.gemini import agrupar_em_blocos
+from podcast.tts.blocos import agrupar_em_blocos
 
 log = logging.getLogger(__name__)
 

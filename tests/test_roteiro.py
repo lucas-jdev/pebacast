@@ -523,6 +523,15 @@ def test_cli_validar(projeto, capsys):
     assert "Roteiro aprovado." in capsys.readouterr().out
 
 
+def test_cli_validar_reprova_roteiro_acima_do_teto_de_requisicoes(projeto, capsys):
+    tts = {**CONFIG["tts"], "max_caracteres_por_bloco": 100, "gemini": {"max_requisicoes_por_episodio": 1}}
+    _gravar(projeto.raiz / "config" / "pipeline.yaml", {**CONFIG, "tts": tts})
+    _escrever_episodio(projeto, "sw-001")
+
+    assert main(["--raiz", str(projeto.raiz), "validar", "sw-001"]) != 0
+    assert "o roteiro dá 4 requisições ao TTS (teto 1)" in capsys.readouterr().out
+
+
 def test_cli_hash_confere_com_o_da_validacao(projeto, capsys):
     _escrever_episodio(projeto, "sw-001")
     main(["--raiz", str(projeto.raiz), "hash", "sw-001"])

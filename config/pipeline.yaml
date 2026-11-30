@@ -48,6 +48,10 @@ tts:
   max_caracteres_por_bloco: 4000
   gemini:
     timeout_s: 180   # teto por requisição; um bloco de 4.000 caracteres leva bem menos
+    # Teto de requisições por episódio na chave do free tier (10 por dia), conferido na validação do roteiro
+    # com o mesmo agrupamento do TTS (ADR 0013). Um episódio de saga dá 4 ou 5; sobram 4 para retentativa
+    # ou uma regravação.
+    max_requisicoes_por_episodio: 6
   # Só para o TTS: o roteiro e o feed mantêm a grafia original (src/podcast/pronuncia.py).
   pronuncia:
     - termo: Pebacast
