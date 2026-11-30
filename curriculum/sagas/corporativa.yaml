@@ -20,6 +20,18 @@ referencias_base:
     edicao: 10ª edição (2022)
     url: https://www.opengroup.org/togaf
     tipo: norma
+  - id: togaf-capacidades
+    titulo: "TOGAF Series Guide: Business Capabilities, Version 2"
+    autores: [The Open Group]
+    edicao: versão 2 (abril de 2022), documento G211
+    url: https://pubs.opengroup.org/togaf-standard/business-architecture/business-capabilities.html
+    tipo: norma
+  - id: togaf-planejamento-capacidades
+    titulo: "TOGAF Series Guide: Business Capability Planning"
+    autores: [The Open Group]
+    edicao: TOGAF Standard, 10ª edição (número e data do guia não conferidos)
+    url: https://pubs.opengroup.org/togaf-standard/business-architecture/business-capability-planning.html
+    tipo: norma
   - id: team-topologies
     titulo: "Team Topologies: Organizing Business and Technology Teams for Fast Flow"
     autores: [Matthew Skelton, Manuel Pais]
@@ -76,23 +88,38 @@ episodios:
     titulo: "Mapa de capacidades de negócio"
     objetivos:
       - Definir capacidade de negócio e diferenciá-la de processo e de sistema
-      - Montar um mapa de capacidades de primeiro nível
-      - Usar o mapa para enxergar sobreposições no portfólio de aplicações
+      - Montar um mapa de capacidades de primeiro nível sem copiar o organograma
+      - Cruzar o mapa com as aplicações para achar capacidades com mais de um sistema fazendo a mesma coisa
     pre_requisitos: [co-001]
     referencias:
+      - fonte: togaf-capacidades
+        secoes: [2, 3, 5]
+      - fonte: togaf-planejamento-capacidades
+        secoes: [6, 7]
       - fonte: togaf
-    # Pendente (2026-11-29). A fonte existe: TOGAF Series Guide: Business Capabilities, versão 2,
-    # aberto em pubs.opengroup.org. Seção 2 (capacidade é o "o quê", sem o como, o porquê e o onde;
-    # processos e sistemas são elementos que a sustentam, 2.2.2 e 2.2.4), base do objetivo 1; seção
-    # 3 (mapa independente de organograma, processos e sistemas; nível 1 com 20 a 30 capacidades),
-    # base do objetivo 2. O objetivo 3 não tem base: o guia não trata do portfólio de aplicações; o
-    # mais perto é capacidade duplicada entre unidades (5.2.1) e o mapa de calor (5.1). O desafio
-    # pede no máximo dez capacidades, contra 20 a 30 do guia.
-    referencias_verificadas: false
+        secoes: ["ADM 7.3.1.1"]
+    # Conferido em 2026-11-29 no TOGAF Series Guide: Business Capabilities, versão 2 (G211, abril
+    # de 2022), no Series Guide: Business Capability Planning e no ADM (cap. 7, fase C), abertos em
+    # pubs.opengroup.org. G211, seção 2 (capacidade é o "o quê", sem o como, o porquê e o onde) e 2.2
+    # (pessoas, processos, informação e recursos, entre eles sistemas e aplicações, sustentam a
+    # capacidade), 2.1.1 e 3.1.1 (não repetir departamentos nem transpor o organograma) e abertura da
+    # seção 3 (mapa independente de organograma, processos e sistemas), base do objetivo 1. Seções
+    # 3.1 (top-down, bottom-up e conjunto inicial), 3.2.1 (estratos estratégico, central e de
+    # suporte) e 3.2.2 (níveis), base do objetivo 2. ADM 7.3.1.1 (relacionar aplicações a
+    # capacidades em matrizes e remover funcionalidade duplicada) e Business Capability Planning 6.4
+    # e 7.1.2 (instância da capacidade com suas aplicações; consolidar instâncias é racionalizar
+    # aplicações), base do objetivo 3 e do desafio. O guia não fixa o tamanho do nível 1: o top-down
+    # parte de 20 a 30 capacidades e o exemplo tem 18; o limite de dez é simplificação do exercício.
+    # Não afirmar que o TOGAF fala em "sobreposição" (fala em duplicação e redundância), que o mapa
+    # de calor avalia aplicações (avalia capacidades) nem que a matriz aplicação/função cruza
+    # capacidades: função e capacidade são entidades distintas no metamodelo, que não liga
+    # capacidade a aplicação.
+    referencias_verificadas: true
     desafio: >-
-      Monte o mapa de capacidades de primeiro nível da sua empresa, com no
-      máximo dez capacidades, e indique quais sistemas sustentam cada uma.
-      Marque as capacidades com mais de um sistema fazendo a mesma coisa.
+      Monte um esboço do mapa de capacidades de primeiro nível da sua empresa,
+      com no máximo dez capacidades e sem copiar o organograma, e indique quais
+      sistemas sustentam cada uma. Marque as capacidades com mais de um sistema
+      fazendo a mesma coisa.
 
   - id: co-004
     titulo: "Princípios de arquitetura que alguém usa"
