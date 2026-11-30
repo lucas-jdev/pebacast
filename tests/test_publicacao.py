@@ -17,9 +17,8 @@ from podcast.publicacao import (
     publicar_pendentes,
     relatorio,
     resumo_da_qualidade,
-    sintetizar_com_fallback,
 )
-from podcast.espera_de_cota import IncidentesDeCota
+from podcast.espera_de_cota import IncidentesDeEspera
 from podcast.qualidade_audio import IncidentesDeAudio
 from podcast.qualidade_texto import QaDeTexto
 from podcast.tts.provedor import CotaDiariaEsgotada, RequisicaoRecusada
@@ -107,25 +106,36 @@ def test_pasta_fora_do_curriculo_e_reprovada(projeto, tmp_path):
     assert "nenhum episódio do currículo" in _publicar(projeto, tmp_path).reprovados["sw-999"][0]
 
 
-@precisa_ffmpeg
-def test_fallback_gera_aviso_e_fica_registrado(projeto, tmp_path):
+def test_falha_do_gemini_que_nao_e_cota_aguarda_sem_cair_no_kokoro(projeto, tmp_path):
+    _escrever_episodio(projeto, "sw-001")
+    fabrica, gh = _fabrica(quebrar={"gemini-falso"}), GhFalso()
+
+    resultado = publicar_pendentes(projeto, StorageFalso(), fabrica, tmp_path / "trabalho", lambda: AGORA,
+                                   esperas=IncidentesDeEspera("dono/repo", None, gh))
+
+    pasta = projeto.episodios / "sw-001"
+    assert resultado.publicados == [] and resultado.aguardando == ["sw-001"] and not resultado.reprovados
+    assert fabrica.criados == ["gemini-falso"]
+    assert not (pasta / "publicacao.json").exists()
+    espera = json.loads((pasta / "aguardando_cota.json").read_text(encoding="utf-8"))
+    assert espera["desde"] == AGORA.isoformat() and espera["motivo"] == "indisponivel"
+    assert espera["erro"] == "ConnectionError: API fora do ar"
+    [criar] = gh.acoes()
+    assert criar[criar.index("--title") + 1] == "Gemini indisponível: sw-001 aguardando"
+    assert "GEMINI_API_KEY" in criar[criar.index("--body") + 1]
+
+
+def test_falha_ao_criar_o_principal_tambem_aguarda(projeto, tmp_path):
     _escrever_episodio(projeto, "sw-001")
 
-    resultado = _publicar(projeto, tmp_path, _fabrica(quebrar={"gemini-falso"}))
-
-    assert resultado.publicados == ["sw-001"]
-    [aviso] = resultado.avisos
-    assert aviso.fallback and aviso.episodio_id == "sw-001" and "fallback kokoro-falso" in aviso.texto
-    publicacao = json.loads((projeto.episodios / "sw-001" / "publicacao.json").read_text(encoding="utf-8"))
-    assert publicacao["tts"] == {"provedor": "kokoro-falso", "fallback": True}
-
-
-def test_fallback_tambem_cobre_falha_ao_criar_o_principal(davi):
-    def sem_chave():
+    def sem_chave(nome):
         raise KeyError("GEMINI_API_KEY")
 
-    _, provedor, erro = sintetizar_com_fallback([], sem_chave, lambda: ProvedorFalso("kokoro"))
-    assert provedor == "kokoro" and "GEMINI_API_KEY" in erro
+    resultado = _publicar(projeto, tmp_path, sem_chave)
+
+    assert resultado.aguardando == ["sw-001"] and resultado.publicados == []
+    espera = json.loads((projeto.episodios / "sw-001" / "aguardando_cota.json").read_text(encoding="utf-8"))
+    assert espera["motivo"] == "indisponivel" and "GEMINI_API_KEY" in espera["erro"]
 
 
 class ProvedorSemCota:
@@ -143,18 +153,20 @@ def _fabrica_sem_cota(criados=None):
     return fabrica
 
 
-def test_cota_diaria_esgotada_nao_publica_nem_cai_no_fallback_e_aguarda(projeto, tmp_path):
+def test_cota_diaria_esgotada_nao_publica_e_aguarda(projeto, tmp_path):
     _escrever_episodio(projeto, "sw-001")
     criados, gh = [], GhFalso()
 
     resultado = publicar_pendentes(projeto, StorageFalso(), _fabrica_sem_cota(criados), tmp_path / "trabalho",
-                                   lambda: AGORA, esperas=IncidentesDeCota("dono/repo", None, gh))
+                                   lambda: AGORA, esperas=IncidentesDeEspera("dono/repo", None, gh))
 
     pasta = projeto.episodios / "sw-001"
     assert resultado.publicados == [] and resultado.aguardando == ["sw-001"]
     assert criados == ["gemini-falso"]
     assert not (pasta / "publicacao.json").exists()
-    assert json.loads((pasta / "aguardando_cota.json").read_text(encoding="utf-8")) == {"desde": AGORA.isoformat()}
+    espera = json.loads((pasta / "aguardando_cota.json").read_text(encoding="utf-8"))
+    assert espera == {"desde": AGORA.isoformat(), "motivo": "cota",
+                      "erro": "CotaDiariaEsgotada: Cota diária do Gemini esgotada (gemini-falso): 429 RESOURCE_EXHAUSTED"}
     [criar] = gh.acoes()
     assert criar[:3] == ["gh", "issue", "create"] and criar[criar.index("--label") + 1] == "incidente"
     assert criar[criar.index("--title") + 1] == "Cota do Gemini esgotada: sw-001 aguardando"
@@ -168,10 +180,11 @@ def test_cota_ainda_esgotada_comenta_na_issue_e_mantem_o_inicio_da_espera(projet
     gh = GhFalso([{"number": 7, "title": "Cota do Gemini esgotada: sw-001 aguardando"}])
 
     publicar_pendentes(projeto, StorageFalso(), _fabrica_sem_cota(), tmp_path / "trabalho", lambda: AGORA,
-                       esperas=IncidentesDeCota("dono/repo", None, gh))
+                       esperas=IncidentesDeEspera("dono/repo", None, gh))
 
     assert [comando[:4] for comando in gh.acoes()] == [["gh", "issue", "comment", "7"]]
-    assert "2026-11-07T08:00:00" in (pasta / "aguardando_cota.json").read_text(encoding="utf-8")
+    espera = json.loads((pasta / "aguardando_cota.json").read_text(encoding="utf-8"))
+    assert espera["desde"] == "2026-11-07T08:00:00+00:00" and espera["motivo"] == "cota"
 
 
 @precisa_ffmpeg
@@ -182,22 +195,49 @@ def test_episodio_que_aguardava_e_publicado_encerra_a_espera_e_fecha_a_issue(pro
     gh = GhFalso([{"number": 7, "title": "Cota do Gemini esgotada: sw-001 aguardando"}])
 
     resultado = publicar_pendentes(projeto, StorageFalso(), _fabrica(), tmp_path / "trabalho", lambda: AGORA,
-                                   esperas=IncidentesDeCota("dono/repo", None, gh))
+                                   esperas=IncidentesDeEspera("dono/repo", None, gh))
 
     assert resultado.publicados == ["sw-001"] and resultado.aguardando == []
     assert (pasta / "publicacao.json").exists() and not (pasta / "aguardando_cota.json").exists()
     assert [comando[:4] for comando in gh.acoes()] == [["gh", "issue", "close", "7"]]
 
 
+@precisa_ffmpeg
+def test_episodio_que_aguardava_o_gemini_indisponivel_e_publicado_fecha_a_issue_desse_motivo(projeto, tmp_path):
+    _escrever_episodio(projeto, "sw-001")
+    pasta = projeto.episodios / "sw-001"
+    (pasta / "aguardando_cota.json").write_text(
+        '{"desde": "2026-11-07T08:00:00+00:00", "motivo": "indisponivel", "erro": "ServerError: 503"}\n', encoding="utf-8")
+    gh = GhFalso([{"number": 9, "title": "Gemini indisponível: sw-001 aguardando"}])
+
+    publicar_pendentes(projeto, StorageFalso(), _fabrica(), tmp_path / "trabalho", lambda: AGORA,
+                       esperas=IncidentesDeEspera("dono/repo", None, gh))
+
+    assert not (pasta / "aguardando_cota.json").exists()
+    assert [comando[:4] for comando in gh.acoes()] == [["gh", "issue", "close", "9"]]
+
+
+def test_motivo_que_muda_entre_tentativas_fica_o_ultimo_e_o_inicio_o_primeiro(projeto, tmp_path):
+    _escrever_episodio(projeto, "sw-001")
+    pasta = projeto.episodios / "sw-001"
+    (pasta / "aguardando_cota.json").write_text(
+        '{"desde": "2026-11-07T08:00:00+00:00", "motivo": "indisponivel", "erro": "ServerError: 503"}\n', encoding="utf-8")
+
+    publicar_pendentes(projeto, StorageFalso(), _fabrica_sem_cota(), tmp_path / "trabalho", lambda: AGORA)
+
+    espera = json.loads((pasta / "aguardando_cota.json").read_text(encoding="utf-8"))
+    assert espera["desde"] == "2026-11-07T08:00:00+00:00" and espera["motivo"] == "cota"
+
+
 class EsperasQuebradas:
-    def registrar(self, episodio_id, erro):
+    def registrar(self, episodio_id, motivo, erro):
         raise subprocess.CalledProcessError(1, ["gh", "issue", "create"])
 
     def resolver(self, episodio_id):
         raise subprocess.CalledProcessError(1, ["gh", "issue", "close"])
 
 
-def test_falha_ao_abrir_a_issue_da_cota_vira_aviso_e_o_episodio_aguarda_mesmo_assim(projeto, tmp_path):
+def test_falha_ao_abrir_a_issue_da_espera_vira_aviso_e_o_episodio_aguarda_mesmo_assim(projeto, tmp_path):
     _escrever_episodio(projeto, "sw-001")
 
     resultado = publicar_pendentes(projeto, StorageFalso(), _fabrica_sem_cota(), tmp_path / "trabalho",
@@ -205,7 +245,7 @@ def test_falha_ao_abrir_a_issue_da_cota_vira_aviso_e_o_episodio_aguarda_mesmo_as
 
     assert resultado.aguardando == ["sw-001"]
     [aviso] = resultado.avisos
-    assert not aviso.fallback and "a issue da cota esgotada não foi aberta" in aviso.texto
+    assert "a issue da espera pelo Gemini não foi aberta" in aviso.texto
 
 
 class ProvedorQueRecusa:
@@ -215,7 +255,7 @@ class ProvedorQueRecusa:
         raise RequisicaoRecusada("No matching speaker voice found for name: PENDENTE")
 
 
-def test_pedido_recusado_reprova_o_episodio_sem_cair_no_fallback(projeto, tmp_path):
+def test_pedido_recusado_reprova_o_episodio_sem_esperar(projeto, tmp_path):
     _escrever_episodio(projeto, "sw-001")
     criados = []
 
@@ -361,7 +401,7 @@ def test_sem_o_arquivo_decifrado_publica_sem_vinheta_e_avisa(projeto, tmp_path):
 
     assert resultado.publicados == ["sw-001"]
     [aviso] = resultado.avisos
-    assert not aviso.fallback and "publicado sem vinheta" in aviso.texto and "VINHETA_SENHA" in aviso.texto
+    assert "publicado sem vinheta" in aviso.texto and "VINHETA_SENHA" in aviso.texto
     assert "Vinheta de Fulano" not in gerar_feed(projeto)  # sem vinheta no áudio, sem crédito
 
 
@@ -461,7 +501,7 @@ def test_falha_ao_registrar_o_incidente_nao_impede_a_publicacao(projeto, tmp_pat
 
     assert resultado.publicados == ["sw-001"]
     [aviso] = resultado.avisos
-    assert not aviso.fallback and "QA do áudio" in aviso.texto
+    assert "QA do áudio" in aviso.texto
 
 
 class TranscritorQueRepete:
@@ -493,7 +533,7 @@ def test_qa_de_texto_roda_depois_de_publicar_e_vai_para_o_resumo(projeto, tmp_pa
 
 
 @precisa_ffmpeg
-def test_qa_de_texto_que_nao_roda_nao_segura_a_publicacao_nem_vira_aviso_de_fallback(projeto, tmp_path):
+def test_qa_de_texto_que_nao_roda_nao_segura_a_publicacao_nem_vira_aviso(projeto, tmp_path):
     _escrever_episodio(projeto, "sw-001")
     qa = QaDeTexto((TranscritorIndisponivel(), TranscritorIndisponivel()), {})
 

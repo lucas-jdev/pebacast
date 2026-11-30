@@ -9,7 +9,8 @@ import pytest
 from podcast.audio import Audio
 from podcast.dominio import Fala
 from podcast.personas import carregar_personas
-from podcast.tts.gemini import VOZES, GeminiTts, agrupar_em_blocos, montar_requisicao
+from podcast.tts.blocos import agrupar_em_blocos
+from podcast.tts.gemini import VOZES, GeminiTts, montar_requisicao
 from podcast.tts.provedor import CotaDiariaEsgotada, RequisicaoRecusada
 
 
