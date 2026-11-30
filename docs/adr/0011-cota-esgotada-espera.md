@@ -3,6 +3,7 @@
 - Status: Aceito
 - Data: 2026-11-20
 - Revisa: [ADR 0001](0001-tts-gemini-com-fallback-kokoro.md), só para a cota diária esgotada
+- Revisado: 2026-11-28, a espera vale para qualquer falha do Gemini, e o Kokoro sai da publicação ([ADR 0014](0014-falha-do-gemini-espera.md))
 
 ## Contexto
 
@@ -21,7 +22,7 @@ Enquanto o pebacast estiver em beta e no free tier, um episódio que encontra a 
 - o `publicar.yml` ganha um agendamento às 08:15 UTC, depois da renovação em qualquer época do ano, que só passa da verificação se houver episódio **aguardando a cota** (pasta com `aguardando_cota.json` e sem `publicacao.json`). Um roteiro reprovado parado na pasta não conta, senão ganharia o mesmo comentário na issue todo dia (#77);
 - ao publicar, o arquivo é apagado e a issue fecha.
 
-As outras falhas do principal (401/402/403, indisponibilidade depois das tentativas) continuam indo para o Kokoro, como no ADR 0001.
+As outras falhas do principal (401/402/403, indisponibilidade depois das tentativas) continuaram indo para o Kokoro, como no ADR 0001, até o [ADR 0014](0014-falha-do-gemini-espera.md) estender esta espera a qualquer falha.
 
 Decisão do Lucas, na lapidação da #36 (20/11). Contraria, só neste caso, a regra do épico #18 de que o ritmo diário pesa mais: uma voz ruim dura para sempre no feed, e um dia de atraso some no dia seguinte.
 
