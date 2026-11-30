@@ -17,7 +17,7 @@ from datetime import date, datetime
 from html import escape
 from itertools import groupby
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 from urllib.parse import urlencode
 
 from podcast.curriculo import SAGAS
@@ -39,6 +39,8 @@ ARQUIVOS_ESTATICOS = "site"
 # porque o botão é escuro, e as regras reservam o verde para fundo preto ou branco puro. Sem o arquivo, o botão
 # "Ouvir no Spotify" fica só com o texto.
 ICONE_DO_SPOTIFY = "icones/spotify.svg"
+# Mesma regra: só o ícone oficial do kit de marca do YouTube, posto à mão. Sem o arquivo, o botão fica só com o texto.
+ICONE_DO_YOUTUBE_MUSIC = "icones/youtube-music.svg"
 ANTENNAPOD_ASSINAR = "https://antennapod.org/deeplink/subscribe"
 PAGINA_EPISODIOS = "episodios.html"
 PAGINA_SOBRE = "sobre/"
@@ -99,8 +101,7 @@ def gerar_index(projeto: Projeto, arquivo_feed: str, data: date | None = None) -
         _secao_sagas(sagas, publicados),
         _secao_como(config),
         _secao_assinar(_url_feed(meta, arquivo_feed), meta, beta=_config_do_site(config)["beta"],
-                       spotify=_config_do_site(config)["spotify"],
-                       icone_spotify=(projeto.raiz / ARQUIVOS_ESTATICOS / ICONE_DO_SPOTIFY).is_file()),
+                       apps=_com_os_icones_postos(_apps_de_um_toque(config), projeto.raiz / ARQUIVOS_ESTATICOS)),
     ]
     return _documento(
         config, arquivo_feed,
@@ -326,6 +327,7 @@ def _config_do_site(config: Mapping[str, Any]) -> dict[str, Any]:
         "votos": _api_de_votos(site.get("votos_api") or ""),
         "beta": bool(site.get("beta", False)),
         "spotify": _programa_no_spotify(site.get("spotify") or ""),
+        "youtube_music": _podcast_no_youtube_music(site.get("youtube_music") or ""),
         "criador": _config_do_criador(site.get("criador") or {}, config["feed"]["autor"]),
     }
 
@@ -364,9 +366,37 @@ def _programa_no_spotify(url: str) -> str:
     return url if re.fullmatch(r"https://open\.spotify\.com/show/[A-Za-z0-9]+", url) else ""
 
 
+def _podcast_no_youtube_music(url: str) -> str:
+    """A playlist do podcast, aberta direto no YouTube Music: o link do YouTube comum, que é o que o Studio
+    compartilha, vira o do app. Só o id da lista passa adiante; o resto da query (si, index) fica de fora."""
+    lista = re.fullmatch(r"https://(?:music\.|www\.)?youtube\.com/playlist\?list=([A-Za-z0-9_-]+)(?:&\S*)?", url.strip())
+    return f"https://music.youtube.com/playlist?list={lista.group(1)}" if lista else ""
+
+
+class AppDeUmToque(NamedTuple):
+    nome: str
+    url: str
+    icone: str
+    largura_do_icone: int
+
+
+def _apps_de_um_toque(config: Mapping[str, Any]) -> list[AppDeUmToque]:
+    """Os programas que leem este mesmo feed e abrem sem pedir que se saiba o que é RSS, na ordem dos botões.
+    Só entra o que está configurado."""
+    site = _config_do_site(config)
+    apps = [AppDeUmToque("Spotify", site["spotify"], ICONE_DO_SPOTIFY, 23),
+            AppDeUmToque("YouTube Music", site["youtube_music"], ICONE_DO_YOUTUBE_MUSIC, 22)]
+    return [app for app in apps if app.url]
+
+
+def _com_os_icones_postos(apps: Sequence[AppDeUmToque], estaticos: Path) -> list[AppDeUmToque]:
+    """O ícone só entra quando o arquivo oficial foi posto à mão em site/: marca não se redesenha."""
+    return [app._replace(icone=app.icone if (estaticos / app.icone).is_file() else "") for app in apps]
+
+
 def _serie(config: Mapping[str, Any], arquivo_feed: str) -> dict[str, Any]:
     meta = config["feed"]
-    spotify = _config_do_site(config)["spotify"]
+    no_ar = [app.url for app in _apps_de_um_toque(config)]
     serie = {
         "@context": "https://schema.org",
         "@type": "PodcastSeries",
@@ -379,8 +409,8 @@ def _serie(config: Mapping[str, Any], arquivo_feed: str) -> dict[str, Any]:
         "inLanguage": "pt-BR",
         "author": _criador(config),
     }
-    if spotify:
-        serie["sameAs"] = [spotify]
+    if no_ar:
+        serie["sameAs"] = no_ar
     return serie
 
 
@@ -1164,21 +1194,20 @@ def link_do_antennapod(url_feed: str, titulo: str) -> str:
     return f"{ANTENNAPOD_ASSINAR}?{urlencode({'url': url_feed, 'title': titulo})}"
 
 
-def _secao_assinar(url_feed: str, meta: Mapping[str, Any], beta: bool = False, spotify: str = "",
-                   icone_spotify: bool = False) -> str:
-    """Com o programa no Spotify, ele vem primeiro: é o único caminho que não pede saber o que é RSS.
-    O AntennaPod vem em contorno, ao lado: é um toque também, mas só no Android."""
+def _secao_assinar(url_feed: str, meta: Mapping[str, Any], beta: bool = False,
+                   apps: Sequence[AppDeUmToque] = ()) -> str:
+    """Os apps de um toque vêm primeiro e cheios: são os únicos caminhos que não pedem saber o que é RSS.
+    O AntennaPod vem em contorno, depois deles: é um toque também, mas só no Android."""
     antennapod = (f'<a class="botao botao--contorno" href="{escape(link_do_antennapod(url_feed, nome_nos_apps(meta)))}">'
                   "Assinar no AntennaPod</a>")
     outros_apps = ("Em qualquer outro app de podcast que aceite RSS, como Pocket Casts, Apple Podcasts\n"
                    "        ou Overcast, cole o endereço do feed. Episódio novo chega sozinho.")
-    if spotify:
-        titulo = "Assine no Spotify ou pelo feed"
-        lead = f"No Spotify e no AntennaPod é um toque. {outros_apps}"
-        # alt vazio: o texto do botão já diz "Spotify", e o leitor de tela não precisa ouvir a marca duas vezes.
-        icone = (f'<img class="botao__marca" src="{ICONE_DO_SPOTIFY}" alt="" width="23" height="22">'
-                 if icone_spotify else "")
-        botoes = f'<a class="botao" href="{escape(spotify)}">{icone}Ouvir no Spotify</a>\n        {antennapod}'
+    if apps:
+        nos_apps = [f"no {app.nome}" for app in apps]
+        titulo = f"Assine {_lista(nos_apps + ['pelo feed'], 'ou')}"
+        um_toque = _lista(nos_apps + ["no AntennaPod"], "e")
+        lead = f"{um_toque[0].upper()}{um_toque[1:]} é um toque. {outros_apps}"
+        botoes = "\n        ".join([_botao_do_app(app) for app in apps] + [antennapod])
     else:
         titulo = "Assine pelo feed"
         em_breve = " No Spotify em breve; por enquanto, pelo feed." if beta else ""
@@ -1205,13 +1234,24 @@ def _secao_assinar(url_feed: str, meta: Mapping[str, Any], beta: bool = False, s
 </section>"""
 
 
+def _botao_do_app(app: AppDeUmToque) -> str:
+    # alt vazio: o texto do botão já diz a marca, e o leitor de tela não precisa ouvi-la duas vezes.
+    icone = (f'<img class="botao__marca" src="{app.icone}" alt="" width="{app.largura_do_icone}" height="22">'
+             if app.icone else "")
+    return f'<a class="botao" href="{escape(app.url)}">{icone}Ouvir no {escape(app.nome)}</a>'
+
+
+def _lista(itens: Sequence[str], conjuncao: str) -> str:
+    """Enumeração em português: "a", "a e b", "a, b e c"."""
+    return f" {conjuncao} ".join([", ".join(itens[:-1]), itens[-1]]) if len(itens) > 1 else "".join(itens)
+
+
 # ---------------------------------------------------------------- sobre
 
 
 def _sobre_definicao(meta: Mapping[str, Any], criador: str) -> str:
     """O primeiro parágrafo responde sozinho o que é o podcast: é o trecho que uma IA tende a citar."""
-    nomes = [nome for _, nome, _ in SAGAS]
-    sagas = ", ".join(nomes[:-1]) + " e " + nomes[-1]
+    sagas = _lista([nome for _, nome, _ in SAGAS], "e")
     return f"""<section class="secao sobre" id="sobre">
   <div class="largura">
     <div class="secao__cabeca">

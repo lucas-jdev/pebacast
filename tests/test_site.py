@@ -1016,6 +1016,75 @@ def test_link_do_spotify_fora_do_formato_e_ignorado(projeto, url):
     assert "No Spotify em breve; por enquanto, pelo feed." in _texto(index)
 
 
+YOUTUBE_MUSIC = "https://music.youtube.com/playlist?list=PLDRICL4GW2mg"
+
+
+def _com_os_apps(projeto, spotify="", youtube_music=""):
+    _gravar(projeto.raiz / "config" / "pipeline.yaml",
+            {**CONFIG, "site": {"beta": True, "spotify": spotify, "youtube_music": youtube_music}})
+
+
+def test_com_o_youtube_music_ele_vem_depois_do_spotify_e_antes_do_antennapod(projeto):
+    _com_os_apps(projeto, "https://open.spotify.com/show/5EMHP24shu7Y7fhfRbLkUz", YOUTUBE_MUSIC)
+
+    index = gerar_index(projeto, "feed.xml")
+    acoes = index.split('<p class="assinar__acoes">')[1].split("</p>")[0]
+
+    assert f'<a class="botao" href="{YOUTUBE_MUSIC}">Ouvir no YouTube Music</a>' in acoes
+    assert acoes.index("Ouvir no Spotify") < acoes.index("Ouvir no YouTube Music") < acoes.index("Assinar no AntennaPod")
+    assert "Assine no Spotify, no YouTube Music ou pelo feed" in index
+    assert "No Spotify, no YouTube Music e no AntennaPod é um toque." in _texto(index)
+
+
+def test_so_com_o_youtube_music_o_em_breve_do_spotify_some(projeto):
+    _com_os_apps(projeto, youtube_music=YOUTUBE_MUSIC)
+
+    index = gerar_index(projeto, "feed.xml")
+    assert "Assine no YouTube Music ou pelo feed" in index
+    assert "No YouTube Music e no AntennaPod é um toque." in _texto(index)
+    assert "Spotify em breve" not in _texto(index)
+
+
+@pytest.mark.parametrize("url", [
+    "https://www.youtube.com/playlist?list=PLDRICL4GW2mg",
+    "https://youtube.com/playlist?list=PLDRICL4GW2mg&si=abc",
+    "https://music.youtube.com/playlist?list=PLDRICL4GW2mg",
+])
+def test_link_do_youtube_sempre_abre_no_youtube_music_so_com_o_id_da_lista(projeto, url):
+    _com_os_apps(projeto, youtube_music=url)
+
+    assert f'href="{YOUTUBE_MUSIC}">Ouvir no YouTube Music</a>' in gerar_index(projeto, "feed.xml")
+
+
+@pytest.mark.parametrize("url", ["http://music.youtube.com/playlist?list=abc", "https://evil.example/playlist?list=abc",
+                                 'https://music.youtube.com/playlist?list=abc"onmouseover=x',
+                                 "https://www.youtube.com/watch?v=abc"])
+def test_link_do_youtube_fora_do_formato_e_ignorado(projeto, url):
+    _com_os_apps(projeto, youtube_music=url)
+
+    index = gerar_index(projeto, "feed.xml")
+    assert "YouTube Music" not in index and "youtube.com" not in index
+
+
+def test_a_serie_aponta_para_todos_os_apps_no_sameas(projeto):
+    _com_os_apps(projeto, "https://open.spotify.com/show/5EMHP24shu7Y7fhfRbLkUz", YOUTUBE_MUSIC)
+
+    assert (f'"sameAs":["https://open.spotify.com/show/5EMHP24shu7Y7fhfRbLkUz","{YOUTUBE_MUSIC}"]'
+            in gerar_index(projeto, "feed.xml"))
+
+
+def test_icone_do_youtube_music_entra_so_com_o_arquivo_oficial_colocado(projeto):
+    _com_os_apps(projeto, youtube_music=YOUTUBE_MUSIC)
+    assert "botao__marca" not in gerar_index(projeto, "feed.xml")
+
+    icone = projeto.raiz / "site" / "icones" / "youtube-music.svg"
+    icone.parent.mkdir(parents=True, exist_ok=True)
+    icone.write_text('<svg xmlns="http://www.w3.org/2000/svg"/>', encoding="utf-8")
+
+    assert (f'<a class="botao" href="{YOUTUBE_MUSIC}"><img class="botao__marca" src="icones/youtube-music.svg" alt="" '
+            'width="22" height="22">Ouvir no YouTube Music</a>') in gerar_index(projeto, "feed.xml")
+
+
 def test_sem_beta_nada_fala_em_beta_mas_o_fala_comigo_fica(projeto, tmp_path):
     _com_beta(projeto, beta=False)
     _ja_publicado(projeto, "sw-001", "2026-11-07T15:00:00+00:00")
