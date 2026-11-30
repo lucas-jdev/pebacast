@@ -1,0 +1,12 @@
+{
+  "guid": "pebacast-co-003",
+  "url_audio": "https://github.com/lucas-jdev/pebacast/releases/download/episodio-co-003/pebacast-co-003.mp3",
+  "tamanho_bytes": 8443244,
+  "duracao_segundos": 1055,
+  "publicado_em": "2026-11-30T22:22:40+00:00",
+  "tts": {
+    "provedor": "gemini-3.8-flash-tts",
+    "fallback": false
+  },
+  "vinheta": true
+}
