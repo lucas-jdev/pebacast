@@ -1,0 +1,150 @@
+{
+  "aprovado": true,
+  "roteiro_sha256": "d81142540f8c478095e4fe7f5fc9ff79ce6f1f237278d56d4d705a02d84e712b",
+  "afirmacoes": [
+    {
+      "fala": 0,
+      "afirmacao": "Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA.",
+      "veredito": "correta",
+      "fonte": "docs/c4-negocio.md (revisor como subagente Claude)"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "Este é o terceiro episódio da saga Corporativa. No primeiro, a gente falou do elevador do arquiteto [...] No segundo, do modelo operacional",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/corporativa.yaml (co-001, co-002, co-003)"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "o Otávio, arquiteto corporativo com vinte e cinco anos de carreira, que já viu um portfólio com quatro sistemas diferentes de cadastro de clientes",
+      "veredito": "correta",
+      "fonte": "curriculum/personas/otavio.yaml"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "E já aviso que ele é hipotético. Imagine uma rede de hospitais que nasceu da fusão de três redes regionais, uma no Sul, uma no Sudeste e uma no Nordeste.",
+      "veredito": "correta",
+      "fonte": "noticia.json (tipo hipotetico)"
+    },
+    {
+      "fala": 4,
+      "afirmacao": "São três sistemas de agendamento de consultas, dois de faturamento com os planos de saúde e quatro cadastros de pacientes, porque uma das redes já tinha dois.",
+      "veredito": "correta",
+      "fonte": "noticia.json"
+    },
+    {
+      "fala": 6,
+      "afirmacao": "Uma caixa pra cada diretoria. [...] E, dentro de cada caixa, os sistemas que aquela diretoria usa.",
+      "veredito": "correta",
+      "fonte": "noticia.json"
+    },
+    {
+      "fala": 13,
+      "afirmacao": "O guia da Open Group sobre o assunto, o TOGAF Series Guide Business Capabilities, trata a capacidade como o quê: aquilo que o negócio é capaz de fazer. Ele deixa de fora o como, o porquê e o onde. E o processo é justamente o como, a sequência de passos.",
+      "veredito": "correta",
+      "fonte": "TOGAF Series Guide: Business Capabilities, v2 (G211), conforme conferência registrada em curriculum/sagas/corporativa.yaml (2026-11-29) e conhecimento do guia; pubs.opengroup.org bloqueado nesta sessão, seção 2"
+    },
+    {
+      "fala": 15,
+      "afirmacao": "O guia descreve a capacidade como algo sustentado por pessoas, processos, informação e recursos, e entre esses recursos estão os sistemas e as aplicações.",
+      "veredito": "correta",
+      "fonte": "TOGAF Series Guide: Business Capabilities, v2 (G211), conforme conferência registrada em curriculum/sagas/corporativa.yaml (2026-11-29) e conhecimento do guia; pubs.opengroup.org bloqueado nesta sessão, seção 2.2"
+    },
+    {
+      "fala": 19,
+      "afirmacao": "Um processo atravessa capacidades como uma linha de ônibus atravessa bairros.",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado (processos e cadeias de valor cruzam várias capacidades; G211)"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "o guia recomenda não repetir os departamentos no mapa nem transpor o organograma pra ele. O mapa precisa ficar de pé sozinho, sem depender de como a empresa se organiza, de quais processos ela segue ou de quais sistemas ela usa.",
+      "veredito": "correta",
+      "fonte": "TOGAF Series Guide: Business Capabilities, v2 (G211), conforme conferência registrada em curriculum/sagas/corporativa.yaml (2026-11-29) e conhecimento do guia; pubs.opengroup.org bloqueado nesta sessão, seções 2.1.1, 3.1.1 e abertura da seção 3"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "O guia descreve três jeitos de começar. Tem o caminho de cima pra baixo [...] Tem o de baixo pra cima [...] E tem a opção de partir de um conjunto inicial de capacidades, uma referência do setor, e adaptar.",
+      "veredito": "correta",
+      "fonte": "TOGAF Series Guide: Business Capabilities, v2 (G211), conforme conferência registrada em curriculum/sagas/corporativa.yaml (2026-11-29) e conhecimento do guia; pubs.opengroup.org bloqueado nesta sessão, seção 3.1"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "O guia não fixa um número.",
+      "veredito": "correta",
+      "fonte": "TOGAF Series Guide: Business Capabilities, v2 (G211), conforme conferência registrada em curriculum/sagas/corporativa.yaml (2026-11-29) e conhecimento do guia; pubs.opengroup.org bloqueado nesta sessão, seção 3.1 (o top-down parte de 20 a 30 capacidades como orientação, não como regra)"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "o guia ajuda a arrumar essa folha em três faixas: as capacidades estratégicas, que dão direção, as centrais, que entregam o valor pro cliente, e as de suporte, que mantêm a casa de pé.",
+      "veredito": "correta",
+      "fonte": "TOGAF Series Guide: Business Capabilities, v2 (G211), conforme conferência registrada em curriculum/sagas/corporativa.yaml (2026-11-29) e conhecimento do guia; pubs.opengroup.org bloqueado nesta sessão, seção 3.2.1"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "Cada capacidade se abre em níveis.",
+      "veredito": "correta",
+      "fonte": "TOGAF Series Guide: Business Capabilities, v2 (G211), conforme conferência registrada em curriculum/sagas/corporativa.yaml (2026-11-29) e conhecimento do guia; pubs.opengroup.org bloqueado nesta sessão, seção 3.2.2"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "O próprio padrão TOGAF, no método de desenvolvimento de arquitetura, o ADM, sugere na fase C relacionar as aplicações às capacidades em matrizes desse tipo e usar isso pra remover funcionalidade duplicada.",
+      "veredito": "correta",
+      "fonte": "The TOGAF Standard, 10ª ed., ADM 7.3.1.1 (fase C, arquitetura de aplicações), conforme conferência em corporativa.yaml"
+    },
+    {
+      "fala": 43,
+      "afirmacao": "Agendamento com três sistemas, gestão de pacientes com quatro, faturamento com dois.",
+      "veredito": "correta",
+      "fonte": "noticia.json"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "o TOGAF Series Guide Business Capability Planning, também da Open Group. Ele fala em instância de uma capacidade: a mesma capacidade pode existir mais de uma vez na organização, e cada instância tem o seu pessoal, o seu processo e as suas aplicações. [...] E consolidar instâncias é, na prática, racionalizar aplicações.",
+      "veredito": "correta",
+      "fonte": "TOGAF Series Guide: Business Capability Planning, seções 6.4 e 7.1.2, conforme conferência em corporativa.yaml"
+    },
+    {
+      "fala": 45,
+      "afirmacao": "desliga os nove de uma vez",
+      "veredito": "correta",
+      "fonte": "noticia.json (3 + 2 + 4 = 9)"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "Lembra do episódio passado, sobre modelo operacional?",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/corporativa.yaml (co-002)"
+    },
+    {
+      "fala": 69,
+      "afirmacao": "Capacidade é o que a empresa faz, sem dizer como, por que ou onde. Processo é o como, a sequência de passos, e atravessa várias capacidades. Sistema é uma das peças que sustentam a capacidade, junto com pessoas, processos e informação.",
+      "veredito": "correta",
+      "fonte": "TOGAF Series Guide: Business Capabilities, v2 (G211), conforme conferência registrada em curriculum/sagas/corporativa.yaml (2026-11-29) e conhecimento do guia; pubs.opengroup.org bloqueado nesta sessão, seções 2 e 2.2"
+    },
+    {
+      "fala": 70,
+      "afirmacao": "Dá pra começar de cima, de baixo ou de uma referência do setor, arrumar as caixas em estratégicas, centrais e de suporte",
+      "veredito": "correta",
+      "fonte": "TOGAF Series Guide: Business Capabilities, v2 (G211), conforme conferência registrada em curriculum/sagas/corporativa.yaml (2026-11-29) e conhecimento do guia; pubs.opengroup.org bloqueado nesta sessão, seções 3.1 e 3.2.1"
+    },
+    {
+      "fala": 73,
+      "afirmacao": "O limite de dez é simplificação nossa, pra caber num guardanapo.",
+      "veredito": "correta",
+      "fonte": "corporativa.yaml: o guia não fixa o tamanho do nível 1; o limite é do exercício"
+    },
+    {
+      "fala": 74,
+      "afirmacao": "leia o documento c4-negocio, na pasta docs do repositório aberto do Pebacast no GitHub, monte um mapa de primeiro nível com no máximo seis capacidades do podcast como negócio",
+      "veredito": "correta",
+      "fonte": "github.com/lucas-jdev/pebacast é público e docs/c4-negocio.md existe no main, com contêineres e sistemas externos suficientes para o exercício; não exige emprego nem sistema privado"
+    },
+    {
+      "fala": 78,
+      "afirmacao": "O próximo episódio da saga Corporativa é sobre princípios de arquitetura, mas daqueles que alguém usa de verdade.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/corporativa.yaml (co-004)"
+    }
+  ]
+}

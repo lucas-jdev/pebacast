@@ -1,0 +1,332 @@
+{
+  "episodio": "co-003",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "E aí, pessoal, tudo certo por aí? Bem-vindos ao Pebacast, o podcast pra quem estuda arquitetura de software. Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o tema é o mapa de capacidades de negócio, o desenho que mostra o que uma empresa faz, sem se perder em quem faz nem em como faz."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o terceiro episódio da saga Corporativa. No primeiro, a gente falou do elevador do arquiteto, que sobe até a sala da diretoria e desce até a sala de máquinas. No segundo, do modelo operacional, a escolha estratégica que a arquitetura existe pra sustentar. E quem volta pra conversa é o Otávio, arquiteto corporativo com vinte e cinco anos de carreira, que já viu um portfólio com quatro sistemas diferentes de cadastro de clientes, cada um defendido por uma diretoria. Otávio, bem-vindo de volta!"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Obrigado, Davi. Olá, você que está ouvindo. Hoje a gente vai desenhar o mapa da cidade antes de discutir por qual rua passa cada cano."
+    },
+    {
+      "persona": "davi",
+      "texto": "Gostei, porque o caso de hoje tem cano pra todo lado. E já aviso que ele é hipotético. Imagine uma rede de hospitais que nasceu da fusão de três redes regionais, uma no Sul, uma no Sudeste e uma no Nordeste."
+    },
+    {
+      "persona": "davi",
+      "texto": "Cada rede veio com os seus sistemas. São três sistemas de agendamento de consultas, dois de faturamento com os planos de saúde e quatro cadastros de pacientes, porque uma das redes já tinha dois. A diretoria nova pediu à equipe de arquitetura um mapa de capacidades pra decidir o que consolidar."
+    },
+    {
+      "persona": "otavio",
+      "texto": "E o que veio na primeira versão do mapa?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Uma caixa pra cada diretoria. Diretoria Médica, Diretoria de Enfermagem, Diretoria Comercial, Diretoria Financeira, Diretoria de Tecnologia. E, dentro de cada caixa, os sistemas que aquela diretoria usa."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Ou seja, o organograma pintado de outra cor."
+    },
+    {
+      "persona": "davi",
+      "texto": "Exatamente. E eu vou ser sincero, Otávio: a minha primeira ideia seria outra. Eu pegaria os processos. Mapeia o caminho do paciente, da marcação da consulta até a cobrança do plano, desenha tudo num fluxograma, e cada etapa vira uma capacidade. Processo é o que a empresa faz de verdade, não é? Pra mim, capacidade e processo são a mesma coisa com nomes diferentes."
+    },
+    {
+      "persona": "otavio",
+      "texto": "É uma proposta honesta, e muita gente começa por aí. Deixa eu te fazer umas perguntas antes. O caminho do paciente na rede do Sul é igual ao da rede do Nordeste?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Provavelmente não. Cada uma tem o seu jeito. Numa a recepção confere a carteirinha do plano antes da consulta, na outra confere depois, sei lá."
+    },
+    {
+      "persona": "otavio",
+      "texto": "E as duas agendam consultas?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Agendam, claro."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Então repara. O jeito muda de uma rede pra outra, mas a coisa que é feita continua a mesma. Esse é o coração da definição. O guia da Open Group sobre o assunto, o TOGAF Series Guide Business Capabilities, trata a capacidade como o quê: aquilo que o negócio é capaz de fazer. Ele deixa de fora o como, o porquê e o onde. E o processo é justamente o como, a sequência de passos.",
+      "estilo": "mais devagar"
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Agendar consulta é a capacidade. Conferir a carteirinha antes ou depois é o processo."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Isso. E existe uma terceira coisa que se confunde com as duas: o sistema. O sistema de agendamento é uma das peças que sustentam a capacidade, mas ele não é a capacidade. O guia descreve a capacidade como algo sustentado por pessoas, processos, informação e recursos, e entre esses recursos estão os sistemas e as aplicações."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então, se a rede do Sul desligasse o sistema e voltasse pra agenda de papel..."
+    },
+    {
+      "persona": "otavio",
+      "texto": "A capacidade de agendar continuaria existindo. Pior, mais lenta, com mais erro, mas existindo. Eu gosto de pensar numa cidade. A capacidade é uma função da cidade, como abastecer as casas de água. O processo é o trajeto que a água faz. O sistema é o cano. Você pode trocar o cano e redesenhar o trajeto, e a cidade continua precisando de água."
+    },
+    {
+      "persona": "davi",
+      "texto": "Essa ficou boa. Mas me ajuda num ponto. O meu fluxograma do paciente passa por quantas capacidades?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Por várias. O paciente marca a consulta, é atendido, faz um exame, e alguém cobra o plano. Isso toca agendamento, atendimento clínico, diagnóstico e faturamento. Um processo atravessa capacidades como uma linha de ônibus atravessa bairros. Se cada etapa do processo vira uma capacidade, o mapa fica do tamanho do fluxograma e muda toda vez que alguém mexe no fluxo."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a graça do mapa é mudar pouco."
+    },
+    {
+      "persona": "otavio",
+      "texto": "É a grande vantagem, na minha opinião. O que uma empresa faz muda devagar. Um hospital agendava consultas vinte anos atrás e vai continuar agendando daqui a vinte anos. O como muda o tempo todo: telefone, site, aplicativo, robô no mensageiro. Se o mapa fala do quê, ele vira uma linguagem comum entre a diretoria e as equipes, e dura."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, me convenceu sobre processo. Agora volta pro organograma. Qual é o problema de usar as diretorias? Elas existem, as pessoas se reconhecem nelas."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Te pergunto: a rede fundida vai manter essas cinco diretorias pra sempre?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Duvido. Fusão sempre vem com reestruturação. Em dois anos alguém junta a Médica com a de Enfermagem e cria uma Diretoria de Experiência do Paciente."
+    },
+    {
+      "persona": "otavio",
+      "texto": "E o que acontece com o mapa?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Tem que refazer tudo. Ah, entendi. Se o mapa é o organograma, cada reestruturação apaga o mapa.",
+      "estilo": "percebendo"
+    },
+    {
+      "persona": "otavio",
+      "texto": "E tem um problema mais sutil. Quem cadastra paciente nessa rede? A recepção, o pronto-socorro, a central de agendamento e o comercial, quando vende um plano pra uma empresa. Uma mesma capacidade espalhada por várias áreas. Desenhando por diretoria, ela aparece quatro vezes, com quatro nomes, e ninguém percebe que é a mesma coisa."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Não por acaso, o guia recomenda não repetir os departamentos no mapa nem transpor o organograma pra ele. O mapa precisa ficar de pé sozinho, sem depender de como a empresa se organiza, de quais processos ela segue ou de quais sistemas ela usa."
+    },
+    {
+      "persona": "davi",
+      "texto": "Quatro nomes pra mesma coisa. Igual aos quatro cadastros de pacientes do caso."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Não é coincidência. Numa seguradora em que eu fui gerente de TI, cada diretoria tinha o seu cadastro de clientes, e cada uma jurava que o seu cliente era diferente do cliente das outras. O organograma escondia a duplicação. Foi o mapa de capacidades que mostrou."
+    },
+    {
+      "persona": "davi",
+      "texto": "Beleza. Então como eu monto esse mapa sem cair no organograma? Me dá o caminho das pedras."
+    },
+    {
+      "persona": "otavio",
+      "texto": "O guia descreve três jeitos de começar. Tem o caminho de cima pra baixo, que parte da visão de quem dirige o negócio. Tem o de baixo pra cima, que parte do que já existe, processos, funções, aplicações, e vai agrupando. E tem a opção de partir de um conjunto inicial de capacidades, uma referência do setor, e adaptar. Eu costumo misturar os três, porque nenhum, sozinho, acerta de primeira."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como eu sei se o nome de uma caixa está certo?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Uns testes simples. O nome descreve o que se faz, como Gestão de Pacientes, Agendamento ou Faturamento de Convênios. Se aparecer nome de área, como Diretoria Comercial, ou nome de sistema, desconfie. Se aparecer um passo, como conferir carteirinha, é processo. E a pergunta de que eu mais gosto: se amanhã essa área fosse terceirizada ou extinta, a empresa continuaria precisando que alguém fizesse isso? Se a resposta é sim, você achou uma capacidade."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o primeiro nível tem que ter quantas caixas?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "O guia não fixa um número. Eu prefiro um primeiro nível que caiba numa folha e que a diretoria leia em poucos minutos. E o guia ajuda a arrumar essa folha em três faixas: as capacidades estratégicas, que dão direção, as centrais, que entregam o valor pro cliente, e as de suporte, que mantêm a casa de pé."
+    },
+    {
+      "persona": "davi",
+      "texto": "No hospital, então, central seria atendimento clínico, diagnóstico..."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Agendamento, gestão de pacientes, internação. Suporte seria faturamento, gestão de pessoas, suprimentos. E estratégicas, coisas como planejamento estratégico e gestão das parcerias com os planos de saúde. Repara que nenhuma dessas caixas tem nome de diretoria."
+    },
+    {
+      "persona": "davi",
+      "texto": "E depois do primeiro nível?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Cada capacidade se abre em níveis. Agendamento pode se abrir em agendamento de consulta, de exame e de cirurgia. Mas não comece por aí. Um mapa que nasce com trezentas caixas vira papel de parede. Faça o primeiro nível, valide com quem conhece o negócio e só desça onde houver uma decisão pra tomar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá. Agora vem a parte de que eu mais gosto, que é a dos sistemas. Com o mapa pronto, faço o quê?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Você cruza. Pra cada capacidade, anota quais aplicações a sustentam, nas três redes. Fica uma matriz, com as capacidades de um lado e as aplicações do outro. O próprio padrão TOGAF, no método de desenvolvimento de arquitetura, o ADM, sugere na fase C relacionar as aplicações às capacidades em matrizes desse tipo e usar isso pra remover funcionalidade duplicada."
+    },
+    {
+      "persona": "davi",
+      "texto": "E no nosso caso a matriz grita. Agendamento com três sistemas, gestão de pacientes com quatro, faturamento com dois."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Grita. E aqui entra uma ideia de outro guia da mesma série, o TOGAF Series Guide Business Capability Planning, também da Open Group. Ele fala em instância de uma capacidade: a mesma capacidade pode existir mais de uma vez na organização, e cada instância tem o seu pessoal, o seu processo e as suas aplicações. A rede fundida tem três instâncias de agendamento. E consolidar instâncias é, na prática, racionalizar aplicações."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então agora a minha proposta fica fácil. Achou capacidade com mais de um sistema, escolhe o melhor e desliga os outros. Melhor ainda: compra um sistema de gestão hospitalar único, que faz agendamento, cadastro e faturamento, e desliga os nove de uma vez. Um projeto, um fornecedor, problema resolvido.",
+      "estilo": "empolgado"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Antes de assinar o contrato, umas perguntas. O agendamento de cirurgia no hospital do Nordeste, que digamos que seja referência em cardiologia, funciona igual ao agendamento de consulta de rotina no Sul?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Não sei. Imagino que uma cirurgia do coração tenha mais coisa envolvida: equipe, sala, material, exame antes."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Então talvez não sejam a mesma coisa. Dois sistemas debaixo da mesma caixa no primeiro nível podem fazer coisas diferentes no segundo. Antes de chamar de duplicação, desça um nível naquela capacidade. Às vezes um sistema agenda consulta e o outro agenda cirurgia, e o que parecia redundância é especialização."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. O primeiro nível serve pra levantar a suspeita, não pra dar a sentença."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Bela frase. Segunda pergunta: quanto custa transformar quatro cadastros de pacientes em um só?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Limpar os dados, achar o mesmo paciente escrito de jeitos diferentes, decidir qual endereço vale, migrar o histórico. E treinar todo mundo."
+    },
+    {
+      "persona": "otavio",
+      "texto": "E fazer isso com o hospital funcionando, porque paciente não espera a migração terminar. A terceira pergunta é a que quase ninguém faz: quem defende cada um desses sistemas?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Cada rede vai defender o seu, com unhas e dentes."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Pois é. A matriz não resolve a briga, mas muda a conversa. Em vez de a minha diretoria contra a sua, a pergunta passa a ser: isso serve a qual capacidade do negócio? E quantas vezes a gente quer pagar por ela?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Sinto que vem uma quarta pergunta."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Vem. Lembra do episódio passado, sobre modelo operacional? Se a estratégia da rede é dar ao paciente a mesma experiência em qualquer hospital, um cadastro único faz todo sentido. Mas se a diretoria decidiu que cada rede regional mantém autonomia e marca própria, consolidar tudo à força pode atrapalhar mais do que ajudar. A decisão de consolidar vem da estratégia. A matriz só mostra onde olhar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o sistema único que eu queria comprar..."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Pode até ser a resposta certa. Mas aí ele é uma conclusão, e não um ponto de partida. Comprar o sistema antes de ter o mapa é escolher o cano antes de saber onde a cidade precisa de água."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá bom, tá bom. Vamos pesar então. Começando pelo próprio mapa: desenhar pelo organograma tem alguma vantagem?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Tem. É rápido, todo mundo se reconhece e ninguém se sente ameaçado. O preço é que ele envelhece na primeira reestruturação e esconde justamente a duplicação que você queria achar. Desenhar por capacidade dá mais trabalho: exige abstrair, discutir nome de caixa, convencer gente que só pensa na própria área. Em troca, você ganha um mapa estável e uma linguagem que a diretoria e as equipes conseguem compartilhar."
+    },
+    {
+      "persona": "davi",
+      "texto": "E existe o risco de o mapa de capacidades virar um quadro bonito que ninguém usa, não existe?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Existe, e é o risco que eu mais vejo. Por isso eu insisto em amarrar o mapa a uma decisão desde o começo. No nosso caso, a decisão é o que consolidar. Mapa sem decisão é cartografia por esporte."
+    },
+    {
+      "persona": "davi",
+      "texto": "E na consolidação, o que se ganha e o que se perde?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Ganha-se em custo de licença e de manutenção, em dado único sobre o paciente e em menos integração entre sistemas pra cuidar. Perde-se em especialização, quando os sistemas não eram tão iguais assim, e paga-se o custo e o risco da migração. Manter a duplicação, por outro lado, preserva a autonomia de cada rede e evita a migração, mas a empresa paga várias vezes pela mesma capacidade e convive com dados que não batem entre si."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se a decisão for consolidar, como isso aparece no plano?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Aí entra uma mania minha. O roteiro de evolução tem que mostrar o que deixa de existir, e não só o que entra. Se o plano diz que o novo agendamento chega em junho, mas não diz quando os três antigos são desligados, você não consolidou nada. Você só ganhou um quarto sistema.",
+      "estilo": "com um meio sorriso"
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso dói porque é verdade. Já vi projeto de migração que terminou com o sistema novo e o velho rodando juntos por anos."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Todo mundo já viu. Portfólio que só cresce é sintoma de mapa que ninguém consulta."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu tentar resumir com as minhas palavras, pra ver se ficou. Capacidade é o que a empresa faz, sem dizer como, por que ou onde. Processo é o como, a sequência de passos, e atravessa várias capacidades. Sistema é uma das peças que sustentam a capacidade, junto com pessoas, processos e informação. Trocar o sistema não apaga a capacidade."
+    },
+    {
+      "persona": "davi",
+      "texto": "O mapa de primeiro nível não pode ser o organograma, porque o organograma muda a cada reestruturação e esconde a mesma capacidade espalhada por várias áreas. Dá pra começar de cima, de baixo ou de uma referência do setor, arrumar as caixas em estratégicas, centrais e de suporte, e testar cada nome perguntando se a empresa ainda precisaria daquilo se a área sumisse."
+    },
+    {
+      "persona": "davi",
+      "texto": "Depois, cruza o mapa com as aplicações numa matriz. Capacidade com mais de um sistema é suspeita de duplicação, não sentença: tem que descer um nível, olhar o custo da migração, a política e, principalmente, a estratégia. E, se for consolidar, o plano mostra o que sai, não só o que entra."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Resumo perfeito. Eu só acrescentaria que o mapa não é do arquiteto. Ele precisa ser reconhecido pela diretoria e pelas equipes, senão vira mais um diagrama na gaveta."
+    },
+    {
+      "persona": "davi",
+      "texto": "Anotado. E agora o desafio. Monte um esboço do mapa de capacidades de primeiro nível da sua empresa, com no máximo dez capacidades e sem copiar o organograma, e indique quais sistemas sustentam cada uma. Marque as capacidades com mais de um sistema fazendo a mesma coisa. O limite de dez é simplificação nossa, pra caber num guardanapo."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se você ainda não trabalha na área, faça o mesmo com o próprio Pebacast: leia o documento c4-negocio, na pasta docs do repositório aberto do Pebacast no GitHub, monte um mapa de primeiro nível com no máximo seis capacidades do podcast como negócio, sem usar os nomes dos contêineres como nome de caixa, e indique quais contêineres e sistemas externos sustentam cada uma, marcando se alguma tem mais de um fazendo a mesma coisa."
+    },
+    {
+      "persona": "otavio",
+      "texto": "E não esqueça do teste: se aquela parte sumisse amanhã, o podcast ainda precisaria fazer aquilo?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Otávio, muito obrigado. Eu entrei querendo comprar um sistema e saio querendo um mapa."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Eu que agradeço, Davi. E você que ouviu até aqui, lembra: antes do cano, a cidade."
+    },
+    {
+      "persona": "davi",
+      "texto": "O próximo episódio da saga Corporativa é sobre princípios de arquitetura, mas daqueles que alguém usa de verdade. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Esse foi o Pebacast. Obrigado por ouvir, e até a próxima!"
+    }
+  ],
+  "desafio": "Monte um esboço do mapa de capacidades de primeiro nível da sua empresa, com no máximo dez capacidades e sem copiar o organograma, e indique quais sistemas sustentam cada uma. Marque as capacidades com mais de um sistema fazendo a mesma coisa.",
+  "desafio_iniciante": "Leia o documento docs/c4-negocio.md no repositório aberto do Pebacast no GitHub, monte um mapa de primeiro nível com no máximo seis capacidades do Pebacast como negócio, sem usar os nomes dos contêineres como nome de caixa, e indique quais contêineres e sistemas externos sustentam cada uma, marcando se alguma tem mais de um fazendo a mesma coisa.",
+  "fontes": [
+    "TOGAF Series Guide: Business Capabilities, Version 2, The Open Group, seções 2, 3 e 5",
+    "TOGAF Series Guide: Business Capability Planning, The Open Group, seções 6 e 7",
+    "The TOGAF Standard, 10ª edição, The Open Group, ADM 7.3.1.1"
+  ]
+}
