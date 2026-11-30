@@ -96,7 +96,14 @@ episodios:
     referencias:
       - fonte: sre
         capitulos: [26]
-    referencias_verificadas: false
+    # Conferido em 2026-11-29 no capítulo, aberto em sre.google ("Data Integrity: What You Read Is
+    # What You Wrote"). "Backups Versus Archives" e "Delivering a Recovery System, Rather Than a
+    # Backup System" (ninguém quer fazer backup, o que se quer é restaurar), base do objetivo 1; as
+    # perguntas de quão rápido é preciso recuperar e de quanto dado recente se aceita perder, base do
+    # objetivo 2; "Knowing That Data Recovery Will Work" e os princípios do fim do capítulo (testar a
+    # recuperação continuamente, como parte da operação normal), base do objetivo 3. O livro não usa
+    # as siglas RTO e RPO: se aparecerem, são termo de mercado, não do livro.
+    referencias_verificadas: true
     desafio: >-
       Descubra quando o banco de dados de um sistema que você mantém foi
       restaurado pela última vez a partir do backup. Se nunca foi, escreva

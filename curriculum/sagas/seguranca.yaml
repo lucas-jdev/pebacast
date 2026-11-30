@@ -138,7 +138,15 @@ episodios:
     pre_requisitos: [se-001]
     referencias:
       - fonte: owasp-segredos
-    referencias_verificadas: false
+        secoes: [2, 3, 8, 9]
+    # Conferido em 2026-11-29 no documento, aberto em cheatsheetseries.owasp.org. Seções 2.2 (deve
+    # ficar claro para que serve e onde está cada segredo), 2.11 (metadados: dono, finalidade,
+    # rotação) e 3.2 (onde o segredo fica no CI/CD), base do objetivo 1; 2.2 (centralizar e
+    # padronizar), 2.4 (automatizar, com estratégias de rotação) e 2.7.2 (rotação), base do objetivo
+    # 2; seção 9 (revogar, rotacionar, apagar dos sistemas expostos e registrar) e seção 8 (detecção),
+    # base do objetivo 3. O documento não tem um passo formal de inventário: é leitura nossa das
+    # seções 2.2, 2.11 e 8.4. O cheat sheet não tem versão: conferir de novo se o episódio voltar.
+    referencias_verificadas: true
     desafio: >-
       Faça um inventário dos segredos de um sistema que você mantém: onde
       ficam, quem tem acesso e quando foram trocados pela última vez. Escreva

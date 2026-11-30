@@ -81,6 +81,13 @@ episodios:
     pre_requisitos: [co-001]
     referencias:
       - fonte: togaf
+    # Pendente (2026-11-29). A fonte existe: TOGAF Series Guide: Business Capabilities, versão 2,
+    # aberto em pubs.opengroup.org. Seção 2 (capacidade é o "o quê", sem o como, o porquê e o onde;
+    # processos e sistemas são elementos que a sustentam, 2.2.2 e 2.2.4), base do objetivo 1; seção
+    # 3 (mapa independente de organograma, processos e sistemas; nível 1 com 20 a 30 capacidades),
+    # base do objetivo 2. O objetivo 3 não tem base: o guia não trata do portfólio de aplicações; o
+    # mais perto é capacidade duplicada entre unidades (5.2.1) e o mapa de calor (5.1). O desafio
+    # pede no máximo dez capacidades, contra 20 a 30 do guia.
     referencias_verificadas: false
     desafio: >-
       Monte o mapa de capacidades de primeiro nível da sua empresa, com no
