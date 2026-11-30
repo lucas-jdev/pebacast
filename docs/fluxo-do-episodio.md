@@ -50,9 +50,8 @@ flowchart TD
         tts["Voz no Gemini TTS<br/>até 2 vozes por requisição"]
         erro_tts{Erro do Gemini?}
         retry[429 por minuto / 5xx / timeout:<br/>espera e tenta de novo]
-        kokoro[Kokoro local, só se a API<br/>estiver fora ou sem acesso;<br/>publica e abre a issue<br/>de fallback de voz]
-        espera["Cota do dia esgotada: não publica.<br/>Grava <code>aguardando_cota.json</code>,<br/>abre issue incidente e o site<br/>avisa que sai em breve"]
-        agendado([Agendamento 08:15 UTC,<br/>depois da renovação da cota:<br/>só roda se houver episódio<br/>aguardando a cota])
+        espera["Sem cota ou fora do ar: não publica<br/>e não vai para o Kokoro. Grava<br/><code>aguardando_cota.json</code> com o motivo,<br/>abre issue incidente e o site<br/>avisa que sai em breve"]
+        agendado([Agendamento 08:15 UTC,<br/>depois da renovação da cota:<br/>só roda se houver episódio<br/>aguardando o Gemini])
         mix["Apara o silêncio nas bordas dos blocos,<br/>nivela a vinheta pela fala, mixa,<br/>ganho único e limitador de pico → MP3"]
         release[Sobe o MP3 no GitHub Releases]
         registro["Grava <code>publicacao.json</code><br/>e commita"]
@@ -62,7 +61,7 @@ flowchart TD
         incidente_texto(["Issue incidente do episódio<br/>(Texto do &lt;id&gt; diverge do roteiro)<br/>o Lucas ouve e fecha"]):::falha
         qa_pronuncia{"QA de pronúncia: dois modelos<br/>julgam os termos do dicionário.<br/>Erro marcado pelos dois?"}
         incidente_pronuncia(["Issue incidente do episódio<br/>(Pronúncia do &lt;id&gt; diverge do dicionário)<br/>o Lucas ouve e fecha"]):::falha
-        qa_voz{"QA de voz: timbre por bloco,<br/>contra a referência e vozes<br/>confundíveis. Reprovou?<br/>(não roda no Kokoro)"}
+        qa_voz{"QA de voz: timbre por bloco,<br/>contra a referência e vozes<br/>confundíveis. Reprovou?"}
         incidente_voz(["Issue incidente do episódio<br/>(Voz do &lt;id&gt; fora do padrão)<br/>reprovar de novo só comenta"]):::falha
         disparo["Modo regravar: dispara o<br/>regravar.yml uma vez, se ninguém<br/>aguarda a cota e só este saiu"]
         feed["Gera feed.xml e o site,<br/>com uma página por episódio"]
@@ -105,12 +104,11 @@ flowchart TD
     erro_tts -- não --> mix
     erro_tts -- "429 por minuto /<br/>5xx / timeout" --> retry --> tts
     erro_tts -- "4xx do pedido" --> issue
-    erro_tts -- "401 / 403 ou<br/>tentativas esgotadas" --> kokoro --> mix
-    erro_tts -- "cota diária<br/>esgotada" --> espera
+    erro_tts -- "cota esgotada, 401 / 403<br/>ou tentativas esgotadas" --> espera
     espera --> feed
     espera -. "no dia seguinte" .-> agendado
     mix --> release --> registro --> qa
-    registro -. "aviso que não<br/>é fallback" .-> avisos
+    registro -. "aviso" .-> avisos
     avisos --> triagem
     qa -- "passando ou não,<br/>publica" --> qa_texto
     qa_texto -- "com ou sem divergência,<br/>e mesmo se não rodar" --> qa_pronuncia
@@ -139,7 +137,7 @@ flowchart TD
     ouvir -. "regravar.yml: candidata,<br/>depois substituir" .-> release
 
     class aguardando,selecao,elegivel,noticia,relevante,hipotetico,roteiro,revisao,aprovado,limite,correcao,validar_local,commit rotina
-    class validar_ci,pronuncia,tts,erro_tts,retry,kokoro,espera,agendado,mix,release,registro,qa,qa_texto,qa_pronuncia,qa_voz,disparo,feed,pages,indexnow actions
+    class validar_ci,pronuncia,tts,erro_tts,retry,espera,agendado,mix,release,registro,qa,qa_texto,qa_pronuncia,qa_voz,disparo,feed,pages,indexnow actions
 ```
 
 ## Teto de requisições ao TTS
@@ -171,7 +169,7 @@ Depois do QA de pronúncia, o código separa os turnos de cada persona pelo rote
 - se cada persona soa como nos episódios anteriores, pela impressão de voz de referência;
 - se o Davi e a convidada não soam como a mesma voz.
 
-Reprovou: abre a issue `incidente` "Voz do &lt;id&gt; fora do padrão". Reprovar de novo só comenta, e a issue fecha sozinha quando a voz do episódio passa. No fallback (Kokoro), o laudo diz "não aplicável".
+Reprovou: abre a issue `incidente` "Voz do &lt;id&gt; fora do padrão". Reprovar de novo só comenta, e a issue fecha sozinha quando a voz do episódio passa.
 
 No modo `regravar` (`qa_voz.modo`, desligado até o fim da calibração), a voz reprovada também dispara o `regravar.yml`, no máximo uma vez. O disparo só acontece se a execução publicou um episódio só e nenhum ficou aguardando a cota. Nunca segura a publicação.
 
@@ -179,9 +177,9 @@ No modo `regravar` (`qa_voz.modo`, desligado até o fim da calibração), a voz 
 
 Depois do QA de texto, os mesmos dois modelos ouvem a fala e julgam cada termo do dicionário de pronúncia que tem instrução e aparece no roteiro, como o "Pebacast" com E aberto. O QA de texto não vê esse erro: o termo dito errado vira o mesmo texto. Só conta o erro que os dois modelos marcam na mesma janela. O laudo mostra, mesmo aprovado, quantas vezes cada modelo ouviu o termo. Em modo aviso: abre a issue `incidente` "Pronúncia do &lt;id&gt; diverge do dicionário" e nunca segura a publicação ([pipeline.md](pipeline.md#qa-de-pronúncia)).
 
-## Cota diária esgotada
+## Gemini sem cota ou fora do ar
 
-No free tier, o Gemini TTS aceita 10 requisições por dia, e um episódio usa de 4 a 5. Se a cota do dia acabar, o episódio **não** vai para o Kokoro ([ADR 0011](adr/0011-cota-esgotada-espera.md)): voz ruim fica para sempre no feed, e um dia de atraso some no dia seguinte. Ele ganha um `aguardando_cota.json`, a issue `incidente` "Cota do Gemini esgotada: &lt;id&gt; aguardando" é aberta e o card "Próximo" do site avisa que houve um problema interno e que o episódio sai em breve. O `publicar.yml` agendado às 08:15 UTC (5h15 em Natal), depois da renovação, tenta de novo. Quando o episódio sai, o arquivo é apagado e a issue fecha. Enquanto ele aguarda, a rotina não escreve outro roteiro, então a fila inteira anda um dia.
+No free tier, o Gemini TTS aceita 10 requisições por dia, e um episódio usa de 4 a 5. Se a cota do dia acabar, ou o Gemini falhar por outro motivo depois das tentativas, o episódio **não** vai para o Kokoro ([ADR 0011](adr/0011-cota-esgotada-espera.md), [ADR 0014](adr/0014-falha-do-gemini-espera.md)): voz ruim fica para sempre no feed, e um dia de atraso some no dia seguinte. Ele ganha um `aguardando_cota.json` com o motivo e o erro, a issue `incidente` "Cota do Gemini esgotada: &lt;id&gt; aguardando" ou "Gemini indisponível: &lt;id&gt; aguardando" é aberta e o card "Próximo" do site avisa que houve um problema interno e que o episódio sai em breve. O `publicar.yml` agendado às 08:15 UTC (5h15 em Natal), depois da renovação, tenta de novo. Quando o episódio sai, o arquivo é apagado e a issue fecha. Enquanto ele aguarda, a rotina não escreve outro roteiro, então a fila inteira anda um dia.
 
 ## Fora do caminho principal
 

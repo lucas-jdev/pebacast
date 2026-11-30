@@ -1,16 +1,15 @@
 """Avisos da publicação: o que saiu diferente do normal sem segurar o episódio.
 
-Cada aviso diz se é de fallback de voz. O fallback vai para o `avisos.md`, que o `publicar.yml`
-transforma na issue "Episódio publicado com fallback de voz". Os outros (vinheta, QA do áudio que
-não rodou, issue da cota que não abriu ou fechou) abrem a issue `incidente` "Avisos na publicação
-do <id>", uma por episódio, que só ganha comentário se já estiver aberta. Quem fecha é o Lucas.
+Os avisos (vinheta, QA do áudio que não rodou, issue da espera pelo Gemini que não abriu ou fechou)
+abrem a issue `incidente` "Avisos na publicação do <id>", uma por episódio, que só ganha comentário se
+já estiver aberta. Quem fecha é o Lucas. Não há mais aviso de fallback de voz: nenhuma falha do Gemini
+vai para o Kokoro (ADR 0014).
 """
 
 import logging
 import subprocess
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Protocol
 
 from podcast.issues import IssuesDeIncidente
@@ -22,7 +21,6 @@ log = logging.getLogger(__name__)
 class Aviso:
     episodio_id: str
     texto: str
-    fallback: bool = False
 
     def __str__(self) -> str:
         return f"{self.episodio_id}: {self.texto}"
@@ -55,16 +53,11 @@ class IncidentesDeAvisos:
         return f"Avisos na publicação do {episodio_id}"
 
 
-def encaminhar_avisos(avisos: Sequence[Aviso], arquivo_fallback: Path, registro: RegistroDeAvisos) -> None:
-    """Fallback no `avisos.md`; o resto na issue de avisos do episódio. Uma falha do `gh` não derruba a publicação."""
-    fallbacks = [aviso for aviso in avisos if aviso.fallback]
-    if fallbacks:
-        arquivo_fallback.write_text("\n".join(f"- {aviso}" for aviso in fallbacks) + "\n", encoding="utf-8")
-
+def encaminhar_avisos(avisos: Sequence[Aviso], registro: RegistroDeAvisos) -> None:
+    """Uma issue de avisos por episódio. Uma falha do `gh` não derruba a publicação."""
     por_episodio: dict[str, list[str]] = {}
     for aviso in avisos:
-        if not aviso.fallback:
-            por_episodio.setdefault(aviso.episodio_id, []).append(aviso.texto)
+        por_episodio.setdefault(aviso.episodio_id, []).append(aviso.texto)
     for episodio_id, textos in por_episodio.items():
         try:
             registro.registrar(episodio_id, textos)

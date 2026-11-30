@@ -1,8 +1,9 @@
-"""Episódio que aguarda a cota diária do Gemini renovar (ADR 0011).
+"""Episódio que aguarda o Gemini: a cota diária renovar (ADR 0011) ou o serviço voltar (ADR 0014).
 
-Com a cota do dia esgotada, o episódio não vai para o Kokoro: fica com `aguardando_cota.json`
-na pasta, o site avisa que ele sai em breve, e o `publicar.yml` agendado tenta de novo depois
-da renovação. Uma issue `incidente` por episódio acompanha a espera e fecha quando ele sai.
+Nenhuma falha do Gemini manda o episódio para o Kokoro: ele fica com `aguardando_cota.json` na pasta,
+com o motivo e o erro, o site avisa que sai em breve, e o `publicar.yml` agendado tenta de novo às
+08:15 UTC. Uma issue `incidente` por episódio acompanha a espera, com o título do motivo, e fecha
+quando ele sai. O nome do arquivo ainda cita a cota, de quando ela era o único motivo.
 """
 
 import json
@@ -17,12 +18,16 @@ from podcast.issues import IssuesDeIncidente
 from podcast.validacao import ESPERA_DE_COTA
 
 
-def marcar_espera(pasta: Path, agora: datetime) -> None:
-    """Grava o início da espera; numa nova falha, o início continua o da primeira."""
+MOTIVO_COTA = "cota"
+MOTIVO_INDISPONIVEL = "indisponivel"
+
+
+def marcar_espera(pasta: Path, agora: datetime, motivo: str, erro: str) -> None:
+    """Grava a espera com o motivo e o erro da última tentativa; o início continua o da primeira falha."""
     arquivo = pasta / ESPERA_DE_COTA
-    if arquivo.exists():
-        return
-    arquivo.write_text(json.dumps({"desde": agora.isoformat(timespec="seconds")}) + "\n", encoding="utf-8")
+    anterior = json.loads(arquivo.read_text(encoding="utf-8")) if arquivo.exists() else {}
+    espera = {"desde": anterior.get("desde", agora.isoformat(timespec="seconds")), "motivo": motivo, "erro": erro}
+    arquivo.write_text(json.dumps(espera, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 def encerrar_espera(pasta: Path) -> bool:
@@ -35,7 +40,7 @@ def encerrar_espera(pasta: Path) -> bool:
 
 
 class RegistroDeEspera(Protocol):
-    def registrar(self, episodio_id: str, erro: str) -> None:
+    def registrar(self, episodio_id: str, motivo: str, erro: str) -> None:
         """Abre a issue do episódio que passou a aguardar, ou comenta na que já está aberta."""
         ...
 
@@ -45,39 +50,58 @@ class RegistroDeEspera(Protocol):
 
 
 @dataclass(frozen=True)
-class IncidentesDeCota:
-    """Uma issue `incidente` por episódio aguardando, que fecha quando ele sai."""
+class IncidentesDeEspera:
+    """Uma issue `incidente` por episódio aguardando, com o título do motivo, que fecha quando ele sai."""
 
     repositorio: str
     execucao: str | None = None
     executar: Callable[..., subprocess.CompletedProcess] = subprocess.run
 
-    def registrar(self, episodio_id: str, erro: str) -> None:
+    def registrar(self, episodio_id: str, motivo: str, erro: str) -> None:
         self._issues.abrir_ou_comentar(
-            self.titulo(episodio_id), self._corpo(episodio_id, erro),
-            f"A cota continuava esgotada nesta tentativa.\n\n```\n{erro}\n```")
+            self.titulo(episodio_id, motivo), self._corpo(episodio_id, motivo, erro),
+            f"{_AINDA[motivo]}\n\n```\n{erro}\n```")
 
     def resolver(self, episodio_id: str) -> None:
-        self._issues.fechar(self.titulo(episodio_id), f"O {episodio_id} foi publicado com o Gemini.")
+        # O motivo pode ter mudado entre as tentativas: fecha a issue de cada um que estiver aberta.
+        for motivo in _TITULOS:
+            self._issues.fechar(self.titulo(episodio_id, motivo), f"O {episodio_id} foi publicado com o Gemini.")
 
     @staticmethod
-    def titulo(episodio_id: str) -> str:
-        return f"Cota do Gemini esgotada: {episodio_id} aguardando"
+    def titulo(episodio_id: str, motivo: str) -> str:
+        return _TITULOS[motivo].format(id=episodio_id)
 
     @property
     def _issues(self) -> IssuesDeIncidente:
         return IssuesDeIncidente(self.repositorio, self.execucao, self.executar)
 
     @staticmethod
-    def _corpo(episodio_id: str, erro: str) -> str:
+    def _corpo(episodio_id: str, motivo: str, erro: str) -> str:
         return "\n".join([
-            f"A cota diária do Gemini acabou e o {episodio_id} não foi publicado. Ele não vai para o Kokoro: "
-            "aguarda a cota renovar, e o site avisa que sai em breve (ADR 0011).",
+            _ABERTURA[motivo].format(id=episodio_id),
             "",
-            "O `publicar.yml` agendado tenta de novo às 08:15 UTC (5h15 em Natal), depois da renovação. "
+            "O `publicar.yml` agendado tenta de novo às 08:15 UTC (5h15 em Natal). "
             "Para tentar antes, rode o workflow **Publicar episódio** à mão.",
             "",
             "A issue fecha sozinha quando o episódio for publicado.",
             "",
             f"```\n{erro}\n```",
         ])
+
+
+_TITULOS = {
+    MOTIVO_COTA: "Cota do Gemini esgotada: {id} aguardando",
+    MOTIVO_INDISPONIVEL: "Gemini indisponível: {id} aguardando",
+}
+_ABERTURA = {
+    MOTIVO_COTA: ("A cota diária do Gemini acabou e o {id} não foi publicado. Ele não vai para o Kokoro: "
+                  "aguarda a cota renovar, e o site avisa que sai em breve (ADR 0011)."),
+    MOTIVO_INDISPONIVEL: ("O Gemini falhou por outro motivo que não a cota, e o {id} não foi publicado. Ele não vai "
+                          "para o Kokoro: aguarda o serviço voltar, e o site avisa que sai em breve (ADR 0014). "
+                          "Se o erro for de credencial (401 ou 403), a nova tentativa não resolve sozinha: "
+                          "confira o secret `GEMINI_API_KEY`."),
+}
+_AINDA = {
+    MOTIVO_COTA: "A cota continuava esgotada nesta tentativa.",
+    MOTIVO_INDISPONIVEL: "O Gemini continuava falhando nesta tentativa.",
+}
