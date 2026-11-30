@@ -18,6 +18,7 @@ from html import escape
 from itertools import groupby
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlencode
 
 from podcast.curriculo import SAGAS
 from podcast.roteiro import (
@@ -38,6 +39,7 @@ ARQUIVOS_ESTATICOS = "site"
 # porque o botão é escuro, e as regras reservam o verde para fundo preto ou branco puro. Sem o arquivo, o botão
 # "Ouvir no Spotify" fica só com o texto.
 ICONE_DO_SPOTIFY = "icones/spotify.svg"
+ANTENNAPOD_ASSINAR = "https://antennapod.org/deeplink/subscribe"
 PAGINA_EPISODIOS = "episodios.html"
 PAGINA_SOBRE = "sobre/"
 PASTA_DOS_EPISODIOS = "episodios"
@@ -1151,23 +1153,33 @@ def _quebravel(url: str) -> str:
     return escape(esquema + separador) + "/<wbr>".join(escape(parte) for parte in resto.split("/"))
 
 
+def link_do_antennapod(url_feed: str, titulo: str) -> str:
+    """O link de assinar documentado pelo AntennaPod: com o app, o Android abre direto na tela de assinar; sem
+    ele, a página do AntennaPod explica como instalar ou assinar à mão (#116)."""
+    return f"{ANTENNAPOD_ASSINAR}?{urlencode({'url': url_feed, 'title': titulo})}"
+
+
 def _secao_assinar(url_feed: str, meta: Mapping[str, Any], beta: bool = False, spotify: str = "",
                    icone_spotify: bool = False) -> str:
-    """Com o programa no Spotify, ele vem primeiro: é o único caminho que não pede saber o que é RSS."""
+    """Com o programa no Spotify, ele vem primeiro: é o único caminho que não pede saber o que é RSS.
+    O AntennaPod vem em contorno, ao lado: é um toque também, mas só no Android."""
+    antennapod = (f'<a class="botao botao--contorno" href="{escape(link_do_antennapod(url_feed, nome_nos_apps(meta)))}">'
+                  "Assinar no AntennaPod</a>")
+    outros_apps = ("Em qualquer outro app de podcast que aceite RSS, como Pocket Casts, Apple Podcasts\n"
+                   "        ou Overcast, cole o endereço do feed. Episódio novo chega sozinho.")
     if spotify:
         titulo = "Assine no Spotify ou pelo feed"
-        lead = ("No Spotify é um toque. Em qualquer outro app de podcast que aceite RSS, como AntennaPod, Pocket Casts,\n"
-                "        Apple Podcasts ou Overcast, cole o endereço do feed. Episódio novo chega sozinho.")
+        lead = f"No Spotify e no AntennaPod é um toque. {outros_apps}"
         # alt vazio: o texto do botão já diz "Spotify", e o leitor de tela não precisa ouvir a marca duas vezes.
         icone = (f'<img class="botao__marca" src="{ICONE_DO_SPOTIFY}" alt="" width="23" height="22">'
                  if icone_spotify else "")
-        acao = (f'\n      <p class="assinar__acoes"><a class="botao" href="{escape(spotify)}">{icone}Ouvir no Spotify</a></p>')
+        botoes = f'<a class="botao" href="{escape(spotify)}">{icone}Ouvir no Spotify</a>\n        {antennapod}'
     else:
         titulo = "Assine pelo feed"
         em_breve = " No Spotify em breve; por enquanto, pelo feed." if beta else ""
-        lead = ("Cole o endereço em qualquer app de podcast que aceite RSS, como AntennaPod, Pocket Casts,\n"
-                f"        Apple Podcasts ou Overcast. Episódio novo chega sozinho.{em_breve}")
-        acao = ""
+        lead = f"No AntennaPod é um toque. {outros_apps}{em_breve}"
+        botoes = antennapod
+    acao = f'\n      <p class="assinar__acoes">{botoes}</p>'
     return f"""<section class="secao" id="assinar">
   <div class="largura assinar">
     <div>
@@ -1181,7 +1193,7 @@ def _secao_assinar(url_feed: str, meta: Mapping[str, Any], beta: bool = False, s
         <code id="url-feed" class="feed__url">{_quebravel(url_feed)}</code>
         <button class="botao feed__copiar" type="button" data-copiar="url-feed">Copiar</button>
       </div>
-      <p class="feed__extra"><a href="{escape(url_feed)}">Abrir o XML</a>
+      <p class="feed__extra"><a href="{escape(url_feed)}">Feed em XML, para quem já usa RSS</a>
         <a href="{escape(meta['url_repositorio'])}">Código e roteiros no GitHub</a></p>
     </div>
   </div>
