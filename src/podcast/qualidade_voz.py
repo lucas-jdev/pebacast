@@ -244,6 +244,13 @@ def _programacao_dinamica(esperado, log_dur, valido, bonus, voz=None, personas=N
     return cortes[::-1]
 
 
+def semelhanca_de_voz(a: Sequence[float] | np.ndarray, b: Sequence[float] | np.ndarray) -> float:
+    """Cosseno entre duas impressões de voz. É a conta do laudo (vozes confundíveis) e da validação da dupla
+    de experts (#40): uma só, para as duas não divergirem."""
+    a, b = np.asarray(a, dtype=float), np.asarray(b, dtype=float)
+    return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))
+
+
 def _centroide(vetores: np.ndarray) -> np.ndarray:
     media = np.mean(vetores, axis=0)
     return media / np.linalg.norm(media)
@@ -407,6 +414,12 @@ class Referencia:
 
     modelo_sha256: str
     personas: Mapping[str, ImpressaoDeVoz]
+
+    def semelhanca(self, uma: str, outra: str) -> float | None:
+        """Entre as impressões de referência de duas personas; None se alguma ainda não tem impressão (estreia)."""
+        if uma not in self.personas or outra not in self.personas:
+            return None
+        return semelhanca_de_voz(self.personas[uma].vetor, self.personas[outra].vetor)
 
     @classmethod
     def ler(cls, arquivo: Path) -> "Referencia":
@@ -588,7 +601,7 @@ def avaliar(medidas: Medidas, personas: Mapping[str, Persona], referencias: Mapp
     ids = medidas.personas
     for i, primeira in enumerate(ids):
         for segunda in ids[i + 1:]:
-            semelhanca = float(medidas.centroide(primeira) @ medidas.centroide(segunda))
+            semelhanca = semelhanca_de_voz(medidas.centroide(primeira), medidas.centroide(segunda))
             pares.append(Par(nomes[primeira], nomes[segunda], semelhanca))
             if semelhanca > limites.vozes_confundiveis_max:
                 f0 = {p.persona: p.f0_hz for p in por_persona}

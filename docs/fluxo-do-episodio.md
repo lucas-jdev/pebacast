@@ -140,6 +140,10 @@ flowchart TD
     class validar_ci,pronuncia,tts,erro_tts,retry,espera,agendado,mix,release,registro,qa,qa_texto,qa_pronuncia,qa_voz,disparo,feed,pages,indexnow actions
 ```
 
+## Dupla de experts
+
+Num episódio com duas experts (os especiais), a validação compara as impressões de referência do QA de voz de cada par, com a mesma conta e o mesmo limite dele (`qa_voz.limites.vozes_confundiveis_max`), e reprova a dupla que soa parecida demais: "Camila e Helena soam parecidas demais para o mesmo episódio: 0,78 (máx. 0,61). Escolha outra dupla." Uma expert sem impressão (estreia) não barra. Num episódio de saga, com uma expert só, nada muda (#40).
+
 ## Teto de requisições ao TTS
 
 A validação, na rotina e de novo no Actions, conta quantas requisições o roteiro vai custar ao Gemini, com a pronúncia aplicada e o mesmo agrupamento em blocos do TTS, e reprova acima de `tts.gemini.max_requisicoes_por_episodio` (6 no free tier). Um roteiro que custe mais do que a cota livre do dia nunca sairia: a cota acabaria no meio, os blocos se perderiam e ele recomeçaria do zero no dia seguinte, travando a fila. A mensagem diz quantas requisições deram, o teto e quantos blocos fecharam por causa de uma terceira voz ([ADR 0013](adr/0013-formato-com-tres-vozes.md)).

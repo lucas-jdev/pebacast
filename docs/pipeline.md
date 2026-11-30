@@ -247,6 +247,8 @@ O TTS às vezes muda o timbre de uma voz no meio do episódio ou deixa o Davi e 
 O laudo vai para o resumo da execução (`qualidade.md`), com as medidas por persona e por bloco e o F0 de cada persona. Se reprovar, o Python abre a issue `incidente` "Voz do <id> fora do padrão", no padrão do QA do áudio: reprovar de novo só comenta, e a issue fecha sozinha quando a voz do episódio passa. Na fase aviso, o Lucas marca em cada issue se o aviso acertou ou foi alarme falso. Isso calibra os limites antes de ligar o modo regravar.
 
 
+**A referência também serve à validação.** A semelhança entre as impressões de referência de duas experts é a mesma conta do laudo (`semelhanca_de_voz`). A validação do roteiro reprova duas experts acima de `vozes_confundiveis_max` no mesmo episódio, antes de gastar TTS (#40).
+
 **Modelo.** Vem da URL fixa de `qa_voz.modelo.url`, um release do `k2-fsa/sherpa-onnx`.
 
 - O SHA-256 de `qa_voz.modelo.sha256` é conferido **antes** de carregar.
