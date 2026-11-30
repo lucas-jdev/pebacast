@@ -216,7 +216,7 @@ site:
   imagem_compartilhamento: og.jpg
   # Código do site no GoatCounter (o "xxx" de xxx.goatcounter.com): analytics sem cookie.
   # Vazio, nenhum script de analytics é carregado.
-  goatcounter: ""
+  goatcounter: pebacast
   # Liga o carimbo "beta" no cabeçalho, a seção "Ainda é beta" na Sobre, o "No Spotify em breve" e o aviso
   # no fim da descrição do feed. No lançamento, é só desligar.
   beta: true
