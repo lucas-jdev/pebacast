@@ -198,9 +198,10 @@ def test_pedido_recusado_nao_tenta_de_novo(davi):
     assert esperas == []
 
 
-def test_falha_de_acesso_sobe_sem_tentar_de_novo_para_o_fallback_cobrir(davi):
+@pytest.mark.parametrize("status_code", [401, 402, 403])
+def test_falha_de_acesso_sobe_sem_tentar_de_novo_para_o_fallback_cobrir(davi, status_code):
     esperas = []
-    tts = GeminiTts("modelo", cliente=ClienteQueFalhaCom(403), dormir=esperas.append)
+    tts = GeminiTts("modelo", cliente=ClienteQueFalhaCom(status_code), dormir=esperas.append)
 
     with pytest.raises(ErroDaApi):
         tts.sintetizar([Fala(davi, "Oi")])

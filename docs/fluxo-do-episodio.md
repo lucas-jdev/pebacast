@@ -104,7 +104,7 @@ flowchart TD
     erro_tts -- não --> mix
     erro_tts -- "429 por minuto /<br/>5xx / timeout" --> retry --> tts
     erro_tts -- "4xx do pedido" --> issue
-    erro_tts -- "cota esgotada, 401 / 403<br/>ou tentativas esgotadas" --> espera
+    erro_tts -- "cota esgotada, 401 / 402 / 403<br/>ou tentativas esgotadas" --> espera
     espera --> feed
     espera -. "no dia seguinte" .-> agendado
     mix --> release --> registro --> qa
