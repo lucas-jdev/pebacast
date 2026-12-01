@@ -223,6 +223,10 @@ site:
   # Página do programa no Spotify, que lê este mesmo feed. Preenchida, a seção de assinar ganha o botão
   # "Ouvir no Spotify" e a série ganha o sameAs; o "em breve" some. Só aceita https://open.spotify.com/show/<id>.
   spotify: https://open.spotify.com/show/5EMHP24shu7Y7fhfRbLkUz
+  # Playlist do podcast no YouTube, que importa este mesmo feed pelo YouTube Studio. Preenchida, a seção de assinar
+  # ganha o botão "Ouvir no YouTube Music" depois do Spotify, e a série ganha o sameAs. Aceita o link do YouTube ou
+  # do YouTube Music (https://[music.|www.]youtube.com/playlist?list=<id>); o botão sempre abre no YouTube Music.
+  youtube_music: https://music.youtube.com/playlist?list=PLDRICL4GW2mg
   # Quem faz o podcast, na página sobre/ e no JSON-LD de todas as páginas (Person com o mesmo @id).
   # A bio é do Lucas e pode ser reescrita sem mexer no código; vazia, a página mostra só nome e links.
   # Os links viram o sameAs da Person: só https.

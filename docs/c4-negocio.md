@@ -20,7 +20,7 @@ flowchart TB
     claude["<b>Claude</b><br/>[sistema externo]<br/>roteirista e revisor"]:::externo
     noticias["<b>Fontes na web</b><br/>[sistema externo]<br/>notícias e referências"]:::externo
     gemini["<b>Gemini API</b><br/>[sistema externo]<br/>voz das personas"]:::externo
-    apps["<b>Apps de podcast</b><br/>[sistema externo]<br/>AntennaPod, Spotify"]:::externo
+    apps["<b>Apps de podcast</b><br/>[sistema externo]<br/>AntennaPod, Spotify,<br/>YouTube Music"]:::externo
     buscadores["<b>Buscadores</b><br/>[sistema externo]<br/>Google e Bing, de onde as IAs<br/>tiram o que buscam na web"]:::externo
     sherpa["<b>Release do sherpa-onnx</b><br/>[sistema externo]<br/>modelo de voz do QA de voz"]:::externo
 
