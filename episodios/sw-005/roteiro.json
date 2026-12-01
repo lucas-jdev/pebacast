@@ -1,0 +1,348 @@
+{
+  "episodio": "sw-005",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Fala, pessoal, que bom ter você aqui com a gente! Bem-vindo ao Pebacast. Antes de tudo, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o tema é como sair dos requisitos e chegar nas peças da arquitetura, os tais componentes."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o quinto episódio da saga Software. No episódio anterior, a gente falou de ADR, o registro de decisões de arquitetura. E antes disso, de características arquiteturais e de modularidade. Hoje a pergunta é mais concreta: onde eu corto o sistema? E pra isso eu chamei de novo a Helena. Ela é arquiteta de software há quinze anos, começou num monólito legado de banco e hoje é a pessoa que o time chama antes de uma decisão difícil. Helena, seja bem-vinda!"
+    },
+    {
+      "persona": "helena",
+      "texto": "Obrigada, Davi. Oi, você que está ouvindo, aqui é a Helena. Hoje a conversa é sobre caixinhas, e caixinha é onde eu mais vejo gente se enganar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos pro caso, que saiu agorinha. No dia primeiro de dezembro, apareceu no GitHub um pull request no Inventoros. O Inventoros é um sistema aberto de gestão de estoque e armazém, escrito em PHP com o framework Laravel. O título do pull request diz: organizar o código por domínio, mantendo compatibilidade."
+    },
+    {
+      "persona": "helena",
+      "texto": "E o que ele muda, Davi? Porque mover pasta todo mundo já fez."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ele move duzentas e oitenta e cinco classes. O documento de arquitetura que acompanha a mudança diz que, a partir da versão três, o código passa a ser agrupado pelo que ele faz pelo negócio, e não pelo tipo de classe que ele é. Antes era tudo junto por tipo: os models num lugar, os services em outro."
+    },
+    {
+      "persona": "helena",
+      "texto": "E agora?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Agora tem uma pasta chamada Domains, com treze domínios. Catálogo, estoque, compras, vendas, expedição, fabricação, aprovações, relatórios e por aí vai. E cada domínio tem dentro dele os seus models, os seus services, as suas regras. Ah, e o pull request ainda está em rascunho, o próprio autor escreveu que não é pra fazer merge ainda."
+    },
+    {
+      "persona": "helena",
+      "texto": "Bom detalhe. É uma proposta em andamento, não um caso de sucesso encerrado. Mas olha que interessante: um projeto que já funciona decidiu pagar o custo de mexer em duzentas e oitenta e cinco classes só pra mudar o critério de corte. Por que alguém faria isso?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Sinceramente? Minha primeira reação foi achar que era gosto pessoal. Lá no meu trabalho, a gente usa Java com Spring, e o projeto tem o pacote controller, o pacote service, o pacote repository e o pacote entity. Todo tutorial ensina assim. Funciona."
+    },
+    {
+      "persona": "helena",
+      "texto": "Funciona pra quê?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ué, pra achar as coisas. Se eu quero um controller, eu sei onde ele está."
+    },
+    {
+      "persona": "helena",
+      "texto": "E quando chega uma tarefa nova, Davi, ela costuma pedir um controller novo, ou costuma pedir uma mudança no jeito de reservar estoque?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, é sempre a segunda. Ninguém abre um card dizendo me dá um controller."
+    },
+    {
+      "persona": "helena",
+      "texto": "Pois é. Então guarda essa ideia que a gente já volta nela. Antes, deixa eu entender como você faria. Imagina que a gente vai começar um sistema igual ao Inventoros do zero. Você é o arquiteto. Quais são os componentes?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Fácil. Eu abro o modelo do banco. Tem produto, armazém, pedido, fornecedor, cliente, remessa. Então eu crio um componente pra cada um: gerenciador de produto, gerenciador de armazém, gerenciador de pedido. Cada um com o seu controller, o seu service e o seu repository. Pronto, arquitetura feita antes do almoço."
+    },
+    {
+      "persona": "helena",
+      "estilo": "ironia",
+      "texto": "Antes do almoço. Adoro. E o que esse gerenciador de pedido faz?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Cria pedido, lê pedido, atualiza pedido, apaga pedido."
+    },
+    {
+      "persona": "helena",
+      "texto": "E onde mora a regra de reservar estoque quando o pedido é confirmado? No gerenciador de pedido ou no gerenciador de armazém?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Nos dois? O de pedido chama o de armazém."
+    },
+    {
+      "persona": "helena",
+      "texto": "E a regra de que um pedido grande precisa de aprovação antes de sair? E a de gerar a lista de separação pro pessoal do galpão? E a de recompra automática quando o estoque baixa?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Você está dizendo que essas regras não cabem em nenhuma tabela."
+    },
+    {
+      "persona": "helena",
+      "texto": "Estou perguntando. Mas sim, é isso que eu desconfio. Elas atravessam várias tabelas. E quando o componente é a tabela, a regra acaba espalhada, ou acaba num lugar arbitrário que só quem escreveu sabe qual é."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas isso tem nome? Porque eu juro que já vi muito projeto assim."
+    },
+    {
+      "persona": "helena",
+      "texto": "Tem. No Fundamentals of Software Architecture, do Mark Richards e do Neal Ford, no capítulo oito, que é sobre pensar em componentes, isso aparece como um antipadrão chamado entity trap, a armadilha da entidade. É quando o arquiteto pega as entidades do banco e chama cada uma de componente."
+    },
+    {
+      "persona": "davi",
+      "texto": "E por que é armadilha? Parece tão organizado."
+    },
+    {
+      "persona": "helena",
+      "texto": "Parece. A crítica dos autores, do jeito que eu entendo, é que isso não é arquitetura, é um mapeamento objeto-relacional com outro nome. Você não identificou o que o sistema faz. Você só deu uma pasta pra cada tabela. E eles têm uma observação meio ácida: se o sistema realmente só precisa criar, ler, atualizar e apagar registros, existem frameworks que fazem isso sozinhos, e aí nem vale gastar tempo desenhando componentes."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ai. Essa doeu. Mas tá, então como é que eu acho os componentes certos? Se não é pela tabela, é pelo quê?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Pelos requisitos e pelos papéis. Quem usa esse sistema, Davi?"
+    },
+    {
+      "persona": "davi",
+      "texto": "O comprador, que faz pedido pro fornecedor. O pessoal do galpão, que recebe, guarda e separa. O vendedor, ou o próprio cliente num portal. Alguém do financeiro. E o gestor, que quer relatório."
+    },
+    {
+      "persona": "helena",
+      "texto": "E o que cada um faz?"
+    },
+    {
+      "persona": "davi",
+      "texto": "O comprador cria uma ordem de compra e acompanha a reposição. O galpão recebe mercadoria, transfere entre locais, faz contagem. O cliente faz pedido, paga, às vezes devolve. O gestor aprova coisa e olha número."
+    },
+    {
+      "persona": "helena",
+      "texto": "Pronto. O que você acabou de fazer o livro chama de abordagem de atores e ações. Você lista quem são os atores e quais ações eles executam, e as ações começam a se agrupar sozinhas. Repara que não apareceu nenhuma tabela na sua resposta. Apareceram atividades."
+    },
+    {
+      "persona": "davi",
+      "texto": "É verdade. E essas atividades batem com os domínios do Inventoros. Compras, estoque, vendas, expedição, aprovações, relatórios."
+    },
+    {
+      "persona": "helena",
+      "texto": "Bate bastante. E o livro cita outras formas de chegar lá. Tem o event storming, que vem do mundo do design orientado a domínio, em que você mapeia os eventos que acontecem no negócio. E tem a abordagem por fluxo de trabalho, em que você parte dos fluxos principais e dos papéis envolvidos. Muda a porta de entrada, mas todas partem do que o negócio faz."
+    },
+    {
+      "persona": "davi",
+      "texto": "E aí eu desenho os componentes e acabou?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Quem dera. Pra mim, a parte mais importante do capítulo é que isso é um ciclo, não uma etapa. Você identifica os componentes iniciais, atribui os requisitos a eles, analisa os papéis e as responsabilidades, analisa as características arquiteturais, reestrutura, e volta pro começo. A primeira versão quase nunca é a certa."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, as características arquiteturais entram aqui? Aquelas do terceiro episódio da saga, escalabilidade, disponibilidade?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Entram. Pensa no Inventoros. Imagina que, numa loja grande, o relatório pesado roda no fim do mês e trava a separação de pedidos. De repente faz sentido que relatórios seja um componente separado, porque ele tem uma característica diferente dos outros. Não é a tabela que decide o corte, é o comportamento."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. E tem a questão do tamanho, né? Porque eu posso exagerar pro outro lado e criar um componente pra cada caso de uso."
+    },
+    {
+      "persona": "helena",
+      "texto": "Boa. Granularidade. Componente pequeno demais vira um monte de conversa entre peças, e grande demais vira um bloco onde tudo está acoplado com tudo. E não tem número mágico. Tá, e qual é o trade-off? Depende do que muda junto. O que muda junto, mora junto."
+    },
+    {
+      "persona": "davi",
+      "texto": "Gostei dessa. Agora, deixa eu voltar pro meu projeto em Spring, porque ainda não estou convencido. Separar por controller, service e repository não é também uma forma de organizar em componentes?"
+    },
+    {
+      "persona": "helena",
+      "texto": "É, e aqui entra o segundo conceito do capítulo. Os autores falam em particionamento de alto nível. Você pode particionar por camada técnica, que é exatamente o seu controller, service, repository. Ou por domínio, que é o que o Inventoros está fazendo. As duas são escolhas legítimas."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então não tem certa e errada?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Tem trade-off, Davi. Vamos montar juntos. O que você ganha com a divisão técnica?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Todo mundo entende. É o padrão do framework. E fica claro onde vai cada coisa: tela de um lado, regra no meio, banco embaixo. Se eu quiser trocar o jeito de persistir, sei onde mexer."
+    },
+    {
+      "persona": "helena",
+      "texto": "Exato. Separação clara entre as preocupações técnicas, e ela casa direitinho com a arquitetura em camadas. Agora, o que você perde?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Quando chega o card de reserva de estoque, eu mexo no controller, no service, no repository e na entidade. Quatro pacotes pra uma mudança só."
+    },
+    {
+      "persona": "helena",
+      "texto": "Isso. O conceito de negócio fica espalhado em todas as camadas. O livro chama atenção pra isso: no particionamento técnico, um domínio como o de pedido fica fatiado entre as camadas, e uma mudança de negócio atravessa todas elas. E tem outro efeito. Quando cada um mexe em pedaços espalhados, fica fácil duplicar regra sem perceber."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso acontece direto! Teve uma vez lá no trabalho que a regra de frete estava num service e copiada num validador. Mudaram um e esqueceram o outro. Foi um dos piores bugs que eu já vi."
+    },
+    {
+      "persona": "helena",
+      "texto": "Clássico. E repara na relação com o time. Se a empresa é organizada em time de front, time de back e time de banco, a divisão técnica espelha isso, e toda funcionalidade vira uma fila de passagem entre os três. Se a empresa tem times por área de negócio, a divisão por domínio encaixa melhor."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a divisão por domínio, Helena? O que ela ganha?"
+    },
+    {
+      "persona": "helena",
+      "texto": "O código fica parecido com o negócio. Quando alguém fala em transferência entre armazéns, existe um lugar onde isso mora. Fica mais fácil montar times multifuncionais em volta de um domínio. E, pelo que os autores defendem, ela aproxima o sistema de estilos como o monólito modular e os microsserviços, se um dia você precisar distribuir. O fluxo das mensagens passa a seguir o fluxo do problema."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o que ela perde?"
+    },
+    {
+      "persona": "helena",
+      "texto": "As coisas técnicas que são de todo mundo ficam espalhadas. Log, autenticação, formato de resposta da interface de programação, código de personalização. Ou você repete em cada domínio, ou cria um lugar compartilhado e controla quem usa. E aí entra uma parte do Inventoros que eu achei a mais honesta do pull request."
+    },
+    {
+      "persona": "davi",
+      "texto": "Qual?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Nem tudo foi pra dentro dos domínios. Os jobs da fila, os e-mails e as notificações continuaram agrupados por tipo, porque a fila guarda as classes pelo nome. E as portas de entrada, a interface web, a interface de programação, o GraphQL, ficaram fora dos domínios, só recebendo pedidos e chamando a regra. Ou seja, é por domínio, mas não é dogma. Tem pedaço técnico onde o técnico faz sentido."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então é um meio-termo?"
+    },
+    {
+      "persona": "helena",
+      "texto": "É um particionamento de alto nível por domínio, com algumas exceções técnicas justificadas e escritas. Repara que eles escreveram o motivo de cada exceção. Lembra do episódio anterior?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Decisão que não foi registrada vai ser tomada de novo, provavelmente pior. Eu decorei essa."
+    },
+    {
+      "persona": "helena",
+      "estilo": "rindo",
+      "texto": "Decorou bem. E tem mais um detalhe que liga com a armadilha da entidade. Olha o que o documento diz que o domínio de estoque possui: armazéns, locais, posições de prateleira, ajustes, reservas, transferências, inventários, números de série e lotes."
+    },
+    {
+      "persona": "davi",
+      "texto": "Nossa, é muita coisa. São várias tabelas num componente só."
+    },
+    {
+      "persona": "helena",
+      "texto": "Pois é. O domínio de estoque não é a tabela de estoque. É um conjunto de responsabilidades que tem várias tabelas por baixo. Se eles tivessem caído na armadilha, a gente teria nove gerenciadores ali, cada um com o seu cadastro, e a regra de transferência ficaria perdida entre eles."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como é que eles impedem que, daqui a um ano, o domínio de vendas comece a mexer direto nas coisas do estoque? Porque no meu projeto qualquer service chama qualquer repository."
+    },
+    {
+      "persona": "helena",
+      "texto": "Essa é a parte que me deixou mais contente. Eles criaram um teste de fronteiras entre domínios. O teste tem a lista do que cada domínio pode usar. Organizações, plataforma e moeda são a base, que todo mundo pode usar. As violações que já existem estão numa lista à parte. Se alguém cria uma dependência nova proibida, o build falha. E se alguém corrige uma violação e esquece de tirar da lista, o build também falha."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então a lista de exceções só pode diminuir."
+    },
+    {
+      "persona": "helena",
+      "texto": "Exatamente. Isso é o que eu chamo de arquitetura que se defende sozinha. Sem esse teste, mover duzentas e oitenta e cinco classes vira só renomear pasta. Em seis meses está tudo acoplado de novo, só que com nomes mais bonitos."
+    },
+    {
+      "persona": "davi",
+      "texto": "Me lembra um caso? Você sempre tem um caso."
+    },
+    {
+      "persona": "helena",
+      "texto": "Tenho. No monólito do banco onde eu comecei, o sistema era particionado por camada, e a camada de negócio tinha um pacote por tabela. Cliente, conta, contrato, parcela. Quando chegou uma regra nova de renegociação de dívida, ninguém sabia onde ela morava. Ela mexia em cliente, conta, contrato e parcela. Acabou ficando num service chamado utilitários de contrato, que com o tempo virou o arquivo mais temido do repositório."
+    },
+    {
+      "persona": "davi",
+      "texto": "Todo projeto tem esse arquivo. O nosso se chama helpers."
+    },
+    {
+      "persona": "helena",
+      "texto": "Claro que tem. E anos depois, quando a gente tentou quebrar aquele monólito em microsserviços, a gente quebrou pelas mesmas tabelas. Serviço de cliente, serviço de conta, serviço de contrato. E a renegociação passou a fazer chamada de rede pra quatro serviços. A gente levou a armadilha da entidade pra dentro da rede. Parte disso teve que ser desfeita."
+    },
+    {
+      "persona": "davi",
+      "texto": "Caramba. Então o erro não foi distribuir. Foi cortar no lugar errado antes de distribuir."
+    },
+    {
+      "persona": "helena",
+      "texto": "Foi isso. Modularidade vem antes de distribuição. Se o corte está errado no monólito, distribuir só deixa o erro mais caro."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, e uma última dúvida, que eu acho que muita gente que está ouvindo também tem. O Inventoros manteve um banco só, né?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Manteve. O documento é bem claro: continua sendo uma aplicação só, com um banco só, e os domínios compartilham transações. Eles reorganizaram o código sem distribuir nada. É um monólito modular, ou caminhando pra ser um."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então particionar por domínio não significa virar microsserviço."
+    },
+    {
+      "persona": "helena",
+      "texto": "Não significa. Significa que, se um dia fizer sentido separar o domínio de relatórios, por exemplo, o corte já está desenhado. E, se nunca fizer sentido, você ganhou um código que conversa com o negócio. Agora, depende. Se o sistema é pequeno, o time é pequeno e ele é basicamente cadastro, a divisão técnica pode ser a escolha menos pior por um bom tempo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu tentar resumir, então. Componente não nasce da tabela. Nasce dos requisitos e de quem usa o sistema: quem são os atores, o que eles fazem, e quais atividades andam juntas. Isso é um ciclo, que passa pelas características arquiteturais e se reestrutura várias vezes. A divisão de alto nível pode ser técnica, por camada, que é simples, conhecida e separa bem as preocupações técnicas, mas espalha o negócio por todas as camadas. Ou pode ser por domínio, que deixa o código parecido com o negócio e facilita evoluir, mas espalha o que é técnico. E a armadilha é chamar de componente uma tabela com outro nome: gerenciador de pedido, gerenciador de cliente, que no fundo só cadastram registro."
+    },
+    {
+      "persona": "helena",
+      "texto": "Resumo perfeito. Eu só acrescentaria: o que muda junto, mora junto, e uma fronteira que nenhum teste verifica tende a ser atravessada."
+    },
+    {
+      "persona": "davi",
+      "texto": "Anotado. Agora o desafio desta semana. Liste os componentes de um sistema que você mantém e diga se ele está particionado por camada técnica ou por domínio. Aponte um componente que é só uma tabela com outro nome. E se você ainda não trabalha na área, abra a pasta src barra podcast no repositório do Pebacast, em github ponto com barra lucas-jdev barra pebacast, liste os componentes pelos nomes dos arquivos e diga se o corte é técnico ou por domínio."
+    },
+    {
+      "persona": "helena",
+      "texto": "E olhe com carinho para os nomes que terminam em gerenciador ou em service. Às vezes o nome já denuncia a tabela."
+    },
+    {
+      "persona": "davi",
+      "texto": "Helena, muito obrigado por mais uma conversa. Eu vou voltar pro meu projeto com outros olhos."
+    },
+    {
+      "persona": "helena",
+      "texto": "Obrigada você, Davi. E pra quem está ouvindo: antes de criar a próxima pasta, pergunte o que o negócio faz ali, e não qual tabela ela guarda."
+    },
+    {
+      "persona": "davi",
+      "texto": "Esse foi o Pebacast. A fonte do episódio foi Fundamentals of Software Architecture, de Mark Richards e Neal Ford, capítulo oito. E o próximo episódio da saga Software é sobre a arquitetura em camadas, e quando o simples vira armadilha. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio."
+    }
+  ],
+  "desafio": "Liste os componentes de um sistema que você mantém e diga se ele está particionado por camada técnica ou por domínio. Aponte um componente que é só uma tabela com outro nome.",
+  "desafio_iniciante": "Abra a pasta src/podcast no repositório do Pebacast, em github.com/lucas-jdev/pebacast, liste os componentes que você enxerga pelos nomes dos arquivos e diga se o corte é por camada técnica ou por domínio.",
+  "fontes": [
+    "Fundamentals of Software Architecture, Mark Richards e Neal Ford, cap. 8"
+  ]
+}

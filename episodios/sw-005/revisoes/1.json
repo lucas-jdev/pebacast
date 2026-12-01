@@ -1,0 +1,198 @@
+{
+  "aprovado": true,
+  "roteiro_sha256": "4f0ba065f16bc2f20fd58043bbb87f5d9fd92b65bc0ededd8d3470747dc35df6",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "No episódio anterior, a gente falou de ADR, o registro de decisões de arquitetura. E antes disso, de características arquiteturais e de modularidade.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/software.yaml (sw-004 ADR, sw-003 características, sw-002 modularidade)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "No dia primeiro de dezembro, apareceu no GitHub um pull request no Inventoros.",
+      "veredito": "correta",
+      "fonte": "https://github.com/Inventoros/Inventoros/pull/493 (descrição publicada em 1/12/2026)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "O Inventoros é um sistema aberto de gestão de estoque e armazém, escrito em PHP com o framework Laravel.",
+      "veredito": "correta",
+      "fonte": "composer.json do repositório Inventoros (php ^8.4, laravel/framework ^13)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "O título do pull request diz: organizar o código por domínio, mantendo compatibilidade.",
+      "veredito": "correta",
+      "fonte": "https://github.com/Inventoros/Inventoros/pull/493 (\"3.0: organize the code by domain (backwards compatible)\")"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "Ele move duzentas e oitenta e cinco classes.",
+      "veredito": "correta",
+      "fonte": "https://github.com/Inventoros/Inventoros/pull/493 (\"285 classes move\")"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "a partir da versão três, o código passa a ser agrupado pelo que ele faz pelo negócio, e não pelo tipo de classe que ele é. Antes era tudo junto por tipo: os models num lugar, os services em outro.",
+      "veredito": "correta",
+      "fonte": "docs/architecture/domains.md no branch do PR #493 do Inventoros (https://github.com/Inventoros/Inventoros/pull/493)"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "Agora tem uma pasta chamada Domains, com treze domínios. Catálogo, estoque, compras, vendas, expedição, fabricação, aprovações, relatórios",
+      "veredito": "correta",
+      "fonte": "docs/architecture/domains.md no branch do PR #493 do Inventoros (https://github.com/Inventoros/Inventoros/pull/493); app/Domains tem 13 pastas"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "o pull request ainda está em rascunho, o próprio autor escreveu que não é pra fazer merge ainda.",
+      "veredito": "correta",
+      "fonte": "https://github.com/Inventoros/Inventoros/pull/493 (Draft; \"Not for merging yet.\")"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "No Fundamentals of Software Architecture, do Mark Richards e do Neal Ford, no capítulo oito, que é sobre pensar em componentes, isso aparece como um antipadrão chamado entity trap, a armadilha da entidade. É quando o arquiteto pega as entidades do banco e chama cada uma de componente.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 8, seção Entity Trap em Discovering Components"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "A crítica dos autores, do jeito que eu entendo, é que isso não é arquitetura, é um mapeamento objeto-relacional com outro nome.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 8 (\"This isn't an architecture; it's an object-relational mapping\")"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "se o sistema realmente só precisa criar, ler, atualizar e apagar registros, existem frameworks que fazem isso sozinhos",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 8 (sistemas só de CRUD podem usar um framework que gera a interface direto do banco)"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "O que você acabou de fazer o livro chama de abordagem de atores e ações. Você lista quem são os atores e quais ações eles executam",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 8, Actor/Actions"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "Tem o event storming, que vem do mundo do design orientado a domínio, em que você mapeia os eventos que acontecem no negócio. E tem a abordagem por fluxo de trabalho, em que você parte dos fluxos principais e dos papéis envolvidos.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 8, Event Storming e Workflow Approach"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "Você identifica os componentes iniciais, atribui os requisitos a eles, analisa os papéis e as responsabilidades, analisa as características arquiteturais, reestrutura, e volta pro começo.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 8, Component Identification Flow"
+    },
+    {
+      "fala": 37,
+      "afirmacao": "Aquelas do terceiro episódio da saga, escalabilidade, disponibilidade?",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/software.yaml (sw-003)"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "Componente pequeno demais vira um monte de conversa entre peças, e grande demais vira um bloco onde tudo está acoplado com tudo.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 8, Component Granularity"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "Os autores falam em particionamento de alto nível. Você pode particionar por camada técnica, que é exatamente o seu controller, service, repository. Ou por domínio",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 8, Architecture Partitioning (top-level partitioning)"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "ela casa direitinho com a arquitetura em camadas",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 8 (vantagem do particionamento técnico: alinha-se ao padrão em camadas)"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "no particionamento técnico, um domínio como o de pedido fica fatiado entre as camadas, e uma mudança de negócio atravessa todas elas.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 8 (o domínio CatalogCheckout espalhado pelas camadas)"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "Quando cada um mexe em pedaços espalhados, fica fácil duplicar regra sem perceber.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 8 (desvantagem: duplicação de lógica de domínio entre camadas)"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "Se a empresa é organizada em time de front, time de back e time de banco, a divisão técnica espelha isso",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 8, lei de Conway em Architecture Partitioning"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "Fica mais fácil montar times multifuncionais em volta de um domínio. E, pelo que os autores defendem, ela aproxima o sistema de estilos como o monólito modular e os microsserviços, se um dia você precisar distribuir. O fluxo das mensagens passa a seguir o fluxo do problema.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 8, vantagens do particionamento por domínio"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "As coisas técnicas que são de todo mundo ficam espalhadas.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 8 (desvantagem: customization code em vários lugares); conhecimento consolidado sobre preocupações transversais"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "Os jobs da fila, os e-mails e as notificações continuaram agrupados por tipo, porque a fila guarda as classes pelo nome.",
+      "veredito": "correta",
+      "fonte": "docs/architecture/domains.md no branch do PR #493 do Inventoros (https://github.com/Inventoros/Inventoros/pull/493), seção What did not move"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "as portas de entrada, a interface web, a interface de programação, o GraphQL, ficaram fora dos domínios, só recebendo pedidos e chamando a regra.",
+      "veredito": "correta",
+      "fonte": "docs/architecture/domains.md no branch do PR #493 do Inventoros (https://github.com/Inventoros/Inventoros/pull/493) (Http, GraphQL, Mcp, Console: \"Ways in\")"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "Repara que eles escreveram o motivo de cada exceção.",
+      "veredito": "correta",
+      "fonte": "docs/architecture/domains.md no branch do PR #493 do Inventoros (https://github.com/Inventoros/Inventoros/pull/493)"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "Olha o que o documento diz que o domínio de estoque possui: armazéns, locais, posições de prateleira, ajustes, reservas, transferências, inventários, números de série e lotes.",
+      "veredito": "correta",
+      "fonte": "docs/architecture/domains.md no branch do PR #493 do Inventoros (https://github.com/Inventoros/Inventoros/pull/493) (Stock: warehouses, locations, bins, adjustments, reservations, transfers, audits, serials and batches)"
+    },
+    {
+      "fala": 64,
+      "afirmacao": "Eles criaram um teste de fronteiras entre domínios. O teste tem a lista do que cada domínio pode usar. Organizações, plataforma e moeda são a base, que todo mundo pode usar.",
+      "veredito": "correta",
+      "fonte": "docs/architecture/domains.md no branch do PR #493 do Inventoros (https://github.com/Inventoros/Inventoros/pull/493); tests/Feature/Architecture/DomainBoundariesTest.php"
+    },
+    {
+      "fala": 64,
+      "afirmacao": "As violações que já existem estão numa lista à parte. Se alguém cria uma dependência nova proibida, o build falha. E se alguém corrige uma violação e esquece de tirar da lista, o build também falha.",
+      "veredito": "correta",
+      "fonte": "docs/architecture/domains.md no branch do PR #493 do Inventoros (https://github.com/Inventoros/Inventoros/pull/493) (regra 4 e domain-dependencies.json)"
+    },
+    {
+      "fala": 74,
+      "afirmacao": "continua sendo uma aplicação só, com um banco só, e os domínios compartilham transações.",
+      "veredito": "correta",
+      "fonte": "docs/architecture/domains.md no branch do PR #493 do Inventoros (https://github.com/Inventoros/Inventoros/pull/493) (\"It is still one application with one database. Domains share transactions\")"
+    },
+    {
+      "fala": 79,
+      "afirmacao": "E se você ainda não trabalha na área, abra a pasta src barra podcast no repositório do Pebacast, em github ponto com barra lucas-jdev barra pebacast, liste os componentes pelos nomes dos arquivos e diga se o corte é técnico ou por domínio.",
+      "veredito": "correta",
+      "fonte": "Repositório público github.com/lucas-jdev/pebacast; a pasta src/podcast existe e tem módulos nomeados (roteiro.py, audio.py, site.py, publicacao.py...)"
+    },
+    {
+      "fala": 83,
+      "afirmacao": "A fonte do episódio foi Fundamentals of Software Architecture, de Mark Richards e Neal Ford, capítulo oito. E o próximo episódio da saga Software é sobre a arquitetura em camadas",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/software.yaml (sw-005 fosa cap. 8; sw-006 arquitetura em camadas)"
+    }
+  ]
+}
