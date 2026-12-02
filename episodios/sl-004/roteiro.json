@@ -1,0 +1,317 @@
+{
+  "episodio": "sl-004",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Oi, gente, chegou a hora de mais uma conversa por aqui! Bem-vindos ao Pebacast. Antes de tudo, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o tema é diagrama de arquitetura que comunica de verdade, com os níveis de contexto e de contêineres do modelo C4."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o quarto episódio da saga Soluções. No anterior, a gente viu os quatro estilos de integração entre sistemas, e terminou com um desafio que pedia pra olhar as setas de um diagrama. Pois hoje o assunto são justamente as setas, e as caixas. E quem volta pra conversa é a Beatriz, arquiteta de soluções com doze anos de carreira, que começou como analista de negócios num hospital e hoje desenha iniciativas inteiras, da conversa com a diretoria ao diagrama de integração. Beatriz, bem-vinda de novo!"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Obrigada, Davi! Oi, você que está ouvindo. Diagrama é a minha ferramenta de trabalho todo santo dia, então pode mandar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos ao caso. Ele está no GitHub, no repositório da documentação da Raydium, que é um protocolo de troca de tokens na blockchain Solana. A documentação é mantida pela comunidade, e no dia dezenove de novembro um colaborador abriu um pull request com um título bem direto: sugerir um diagrama de arquitetura mais legível."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E o que ele diz do diagrama que existe hoje?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Que é difícil de ler. Que é um fluxograma denso, com muitas setas se cruzando e rótulos pequenos, principalmente no celular. E aí vem a parte que me pegou: quem lê não consegue saber qual ponto de entrada chega em qual programa, nem seguir um caminho do começo ao fim."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Essa última frase é o diagnóstico inteiro. E o que ele propõe?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Um exemplo de layout, como sugestão. Agrupar o sistema em camadas com nome, trocar boa parte das setas por pequenos selos que mostram como cada programa é acessado, e colocar uma legenda curta. Ele deixa o diagrama atual onde está e diz que é um ponto de partida pros mantenedores adaptarem ou redesenharem. Até agora o pull request está aberto, sem revisão."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E não foi a primeira vez que ele tocou no assunto, né?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Não. Em outubro, a mesma pessoa abriu uma issue pedindo menos setas cruzadas e uma legenda que separasse acesso a dados, fluxo de transação e as chamadas de um programa pra outro dentro da blockchain. E tem um detalhe no README do repositório: a documentação declara três públicos, quem desenvolve e integra, quem pesquisa e audita o protocolo, e o usuário final."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Três públicos e um diagrama só. Guarda essa informação, que ela vai voltar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Guardada. Mas olha, eu vou ser sincero. Quando eu li, a minha primeira reação foi: o problema é que o diagrama está incompleto. Se ele tivesse tudo, cada programa, cada chamada, cada conta, gerado direto do código pra nunca ficar desatualizado, ninguém ia se perder. Diagrama bom é diagrama completo. No meu trabalho, quando alguém pergunta como funciona o sistema de rastreio de entregas, eu queria ter um desenhão com tudo ali.",
+      "estilo": "empolgado"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Entendo a vontade. E eu já pensei assim. Então deixa eu te fazer umas perguntas antes de responder. Que problema a gente tá resolvendo mesmo?"
+    },
+    {
+      "persona": "davi",
+      "texto": "As pessoas não entendem o diagrama."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Quais pessoas?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Quem abre a página de arquitetura."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E quem abre essa página? Você mesmo leu: o README fala em três públicos. Pensa no usuário final, que só quer entender por onde a ordem dele passa. Ele precisa ver cada chamada entre programas?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Não. Ele ia fechar a aba."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E quem audita o protocolo? Esse talvez precise de cada chamada mesmo. Agora a terceira pergunta: o desenhão completo que você imaginou, ele responde a qual pergunta?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Você está dizendo que ele responde a todas e, por isso, a nenhuma?",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "É mais ou menos isso. Um diagrama é uma resposta a uma pergunta de alguém. Quando ele tenta responder tudo pra todo mundo, vira o que o colaborador descreveu: setas cruzadas, rótulos miúdos, e ninguém segue um caminho. E gerar do código resolve a atualização, o que é ótimo, mas não resolve a escolha do que mostrar. Um gerador desenha tudo o que existe com o mesmo peso."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas então como é que eu decido o que entra?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Aqui eu quero trazer a referência do episódio, que é o site do modelo C4, o c4model ponto com, escrito pelo criador do modelo, o Simon Brown. Ele abre com uma comparação que eu adoro. Pede pra alguém da construção civil mostrar a arquitetura de um prédio, e você recebe planta de situação, planta baixa, fachada, corte, detalhe. Pede pra um dev mostrar a arquitetura de um sistema, e você recebe, palavras dele, uma confusão de caixas e linhas."
+    },
+    {
+      "persona": "davi",
+      "texto": "Doeu, mas é verdade."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E a proposta dele é fazer mapas do código em vários níveis de detalhe, como num aplicativo de mapa em que você dá zoom pra sair e pra entrar numa região. O nome C4 vem dos quatro diagramas principais: contexto, contêineres, componentes e código. Cada nível é um zoom do anterior."
+    },
+    {
+      "persona": "davi",
+      "texto": "E hoje a gente fica nos dois primeiros, né? Por quê?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Porque o próprio site diz que você não precisa usar os quatro níveis, só os que agregam valor, e que os diagramas de contexto e de contêineres bastam pra muitos times. Componente e código são pra quando alguém precisa mesmo daquele zoom."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos desenhar. Por onde começa?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Pelo contexto. Vou usar um exemplo que todo mundo conhece: uma loja online. Desenha uma caixa no meio, que é o sistema da loja. É o único sistema que é seu nesse desenho. Em volta dela, as pessoas que usam: o cliente que compra, o atendente que resolve problema de entrega. E os outros sistemas com que a loja conversa: o serviço que processa o pagamento, a transportadora, o sistema de gestão que cuida do estoque e da nota fiscal."
+    },
+    {
+      "persona": "davi",
+      "texto": "Só isso? Sem banco de dados, sem fila, sem nada?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Sem nada disso. O site é bem claro: nesse nível o detalhe não importa, o foco é em pessoas e sistemas de software, não em tecnologia nem protocolo. E diz uma coisa que pra mim é o teste do diagrama de contexto: é o tipo de diagrama que você pode mostrar pra quem não é da área. O público dele é todo mundo, técnico e não técnico, de dentro e de fora do time."
+    },
+    {
+      "persona": "davi",
+      "texto": "Pensando aqui no meu trabalho, na logística, eu ia colocar o sistema de rastreio no meio, o cliente, o motorista, a central de atendimento e as transportadoras parceiras. E acho que eu nunca vi esse desenho em lugar nenhum."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E é o desenho que mais falta, viu. Na consultoria, a primeira coisa que eu peço quando chego num projeto é ele. E quase sempre a resposta é um desenhão de servidor, com rede e tudo, que não mostra quem usa o sistema. Teve um caso, num varejo, em que a gente só descobriu que o sistema de devolução dependia de um sistema de um parceiro quando sentamos com a área de atendimento e desenhamos esse contexto na frente deles. Ninguém da TI tinha aquela seta na cabeça."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o diagrama de contexto é mais conversa do que desenho."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Eu diria que ele é um desenho feito pra provocar a conversa certa. Agora vamos dar o zoom. O diagrama de contêineres abre a caixa do meio."
+    },
+    {
+      "persona": "davi",
+      "texto": "Contêiner tipo Docker?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Não, e o site faz questão de dizer isso logo no começo, com ponto de exclamação. No C4, contêiner é uma aplicação ou um armazenamento de dados. É algo que precisa estar rodando pro sistema funcionar. Uma aplicação web no servidor, uma aplicação que roda no navegador, um app de celular, um esquema de banco de dados, um balde de arquivos na nuvem, uma função serverless, até um script de shell."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então na loja seria o site, o app, o backend e o banco."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Isso. E aqui entra tecnologia. O diagrama de contêineres mostra a forma geral da arquitetura, como as responsabilidades se distribuem, as principais escolhas de tecnologia e como os contêineres se comunicam. O público muda: agora é gente técnica, de dentro e de fora do time, como arquitetos, desenvolvedores e quem opera e dá suporte."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o pessoal de infraestrutura? Cadê os balanceadores, as réplicas?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Fora. O site diz que esse diagrama fala muito pouco de implantação, coisas como clusterização, balanceadores, replicação e failover, porque isso varia de um ambiente pro outro. Isso fica melhor em um ou mais diagramas de implantação, um por ambiente. Repara no padrão: cada diagrama tem um escopo e um público, e o que não serve àquele público sai."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, e agora eu volto pro caso da Raydium com isso na cabeça. Na minha leitura, o diagrama de lá misturava os níveis. Tinha ponto de entrada, programa e chamada entre programas, tudo na mesma folha."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Concordo, e é uma opinião minha, porque eu não sei como os mantenedores vão resolver. Mas o site do C4 lista, entre os problemas comuns dos diagramas feitos de improviso, coisas como notação inconsistente, relações sem rótulo, escolhas de tecnologia faltando e níveis de abstração misturados."
+    },
+    {
+      "persona": "davi",
+      "texto": "Parece a descrição do pull request lida em voz alta."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Parece, né? E repara que a sugestão do colaborador, camadas com nome e uma legenda, vai na direção que o site recomenda. Isso me leva ao terceiro objetivo de hoje, que é o que mais aparece no dia a dia: caixa e seta sem legenda."
+    },
+    {
+      "persona": "davi",
+      "texto": "Confesso que eu nunca coloquei legenda num diagrama. Achava que era óbvio. Caixa é sistema, seta é chamada."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Óbvio pra quem desenhou. Me diz: no seu diagrama, a seta vai de quem chama pra quem é chamado, ou na direção em que o dado anda?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ih. Depende do dia, acho."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Pois é. E uma seta tracejada? E uma caixa vermelha? Vermelho é sistema legado, é sistema crítico, ou é só a cor que estava selecionada?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ou é a cor favorita de quem desenhou.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Exato. A notação não está no desenho, está na cabeça de quem desenhou. Por isso o site traz recomendações bem práticas. Todo diagrama deve ter um título que diga o tipo e o escopo, tipo diagrama de contexto da loja online. Todo diagrama deve ter uma legenda explicando a notação: formas, cores, estilos de borda, tipos de linha, pontas de seta. E siglas precisam ser entendidas por todos os públicos, ou explicadas na legenda."
+    },
+    {
+      "persona": "davi",
+      "texto": "E pras caixas?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Cada elemento diz o seu tipo, se é pessoa, sistema, contêiner ou componente, e traz uma descrição curta das responsabilidades principais. Contêiner e componente dizem a tecnologia."
+    },
+    {
+      "persona": "davi",
+      "texto": "E as setas?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Cada linha representa uma relação numa direção só, e toda linha tem rótulo, coerente com a direção e com a intenção. O site pede pra ser específico e evitar rótulo de uma palavra só, como usa. Entre contêineres, o rótulo também diz a tecnologia ou o protocolo da comunicação."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então em vez de site usa backend, eu escrevo algo como o site envia o pedido pro backend por uma chamada web em JSON."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Agora sim. E tem um teste que o site sugere e que eu uso sempre: o diagrama se sustenta sozinho? Dá pra entender, pelo menos quase tudo, sem ninguém do lado narrando?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Esse teste eu não passaria. Os meus diagramas só funcionam comigo apresentando."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "A maioria dos meus também não passava. E é por isso que o desafio de hoje é sobre isso. Mas antes, vamos ser justos com a sua proposta, porque ela não estava toda errada."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ufa. Qual parte se salva?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Gerar diagrama a partir do código ou de um modelo em texto é uma ideia boa. Diagrama desenhado à mão envelhece. Alguém muda o sistema e ninguém lembra de mudar o desenho. Quando o diagrama sai de um modelo versionado junto com o código, ele tende a ficar mais perto da realidade."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então qual é o porém?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "São dois. O primeiro: gerar tudo de uma vez é o desenhão de novo, só que atualizado. O que funciona é ter um modelo e escolher, pra cada diagrama, o recorte daquele público. O segundo: o gerador sabe que um programa chama o outro, mas não sabe por que. A intenção da seta, o porquê, alguém precisa escrever."
+    },
+    {
+      "persona": "davi",
+      "texto": "E por que não ter os quatro níveis, já que dá pra gerar?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Porque cada diagrama a mais é um diagrama a mais pra manter coerente com os outros. Na minha experiência, quando você tem vários diagramas, aparece notação diferente de um pro outro, o mesmo elemento com nomes diferentes, e ninguém sabe em que ordem ler. Mais diagramas não é mais clareza. Contexto e contêineres bem feitos cobrem a maior parte das conversas, e o resto você desenha quando alguém pedir aquele zoom."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a legenda, tem custo?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Tem, pequeno. Ocupa espaço e te obriga a decidir o que cada cor quer dizer. Mas esse custo é justamente o benefício. Se você não consegue escrever a legenda, é porque a notação não tinha significado. E um cuidado que o site lembra: se usar cor, seja consistente, e pense em quem imprime em preto e branco e em quem tem daltonismo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu tentar juntar tudo, pra ver se fechou na minha cabeça."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Vai lá."
+    },
+    {
+      "persona": "davi",
+      "texto": "Primeiro: um diagrama responde a uma pergunta de um público. Quando ele tenta servir todo mundo, não serve ninguém, que foi o que aconteceu com o diagrama da documentação da Raydium, um fluxograma denso em que o leitor não conseguia seguir um caminho. Segundo: o modelo C4 organiza isso em níveis de zoom, e pra muitos times dois níveis bastam. O de contexto põe o sistema no meio, com quem usa e com os sistemas externos, sem tecnologia, e dá pra mostrar pra qualquer pessoa. O de contêineres abre a caixa e mostra aplicações e armazenamentos de dados, com tecnologia e protocolo, pra gente técnica. Terceiro: todo diagrama tem título, legenda, elementos com tipo e descrição, e setas numa direção só com rótulo que diz a intenção. E quarto: gerar do código ajuda a não envelhecer, mas não decide o recorte nem escreve o porquê."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Eu só acrescentaria uma coisa: comece pelo contexto, e mostre pra alguém de fora antes de desenhar o resto. Se a pessoa não entendeu, o problema está no desenho, não nela."
+    },
+    {
+      "persona": "davi",
+      "texto": "Que é exatamente o desafio de hoje. Desenhe o diagrama de contexto de um sistema que você mantém, com os usuários e os sistemas externos, e mostre pra alguém de fora do time. Anote o que você precisou explicar em voz alta. E se você ainda não trabalha na área, faça com o Pebacast: leia o README do repositório do Pebacast, no GitHub, desenhe o contexto dele e mostre pra alguém, anotando o que precisou explicar. Depois compare com o diagrama que está no arquivo docs barra c4 traço negócio ponto md."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E uma dica: o que você anotou é o que estava faltando na legenda ou nos rótulos. Cada explicação em voz alta é uma correção pro desenho."
+    },
+    {
+      "persona": "davi",
+      "texto": "Boa demais. Beatriz, muito obrigado por mais essa conversa."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Eu que agradeço, Davi. Até a próxima, pessoal!"
+    },
+    {
+      "persona": "davi",
+      "texto": "E o próximo episódio da saga Soluções é sobre cenários de qualidade, ou seja, como escrever os requisitos não funcionais de um jeito que o negócio entende. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Este foi o Pebacast. Até a próxima!"
+    }
+  ],
+  "desafio": "Desenhe o diagrama de contexto de um sistema que você mantém, com os usuários e os sistemas externos, e mostre para alguém de fora do time. Anote o que precisou explicar em voz alta.",
+  "desafio_iniciante": "Leia o README do repositório do Pebacast, github.com/lucas-jdev/pebacast, desenhe o diagrama de contexto dele, com os usuários e os sistemas externos, mostre para alguém e anote o que precisou explicar; depois compare com o diagrama de contexto em docs/c4-negocio.md.",
+  "fontes": [
+    "The C4 model for visualising software architecture, Simon Brown, c4model.com: Introduction, Diagrams, System context diagram, Container diagram, Container e Notation"
+  ]
+}

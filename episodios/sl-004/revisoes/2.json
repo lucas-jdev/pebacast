@@ -1,0 +1,217 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "fd216cd25b85ec82baacd03bfc9c785f38276e182826b01c0d07f33d077c0493",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Este é o quarto episódio da saga Soluções. No anterior, a gente viu os quatro estilos de integração entre sistemas",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/solucoes.yaml, sl-003 e sl-004"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "terminou com um desafio que pedia pra olhar as setas de um diagrama",
+      "veredito": "correta",
+      "fonte": "episodios/sl-003/roteiro.json, campo desafio"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "repositório da documentação da Raydium, que é um protocolo de troca de tokens na blockchain Solana. A documentação é mantida pela comunidade",
+      "veredito": "correta",
+      "fonte": "README de raydium-io/raydium-docs-v1: \"Community-maintained reference and guides for Raydium [...] programs on Solana\""
+    },
+    {
+      "fala": 3,
+      "afirmacao": "no dia dezenove de novembro um colaborador abriu um pull request com um título bem direto: sugerir um diagrama de arquitetura mais legível",
+      "veredito": "correta",
+      "fonte": "https://github.com/raydium-io/raydium-docs-v1/pull/35 (descrição, commit ef25c89 de trilltino em 2026-11-19; estado Open, \"No reviews\", conferido em 2026-12-02): título \"docs: suggest a more readable architecture diagram\""
+    },
+    {
+      "fala": 5,
+      "afirmacao": "Que é difícil de ler. Que é um fluxograma denso, com muitas setas se cruzando e rótulos pequenos, principalmente no celular",
+      "veredito": "correta",
+      "fonte": "https://github.com/raydium-io/raydium-docs-v1/pull/35 (descrição, commit ef25c89 de trilltino em 2026-11-19; estado Open, \"No reviews\", conferido em 2026-12-02): \"hard to read [...] a dense flowchart with many crossing arrows and small labels, especially on mobile\""
+    },
+    {
+      "fala": 5,
+      "afirmacao": "quem lê não consegue saber qual ponto de entrada chega em qual programa, nem seguir um caminho do começo ao fim",
+      "veredito": "correta",
+      "fonte": "https://github.com/raydium-io/raydium-docs-v1/pull/35 (descrição, commit ef25c89 de trilltino em 2026-11-19; estado Open, \"No reviews\", conferido em 2026-12-02): \"a reader cannot tell which entry point reaches which program or follow a single path from start to finish\""
+    },
+    {
+      "fala": 7,
+      "afirmacao": "Agrupar o sistema em camadas com nome, trocar boa parte das setas por pequenos selos que mostram como cada programa é acessado, e colocar uma legenda curta",
+      "veredito": "correta",
+      "fonte": "https://github.com/raydium-io/raydium-docs-v1/pull/35 (descrição, commit ef25c89 de trilltino em 2026-11-19; estado Open, \"No reviews\", conferido em 2026-12-02): \"groups the system into labelled layers, replaces most per-program arrows with small badges showing how each program is reached, and adds a short legend\""
+    },
+    {
+      "fala": 7,
+      "afirmacao": "Ele deixa o diagrama atual onde está e diz que é um ponto de partida pros mantenedores adaptarem ou redesenharem. Até agora o pull request está aberto, sem revisão.",
+      "veredito": "correta",
+      "fonte": "https://github.com/raydium-io/raydium-docs-v1/pull/35 (descrição, commit ef25c89 de trilltino em 2026-11-19; estado Open, \"No reviews\", conferido em 2026-12-02): \"The existing diagram stays in place [...] a starting point for the maintainers to adapt or redraw\""
+    },
+    {
+      "fala": 9,
+      "afirmacao": "Em outubro, a mesma pessoa abriu uma issue pedindo menos setas cruzadas e uma legenda que separasse acesso a dados, fluxo de transação e as chamadas de um programa pra outro dentro da blockchain",
+      "veredito": "correta",
+      "fonte": "https://github.com/raydium-io/raydium-docs-v1/issues/19, aberta por trilltino em 2026-10-14: \"fewer crossing arrows and a legend distinguishing data access, transaction flows, and on-chain CPIs\""
+    },
+    {
+      "fala": 9,
+      "afirmacao": "a documentação declara três públicos, quem desenvolve e integra, quem pesquisa e audita o protocolo, e o usuário final",
+      "veredito": "correta",
+      "fonte": "README de raydium-io/raydium-docs-v1: \"Three audience tracks in parallel: developers/integrators, protocol researchers/auditors, and end users\""
+    },
+    {
+      "fala": 22,
+      "afirmacao": "o site do modelo C4, o c4model ponto com, escrito pelo criador do modelo, o Simon Brown",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), index.md: \"written by its creator Simon Brown\""
+    },
+    {
+      "fala": 22,
+      "afirmacao": "Pede pra alguém da construção civil mostrar a arquitetura de um prédio, e você recebe planta de situação, planta baixa, fachada, corte, detalhe. Pede pra um dev mostrar a arquitetura de um sistema, e você recebe, palavras dele, uma confusão de caixas e linhas",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), introduction.md: \"site plans, floor plans, elevation views, cross-section views and detail drawings [...] a confused mess of boxes and lines\""
+    },
+    {
+      "fala": 24,
+      "afirmacao": "fazer mapas do código em vários níveis de detalhe, como num aplicativo de mapa em que você dá zoom pra sair e pra entrar numa região. O nome C4 vem dos quatro diagramas principais: contexto, contêineres, componentes e código. Cada nível é um zoom do anterior.",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), introduction.md (\"maps of your code [...] like Google Maps to zoom in and out\") e diagrams/index.md (\"named after the core set of static structure diagrams: (system) context, containers, components, and code\")"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "o próprio site diz que você não precisa usar os quatro níveis, só os que agregam valor, e que os diagramas de contexto e de contêineres bastam pra muitos times",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), diagrams/index.md: \"you don't need to use all 4 levels of diagram; only those that add value - the system context and container diagrams are sufficient for most software development teams\". Observação: o site diz \"most\"; a versão anterior, \"a maioria dos times\", também estava correta, e a reprovação dela na revisão 1 foi um erro do revisor. \"Muitos\" não distorce."
+    },
+    {
+      "fala": 28,
+      "afirmacao": "Desenha uma caixa no meio, que é o sistema da loja. [...] Em volta dela, as pessoas que usam [...] E os outros sistemas com que a loja conversa",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), diagrams/01-system-context.md: \"your system as a box in the centre, surrounded by its users and the other systems that it interacts with\""
+    },
+    {
+      "fala": 30,
+      "afirmacao": "nesse nível o detalhe não importa, o foco é em pessoas e sistemas de software, não em tecnologia nem protocolo",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), diagrams/01-system-context.md: \"Detail isn't important here [...] focus should be on people [...] and software systems rather than technologies, protocols\""
+    },
+    {
+      "fala": 30,
+      "afirmacao": "é o tipo de diagrama que você pode mostrar pra quem não é da área. O público dele é todo mundo, técnico e não técnico, de dentro e de fora do time",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), diagrams/01-system-context.md: \"the sort of diagram that you could show to non-technical people\" / \"Everybody, both technical and non-technical people, inside and outside the software development team\""
+    },
+    {
+      "fala": 36,
+      "afirmacao": "o site faz questão de dizer isso logo no começo, com ponto de exclamação. No C4, contêiner é uma aplicação ou um armazenamento de dados. É algo que precisa estar rodando pro sistema funcionar",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), abstractions/02-container.md: \"Not Docker! In the C4 model, a container represents an application or a data store. A container is something that needs to be running in order for the overall software system to work\""
+    },
+    {
+      "fala": 36,
+      "afirmacao": "Uma aplicação web no servidor, uma aplicação que roda no navegador, um app de celular, um esquema de banco de dados, um balde de arquivos na nuvem, uma função serverless, até um script de shell",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), abstractions/02-container.md e diagrams/02-container.md (server-side web application, client-side web application, mobile app, database schema, S3 bucket, serverless function, shell script)"
+    },
+    {
+      "fala": 38,
+      "afirmacao": "O diagrama de contêineres mostra a forma geral da arquitetura, como as responsabilidades se distribuem, as principais escolhas de tecnologia e como os contêineres se comunicam",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), diagrams/02-container.md: \"shows the high-level shape of the software architecture and how responsibilities are distributed across it. It also shows the major technology choices and how the containers communicate\""
+    },
+    {
+      "fala": 38,
+      "afirmacao": "agora é gente técnica, de dentro e de fora do time, como arquitetos, desenvolvedores e quem opera e dá suporte",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), diagrams/02-container.md: \"Technical people inside and outside the software development team; including software architects, developers and operations/support staff\""
+    },
+    {
+      "fala": 40,
+      "afirmacao": "Pelo que o site explica, o diagrama de contêineres não trata de clusterização, balanceadores, replicação e failover, porque isso varia de um ambiente pro outro. Isso fica melhor em um ou mais diagramas de implantação.",
+      "veredito": "imprecisa",
+      "correcao": "O site não diz que o diagrama \"não trata\" desses aspectos, e sim que \"fala muito pouco\" deles: \"This diagram says very little about deployment aspects such as clustering, load balancers, replication, failover, etc because it will likely vary across different environments [...] Deployment information is better captured via one or more deployment diagrams, one per environment\". Dizer: \"o diagrama de contêineres fala muito pouco de implantação, como clusterização, balanceadores, replicação e failover, porque isso varia de um ambiente pro outro, e isso fica melhor em um ou mais diagramas de implantação, um por ambiente\". A versão da rodada 1 (\"fala muito pouco\", \"um por ambiente\") estava correta: a correção da revisão 1 foi um erro do revisor, que não tinha o texto do site.",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), diagrams/02-container.md, seção Notes"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "o site do C4 lista, entre os problemas comuns dos diagramas feitos de improviso, coisas como notação inconsistente, relações sem rótulo, escolhas de tecnologia faltando e níveis de abstração misturados",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), introduction.md, Common diagramming problems: \"Notation [...] is not explained or is inconsistent\", \"Relationships between elements are unlabelled\", \"Technology choices are missing\", \"Levels of abstraction are mixed\". Observação: a lista do site também traz \"The purpose and meaning of elements is ambiguous\" e \"Acronyms and abbreviations are not explained\", que a revisão 1 reprovou por engano."
+    },
+    {
+      "fala": 44,
+      "afirmacao": "a sugestão do colaborador, camadas com nome e uma legenda, vai na direção que o site recomenda",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), diagrams/11-notation.md (legenda em todo diagrama); https://github.com/raydium-io/raydium-docs-v1/pull/35 (descrição, commit ef25c89 de trilltino em 2026-11-19; estado Open, \"No reviews\", conferido em 2026-12-02)"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "Todo diagrama deve ter um título que diga o tipo e o escopo, tipo diagrama de contexto da loja online. Todo diagrama deve ter uma legenda explicando a notação: formas, cores, estilos de borda, tipos de linha, pontas de seta. E siglas precisam ser entendidas por todos os públicos, ou explicadas na legenda.",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), diagrams/11-notation.md, seção Diagrams"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "Cada elemento diz o seu tipo, se é pessoa, sistema, contêiner ou componente, e traz uma descrição curta das responsabilidades principais. Contêiner e componente dizem a tecnologia.",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), diagrams/11-notation.md, seção Elements"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "Cada linha representa uma relação numa direção só, e toda linha tem rótulo, coerente com a direção e com a intenção. O site pede pra ser específico e evitar rótulo de uma palavra só, como usa. Entre contêineres, o rótulo também diz a tecnologia ou o protocolo da comunicação.",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), diagrams/11-notation.md, seção Relationships: \"ideally avoiding single words like, 'Uses'\""
+    },
+    {
+      "fala": 56,
+      "afirmacao": "tem um teste que o site sugere e que eu uso sempre: o diagrama se sustenta sozinho? Dá pra entender, pelo menos quase tudo, sem ninguém do lado narrando?",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), diagrams/11-notation.md: \"whether each diagram can stand alone, and be (mostly) understood without a narrative\""
+    },
+    {
+      "fala": 60,
+      "afirmacao": "Quando o diagrama sai de um modelo versionado junto com o código, ele tende a ficar mais perto da realidade",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado (diagramas como código, Structurizr); c4model.com diagrams/99-faq.md trata da geração a partir do código"
+    },
+    {
+      "fala": 66,
+      "afirmacao": "um cuidado que o site lembra: se usar cor, seja consistente, e pense em quem imprime em preto e branco e em quem tem daltonismo",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), diagrams/11-notation.md, seção Colours: \"make sure that any colour coding is consistent [...] be careful of things like black and white printers, color blindness\""
+    },
+    {
+      "fala": 69,
+      "afirmacao": "o diagrama da documentação da Raydium, um fluxograma denso em que o leitor não conseguia seguir um caminho",
+      "veredito": "correta",
+      "fonte": "https://github.com/raydium-io/raydium-docs-v1/pull/35 (descrição, commit ef25c89 de trilltino em 2026-11-19; estado Open, \"No reviews\", conferido em 2026-12-02)"
+    },
+    {
+      "fala": 69,
+      "afirmacao": "o modelo C4 organiza isso em níveis de zoom, e pra muitos times dois níveis bastam",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), diagrams/index.md (\"sufficient for most software development teams\"); ver a fala 26"
+    },
+    {
+      "fala": 69,
+      "afirmacao": "O de contexto põe o sistema no meio, com quem usa e com os sistemas externos, sem tecnologia, e dá pra mostrar pra qualquer pessoa. O de contêineres abre a caixa e mostra aplicações e armazenamentos de dados, com tecnologia e protocolo, pra gente técnica.",
+      "veredito": "correta",
+      "fonte": "código-fonte do site c4model.com (github.com/simonbrowndotje/c4model, commit cc44af1 de 2026-11-20; o domínio c4model.com está bloqueado nesta sessão), diagrams/01-system-context.md e diagrams/02-container.md"
+    },
+    {
+      "fala": 71,
+      "afirmacao": "leia o README do repositório do Pebacast, no GitHub, desenhe o contexto dele e mostre pra alguém, anotando o que precisou explicar. Depois compare com o diagrama que está no arquivo docs barra c4 traço negócio ponto md",
+      "veredito": "correta",
+      "fonte": "github.com/lucas-jdev/pebacast é público (API: private=false); README.md e docs/c4-negocio.md (seção \"Nível 1 · Contexto\") existem no main; o desafio não exige emprego, time nem sistema privado"
+    },
+    {
+      "fala": 75,
+      "afirmacao": "o próximo episódio da saga Soluções é sobre cenários de qualidade, ou seja, como escrever os requisitos não funcionais de um jeito que o negócio entende",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/solucoes.yaml, sl-005"
+    }
+  ]
+}
