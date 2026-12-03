@@ -1,0 +1,206 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "9749316746ab50f3533c30d53e1ef36457b90b1c9d6bef3d2e162631f2eea78b",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "No segundo episódio, a gente falou de replicação",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/sistemas.yaml (si-002: Replicação: cópias que discordam)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "É a biblioteca de Raft que a HashiCorp mantém em Go, e o próprio autor da issue diz que o Consul usa ela",
+      "veredito": "correta",
+      "fonte": "https://github.com/hashicorp/raft/issues/764 (a issue descreve as leituras consistentes do Consul sobre a biblioteca)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "A issue foi aberta no dia trinta de novembro de dois mil e vinte e seis, e até onde eu vi ainda estava aberta, sem resposta dos mantenedores.",
+      "veredito": "correta",
+      "fonte": "https://github.com/hashicorp/raft/issues/764 (aberta em 30/11/2026, status Open, sem comentários)"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "Raft é um algoritmo de consenso. [...] eles elegem um líder, toda escrita passa pelo líder, e ela só vale quando a maioria confirma que gravou no log. Aí cada servidor aplica esse log, na mesma ordem, numa máquina de estados",
+      "veredito": "correta",
+      "fonte": "Ongaro e Ousterhout, In Search of an Understandable Consensus Algorithm (Raft); conhecimento consolidado"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "o autor encontrou isso enquanto fazia verificação formal de um sistema construído em cima da biblioteca",
+      "veredito": "correta",
+      "fonte": "https://github.com/hashicorp/raft/issues/764"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "Se a maioria confirma, ela retorna. O problema, segundo a issue, é que ela retorna sem esperar a máquina de estados do líder aplicar as escritas que já estavam confirmadas.",
+      "veredito": "correta",
+      "fonte": "https://github.com/hashicorp/raft/issues/764"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "Três servidores. A leitura um começa no servidor um, que é o líder. [...] Nesse meio tempo, a liderança passa pro servidor dois. O servidor dois confirma uma escrita nova [...] Só que a máquina de estados do servidor dois está lenta e ainda não aplicou dáblio. O servidor um, que agora é seguidor, aplica dáblio rapidinho.",
+      "veredito": "correta",
+      "fonte": "https://github.com/hashicorp/raft/issues/764 (cenário da issue, sem o detalhe das barreiras de cada mandato, simplificação aceitável)"
+    },
+    {
+      "fala": 11,
+      "afirmacao": "Depois disso, começa a leitura dois, no servidor dois, que é o líder atual. [...] A leitura dois devolve o valor antigo.",
+      "veredito": "correta",
+      "fonte": "https://github.com/hashicorp/raft/issues/764"
+    },
+    {
+      "fala": 12,
+      "afirmacao": "O autor resume assim: as duas leituras não são linearizáveis. E ele mesmo diz que isso é diferente de uma issue antiga do mesmo repositório, a seiscentos e três, onde a escrita perdida acontecia ao mesmo tempo que a leitura.",
+      "veredito": "correta",
+      "fonte": "https://github.com/hashicorp/raft/issues/764 (seção sobre a #603: lá a leitura e a escrita são concorrentes)"
+    },
+    {
+      "fala": 15,
+      "afirmacao": "Eu sei que é consistência forte.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 9, Linearizability: strong consistency aparece como outro nome da linearizabilidade"
+    },
+    {
+      "fala": 16,
+      "afirmacao": "o sistema se comporta como se existisse uma cópia só do dado, e como se cada operação acontecesse num instante, de uma vez.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 9, Linearizability"
+    },
+    {
+      "fala": 18,
+      "afirmacao": "A partir do momento em que uma leitura devolveu o valor novo, toda leitura que começar depois disso, de qualquer cliente, em qualquer réplica, tem que devolver aquele valor ou um mais novo.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 9, What Makes a System Linearizable?"
+    },
+    {
+      "fala": 20,
+      "afirmacao": "Se as duas acontecem ao mesmo tempo, qualquer ordem vale. Mas se uma terminou antes da outra começar, a ordem está decidida pelo relógio da parede, e o sistema tem que respeitar.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 9; Herlihy e Wing, Linearizability (1990)"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "Consistência eventual diz que, se pararem as escritas e você esperar um tempo, todas as réplicas vão acabar devolvendo o mesmo valor. Ela não diz quanto tempo.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 9, Consistency Guarantees"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "O Kleppmann, no capítulo nove do Designing Data-Intensive Applications, comenta que um nome melhor pra ela talvez fosse convergência.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 9, Consistency Guarantees (\"a better name for eventual consistency may be convergence\")"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "Serializável é sobre transações: um grupo de operações em vários dados que se comporta como se as transações rodassem uma depois da outra, em alguma ordem. Linearizabilidade é sobre recência de leituras e escritas num dado só, respeitando a ordem real do tempo. São garantias diferentes, e um banco pode ter uma sem ter a outra.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 9, Linearizability versus Serializability"
+    },
+    {
+      "fala": 35,
+      "afirmacao": "Ela tem duas opções: esperar a rede voltar, ou devolver erro. As duas significam que, pra esse cliente, o sistema não está disponível.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 9, The Cost of Linearizability"
+    },
+    {
+      "fala": 37,
+      "afirmacao": "num quadro que ele chama de The Unhelpful CAP Theorem, o teorema CAP que não ajuda. A leitura de escolha dois de três engana, porque partição de rede é uma falha, não uma escolha.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 9, quadro The Unhelpful CAP Theorem"
+    },
+    {
+      "fala": 37,
+      "afirmacao": "quando houver partição, você escolhe entre linearizabilidade e disponibilidade total. Com a rede funcionando, dá pra ter as duas.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 9, quadro The Unhelpful CAP Theorem"
+    },
+    {
+      "fala": 39,
+      "afirmacao": "Ele fala de um modelo de consistência só, que é a linearizabilidade, e de um tipo de falha só, que é a partição de rede.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 9, The CAP theorem"
+    },
+    {
+      "fala": 39,
+      "afirmacao": "A opinião do Kleppmann no livro é que, por isso, ele ajuda pouco na hora de projetar um sistema de verdade.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 9 (\"it has little practical value for designing systems\")"
+    },
+    {
+      "fala": 41,
+      "afirmacao": "muitos sistemas que abrem mão da linearizabilidade fazem isso por desempenho, e não por causa de falha.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 9, Linearizability and network delays"
+    },
+    {
+      "fala": 43,
+      "afirmacao": "O autor da issue propõe três caminhos.",
+      "veredito": "imprecisa",
+      "correcao": "O autor propõe duas correções: documentar a ordem de chamadas que dá leitura linearizável, com o chamador lendo a máquina de estados antes do VerifyLeader (ordem que vem da issue 603, com a checagem de mandato) ou fazendo uma barreira antes de cada leitura; e criar uma chamada nova. Dá para dizer 'a issue discute três caminhos', mas não que o autor propõe três.",
+      "fonte": "https://github.com/hashicorp/raft/issues/764"
+    },
+    {
+      "fala": 45,
+      "afirmacao": "Primeiro, ler a máquina de estados antes de verificar a liderança. Assim, se a verificação passar, você sabe que leu de um servidor que ainda era líder quando leu.",
+      "veredito": "imprecisa",
+      "correcao": "Esse caminho vem da issue 603 e, segundo o autor, exige também a checagem de mandato (term) sugerida lá: ler a máquina de estados, verificar a liderança e confirmar que o mandato não mudou. Sem isso, a frase promete mais do que a ordem sozinha garante.",
+      "fonte": "https://github.com/hashicorp/raft/issues/764"
+    },
+    {
+      "fala": 45,
+      "afirmacao": "Segundo, fazer uma barreira antes de cada leitura, que força o líder a aplicar tudo o que está pendente. Ele mesmo avisa que isso custa uma escrita no log a cada leitura. Terceiro, criar uma chamada nova que espera a máquina de estados aplicar o que já estava confirmado.",
+      "veredito": "correta",
+      "fonte": "https://github.com/hashicorp/raft/issues/764"
+    },
+    {
+      "fala": 51,
+      "afirmacao": "Se dois servidores acham que são o líder ao mesmo tempo, os dois aceitam escrita, e você tem duas histórias diferentes do mesmo dado. É o famoso split brain. O segundo é restrição de unicidade.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 9, Consensus (leader election, uniqueness constraints)"
+    },
+    {
+      "fala": 53,
+      "afirmacao": "O terceiro exemplo é transação atômica entre vários nós: ou todo mundo grava, ou ninguém grava. E o quarto são travas e leases",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 9, Atomic Commit and Two-Phase Commit; Summary"
+    },
+    {
+      "fala": 55,
+      "afirmacao": "uma lista inteira de problemas, como a eleição de líder, a restrição de unicidade, a gravação atômica de uma transação distribuída e as travas, no fundo são o mesmo problema. Se você resolve um deles de forma tolerante a falhas, você tem consenso. E vice-versa.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 9, Summary (problemas redutíveis a consenso e equivalentes entre si)"
+    },
+    {
+      "fala": 57,
+      "afirmacao": "Ele precisa de maioria. Com três nós, você aguenta perder um. Com cinco, aguenta perder dois. Se a maioria sumir, o sistema para de decidir.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 9, Limitations of consensus; Raft"
+    },
+    {
+      "fala": 59,
+      "afirmacao": "o caso que você trouxe é de uma biblioteca madura, usada em produção há anos, e o bug apareceu numa verificação formal.",
+      "veredito": "correta",
+      "fonte": "https://github.com/hashicorp/raft/issues/764; hashicorp/raft é usada no Consul e no Nomad há anos"
+    },
+    {
+      "fala": 59,
+      "afirmacao": "O próprio livro recomenda usar ferramentas prontas, tipo ZooKeeper ou etcd, pra essa parte, em vez de reinventar.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 9, Membership and Coordination Services e Summary (consenso terceirizado em ZooKeeper/etcd em vez de algoritmos próprios)"
+    },
+    {
+      "fala": 73,
+      "afirmacao": "abre o arquivo votos barra src barra votos ponto js, no repositório do Pebacast no GitHub, em lucas-jdev barra pebacast. Pega três dados que ele manipula: o voto de um visitante, o placar de cada episódio e o limite de recados por visitante no último dia.",
+      "veredito": "correta",
+      "fonte": "votos/src/votos.js (público em github.com/lucas-jdev/pebacast): gravação de voto, placar() e recadosNoUltimoDia() com RECADO.porDia; dá para fazer só lendo o código aberto"
+    },
+    {
+      "fala": 77,
+      "afirmacao": "O próximo episódio da saga Sistemas é sobre timeouts, retentativas e circuit breakers",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/sistemas.yaml (si-005)"
+    }
+  ]
+}

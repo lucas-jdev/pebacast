@@ -1,0 +1,329 @@
+{
+  "episodio": "si-004",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Opa, tudo bem com você? Que bom que você apertou o play! Bem-vindos ao Pebacast. Primeiro, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o tema é consistência e consenso, ou seja, o que significa um banco distribuído dizer a verdade, e quanto custa ele fazer isso."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o quarto episódio da saga Sistemas. No segundo episódio, a gente falou de replicação, e terminou com uma ideia meio incômoda: as cópias de um dado discordam. Hoje a pergunta é o que fazer com essa discordância. E quem volta pra conversa é o Rafael, engenheiro de sistemas distribuídos com catorze anos de carreira, que começou com sensores em máquinas agrícolas, onde a rede caía todo dia, e depois foi pra pagamentos, na integração com o Pix. Rafael, bem-vindo de novo!"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Obrigado, Davi. Oi, você que está ouvindo. Hoje o assunto é o meu preferido: quando duas máquinas discordam, quem tem razão?",
+      "estilo": "com humor seco"
+    },
+    {
+      "persona": "davi",
+      "texto": "Então eu trouxe um caso fresquinho. É uma issue no GitHub, a de número setecentos e sessenta e quatro do repositório hashicorp barra raft. É a biblioteca de Raft que a HashiCorp mantém em Go, e o próprio autor da issue diz que o Consul usa ela. A issue foi aberta no dia trinta de novembro de dois mil e vinte e seis, e até onde eu vi ainda estava aberta, sem resposta dos mantenedores."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Bom. Antes do bug, me diz com as suas palavras o que é o Raft."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Raft é um algoritmo de consenso. Você tem, sei lá, três servidores, eles elegem um líder, toda escrita passa pelo líder, e ela só vale quando a maioria confirma que gravou no log. Aí cada servidor aplica esse log, na mesma ordem, numa máquina de estados, que é onde o dado de verdade fica."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Perfeito. Guarda essa última parte: o log confirmado é uma coisa, a máquina de estados que já aplicou o log é outra. O bug mora no espaço entre as duas."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então, o autor encontrou isso enquanto fazia verificação formal de um sistema construído em cima da biblioteca. Tem uma função chamada VerifyLeader, que o líder chama antes de responder uma leitura. Ela pergunta pra maioria: eu ainda sou o líder? Se a maioria confirma, ela retorna. O problema, segundo a issue, é que ela retorna sem esperar a máquina de estados do líder aplicar as escritas que já estavam confirmadas."
+    },
+    {
+      "persona": "rafael",
+      "texto": "E aí ele monta o cenário. Esse é o tipo de coisa que eu gosto, porque é passo a passo."
+    },
+    {
+      "persona": "davi",
+      "texto": "É. Três servidores. A leitura um começa no servidor um, que é o líder. Ele verifica a liderança, deu certo, e a leitura dá uma pausa antes de ler a máquina de estados. Nesse meio tempo, a liderança passa pro servidor dois. O servidor dois confirma uma escrita nova, vamos chamar de escrita dáblio. Só que a máquina de estados do servidor dois está lenta e ainda não aplicou dáblio. O servidor um, que agora é seguidor, aplica dáblio rapidinho."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Continua. Agora vem a parte boa."
+    },
+    {
+      "persona": "davi",
+      "texto": "A leitura um volta, lê a máquina de estados do servidor um e devolve dáblio. Terminou. Depois disso, começa a leitura dois, no servidor dois, que é o líder atual. Ele verifica a liderança, a maioria confirma, tudo certo, só que a máquina de estados dele ainda não tem dáblio. A leitura dois devolve o valor antigo."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Pronto. A leitura dois começou depois que a leitura um terminou, e viu um mundo mais velho. O autor resume assim: as duas leituras não são linearizáveis. E ele mesmo diz que isso é diferente de uma issue antiga do mesmo repositório, a seiscentos e três, onde a escrita perdida acontecia ao mesmo tempo que a leitura. Aqui não. Aqui uma leitura terminou antes da outra começar."
+    },
+    {
+      "persona": "davi",
+      "texto": "E isso é grave? Porque, sei lá, foi um valor um pouquinho atrasado."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Depende de quem leu. Mas antes de responder, eu quero que você defina a palavra. O que é linearizabilidade?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Eu sei que é consistência forte. Mas definir mesmo, eu não sei.",
+      "estilo": "meio sem graça"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Tudo bem, ninguém nasce sabendo. A ideia é esta: o sistema se comporta como se existisse uma cópia só do dado, e como se cada operação acontecesse num instante, de uma vez. Por baixo pode ter cinco réplicas. Pra quem usa, parece uma."
+    },
+    {
+      "persona": "davi",
+      "texto": "Uma cópia só. Tá. E na prática, o que isso garante?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Garante recência. A partir do momento em que uma leitura devolveu o valor novo, toda leitura que começar depois disso, de qualquer cliente, em qualquer réplica, tem que devolver aquele valor ou um mais novo. Nunca mais o velho. É exatamente a regra que a leitura dois quebrou."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah, então é por isso que o cenário tem que ter uma leitura terminando antes da outra começar."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Isso. Se as duas acontecem ao mesmo tempo, qualquer ordem vale. Mas se uma terminou antes da outra começar, a ordem está decidida pelo relógio da parede, e o sistema tem que respeitar. Vou te dar um exemplo bobo. Você e um amigo estão na mesma sala acompanhando um jogo no celular. Você atualiza a tela e grita: acabou, ganhamos! Seu amigo atualiza logo depois e o jogo aparece ainda rolando no segundo tempo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Eu ia achar que o app dele está quebrado."
+    },
+    {
+      "persona": "rafael",
+      "texto": "E estaria, se o app prometesse linearizabilidade. Cada um caiu numa réplica diferente, uma mais atrasada que a outra. Agora, se o app só promete consistência eventual, tecnicamente ele está cumprindo o contrato."
+    },
+    {
+      "persona": "davi",
+      "texto": "Consistência eventual eu conheço. É: uma hora fica certo."
+    },
+    {
+      "persona": "rafael",
+      "texto": "É bem isso, e é pouco. Consistência eventual diz que, se pararem as escritas e você esperar um tempo, todas as réplicas vão acabar devolvendo o mesmo valor. Ela não diz quanto tempo. Não diz o que você vê enquanto isso. O Kleppmann, no capítulo nove do Designing Data-Intensive Applications, comenta que um nome melhor pra ela talvez fosse convergência. As réplicas convergem. Quando, ninguém promete."
+    },
+    {
+      "persona": "davi",
+      "texto": "E linearizabilidade não é a mesma coisa que serializável? Eu sempre confundo as duas."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Todo mundo confunde, porque os nomes parecem. Serializável é sobre transações: um grupo de operações em vários dados que se comporta como se as transações rodassem uma depois da outra, em alguma ordem. Linearizabilidade é sobre recência de leituras e escritas num dado só, respeitando a ordem real do tempo. São garantias diferentes, e um banco pode ter uma sem ter a outra."
+    },
+    {
+      "persona": "davi",
+      "texto": "Beleza. Então deixa eu propor a minha solução, que é bem simples. Se consistência eventual dá esse tipo de susto, eu pego um banco com consistência forte, que roda consenso por baixo, e ponho tudo nele. Todo dado do sistema. Pronto, nunca mais leitura velha.",
+      "estilo": "confiante"
+    },
+    {
+      "persona": "davi",
+      "texto": "E tem mais. Eu lembro do teorema CAP: consistência, disponibilidade, tolerância a partição, escolha dois de três. Eu escolho consistência e partição. Disponibilidade eu resolvo com mais máquinas."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Beleza. E quando a rede cair?",
+      "estilo": "calmo, quase sorrindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ué, eu escolhi tolerar partição. Tá no meu dois de três."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Então vamos montar. Você tem três réplicas, duas num data center e uma em outro. O cabo entre os dois data centers rompe. Um cliente está do lado da réplica sozinha e pede pra ler o saldo dele. O que a réplica sozinha faz?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Responde com o saldo que ela tem?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "E se do outro lado, onde está a maioria, entrou um débito há dois segundos?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Aí ela responde um saldo velho. Que quebra a linearizabilidade."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Então ela não pode responder. Ela tem duas opções: esperar a rede voltar, ou devolver erro. As duas significam que, pra esse cliente, o sistema não está disponível. Repara que você não escolheu ter a partição. Ela aconteceu. A única escolha que sobrou foi o que fazer durante ela."
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Então a partição não é uma das três opções do cardápio."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Não é. E esse é o ponto que o Kleppmann critica no capítulo nove, num quadro que ele chama de The Unhelpful CAP Theorem, o teorema CAP que não ajuda. A leitura de escolha dois de três engana, porque partição de rede é uma falha, não uma escolha. Uma forma mais honesta de dizer o teorema é: quando houver partição, você escolhe entre linearizabilidade e disponibilidade total. Com a rede funcionando, dá pra ter as duas."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o CAP não diz que o meu banco forte vai ser lento."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Não diz. E isso é a outra metade do que o CAP não diz. Ele fala de um modelo de consistência só, que é a linearizabilidade, e de um tipo de falha só, que é a partição de rede. Ele não fala de latência, de máquina que morre, de disco lento. A opinião do Kleppmann no livro é que, por isso, ele ajuda pouco na hora de projetar um sistema de verdade. E eu concordo com ele."
+    },
+    {
+      "persona": "davi",
+      "texto": "Mas e a lentidão? Porque você fez cara de quem tem mais coisa pra falar."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Tenho. Mesmo sem partição nenhuma, linearizabilidade custa. Pra garantir recência, cada leitura forte precisa de alguma coordenação: confirmar com a maioria que o líder ainda é o líder, ou esperar a réplica alcançar o log. Isso é ida e volta pela rede. Quanto mais longe as réplicas, mais caro. O livro faz uma observação que eu acho ótima: muitos sistemas que abrem mão da linearizabilidade fazem isso por desempenho, e não por causa de falha."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas e o caso do GitHub? O Raft é justamente a ferramenta de consistência forte. E mesmo assim deu leitura velha."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Por isso eu gostei do caso. Ele desmonta outra parte da sua proposta, que é achar que pôr consenso por baixo resolve tudo sozinho. O consenso garante que a maioria concorda com a ordem do log. A leitura linearizável depende de como você usa isso: em que ordem verifica a liderança, em que momento lê a máquina de estados. A issue discute três caminhos."
+    },
+    {
+      "persona": "davi",
+      "texto": "Quais?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Primeiro, ler a máquina de estados antes de verificar a liderança, junto com a checagem do mandato do líder, aquele número que sobe a cada eleição, que já tinha sido sugerida na issue seiscentos e três. Assim, se a verificação passar, você sabe que leu de um servidor que ainda era líder quando leu. Segundo, fazer uma barreira antes de cada leitura, que força o líder a aplicar tudo o que está pendente. O autor avisa que isso custa uma escrita no log a cada leitura. Terceiro, criar uma chamada nova que espera a máquina de estados aplicar o que já estava confirmado."
+    },
+    {
+      "persona": "davi",
+      "texto": "Uma escrita no log pra cada leitura. É aquele custo que você falou."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Exatamente. Repara que nenhuma das três é de graça. Ou você muda a ordem com cuidado, ou paga uma ida e volta a mais, ou espera. Consistência forte vendida como se fosse de graça é a coisa que mais me deixa com o pé atrás nessa profissão."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, você me convenceu que pôr tudo no banco forte é caro. Mas então como eu sei quando eu preciso de consenso de verdade? Porque eu não quero cair no outro extremo e achar que nunca preciso."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Boa pergunta, e é a mais útil do episódio. Eu uso um teste simples: tem alguma decisão que várias máquinas precisam tomar juntas, uma vez só, sem voltar atrás? Se tem, é consenso."
+    },
+    {
+      "persona": "davi",
+      "texto": "Me dá exemplos."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Eleição de líder é o primeiro. Se dois servidores acham que são o líder ao mesmo tempo, os dois aceitam escrita, e você tem duas histórias diferentes do mesmo dado. É o famoso split brain. O segundo é restrição de unicidade. Dois usuários tentando cadastrar o mesmo nome de usuário, ao mesmo tempo, em réplicas diferentes. Alguém tem que decidir quem chegou primeiro, e todas as réplicas têm que concordar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tipo a última poltrona do avião."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Igualzinho. Duas pessoas, uma poltrona. Se cada réplica decidir sozinha, você vende a poltrona duas vezes. O terceiro exemplo é transação atômica entre vários nós: ou todo mundo grava, ou ninguém grava. E o quarto são travas e leases: só um processo pode estar segurando aquilo agora."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o livro junta tudo isso?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Junta, e essa é a parte mais bonita do capítulo. O Kleppmann mostra que uma lista inteira de problemas, como a eleição de líder, a restrição de unicidade, a gravação atômica de uma transação distribuída e as travas, no fundo são o mesmo problema. Se você resolve um deles de forma tolerante a falhas, você tem consenso. E vice-versa."
+    },
+    {
+      "persona": "davi",
+      "texto": "E qual é o custo do consenso em si? Além da latência."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Ele precisa de maioria. Com três nós, você aguenta perder um. Com cinco, aguenta perder dois. Se a maioria sumir, o sistema para de decidir. Ele prefere parar a decidir errado. É a escolha do CAP aparecendo de novo, do lado da minoria."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu te provocar. Então eu escrevo o meu próprio Raft, que eu entendo melhor.",
+      "estilo": "brincando"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Davi, o caso que você trouxe é de uma biblioteca madura, usada em produção há anos, e o bug apareceu numa verificação formal. Implementar consenso é das coisas mais difíceis da área. O próprio livro recomenda usar ferramentas prontas, tipo ZooKeeper ou etcd, pra essa parte, em vez de reinventar. Eu acrescento: e ler a documentação delas sobre leitura forte com muita atenção.",
+      "estilo": "rindo de leve"
+    },
+    {
+      "persona": "davi",
+      "texto": "Justo. E onde entra a consistência eventual nessa história? Porque parece que ela virou vilã."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Ela não é vilã. Ela é a escolha certa pra muita coisa. Pensa em contador de curtidas. Se você vê cento e doze e o seu amigo vê cento e dez por meio segundo, ninguém perde nada. Pensa no feed de notícias, na foto de perfil, num relatório que roda de madrugada. Consistência eventual ali te dá leitura rápida, réplica perto do usuário e o sistema respondendo mesmo com a rede capenga."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o saldo da conta?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Aí é outra história. Vou te contar uma da época dos pagamentos. A gente tinha uma tela que mostrava se um pagamento já tinha sido confirmado. Ela lia de uma réplica, por desempenho. Um dia a réplica atrasou alguns segundos. O cliente via pendente, clicava em pagar de novo, e o sistema aceitava, porque a checagem de duplicidade também lia da réplica.",
+      "estilo": "mais devagar"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ai. Pagamento em dobro."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Em dobro. E a correção não foi pôr o banco inteiro em consistência forte. Foi identificar a única decisão que precisava de um só dono da verdade, que era: este pagamento já existe ou não?, e fazer essa decisão no líder, com garantia de unicidade. A tela de histórico continuou lendo da réplica, e tudo bem."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então a resposta não é forte ou eventual pro sistema inteiro. É dado por dado."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Dado por dado. E a pergunta que ajuda a decidir é: o que o usuário perde se ler um valor velho? Se ele perde dinheiro, uma poltrona, um nome de usuário, ou a confiança de que o sistema não volta no tempo, você precisa de garantia forte ali. Se ele perde meio segundo de atualização num número que ninguém vai usar pra decidir nada, eventual resolve."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Posso tentar resumir?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Manda."
+    },
+    {
+      "persona": "davi",
+      "texto": "Linearizabilidade é o sistema fingir que só existe uma cópia do dado. Depois que alguém viu o valor novo, ninguém que pergunta depois pode ver o velho. Consistência eventual só promete que as cópias vão convergir, sem dizer quando. O teorema CAP não é escolha dois de três: partição acontece, você não escolhe. Ele diz que, durante uma partição, você escolhe entre linearizabilidade e disponibilidade total, e não fala nada sobre latência nem sobre outras falhas. E consenso aparece quando várias máquinas precisam tomar uma decisão juntas e sem voltar atrás: líder, unicidade, transação atômica, trava. O preço é maioria e ida e volta pela rede. E o caso do Raft mostra que ter consenso por baixo não basta: a leitura forte depende de como você usa."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Muito bem resumido. Eu só acrescento uma coisa: escreva a escolha. Se um dado é eventual, que seja por decisão, e não porque ninguém pensou nele."
+    },
+    {
+      "persona": "davi",
+      "texto": "Anotado. Então vamos pro desafio. Liste três dados de um sistema que você mantém e decida, pra cada um, se ele precisa de consistência forte ou se aceita consistência eventual. Justifique com o que o usuário perderia."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se você ainda não trabalha na área, abre o arquivo votos barra src barra votos ponto js, no repositório do Pebacast no GitHub, em lucas-jdev barra pebacast. Pega três dados que ele manipula: o voto de um visitante, o placar de cada episódio e o limite de recados por visitante no último dia. Decida, pra cada um, se precisa de consistência forte ou aceita eventual, e diga o que o ouvinte perderia."
+    },
+    {
+      "persona": "rafael",
+      "texto": "E uma dica: o limite de recados parece bobo, mas pergunta o que acontece se dois recados chegarem ao mesmo tempo em lugares diferentes."
+    },
+    {
+      "persona": "davi",
+      "texto": "Boa. Rafael, muito obrigado por mais essa conversa."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Eu que agradeço, Davi. E pra você que ouviu: quando a rede cair, e ela vai cair, saiba antes qual dado pode esperar e qual não pode."
+    },
+    {
+      "persona": "davi",
+      "texto": "O próximo episódio da saga Sistemas é sobre timeouts, retentativas e circuit breakers, ou seja, o que fazer quando a outra ponta simplesmente não responde. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Este foi o Pebacast. Até a próxima!"
+    }
+  ],
+  "desafio": "Liste três dados de um sistema que você mantém e decida, para cada um, se ele precisa de consistência forte ou se aceita consistência eventual. Justifique com o que o usuário perderia.",
+  "desafio_iniciante": "Abra votos/src/votos.js no repositório do Pebacast, github.com/lucas-jdev/pebacast, e escolha três dados que ele manipula: o voto de um visitante, o placar de cada episódio e o limite de recados por visitante no último dia. Decida, para cada um, se precisa de consistência forte ou aceita consistência eventual, e diga o que o ouvinte perderia.",
+  "fontes": [
+    "Designing Data-Intensive Applications, Martin Kleppmann, cap. 9"
+  ]
+}
