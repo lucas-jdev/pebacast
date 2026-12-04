@@ -1,0 +1,204 @@
+{
+  "aprovado": true,
+  "roteiro_sha256": "263041d8769473c39fa02c007a8072643166c3f095846b14ef3c98182fe90cdb",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "A gente já falou de infraestrutura como código, de quanta confiabilidade é suficiente e, no último, de monitoramento sem afogar o time",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/infraestrutura.yaml (in-001, in-002, in-003)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "É uma issue no GitHub, no repositório do OneUptime, que é uma plataforma de observabilidade de código aberto",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/12896"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "Um mantenedor abriu a issue no dia quatro de dezembro, marcada como bug de alta prioridade, com risco de perda de dados",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/12896 (aberta por simlarsen em 2026-12-04, rótulos bug e high priority, severidade P0)"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "ele pega o dump do banco, que é a cópia feita pelo backup, e restaura em cima do banco Postgres que está rodando. Só que ele apaga e recria só as tabelas que estão no dump",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/12896 (pg_restore --clean --if-exists direto no banco vivo)"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "você faz o backup, atualiza o OneUptime para uma versão mais nova, que cria tabelas novas, e aí algo dá errado. O procedimento documentado de volta é restaurar o backup que você tirou antes do upgrade",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/12896"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "as tabelas novas continuam no banco, a maioria apontando pra tabelas de projeto ou de usuário",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/12896"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "Uma parte das tabelas volta para o momento do backup e outra parte fica como estava",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/12896"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "Em um caminho, o sistema nem sobe. No outro, que a própria issue chama de pior, ele sobe sem erro nenhum, mas com chaves estrangeiras faltando em silêncio",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/12896"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "E a mensagem de erro ainda culpa a configuração",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/12896 (a mensagem manda conferir DATABASE_RESTORE_* no config.env)"
+    },
+    {
+      "fala": 10,
+      "afirmacao": "restaurar na mesma versão continua funcionando, e é por isso que os testes podem não pegar o problema",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/12896"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "Backup é um artefato, um arquivo guardado em algum lugar. Recuperação é uma capacidade",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy), cap. 26 'Data Integrity: What You Read Is What You Wrote' ('Delivering a Recovery System, Rather Than a Backup System')"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "Do livro Site Reliability Engineering, do Google, organizado por Betsy Beyer, Chris Jones, Jennifer Petoff e Niall Richard Murphy",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy), cap. 26 'Data Integrity: What You Read Is What You Wrote'"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "O capítulo vinte e seis é sobre integridade de dados",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy), cap. 26 'Data Integrity: What You Read Is What You Wrote'"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "ninguém quer backup de verdade, o que a gente quer é restauração",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy), cap. 26 'Data Integrity: What You Read Is What You Wrote' ('No one really wants to make backups; what people really want are restores')"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "o capítulo ainda separa backup de arquivamento. Arquivo é a cópia que você guarda por muito tempo, por exigência legal, por histórico, e que pode demorar pra voltar. Backup é o que existe pra trazer o serviço de volta quando dá errado, e aí o tempo de volta importa muito",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy), cap. 26 'Data Integrity: What You Read Is What You Wrote' ('Backups Versus Archives')"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "O primeiro é o objetivo de ponto de recuperação, em inglês Recovery Point Objective. Ele responde: quanto dado, medido em tempo, eu aceito perder?",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado (termo de mercado, não atribuído ao livro)"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "Se eu faço snapshot uma vez por dia, no pior caso perco quase um dia inteiro de escrita",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "E isso é uma decisão de negócio, não de infraestrutura",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "O objetivo de tempo de recuperação, Recovery Time Objective. Quanto tempo o serviço pode ficar fora do ar até voltar",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "esse número não depende só do backup. Depende do tamanho do banco, da velocidade de copiar os dados de volta, de quem está de plantão",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado"
+    },
+    {
+      "fala": 38,
+      "afirmacao": "O ponto de recuperação deixa de ser um ponto, porque o banco ficou com tabelas de dois momentos diferentes",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/12896"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "Então o seu objetivo de disponibilidade é uma promessa que o seu plano de recuperação não consegue cumprir",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "A réplica te protege de perder uma máquina, um disco, uma zona inteira. Ela não te protege de um erro lógico, de um bug que corrompe dado, de alguém que apaga a tabela errada",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado; Site Reliability Engineering (Beyer, Jones, Petoff, Murphy), cap. 26 'Data Integrity: What You Read Is What You Wrote'"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "Se a mesma credencial que apaga produção também apaga o backup, um atacante ou um script desastrado leva os dois juntos",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "O capítulo fala em defesa em profundidade, em três camadas. A primeira é a exclusão lógica [...] A segunda são os backups e os métodos de recuperação. A terceira é detecção cedo, validar os dados continuamente",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy), cap. 26 'Data Integrity: What You Read Is What You Wrote' (soft deletion, backups and related recovery methods, early detection / data validation)"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "A retenção precisa ser maior que o tempo que você leva pra perceber o problema",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado; Site Reliability Engineering (Beyer, Jones, Petoff, Murphy), cap. 26 'Data Integrity: What You Read Is What You Wrote'"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "O capítulo do livro vai na mesma linha: ele defende testar a restauração de forma contínua",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy), cap. 26 'Data Integrity: What You Read Is What You Wrote' ('Knowing That Data Recovery Will Work'; princípio de testar a recuperação continuamente)"
+    },
+    {
+      "fala": 62,
+      "afirmacao": "Em vez de restaurar em cima do banco vivo, restaurar num banco novo ao lado do atual e só trocar depois das verificações",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/12896"
+    },
+    {
+      "fala": 62,
+      "afirmacao": "Antes de apagar qualquer coisa, gravar um dump de segurança. Parar a aplicação antes de mexer no banco. E um teste contra um Postgres de verdade, com uma tabela extra",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/12896"
+    },
+    {
+      "fala": 66,
+      "afirmacao": "cópia contínua dos logs do banco pra poder voltar a qualquer minuto, baixa o ponto de recuperação, mas aumenta armazenamento, complexidade e coisas pra monitorar",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado (arquivamento contínuo de WAL / point-in-time recovery)"
+    },
+    {
+      "fala": 68,
+      "afirmacao": "A réplica derruba o tempo de recuperação para falhas de infraestrutura, mas dobra a conta do banco e não te salva do erro lógico",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado (uma réplica do mesmo tamanho custa aproximadamente outra instância)"
+    },
+    {
+      "fala": 77,
+      "afirmacao": "abra o repositório do Pebacast no GitHub, leia o ADR zero zero zero sete e a pasta votos, onde fica o banco que guarda os votos e recados do site, e escreva o passo a passo pra recriar esse banco do zero",
+      "veredito": "correta",
+      "fonte": "github.com/lucas-jdev/pebacast: docs/adr/0007-votos-worker-d1.md e votos/ (migrations 0001_votos.sql e 0002_recados.sql) existem e são públicos; não exige emprego nem sistema privado"
+    },
+    {
+      "fala": 81,
+      "afirmacao": "O próximo episódio da saga Infraestrutura é sobre FinOps",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/infraestrutura.yaml (in-005)"
+    }
+  ]
+}

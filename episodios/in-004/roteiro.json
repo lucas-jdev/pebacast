@@ -1,0 +1,342 @@
+{
+  "episodio": "in-004",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Ei, que bom te encontrar por aqui de novo! Bem-vindo ao Pebacast, o podcast pra quem quer entender arquitetura de verdade. Antes de tudo, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje a gente vai falar de uma coisa que todo mundo acha que tem e pouca gente conferiu: backup não é recuperação."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o quarto episódio da saga Infraestrutura. A gente já falou de infraestrutura como código, de quanta confiabilidade é suficiente e, no último, de monitoramento sem afogar o time. E quem segue comigo é o Jorge, que começou a carreira montando rack e passando cabo no datacenter de uma universidade e hoje lidera o time de plataforma de um marketplace. Jorge, bem-vindo de volta!"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Obrigado, Davi. Oi, você que está ouvindo. Hoje o assunto é aquele arquivo que todo mundo jura que existe e ninguém abriu."
+    },
+    {
+      "persona": "davi",
+      "texto": "Pois é. E dessa vez tem um caso real, bem fresquinho. É uma issue no GitHub, no repositório do OneUptime, que é uma plataforma de observabilidade de código aberto. Um mantenedor abriu a issue no dia quatro de dezembro, marcada como bug de alta prioridade, com risco de perda de dados."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E qual é o bug?"
+    },
+    {
+      "persona": "davi",
+      "texto": "O projeto tem um comando de restauração. Você roda e ele pega o dump do banco, que é a cópia feita pelo backup, e restaura em cima do banco Postgres que está rodando. Só que ele apaga e recria só as tabelas que estão no dump."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E as tabelas que não estão no dump?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ficam lá. A issue explica o cenário: você faz o backup, atualiza o OneUptime para uma versão mais nova, que cria tabelas novas, e aí algo dá errado. O procedimento documentado de volta é restaurar o backup que você tirou antes do upgrade. Só que as tabelas novas continuam no banco, a maioria apontando pra tabelas de projeto ou de usuário, e a restauração tropeça nelas."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E o que sobra no final?",
+      "estilo": "mais devagar"
+    },
+    {
+      "persona": "davi",
+      "texto": "Segundo a issue, um banco misturado. Uma parte das tabelas volta para o momento do backup e outra parte fica como estava. Em um caminho, o sistema nem sobe. No outro, que a própria issue chama de pior, ele sobe sem erro nenhum, mas com chaves estrangeiras faltando em silêncio. E a mensagem de erro ainda culpa a configuração."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Repara no detalhe mais importante. O backup existia. O arquivo estava lá, inteirinho. O que falhou foi a recuperação. E tem uma frase na issue que eu queria pendurar na parede de todo time de plataforma: restaurar na mesma versão continua funcionando, e é por isso que os testes podem não pegar o problema."
+    },
+    {
+      "persona": "davi",
+      "texto": "Nossa. Então até quem testou a restauração podia achar que estava tudo bem.",
+      "estilo": "surpreso"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Exatamente. Testou o cenário fácil. O cenário que importa, voltar de um upgrade que deu errado, ninguém tinha ensaiado."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas deixa eu defender o lado de quem está no dia a dia. Eu trabalho com Java e Spring numa empresa de logística, e lá o nosso banco é gerenciado na nuvem. A gente ligou o snapshot automático diário, guarda trinta dias, e ainda copia pra outra região. Isso é backup de gente grande. Pra mim, o assunto está resolvido."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Gostei. Então vamos fazer de conta que hoje às três da manhã alguém roda um script de migração errado e apaga metade da tabela de pedidos. Você abre o console. E agora?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Agora eu restauro o snapshot de ontem."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Restaura pra onde? Em cima do banco de produção ou num banco novo?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Acho que num banco novo. Aí eu aponto a aplicação pra ele."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E quanto tempo leva pra criar um banco novo a partir desse snapshot, com o tamanho que o de vocês tem hoje?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Sinceramente? Não sei. Nunca fiz."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Tudo bem, quase ninguém sabe. Próxima pergunta. O snapshot é de que horas?"
+    },
+    {
+      "persona": "davi",
+      "texto": "De madrugada, acho. Lá pelas duas."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Então o script errado rodou às três, e você restaura um banco das duas. E os pedidos que entraram entre as duas e as três? E os que vão continuar entrando enquanto você restaura?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Eu tenho o backup, mas ainda não sei quanto tempo vou ficar fora do ar, nem quanto dado eu vou perder, e nem se alguém do time sabe apontar a aplicação pro banco novo."
+    },
+    {
+      "persona": "jorge",
+      "texto": "É isso. E ainda falta a pergunta que eu mais gosto. Quem aqui já fez isso alguma vez, de ponta a ponta, sem ser durante um incidente?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ninguém. A gente só sabe que o snapshot aparece verde no painel.",
+      "estilo": "rindo, meio sem graça"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Verde no painel quer dizer que o backup rodou. Não quer dizer que a recuperação funciona. Essa é a diferença do episódio inteiro. Backup é um artefato, um arquivo guardado em algum lugar. Recuperação é uma capacidade: pessoas, procedimento, tempo, permissões, espaço pra restaurar, e uma aplicação que aceita voltar pra aquele estado."
+    },
+    {
+      "persona": "davi",
+      "texto": "Gostei de artefato contra capacidade. Mas de onde vem essa visão?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Do livro Site Reliability Engineering, do Google, organizado por Betsy Beyer, Chris Jones, Jennifer Petoff e Niall Richard Murphy. O capítulo vinte e seis é sobre integridade de dados, e ele bate numa ideia que eu resumo assim: ninguém quer backup de verdade, o que a gente quer é restauração. O backup é só o meio."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. Ninguém compra seguro porque gosta de apólice."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Boa analogia. E o capítulo ainda separa backup de arquivamento. Arquivo é a cópia que você guarda por muito tempo, por exigência legal, por histórico, e que pode demorar pra voltar. Backup é o que existe pra trazer o serviço de volta quando dá errado, e aí o tempo de volta importa muito."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá. E como eu transformo essas perguntas que você fez em algo que dá pra medir? Porque quanto tempo e quanto dado parece meio subjetivo."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Com dois números que a indústria usa faz tempo. O primeiro é o objetivo de ponto de recuperação, em inglês Recovery Point Objective. Ele responde: quanto dado, medido em tempo, eu aceito perder? Se eu faço snapshot uma vez por dia, no pior caso perco quase um dia inteiro de escrita."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o nosso, com snapshot diário, é de até vinte e quatro horas."
+    },
+    {
+      "persona": "jorge",
+      "texto": "No pior caso, sim. E isso é uma decisão de negócio, não de infraestrutura. Pergunta pro pessoal de vendas se perder um dia de pedidos é aceitável. Duvido que a resposta seja sim."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o segundo número?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "O objetivo de tempo de recuperação, Recovery Time Objective. Quanto tempo o serviço pode ficar fora do ar até voltar. E aqui está a pegadinha: esse número não depende só do backup. Depende do tamanho do banco, da velocidade de copiar os dados de volta, de quem está de plantão, de o procedimento estar escrito e de alguém já ter seguido ele antes."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o ponto de recuperação diz de onde eu volto, e o tempo de recuperação diz quanto eu demoro pra voltar."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Perfeito. E repara como o caso do OneUptime estraga os dois. O ponto de recuperação deixa de ser um ponto, porque o banco ficou com tabelas de dois momentos diferentes. E o tempo de recuperação vira indefinido, porque o caminho documentado não funciona e você vai descobrir isso no pior momento."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. E tem a ver com o episódio dos SLOs, né? Se meu objetivo é ficar fora do ar no máximo uns minutos por mês, e restaurar leva quatro horas..."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Então o seu objetivo de disponibilidade é uma promessa que o seu plano de recuperação não consegue cumprir. Os números precisam conversar entre si."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas aí a solução é fácil. Eu ligo a réplica em outra região, com cópia contínua. Assim o ponto de recuperação vai pra quase zero e o tempo de recuperação também, porque é só virar pra réplica."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E se o problema for aquele script errado das três da manhã? O que a réplica faz com ele?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ela... replica. Apaga lá também.",
+      "estilo": "percebendo, mais devagar"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Em segundos. A réplica te protege de perder uma máquina, um disco, uma zona inteira. Ela não te protege de um erro lógico, de um bug que corrompe dado, de alguém que apaga a tabela errada. Pra isso você precisa de uma cópia de um momento anterior, que o erro não alcança."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então réplica não é backup."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Réplica é disponibilidade. Backup é poder voltar no tempo. Os dois são úteis, mas resolvem problemas diferentes. E tem um terceiro cuidado: onde o backup mora. Se a mesma credencial que apaga produção também apaga o backup, um atacante ou um script desastrado leva os dois juntos."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como o livro organiza essas camadas? Porque parece que nenhuma resolve tudo sozinha."
+    },
+    {
+      "persona": "jorge",
+      "texto": "O capítulo fala em defesa em profundidade, em três camadas. A primeira é a exclusão lógica, quando apagar não some com o dado na hora, e dá pra desfazer o erro de um usuário rapidinho. A segunda são os backups e os métodos de recuperação. A terceira é detecção cedo, validar os dados continuamente pra descobrir a corrupção antes que ela chegue em todas as cópias."
+    },
+    {
+      "persona": "davi",
+      "texto": "Essa terceira eu não tinha pensado. Se o dado corrompe hoje e eu só percebo daqui a quarenta dias, meus trinta dias de snapshot já estão todos estragados."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Exatamente. A retenção precisa ser maior que o tempo que você leva pra perceber o problema. Senão você tem trinta cópias do mesmo erro."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, entendi o problema. Agora me diz o que fazer. Como eu sei que a minha recuperação funciona?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Só tem um jeito: restaurando. De verdade, com frequência, e cronometrando. Na minha opinião, um plano de recuperação que nunca foi executado não é plano, é esperança escrita num documento. O capítulo do livro vai na mesma linha: ele defende testar a restauração de forma contínua, e não descobrir que ela quebrou no dia em que você precisa dela."
+    },
+    {
+      "persona": "davi",
+      "texto": "Me conta como seria isso na prática."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Vou te contar uma do datacenter da universidade. A gente fazia backup em fita toda noite. A rotina era impecável: troca a fita, etiqueta, guarda no armário. Um dia um disco morreu e fomos restaurar. A fita da semana estava ilegível, e a anterior também. Ninguém nunca tinha lido uma daquelas fitas. A gente tinha um armário cheio de esperança."
+    },
+    {
+      "persona": "davi",
+      "texto": "E vocês perderam tudo?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Perdemos dias de trabalho de alguns pesquisadores. Depois disso, a regra virou: toda semana, uma fita escolhida ao acaso é restaurada num servidor separado, e alguém confere se os arquivos abrem. Hoje, na nuvem, é o mesmo princípio com outras ferramentas."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como fica esse ensaio hoje?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Um job agendado pega o backup mais recente, sobe um banco novo, isolado, restaura, roda algumas consultas de conferência, conta linhas das tabelas principais, confere se a aplicação sobe apontando pra ele, mede o tempo total e manda o resultado pra quem precisa saber. Se falhar, vira alerta, que nem aquele do episódio passado, um alerta que pede ação."
+    },
+    {
+      "persona": "davi",
+      "texto": "E esse tempo medido é o meu tempo de recuperação real."
+    },
+    {
+      "persona": "jorge",
+      "texto": "É o mais perto do real que você vai ter sem um incidente. E de vez em quando faça o ensaio grande, com gente: alguém do time, de preferência quem nunca fez, segue o passo a passo escrito, sem ajuda. Onde a pessoa travar, o documento está errado."
+    },
+    {
+      "persona": "davi",
+      "texto": "E no caso do OneUptime, o que eles propõem?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "A proposta na issue é bem interessante. Em vez de restaurar em cima do banco vivo, restaurar num banco novo ao lado do atual e só trocar depois das verificações. Antes de apagar qualquer coisa, gravar um dump de segurança. Parar a aplicação antes de mexer no banco. E um teste contra um Postgres de verdade, com uma tabela extra, que é exatamente o cenário do upgrade que ninguém tinha testado."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ou seja, eles transformaram o bug num teste."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Que é o melhor destino pra um bug desses. E ainda tem uma lição de humildade. É uma ferramenta de observabilidade, feita por gente que vive de pensar em incidente. Mesmo assim, o caminho de volta tinha um buraco. Não é sobre ser descuidado. É que recuperação é o caminho que menos roda, então é o que mais apodrece."
+    },
+    {
+      "persona": "davi",
+      "texto": "Beleza. Agora, trade-offs. Porque eu imagino que tudo isso custa."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Custa, e a pergunta é qual custo você aceita. Backup mais frequente, ou cópia contínua dos logs do banco pra poder voltar a qualquer minuto, baixa o ponto de recuperação, mas aumenta armazenamento, complexidade e coisas pra monitorar."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a réplica?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "A réplica derruba o tempo de recuperação para falhas de infraestrutura, mas dobra a conta do banco e não te salva do erro lógico. Guardar backup isolado, numa conta separada, que nem o seu próprio time consegue apagar fácil, te protege de ataque e de acidente, mas deixa a restauração mais lenta e mais burocrática."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o ensaio de restauração?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Custa máquina, custa tempo de gente e custa atenção, toda semana. E não aparece pra ninguém, até o dia em que aparece. Quanto custa às três da manhã descobrir que o seu backup não volta? Esse é o número que eu comparo com a conta do ensaio."
+    },
+    {
+      "persona": "davi",
+      "texto": "E quando não compensa?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Tem dado que você recria. Cache, por exemplo, ou um ambiente de teste que sobe do zero com infraestrutura como código. Pra esses, o plano de recuperação é reconstruir, e tudo bem, desde que essa decisão seja consciente. O erro é tratar o banco de pedidos como se fosse cache."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu tentar resumir, com as minhas palavras. Ter backup é ter um arquivo. Conseguir restaurar é outra coisa: é ter gente, procedimento, tempo e um destino pra restaurar, e só dá pra saber se funciona restaurando. Antes de escolher ferramenta, eu preciso de dois números combinados com o negócio: quanto dado eu aceito perder, que é o ponto de recuperação, e quanto tempo eu aceito ficar fora, que é o tempo de recuperação."
+    },
+    {
+      "persona": "davi",
+      "texto": "Réplica ajuda no tempo, mas copia os erros junto, então não substitui backup. O backup precisa ficar longe do alcance de quem apaga produção, e a retenção precisa ser maior que o tempo que eu levo pra perceber uma corrupção. E um plano que nunca foi testado, no cenário que importa, não é plano. O OneUptime mostrou que testar só o caso fácil também engana."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Resumo perfeito. Eu só acrescentaria: anote o tempo que a restauração levou. Esse número vale mais que qualquer diagrama."
+    },
+    {
+      "persona": "davi",
+      "texto": "Anotado. Então vamos pro desafio. Descubra quando o banco de dados de um sistema que você mantém foi restaurado pela última vez a partir do backup. Se nunca foi, escreva o passo a passo de um teste de restauração."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se você ainda não trabalha na área: abra o repositório do Pebacast no GitHub, leia o ADR zero zero zero sete e a pasta votos, onde fica o banco que guarda os votos e recados do site, e escreva o passo a passo pra recriar esse banco do zero, anotando o que se perderia."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E cronometre, se der. Você vai se surpreender com o tanto de coisa que não está escrita."
+    },
+    {
+      "persona": "davi",
+      "texto": "Jorge, muito obrigado por mais essa conversa. Saio daqui com vontade de pedir uma restauração de teste na próxima reunião do time."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Peça, Davi. E pra você que ouviu até aqui: que o seu backup volte no dia em que você precisar. Obrigado."
+    },
+    {
+      "persona": "davi",
+      "texto": "Esse foi o Pebacast. O próximo episódio da saga Infraestrutura é sobre FinOps, e por que a fatura da nuvem também é uma decisão de arquitetura. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Valeu por ouvir!"
+    }
+  ],
+  "desafio": "Descubra quando o banco de dados de um sistema que você mantém foi restaurado pela última vez a partir do backup. Se nunca foi, escreva o passo a passo de um teste de restauração.",
+  "desafio_iniciante": "No repositório do Pebacast, github.com/lucas-jdev/pebacast, leia o ADR 0007 em docs/adr e a pasta votos, onde fica o banco D1 da Cloudflare que guarda os votos e recados do site, e escreva o passo a passo para recriar esse banco do zero, anotando o que se perderia.",
+  "fontes": [
+    "Site Reliability Engineering: How Google Runs Production Systems, Betsy Beyer, Chris Jones, Jennifer Petoff e Niall Richard Murphy, cap. 26"
+  ]
+}
