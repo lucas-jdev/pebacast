@@ -1,0 +1,258 @@
+{
+  "aprovado": true,
+  "roteiro_sha256": "df812f50c48c7ea4322cc342cb99fdcec03b303955e11df9ba837344e0977f06",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Este é o quarto episódio da saga Segurança. A gente já aprendeu a pensar como atacante e a modelar ameaças, usou o STRIDE num caso real e, no episódio passado, trocou a confiança na rede pela confiança na identidade, com zero trust",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/seguranca.yaml (se-001 a se-004) e episodios/se-002/noticia.json (caso real: agent-framework no PyPI)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "Ele veio do GitHub, de um pull request aberto agora, no dia quatro de dezembro. É um repositório público que guarda a configuração inteira da infraestrutura pessoal de alguém, com vários serviços auto-hospedados",
+      "veredito": "correta",
+      "fonte": "https://github.com/RobertDWhite/whitehouse-rke2/pull/1182 (conferido em 2026-12-05) (aberto e mergeado em 2026-12-04); README do repositório: homelab RKE2 gerido por GitOps"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "A maior parte dos segredos desses serviços fica no próprio repositório, só que criptografada, com uma ferramenta chamada SOPS",
+      "veredito": "correta",
+      "fonte": "README de github.com/RobertDWhite/whitehouse-rke2: todo namespace com segredo traz arquivos *.sops.yaml; algumas credenciais vêm do 1Password via External Secrets. A correção pedida na revisão 1 foi aplicada."
+    },
+    {
+      "fala": 4,
+      "afirmacao": "Guardar o segredo criptografado no git é um padrão conhecido, o pessoal de GitOps faz muito isso",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 3.6 (\"commit asymmetrically encrypted secrets to Git (the GitOps pattern)\")"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "a chave privada que decifra tudo isso, a chave do SOPS, estava no histórico desse repositório público, em texto puro, desde julho de 2025. Num arquivo chamado keys ponto txt, que já tinha sido apagado",
+      "veredito": "correta",
+      "fonte": "https://github.com/RobertDWhite/whitehouse-rke2/pull/1182 (conferido em 2026-12-05)"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "o pull request diz que o histórico agora foi limpo e que aquele é o primeiro lote de rotação de segredos, começando pelas credenciais que dá pra usar a partir da internet. Tem chave de pré-autenticação de rede privada, token de administrador, o segredo que permite registrar administrador num servidor de chat e o token da pipeline de deploy",
+      "veredito": "correta",
+      "fonte": "https://github.com/RobertDWhite/whitehouse-rke2/pull/1182 (conferido em 2026-12-05) (Headscale, tokens de admin do Authentik, registration_shared_secret do Synapse, token de CI do Fleet GitOps)"
+    },
+    {
+      "fala": 12,
+      "afirmacao": "A chave já vazou. Ela ficou mais de um ano num repositório público",
+      "veredito": "correta",
+      "fonte": "https://github.com/RobertDWhite/whitehouse-rke2/pull/1182 (conferido em 2026-12-05) (julho de 2025 a dezembro de 2026)"
+    },
+    {
+      "fala": 13,
+      "afirmacao": "Se você clonou o repositório em algum momento desde julho de 2025, você tem a chave e tem os arquivos criptografados",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado sobre git; OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 3.6 (\"anyone with a clone can retain it\")"
+    },
+    {
+      "fala": 16,
+      "afirmacao": "E os processos filhos que ela abre, que herdam o ambiente. E a listagem de processos, dependendo do sistema. E o relatório de erro que despeja tudo quando a aplicação cai. E aquele log de diagnóstico [...] recomenda evitar passar segredo por variável de ambiente sempre que der, justamente por esses caminhos de exposição",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 2.7, Distribution"
+    },
+    {
+      "fala": 18,
+      "afirmacao": "olha quem enxerga: os jobs da pipeline e quem mantém o projeto. O guia diz pra não colocar ali credencial de alto valor, de longa duração ou com escopo muito amplo, pra revisar de tempos em tempos quem pode ver e mudar esses segredos, e pra cuidar que um fork do repositório não leve os segredos junto",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 3.2.1"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "A seção de detecção do guia lista os tipos que você deve procurar: chave de API, string de conexão, senha, chave privada, token de sessão, chave de segundo fator, arquivo de configuração da aplicação",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 8.2"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "tratar segredo como parte da superfície de ataque quando você faz a modelagem de ameaças",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 8.1"
+    },
+    {
+      "fala": 25,
+      "afirmacao": "Que é exatamente o que a gente fez no primeiro episódio da saga",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/seguranca.yaml: se-001 é \"Pensar como atacante: modelagem de ameaças\""
+    },
+    {
+      "fala": 26,
+      "afirmacao": "Uma única chave vazada expôs tudo o que ela decifrava. Foi preciso trocar segredo de rede privada, de login, de chat, de pipeline, porque tudo dependia daquele mesmo cofre",
+      "veredito": "correta",
+      "fonte": "https://github.com/RobertDWhite/whitehouse-rke2/pull/1182 (conferido em 2026-12-05) (Headscale, Authentik, Synapse, Fleet)"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "A seção de gestão geral diz que centralizar o armazenamento reduz o espalhamento dos segredos e permite aplicar do mesmo jeito as políticas de ciclo de vida, de acesso e de auditoria",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 2.2"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "as credenciais de administrador da própria plataforma de segredos devem ficar num armazenamento separado e independente, pra que um único comprometimento não leve tudo",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 2.2"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "Ele fala desse padrão, de commitar o segredo criptografado com a chave pública e decifrar só dentro do ambiente, e dá o Sealed Secrets como exemplo. E avisa que o texto criptografado no histórico do git deve ser tratado como coisa de longa duração, porque qualquer pessoa com um clone pode guardar aquilo pra decifrar depois. A recomendação é restringir quem lê o repositório e rotacionar os segredos de verdade, inclusive credenciais que ainda valem e estão em commits antigos",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 3.6"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "Ele diz que automatizar a entrega e a rotação elimina intervenção manual propensa a erro e diminui a exposição de pessoas ao segredo em texto puro",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 2.4"
+    },
+    {
+      "fala": 38,
+      "afirmacao": "O guia diz que a frequência de rotação deve seguir o privilégio da credencial, o quanto ela está exposta e o risco, e não um calendário arbitrário",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 2.4, Risk-Based Automated Rotation"
+    },
+    {
+      "fala": 38,
+      "afirmacao": "pra senha que uma pessoa decora, ele segue a recomendação do NIST, que o próprio guia cita: não exigir troca periódica e forçar a troca quando houver evidência de comprometimento",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 2.7, Rotation (remete ao NIST SP 800-63B-4 §3.1.1.2)"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "Quando o serviço aceita duas credenciais ativas ao mesmo tempo, você cria a nova, migra os consumidores durante um período de sobreposição e só depois revoga a antiga. Quando ele só aceita uma por vez, você aplica a nova, testa se ela autentica e só então libera pros consumidores, com um plano de emergência se o teste falhar",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 2.4.1"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "Atualizar o arquivo com o segredo novo não muda a credencial que a aplicação já guardou na memória. Ela precisa recarregar a configuração ou reiniciar",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 2.4.1, último parágrafo"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "O guia chama de segredo dinâmico [...] cada carga de trabalho pede uma credencial temporária, com tempo de vida curto [...] Ele diz que isso reduz bastante o raio de explosão de um roubo de credencial",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 2.4, Dynamic Secrets"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "O melhor caminho é a pipeline nem tocar nos segredos da aplicação. Ela faz o deploy usando uma identidade da plataforma, uma conta de serviço do Kubernetes ou um papel de nuvem, e a aplicação, já rodando, busca os próprios segredos direto no gerenciador",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 3.2.3"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "quando a pipeline precisa autenticar em algum lugar, que seja com token de curta duração por federação de identidade, em vez de chave fixa guardada na ferramenta",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seções 3.2.2 e 3.3"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "o guia abre a seção de resposta a incidentes dizendo que responder rápido a uma exposição talvez seja uma das considerações mais críticas de toda a gestão de segredos",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 9"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "Começa antes, com documentação: quem avisar quando um segredo aparecer, quais os passos de contenção, o que registrar durante o evento",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 9.1"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "a contenção tem quatro passos. Revogar: a chave exposta deve ser desautorizada imediatamente, e você precisa conseguir saber se ela está revogada mesmo. Rotacionar: criar e implantar o segredo novo rápido, de preferência de forma automatizada. Apagar: remover o segredo do sistema onde ele ficou exposto, do código e dos logs. E registrar: o time de resposta precisa saber quem tinha acesso, quando o segredo foi usado e quando foi trocado pela última vez",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 9.2"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "Revogação: as seis chaves antigas de pré-autenticação, reutilizáveis e válidas até 2027, foram expiradas. Os dois tokens de administrador, que estavam ativos, foram apagados. Rotação: chave nova pros roteadores, segredo novo de registro no servidor de chat, token novo da pipeline, e o texto diz que o antigo não funciona mais",
+      "veredito": "correta",
+      "fonte": "https://github.com/RobertDWhite/whitehouse-rke2/pull/1182 (conferido em 2026-12-05)"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "nenhum dispositivo desconhecido chegou a se registrar com uma chave de pré-autenticação",
+      "veredito": "correta",
+      "fonte": "https://github.com/RobertDWhite/whitehouse-rke2/pull/1182 (conferido em 2026-12-05)"
+    },
+    {
+      "fala": 55,
+      "afirmacao": "isso é o passo de registrar. Foram conferir se alguém usou",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 9.2, passo 4 (\"When did they use it?\"); leitura razoável do caso"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "A rotação começou pelas credenciais que dá pra usar pela internet",
+      "veredito": "correta",
+      "fonte": "https://github.com/RobertDWhite/whitehouse-rke2/pull/1182 (conferido em 2026-12-05)"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "O guia fala que dá pra reescrever o histórico pra antes da entrada do segredo, mas avisa que isso quebra links pra commits e traz outras consequências, então tem que ser planejado",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 9.2, passo 3"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "reescrever o histórico não apaga os clones que já existem",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado sobre git; coerente com a seção 3.6 do guia"
+    },
+    {
+      "fala": 64,
+      "afirmacao": "O guia sugere detectar segredo o mais cedo possível, no editor ou num gancho antes do commit, pra ele nem entrar no repositório",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 8.1"
+    },
+    {
+      "fala": 64,
+      "afirmacao": "segredo, como qualquer token de autorização, deve existir só enquanto for necessário, ter rotação automática, ser visível só pra quem precisa, poder ser revogado e nunca aparecer em log",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 8.3"
+    },
+    {
+      "fala": 65,
+      "afirmacao": "também da seção de detecção. Pra cada segredo, documente quem tem acesso, como ele é rotacionado, o que pode quebrar quando ele for trocado, quem é o contato durante um incidente e qual o impacto se ele vazar",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 8.4"
+    },
+    {
+      "fala": 67,
+      "afirmacao": "o guia lembra que lentidão ou queda no sistema de segredos degradam os serviços que dependem dele e atrasam a inicialização da aplicação",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seção 2.1 (\"Latency or outages in secrets infrastructure degrade dependent services, delay application startup\"). A correção pedida na revisão 1 foi aplicada."
+    },
+    {
+      "fala": 67,
+      "afirmacao": "Então você precisa de redundância, backup testado e um acesso de emergência guardado fora dele",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seções 2.1 e 2.9"
+    },
+    {
+      "fala": 70,
+      "afirmacao": "Centralizar num gerenciador é bom, mas a chave do cofre vira o segredo mais valioso e mora em outro lugar. Rotação é automatizada e guiada pelo risco, não pelo calendário, e credencial de vida curta é melhor ainda. Quando vaza: revoga, rotaciona, remove e investiga o uso",
+      "veredito": "correta",
+      "fonte": "OWASP Secrets Management Cheat Sheet (fonte em github.com/OWASP/CheatSheetSeries, conferido em 2026-12-05), seções 2.2, 2.4 e 9.2"
+    },
+    {
+      "fala": 72,
+      "afirmacao": "Se você ainda não trabalha na área, abra a pasta ponto github barra workflows do repositório do Pebacast, liste cada segredo que os workflows usam e quais workflows enxergam cada um",
+      "veredito": "correta",
+      "fonte": "Repositório público github.com/lucas-jdev/pebacast (raw de .github/workflows/testes.yml responde 200); .github/workflows tem 12 workflows, e publicar, regravar, teste-pronuncia e votos usam GEMINI_API_KEY, VINHETA_SENHA, CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID. Dá para fazer sem emprego, só com material aberto."
+    },
+    {
+      "fala": 75,
+      "afirmacao": "O próximo episódio da saga Segurança é sobre segurança no ciclo de desenvolvimento",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/seguranca.yaml: se-005 é \"Segurança no ciclo de desenvolvimento\""
+    }
+  ]
+}

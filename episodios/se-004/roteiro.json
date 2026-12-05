@@ -1,0 +1,325 @@
+{
+  "episodio": "se-004",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Olá, olá, que alegria ter você de volta! Bem-vindo ao Pebacast, o podcast pra quem quer entender arquitetura de verdade. Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. E hoje o assunto é segredo: onde ele mora, como se troca e o que fazer quando ele vaza."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o quarto episódio da saga Segurança. A gente já aprendeu a pensar como atacante e a modelar ameaças, usou o STRIDE num caso real e, no episódio passado, trocou a confiança na rede pela confiança na identidade, com zero trust. E quem volta pra conversar comigo é a Yasmin, que lidera segurança de aplicações num banco digital. Ela já achou uma chave de produção num repositório público duas horas antes de alguém usar. Então hoje o tema é meio pessoal pra ela."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Oi, Davi! Oi, você que está ouvindo. É pessoal, sim. Aquelas duas horas eu não esqueço.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos de caso real. Ele veio do GitHub, de um pull request aberto agora, no dia quatro de dezembro. É um repositório público que guarda a configuração inteira da infraestrutura pessoal de alguém, com vários serviços auto-hospedados. A maior parte dos segredos desses serviços fica no próprio repositório, só que criptografada, com uma ferramenta chamada SOPS."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Até aqui, nada de errado. Guardar o segredo criptografado no git é um padrão conhecido, o pessoal de GitOps faz muito isso."
+    },
+    {
+      "persona": "davi",
+      "texto": "Pois é. O problema é que a chave privada que decifra tudo isso, a chave do SOPS, estava no histórico desse repositório público, em texto puro, desde julho de 2025. Num arquivo chamado keys ponto txt, que já tinha sido apagado."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Apagado do código, mas não do histórico. Esse detalhe é o episódio inteiro.",
+      "estilo": "séria"
+    },
+    {
+      "persona": "davi",
+      "texto": "Exato. E o pull request diz que o histórico agora foi limpo e que aquele é o primeiro lote de rotação de segredos, começando pelas credenciais que dá pra usar a partir da internet. Tem chave de pré-autenticação de rede privada, token de administrador, o segredo que permite registrar administrador num servidor de chat e o token da pipeline de deploy."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Repara numa coisa que é bonita nesse caso. A pessoa não escondeu, escreveu tudo num pull request público e explicou a ordem. Então eu quero usar como aula, não como vergonha. Mas antes, me diz: se você fosse o dono desse repositório, o que você fazia no dia seguinte?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Olha, meu primeiro instinto é o seguinte. Tira tudo do git. Nada de segredo no repositório, nem criptografado. Coloca tudo em variável de ambiente no servidor, ou nas variáveis secretas da ferramenta de integração contínua, e pronto. Segredo fora do código, problema resolvido.",
+      "estilo": "empolgado"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Beleza. Agora finge que eu sou o atacante.",
+      "estilo": "sorrindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "Lá vem."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Primeira pergunta. A chave já vazou. Ela ficou mais de um ano num repositório público. Mudar onde você guarda os segredos daqui pra frente desfaz o que eu já posso ter copiado?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Não. Se você clonou o repositório em algum momento desde julho de 2025, você tem a chave e tem os arquivos criptografados."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Então a mudança de lugar não responde ao incidente. Segunda pergunta. Quando você diz variável de ambiente, quem consegue ler essa variável na sua máquina?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. O processo da aplicação, com certeza. Quem entra no servidor também, acho."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E os processos filhos que ela abre, que herdam o ambiente. E a listagem de processos, dependendo do sistema. E o relatório de erro que despeja tudo quando a aplicação cai. E aquele log de diagnóstico que alguém ligou na sexta à noite. O OWASP Secrets Management Cheat Sheet, da OWASP, que é a nossa referência de hoje, recomenda evitar passar segredo por variável de ambiente sempre que der, justamente por esses caminhos de exposição."
+    },
+    {
+      "persona": "davi",
+      "texto": "Caramba. E a variável secreta da integração contínua? Ela é feita pra isso, não é?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Ela é melhor do que o segredo no código, mas olha quem enxerga: os jobs da pipeline e quem mantém o projeto. O guia diz pra não colocar ali credencial de alto valor, de longa duração ou com escopo muito amplo, pra revisar de tempos em tempos quem pode ver e mudar esses segredos, e pra cuidar que um fork do repositório não leve os segredos junto. Então você não tirou o segredo do mundo. Você mudou ele de casa, e a casa nova também tem porta."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, entendi o recado. Mas aí eu fico perdido. Se no git é ruim, na variável de ambiente é ruim, onde é que fica?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Antes do onde, vem uma pergunta que quase ninguém sabe responder: onde estão os seus segredos hoje? Todos eles. Não só a senha do banco de dados."
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. A senha do banco, a chave da API de pagamento, o token do serviço de e-mail. Sei lá, uns cinco?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Agora conta comigo. A chave que assina a sessão dos usuários. A chave privada do certificado. O token da pipeline. O token pessoal que alguém criou pra testar e esqueceu. E o arquivo ponto env no notebook do estagiário."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, já passou de cinco.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Passou de cinco, e esse é o primeiro objetivo de hoje: identificar onde os segredos ficam. Eles se espalham. Ficam no código, no histórico do git, nas variáveis da pipeline, em arquivo de configuração, em log, em chat, no gerenciador de senhas pessoal de alguém. A seção de detecção do guia lista os tipos que você deve procurar: chave de API, string de conexão, senha, chave privada, token de sessão, chave de segundo fator, arquivo de configuração da aplicação. E ela pede uma coisa que eu gosto muito: tratar segredo como parte da superfície de ataque quando você faz a modelagem de ameaças."
+    },
+    {
+      "persona": "davi",
+      "texto": "Que é exatamente o que a gente fez no primeiro episódio da saga."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso. E olha o caso de novo. Quem mantinha o repositório tinha um modelo bom: os segredos criptografados, e uma única chave pra abrir todos. Na hora de modelar ameaça, a pergunta que faltou foi: e se essa chave aparecer? Uma única chave vazada expôs tudo o que ela decifrava. Foi preciso trocar segredo de rede privada, de login, de chat, de pipeline, porque tudo dependia daquele mesmo cofre."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o problema é ter centralizado?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Não! E aqui é a parte que confunde. Centralizar é o que o guia recomenda. A seção de gestão geral diz que centralizar o armazenamento reduz o espalhamento dos segredos e permite aplicar do mesmo jeito as políticas de ciclo de vida, de acesso e de auditoria. O que muda é que, quando você centraliza, a chave do cofre vira o segredo mais importante da casa. O guia trata disso: as credenciais de administrador da própria plataforma de segredos devem ficar num armazenamento separado e independente, pra que um único comprometimento não leve tudo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então a chave do cofre não pode morar dentro de casa. E muito menos num arquivo que foi pro git.",
+      "estilo": "devagar, entendendo"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Exatamente. Agora a segunda parte da sua solução ingênua: tirar o segredo do git. No caso de segredo criptografado no git, o guia é bem honesto. Ele fala desse padrão, de commitar o segredo criptografado com a chave pública e decifrar só dentro do ambiente, e dá o Sealed Secrets como exemplo. E avisa que o texto criptografado no histórico do git deve ser tratado como coisa de longa duração, porque qualquer pessoa com um clone pode guardar aquilo pra decifrar depois. A recomendação é restringir quem lê o repositório e rotacionar os segredos de verdade, inclusive credenciais que ainda valem e estão em commits antigos."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o erro não foi o padrão, foi a chave privada ter ido parar no mesmo lugar, e público ainda por cima."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso. O padrão aguenta muita coisa, desde que a chave de decifrar nunca encontre o texto cifrado num lugar público."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, agora deixa eu tentar de novo a solução. Se vazar é questão de tempo, eu troco tudo, todo mês. Rotação mensal, calendário fixo, todo mundo troca senha no dia primeiro."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Melhorou bastante, mas tem duas armadilhas aí. Primeira: quem vai trocar tudo todo mês?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Alguém do time, num checklist?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Esse alguém vai copiar a senha nova pra algum lugar, colar num chat pra outro colega, esquecer um serviço que ainda usa a antiga e derrubar a produção numa segunda de manhã. O guia insiste em automatizar. Ele diz que automatizar a entrega e a rotação elimina intervenção manual propensa a erro e diminui a exposição de pessoas ao segredo em texto puro. O ideal é a aplicação receber o segredo sem que ninguém precise olhar pra ele."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a segunda armadilha?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "O calendário. O guia diz que a frequência de rotação deve seguir o privilégio da credencial, o quanto ela está exposta e o risco, e não um calendário arbitrário. E, pra senha que uma pessoa decora, ele segue a recomendação do NIST, que o próprio guia cita: não exigir troca periódica e forçar a troca quando houver evidência de comprometimento. Troca mensal só ensina a botar o número do mês no final da senha."
+    },
+    {
+      "persona": "davi",
+      "texto": "Culpado. Minha senha do trabalho antigo terminava em doze.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Eu não ouvi isso.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas como é que se roda uma rotação sem derrubar nada? Porque o meu medo é esse. Eu troco a senha do banco e meia aplicação cai."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Essa é a pergunta certa. O guia descreve dois jeitos. Quando o serviço aceita duas credenciais ativas ao mesmo tempo, você cria a nova, migra os consumidores durante um período de sobreposição e só depois revoga a antiga. Quando ele só aceita uma por vez, você aplica a nova, testa se ela autentica e só então libera pros consumidores, com um plano de emergência se o teste falhar."
+    },
+    {
+      "persona": "davi",
+      "texto": "E tem o detalhe de quem já leu o segredo, né? A aplicação que leu na hora que subiu."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Ótimo ponto, e o guia fala disso. Atualizar o arquivo com o segredo novo não muda a credencial que a aplicação já guardou na memória. Ela precisa recarregar a configuração ou reiniciar."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o melhor de tudo seria nem ter segredo fixo pra trocar, imagino."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Esse é o próximo degrau. O guia chama de segredo dinâmico: em vez de uma senha de banco que vive para sempre, cada carga de trabalho pede uma credencial temporária, com tempo de vida curto. Se ela vazar, o estrago é pequeno, porque ela expira. Ele diz que isso reduz bastante o raio de explosão de um roubo de credencial."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, e na pipeline? Porque a pipeline precisa fazer deploy, ela precisa de alguma credencial."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Aqui o guia tem uma recomendação que eu acho elegante. O melhor caminho é a pipeline nem tocar nos segredos da aplicação. Ela faz o deploy usando uma identidade da plataforma, uma conta de serviço do Kubernetes ou um papel de nuvem, e a aplicação, já rodando, busca os próprios segredos direto no gerenciador. E, quando a pipeline precisa autenticar em algum lugar, que seja com token de curta duração por federação de identidade, em vez de chave fixa guardada na ferramenta."
+    },
+    {
+      "persona": "davi",
+      "texto": "Beleza. Agora a parte que eu acho que ninguém planeja. Vazou. O que eu faço? O que fizeram nesse repositório?",
+      "estilo": "mais sério"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Primeiro, o guia abre a seção de resposta a incidentes dizendo que responder rápido a uma exposição talvez seja uma das considerações mais críticas de toda a gestão de segredos. E o plano não começa no dia do vazamento. Começa antes, com documentação: quem avisar quando um segredo aparecer, quais os passos de contenção, o que registrar durante o evento."
+    },
+    {
+      "persona": "davi",
+      "texto": "Um plano de incêndio antes do incêndio."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Exato. E a contenção tem quatro passos. Revogar: a chave exposta deve ser desautorizada imediatamente, e você precisa conseguir saber se ela está revogada mesmo. Rotacionar: criar e implantar o segredo novo rápido, de preferência de forma automatizada. Apagar: remover o segredo do sistema onde ele ficou exposto, do código e dos logs. E registrar: o time de resposta precisa saber quem tinha acesso, quando o segredo foi usado e quando foi trocado pela última vez."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o caso bate com isso?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Bate muito. Olha o que o pull request conta. Revogação: as seis chaves antigas de pré-autenticação, reutilizáveis e válidas até 2027, foram expiradas. Os dois tokens de administrador, que estavam ativos, foram apagados. Rotação: chave nova pros roteadores, segredo novo de registro no servidor de chat, token novo da pipeline, e o texto diz que o antigo não funciona mais. E tem uma verificação que eu adoro: nenhum dispositivo desconhecido chegou a se registrar com uma chave de pré-autenticação."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah, isso é o passo de registrar. Foram conferir se alguém usou."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso. Trocar a chave sem olhar se ela foi usada é fechar a porta sem conferir se tem alguém dentro de casa.",
+      "estilo": "séria"
+    },
+    {
+      "persona": "davi",
+      "texto": "E a ordem? Você falou que o texto explica a ordem."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "A rotação começou pelas credenciais que dá pra usar pela internet. Faz todo sentido. Se você tem cem segredos pra trocar, começa pelo que dá acesso a mais coisa e pelo que está mais exposto. Uma chave que só funciona dentro da rede interna pode esperar umas horas. Um token de administrador acessível pela internet, não."
+    },
+    {
+      "persona": "davi",
+      "texto": "E limpar o histórico do git? Isso resolve?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Ajuda, mas não resolve sozinho. O guia fala que dá pra reescrever o histórico pra antes da entrada do segredo, mas avisa que isso quebra links pra commits e traz outras consequências, então tem que ser planejado. E, principalmente, reescrever o histórico não apaga os clones que já existem. Por isso a ordem certa é revogar e rotacionar primeiro. Limpar o histórico é higiene, não é contenção."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Se eu só limpasse o histórico e não trocasse nada, eu ia dormir tranquilo com a chave ainda funcionando no bolso de quem clonou."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Exatamente isso. Dormir tranquilo é o pior sintoma.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "E como é que se descobre que vazou? Nesse caso ficou mais de um ano lá."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Esse é o lado da detecção. O guia sugere detectar segredo o mais cedo possível, no editor ou num gancho antes do commit, pra ele nem entrar no repositório. E ele lembra que segredo, como qualquer token de autorização, deve existir só enquanto for necessário, ter rotação automática, ser visível só pra quem precisa, poder ser revogado e nunca aparecer em log."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E tem uma lista que eu recomendo pra todo time, também da seção de detecção. Pra cada segredo, documente quem tem acesso, como ele é rotacionado, o que pode quebrar quando ele for trocado, quem é o contato durante um incidente e qual o impacto se ele vazar. Se você tem isso escrito, o dia do vazamento vira uma checklist. Se não tem, vira uma investigação."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, deixa eu fazer o papel do chato. Isso tudo é muito bonito, mas é muito trabalho. Cofre centralizado, rotação automatizada, segredo dinâmico, detecção no commit. Pra um time pequeno vale a pena?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Vale a pergunta, porque tem custo de verdade. O cofre centralizado vira peça crítica: o guia lembra que lentidão ou queda no sistema de segredos degradam os serviços que dependem dele e atrasam a inicialização da aplicação. Então você precisa de redundância, backup testado e um acesso de emergência guardado fora dele. A rotação automatizada é código que você precisa manter, e uma rotação mal feita derruba a produção. O segredo dinâmico depende de o serviço do outro lado suportar. E detecção gera falso positivo, que irrita o time."
+    },
+    {
+      "persona": "davi",
+      "texto": "E do outro lado?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Do outro lado, o segredo espalhado custa barato todo dia e custa caríssimo no dia em que vaza. Você não sabe onde ele está, não sabe quem usa, não sabe se dá pra trocar sem derrubar nada. Eu não acho que todo mundo precisa começar com segredo dinâmico. Na minha opinião, o mínimo é saber onde estão os segredos, ter um dono pra cada um, conseguir rotacionar sem pânico e ter o plano de vazamento escrito. O resto vem conforme o risco."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu resumir. Segredo se espalha: código, histórico, pipeline, variável de ambiente, log, notebook de alguém. O primeiro trabalho é o inventário. Centralizar num gerenciador é bom, mas a chave do cofre vira o segredo mais valioso e mora em outro lugar. Rotação é automatizada e guiada pelo risco, não pelo calendário, e credencial de vida curta é melhor ainda. Quando vaza: revoga, rotaciona, remove e investiga o uso, começando pelo que está mais exposto. Limpar o histórico não é contenção. E o preço é que o cofre vira peça crítica e a automação é código pra manter. Errei alguma coisa?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Não errou. Só um ajuste: a ordem de prioridade depende do privilégio e da exposição de cada segredo, a internet é um bom primeiro critério, mas não o único. De resto, perfeito."
+    },
+    {
+      "persona": "davi",
+      "texto": "Fechado. Então vamos pro desafio. Faça um inventário dos segredos de um sistema que você mantém: onde ficam, quem tem acesso e quando foram trocados pela última vez. E escreva o que faria se um deles vazasse hoje. Se você ainda não trabalha na área, abra a pasta ponto github barra workflows do repositório do Pebacast, liste cada segredo que os workflows usam e quais workflows enxergam cada um, e escreva o que você trocaria primeiro se um deles vazasse hoje."
+    },
+    {
+      "persona": "davi",
+      "texto": "Yasmin, muito obrigado. Eu vou procurar todos os arquivos ponto env do meu notebook hoje mesmo."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Eu que agradeço, Davi. E você que ouviu até aqui: apagar do código não é apagar do mundo."
+    },
+    {
+      "persona": "davi",
+      "texto": "O próximo episódio da saga Segurança é sobre segurança no ciclo de desenvolvimento: como trazer essas verificações pra dentro do dia a dia do time. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Esse foi o Pebacast. Obrigado por ouvir, e até a próxima!"
+    }
+  ],
+  "desafio": "Faça um inventário dos segredos de um sistema que você mantém: onde ficam, quem tem acesso e quando foram trocados pela última vez. Escreva o que faria se um deles vazasse hoje.",
+  "desafio_iniciante": "Abra a pasta .github/workflows do repositório do Pebacast, liste cada segredo que os workflows usam e quais workflows enxergam cada um, e escreva o que você trocaria primeiro se um deles vazasse hoje.",
+  "fontes": [
+    "OWASP Secrets Management Cheat Sheet, OWASP, seções 2, 3, 8 e 9"
+  ]
+}
