@@ -23,6 +23,7 @@ flowchart TB
     apps["<b>Apps de podcast</b><br/>[sistema externo]<br/>AntennaPod, Spotify,<br/>YouTube Music"]:::externo
     buscadores["<b>Buscadores</b><br/>[sistema externo]<br/>Google e Bing, de onde as IAs<br/>tiram o que buscam na web"]:::externo
     sherpa["<b>Release do sherpa-onnx</b><br/>[sistema externo]<br/>modelo de voz do QA de voz"]:::externo
+    hf["<b>Hugging Face</b><br/>[sistema externo]<br/>modelo do Whisper do QA de texto"]:::externo
 
     ouvinte -- "ouve episódios" --> apps
     apps -- "assinam o feed RSS" --> pebacast
@@ -34,6 +35,7 @@ flowchart TB
     pebacast -- "avisa o que mudou" --> buscadores
     ouvinte -- "pergunta a uma IA,<br/>que busca no índice" --> buscadores
     pebacast -- "baixa o modelo de voz,<br/>conferido pelo SHA-256" --> sherpa
+    pebacast -- "baixa o Whisper,<br/>na revisão fixa" --> hf
 ```
 
 | Elemento | Valor para o negócio |
@@ -45,6 +47,7 @@ flowchart TB
 | Apps de podcast | Distribuição sem custo, pelo padrão RSS. |
 | Buscadores | Quem pergunta a uma IA sobre o Pebacast só recebe resposta se o site estiver no índice do Google (Gemini) e do Bing (ChatGPT, Copilot). |
 | Release do sherpa-onnx | Hospeda o modelo de voz (WeSpeaker ResNet34-LM, CC BY 4.0) com que o QA de voz pega a troca de timbre. Se ele sumir, o QA de voz deixa de rodar, e nada é segurado ([ADR 0012](adr/0012-qa-de-voz.md)). |
+| Hugging Face | Hospeda o Whisper `small` (`Systran/faster-whisper-small`), o terceiro transcritor do QA de texto, de outra família que os Gemini: só a divergência que ele também ouve vira issue. Se ele sumir sem o modelo no cache, o QA de texto deixa de rodar, e nada é segurado ([ADR 0015](adr/0015-whisper-portao-do-qa-de-texto.md)). |
 
 ## Nível 2 · Contêineres
 
@@ -83,6 +86,7 @@ flowchart TB
     indexnow["<b>IndexNow</b><br/>[externo]<br/>repassa ao Bing as URLs novas"]:::externo
     podcastindex["<b>Podcast Index</b><br/>[externo]<br/>diretório aberto de podcasts"]:::externo
     sherpa["<b>Release do sherpa-onnx</b><br/>[externo]<br/>modelo de voz, baixado<br/>e conferido por hash"]:::externo
+    hf["<b>Hugging Face</b><br/>[externo]<br/>modelo do Whisper,<br/>na revisão fixa"]:::externo
 
     lucas -- "edita currículo,<br/>verifica referências" --> repo
     rotina <-- "pede revisão" --> revisor
@@ -101,6 +105,7 @@ flowchart TB
     pronuncia -- "narra cada variante" --> gemini
     pipeline -- "narra, transcreve e ouve<br/>para os QAs de texto e pronúncia" --> gemini
     pipeline -- "baixa o modelo do QA de voz<br/>(cache pelo SHA-256)" --> sherpa
+    pipeline -- "baixa o Whisper do QA de texto<br/>(cache pela revisão)" --> hf
     pipeline -. "modo regravar do QA de voz:<br/>dispara a regravação" .-> pipeline
     pipeline -- "sobe o MP3" --> audio
     downloads -- "lê o download_count" --> audio
