@@ -12,6 +12,8 @@ from podcast.qualidade_texto import (
     IncidentesDeTexto,
     QaDeTexto,
     TranscricaoIncompleta,
+    WhisperTranscritor,
+    decodificar_para_whisper,
     janelas,
     normalizar,
     recortar_mp3,
@@ -55,14 +57,20 @@ class TranscritorQuebrado:
         raise ConnectionError("503 UNAVAILABLE")
 
 
-def _qa(primeira: str, segunda: str, incidentes=None) -> QaDeTexto:
-    config = yaml.safe_load((RAIZ / "config" / "pipeline.yaml").read_text(encoding="utf-8"))["qualidade_texto"]
+def _config() -> dict:
+    return yaml.safe_load((RAIZ / "config" / "pipeline.yaml").read_text(encoding="utf-8"))["qualidade_texto"]
+
+
+def _qa(primeira: str, segunda: str, incidentes=None, whisper: str | None = None) -> QaDeTexto:
+    """Os dois Gemini da config e o Whisper falsos. Sem dizer o que o Whisper ouve, ele ouve o mesmo que o primeiro."""
     textos = iter([primeira, segunda])
-    qa = QaDeTexto.de_config(config, incidentes, lambda modelo: TranscritorFalso(modelo, next(textos)))
+    qa = QaDeTexto.de_config(_config(), incidentes, lambda modelo: TranscritorFalso(modelo, next(textos)),
+                             lambda config: TranscritorFalso(f"whisper-{config['modelo']}",
+                                                             primeira if whisper is None else whisper))
     return QaDeTexto(qa.transcritores, qa.equivalencias, qa.incidentes, recortar=lambda mp3, trecho: b"mp3")
 
 
-def test_os_cinco_erros_do_prumo_ouvidos_pelos_dois_modelos_sao_confirmados(davi, helena):
+def test_os_cinco_erros_do_prumo_ouvidos_pelos_tres_modelos_sao_confirmados(davi, helena):
     laudo = _qa(OUVIDO_NO_PRUMO, OUVIDO_NO_PRUMO).rodar("especial", Path("x.mp3"), Trechos(fala=(0, 1)), _falas_do_prumo(davi, helena))
 
     assert not laudo.aprovado
@@ -73,7 +81,8 @@ def test_os_cinco_erros_do_prumo_ouvidos_pelos_dois_modelos_sao_confirmados(davi
         ("Davi", "agpl"),
         ("Helena", "vende"),
     ]
-    assert dict(laudo.divergencias[3].ouvido) == {"gemini-3.6-flash": "gpl", "gemini-3.5-flash": "gpl"}
+    assert dict(laudo.divergencias[3].ouvido) == {"gemini-3.6-flash": "gpl", "gemini-3.5-flash": "gpl",
+                                                  "whisper-small": "gpl"}
     assert laudo.divergencias[3].fala == "E a licença do projeto é a AGPL."
 
 
@@ -90,7 +99,7 @@ def test_forma_de_fala_e_numero_em_algarismo_nao_sao_divergencia(davi):
     roteiro = [Fala(davi, "Pra quem está chegando agora: são vinte e cinco anos de história, tô falando sério.")]
     ouvido = "Para quem tá chegando agora, são 25 anos de história. Estou falando sério."
 
-    laudo = _qa(ouvido, ouvido).comparar(roteiro, [ouvido, ouvido])
+    laudo = _qa(ouvido, ouvido).comparar(roteiro, [ouvido] * 3)
 
     assert laudo.aprovado
 
@@ -100,12 +109,13 @@ def test_normalizar_tira_acento_pontuacao_e_aplica_as_equivalencias():
 
 
 def test_laudo_em_markdown_mostra_o_trecho_do_roteiro_e_o_que_cada_modelo_ouviu(davi, helena):
-    laudo = _qa(OUVIDO_NO_PRUMO, OUVIDO_NO_PRUMO).comparar(_falas_do_prumo(davi, helena), [OUVIDO_NO_PRUMO] * 2)
+    laudo = _qa(OUVIDO_NO_PRUMO, OUVIDO_NO_PRUMO).comparar(_falas_do_prumo(davi, helena), [OUVIDO_NO_PRUMO] * 3)
 
     texto = laudo.markdown("Texto do especial")
 
-    assert "5 divergência(s) confirmada(s)" in texto
-    assert "| Davi | projeto e a [agpl] o mercado nao | gpl | gpl |" in texto
+    assert "5 divergência(s) confirmada(s) pelos três modelos" in texto
+    assert "| Persona | Roteiro | gemini-3.6-flash | gemini-3.5-flash | whisper-small |" in texto
+    assert "| Davi | projeto e a [agpl] o mercado nao | gpl | gpl | gpl |" in texto
 
 
 def test_divergencia_confirmada_abre_a_issue_uma_vez_e_depois_so_comenta(davi, helena):
@@ -134,11 +144,132 @@ def test_sem_divergencia_nao_mexe_em_issue(davi):
     assert gh.comandos == []
 
 
-def test_config_real_tem_dois_modelos_e_as_equivalencias_normalizadas():
+def test_config_real_tem_dois_gemini_o_whisper_por_ultimo_e_as_equivalencias_normalizadas():
     qa = _qa("", "")
 
-    assert [transcritor.nome for transcritor in qa.transcritores] == ["gemini-3.6-flash", "gemini-3.5-flash"]
+    assert [transcritor.nome for transcritor in qa.transcritores] == [
+        "gemini-3.6-flash", "gemini-3.5-flash", "whisper-small"]
     assert qa.equivalencias["ta"] == "esta" and qa.equivalencias["pro"] == "para o"
+
+
+def test_whisper_da_config_sai_do_modelo_fixado_sem_carregar_nada():
+    config = _config()
+    qa = QaDeTexto.de_config(config, criar_transcritor=lambda modelo: TranscritorFalso(modelo, ""))
+
+    whisper = qa.transcritores[-1]
+
+    assert isinstance(whisper, WhisperTranscritor) and whisper.nome == "whisper-small"
+    assert config["whisper"]["revisao"] and config["whisper"]["compute_type"] == "int8"
+
+
+def test_sem_whisper_na_config_confirma_so_com_os_dois_gemini():
+    config = {chave: valor for chave, valor in _config().items() if chave != "whisper"}
+
+    qa = QaDeTexto.de_config(config, criar_transcritor=lambda modelo: TranscritorFalso(modelo, ""))
+
+    assert [transcritor.nome for transcritor in qa.transcritores] == ["gemini-3.6-flash", "gemini-3.5-flash"]
+
+
+# Portão do Whisper (#177): os dois Gemini erram juntos (#70), e só conta o que o Whisper também ouve.
+
+def test_divergencia_ouvida_pelos_dois_gemini_e_pelo_whisper_vira_linha_e_abre_a_issue(davi, helena):
+    gh = GhFalso()
+    falas = _falas_do_prumo(davi, helena)
+    whisper = "Tudo, Helena? Hoje a gente fala de licenças. Quem ia escrever a especificação precisava entender e " \
+              "especificar o domínio. E a licença do projeto é a GPL. O mercado não vende um jeito certo de fazer isso."
+
+    laudo = _qa(OUVIDO_NO_PRUMO, OUVIDO_NO_PRUMO, IncidentesDeTexto("dono/repo", None, gh), whisper).rodar(
+        "especial", Path("x"), Trechos(fala=(0, 1)), falas)
+
+    [divergencia] = laudo.divergencias
+    assert "[agpl]" in divergencia.trecho
+    assert dict(divergencia.ouvido) == {"gemini-3.6-flash": "gpl", "gemini-3.5-flash": "gpl", "whisper-small": "gpl"}
+    [criar] = gh.acoes()
+    corpo = criar[criar.index("--body") + 1]
+    assert "| Davi | projeto e a [agpl] o mercado nao | gpl | gpl | gpl |" in corpo
+    assert "gemini-3.6-flash, gemini-3.5-flash, whisper-small" in corpo
+
+
+def test_divergencia_so_dos_dois_gemini_e_descartada_e_nao_mexe_em_issue(davi):
+    # sw-004 (#126): os dois Gemini ouviram "Nygard" onde o TTS disse "Nodewright"; o Whisper ouviu certo.
+    roteiro = "um repositório da NVIDIA chamado Nodewright que é"
+    gemini = "um repositório da NVIDIA chamado Nygard que é"
+    gh = GhFalso()
+
+    laudo = _qa(gemini, gemini, IncidentesDeTexto("dono/repo", None, gh), whisper=roteiro).rodar(
+        "sw-004", Path("x"), Trechos(fala=(0, 1)), [Fala(davi, roteiro)])
+
+    assert laudo.aprovado
+    assert "Nenhuma divergência confirmada pelos três modelos" in laudo.markdown("Texto do sw-004")
+    assert gh.comandos == []
+
+
+def test_whisper_que_diverge_noutro_trecho_nao_confirma_a_dos_gemini(davi):
+    roteiro = "o time escolheu a fila porque o banco compartilhado travava a entrega"
+    gemini = "o time escolheu a fila porque o banco compartilhado trava a entrega"
+    whisper = "o time escolheu a pilha porque o banco compartilhado travava a entrega"
+
+    laudo = _qa(gemini, gemini, whisper=whisper).comparar([Fala(davi, roteiro)], [gemini, gemini, whisper])
+
+    assert laudo.aprovado
+
+
+class TranscritorSemModelo:
+    nome = "whisper-small"
+
+    def transcrever(self, audio_mp3: bytes) -> str:
+        raise OSError("não baixou o modelo do Hugging Face")
+
+
+def test_whisper_que_falha_sobe_o_erro_sem_abrir_issue(davi):
+    # Mesma regra dos Gemini: a publicação diz "QA de texto não rodou" e segue. Sem volta para os dois Gemini
+    # sozinhos, que reabriria os alarmes falsos.
+    gh = GhFalso()
+    gemini = [TranscritorFalso(nome, "Hoje a gente fala de licença.") for nome in ("g1", "g2")]
+    qa = QaDeTexto((*gemini, TranscritorSemModelo()), {}, IncidentesDeTexto("dono/repo", None, gh),
+                   recortar=lambda mp3, trecho: b"mp3")
+
+    with pytest.raises(OSError, match="Hugging Face"):
+        qa.rodar("sw-001", Path("x"), Trechos(fala=(0, 1)), [Fala(davi, "Hoje a gente fala de licenças.")])
+    assert gh.comandos == []
+    assert all(transcritor.audios == [b"mp3"] for transcritor in gemini)
+
+
+def test_whisper_que_transcreve_pouco_conta_como_nao_rodou(davi, helena):
+    gh = GhFalso()
+
+    with pytest.raises(TranscricaoIncompleta, match="whisper-small transcreveu"):
+        _qa(OUVIDO_NO_PRUMO, OUVIDO_NO_PRUMO, IncidentesDeTexto("dono/repo", None, gh), whisper="Tudo, Helena?").rodar(
+            "especial", Path("x"), Trechos(fala=(0, 1)), _falas_do_prumo(davi, helena))
+    assert gh.comandos == []
+
+
+def test_whisper_transcreve_o_mp3_da_janela_em_portugues():
+    chamadas = []
+
+    class ModeloFalso:
+        def transcribe(self, audio, language):
+            chamadas.append((audio, language))
+            return iter([type("Segmento", (), {"text": " Hoje a gente"})(),
+                         type("Segmento", (), {"text": " fala de licenças. "})()]), None
+
+    whisper = WhisperTranscritor("small", whisper=ModeloFalso(), decodificar=lambda mp3: mp3.decode())
+
+    assert whisper.transcrever(b"janela 1") == "Hoje a gente fala de licenças."
+    whisper.transcrever(b"janela 2")
+    assert chamadas == [("janela 1", "pt"), ("janela 2", "pt")]
+
+
+@precisa_ffmpeg
+def test_mp3_da_janela_vira_pcm_mono_a_16_khz_para_o_whisper(tmp_path):
+    tom = 0.3 * np.sin(2 * np.pi * 440 * np.arange(24_000 * 2) / 24_000)
+    mp3 = tmp_path / "janela.mp3"
+    exportar_mp3(Audio.de_float(tom, 24_000), mp3, 64)
+
+    pcm = decodificar_para_whisper(mp3.read_bytes())
+
+    assert pcm.dtype == np.float32
+    assert len(pcm) / 16_000 == pytest.approx(2.0, abs=0.1)
 
 
 class ErroDaApi(Exception):
@@ -291,7 +422,7 @@ def test_resposta_parada_no_limite_de_tokens_nao_e_repetida():
     ("e quais são os trade-offs aqui, porque nada é de graça", "e quais são os tradeoffs aqui, porque nada é de graça"),
 ])
 def test_artigo_solto_contracao_e_separacao_sao_ruido_da_transcricao(davi, roteiro, ouvido):
-    laudo = _qa(ouvido, ouvido).comparar([Fala(davi, roteiro)], [ouvido, ouvido])
+    laudo = _qa(ouvido, ouvido).comparar([Fala(davi, roteiro)], [ouvido] * 3)
 
     assert laudo.aprovado, laudo.markdown("ruído")
 
@@ -303,7 +434,7 @@ def test_artigo_solto_contracao_e_separacao_sao_ruido_da_transcricao(davi, rotei
 ])
 def test_palavra_de_conteudo_e_negacao_continuam_no_laudo(davi, roteiro, ouvido, trecho):
     # O "Nygard" no lugar de "Nodewright" foi o acerto de verdade do sw-004, perdido no meio do ruído.
-    laudo = _qa(ouvido, ouvido).comparar([Fala(davi, roteiro)], [ouvido, ouvido])
+    laudo = _qa(ouvido, ouvido).comparar([Fala(davi, roteiro)], [ouvido] * 3)
 
     [divergencia] = laudo.divergencias
     assert f"[{trecho}]" in divergencia.trecho
@@ -344,7 +475,7 @@ DESAFIO_DO_SI_003 = (
      "E esse mapa é mais uma coisa que pode está desatualizada."),
 ])
 def test_caminho_lido_por_extenso_e_forma_falada_de_estar_sao_ruido(davi, roteiro, ouvido):
-    laudo = _qa(ouvido, ouvido).comparar([Fala(davi, roteiro)], [ouvido, ouvido])
+    laudo = _qa(ouvido, ouvido).comparar([Fala(davi, roteiro)], [ouvido] * 3)
 
     assert laudo.aprovado, laudo.markdown("ruído")
 
@@ -365,7 +496,7 @@ def test_caminho_lido_por_extenso_e_forma_falada_de_estar_sao_ruido(davi, roteir
      "Se a cópia dela estava atrasada, e o médico acabou de registrar", "estiver"),
 ])
 def test_flexao_e_simbolo_com_outra_palavra_no_lugar_continuam_no_laudo(davi, roteiro, ouvido, trecho):
-    laudo = _qa(ouvido, ouvido).comparar([Fala(davi, roteiro)], [ouvido, ouvido])
+    laudo = _qa(ouvido, ouvido).comparar([Fala(davi, roteiro)], [ouvido] * 3)
 
     [divergencia] = laudo.divergencias
     assert f"[{trecho}]" in divergencia.trecho

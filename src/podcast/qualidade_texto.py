@@ -1,9 +1,10 @@
 """QA de texto (#69): o TTS falou o que o roteiro diz?
 
-Depois de publicar, o trecho de fala do MP3 vai para dois modelos que entendem áudio, e cada
-transcrição é alinhada palavra por palavra com o roteiro original. Só conta a divergência que
-aparece nas duas: erro de um modelo só é ruído de transcrição. Em modo aviso, nunca segura a
-publicação; com divergência confirmada, abre uma issue `incidente` para o Lucas ouvir o trecho.
+Depois de publicar, o trecho de fala do MP3 vai para dois modelos que entendem áudio e para o Whisper,
+e cada transcrição é alinhada palavra por palavra com o roteiro original. Só conta a divergência que
+aparece em todas: erro de um modelo só é ruído de transcrição, e os dois Gemini, da mesma família, erram
+juntos (#70), então o Whisper é o portão (#177). Em modo aviso, nunca segura a publicação; com divergência
+confirmada, abre uma issue `incidente` para o Lucas ouvir o trecho.
 """
 
 import re
@@ -15,6 +16,8 @@ from dataclasses import dataclass
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any, Protocol
+
+import numpy as np
 
 from podcast.audio import Trechos
 from podcast.dominio import Fala
@@ -32,6 +35,8 @@ CONTEXTO_PALAVRAS = 3
 MAXIMO_PALAVRAS_NO_TRECHO = 12
 JANELA_MAXIMA_PADRAO_S = 300.0
 COBERTURA_MINIMA_PADRAO = 0.85
+NUMERAIS = {2: "dois", 3: "três"}
+TAXA_WHISPER = 16_000
 
 
 class TranscricaoIncompleta(Exception):
@@ -103,6 +108,36 @@ class GeminiTranscritor:
         # Os modelos que entendem áudio deram 503 em série no teste do Prumo: 5xx e 429 esperam e tentam de novo.
         return tentar(chamar, rotulo=f"Transcrição ({self.nome})", tentativas=self._tentativas,
                       espera_inicial_s=self._espera_inicial_s, dormir=self._dormir, desistir=desistir_de_repetir)
+
+
+class WhisperTranscritor:
+    """Whisper local, de outra família: não erra junto com os Gemini (#70) e não gasta cota."""
+
+    def __init__(self, modelo: str, revisao: str | None = None, compute_type: str = "int8", whisper: Any = None,
+                 decodificar: Callable[[bytes], np.ndarray] = lambda audio_mp3: decodificar_para_whisper(audio_mp3)) -> None:
+        self.nome = f"whisper-{modelo}"
+        self._modelo = modelo
+        self._revisao = revisao
+        self._compute_type = compute_type
+        self._whisper = whisper
+        self._decodificar = decodificar
+
+    def transcrever(self, audio_mp3: bytes) -> str:
+        if self._whisper is None:
+            from faster_whisper import WhisperModel
+
+            self._whisper = WhisperModel(self._modelo, device="cpu", compute_type=self._compute_type,
+                                         revision=self._revisao)
+        segmentos, _ = self._whisper.transcribe(self._decodificar(audio_mp3), language="pt")
+        return " ".join(segmento.text.strip() for segmento in segmentos)
+
+
+def decodificar_para_whisper(audio_mp3: bytes) -> np.ndarray:
+    """PCM mono a 16 kHz pelo ffmpeg, e não pelo PyAV do faster-whisper: o av 19 quebrou o decode do 1.2.1."""
+    comando = ["ffmpeg", "-v", "error", "-nostdin", "-i", "pipe:0", "-ac", "1", "-ar", str(TAXA_WHISPER),
+               "-f", "f32le", "pipe:1"]
+    saida = subprocess.run(comando, input=audio_mp3, capture_output=True, check=True).stdout
+    return np.frombuffer(saida, dtype=np.float32).copy()
 
 
 def cortada_por_limite(resposta: Any) -> bool:
@@ -183,14 +218,17 @@ def _mesma_forma_de_estar(escrita: str, ouvida: str) -> bool:
     return escrita == ouvida or any(escrita in formas and ouvida in formas for formas in FORMAS_DE_ESTAR)
 
 
-def confirmadas(primeira: Sequence[Trecho], segunda: Sequence[Trecho]) -> list[tuple[Trecho, Trecho]]:
-    """Para cada divergência da primeira transcrição, a da segunda que cai no mesmo trecho do roteiro."""
-    pares = []
+def confirmadas(primeira: Sequence[Trecho], *outras: Sequence[Trecho]) -> list[tuple[Trecho, ...]]:
+    """Para cada divergência da primeira transcrição, a de cada outra que cai no mesmo trecho do roteiro.
+
+    Fica só a que todas ouviram: basta uma transcrição sem divergência ali para ser ruído.
+    """
+    confirmacoes = []
     for a in primeira:
-        par = next((b for b in segunda if a.inicio <= b.fim and b.inicio <= a.fim), None)
-        if par is not None:
-            pares.append((a, par))
-    return pares
+        casadas = [next((b for b in outra if a.inicio <= b.fim and b.inicio <= a.fim), None) for outra in outras]
+        if None not in casadas:
+            confirmacoes.append((a, *casadas))
+    return confirmacoes
 
 
 @dataclass(frozen=True)
@@ -210,13 +248,17 @@ class LaudoDeTexto:
     def aprovado(self) -> bool:
         return not self.divergencias
 
+    @property
+    def por_todos(self) -> str:
+        return f"pelos {NUMERAIS.get(len(self.modelos), str(len(self.modelos)))} modelos"
+
     def markdown(self, titulo: str) -> str:
         linhas = [f"### {titulo}", ""]
         if self.aprovado:
-            linhas.append(f"Nenhuma divergência confirmada pelos dois modelos ({', '.join(self.modelos)}).")
+            linhas.append(f"Nenhuma divergência confirmada {self.por_todos} ({', '.join(self.modelos)}).")
             return "\n".join(linhas) + "\n"
         linhas += [
-            f"{len(self.divergencias)} divergência(s) confirmada(s) pelos dois modelos. "
+            f"{len(self.divergencias)} divergência(s) confirmada(s) {self.por_todos}. "
             "O trecho divergente do roteiro está entre colchetes.",
             "",
             f"| Persona | Roteiro | {' | '.join(self.modelos)} |",
@@ -250,8 +292,8 @@ class IncidentesDeTexto:
         relatorio = laudo.markdown(f"Texto do {episodio_id}")
         issues = IssuesDeIncidente(self.repositorio, self.execucao, self.executar)
         issues.abrir_ou_comentar(self.titulo(episodio_id), "\n".join([
-            f"O {episodio_id} foi publicado, mas o áudio diverge do roteiro em trechos que os dois modelos de "
-            "transcrição ouviram igual.",
+            f"O {episodio_id} foi publicado, mas o áudio diverge do roteiro em trechos onde todos os modelos de "
+            f"transcrição ({', '.join(laudo.modelos)}) ouviram outra coisa.",
             "",
             relatorio,
             "O QA de texto está em modo aviso (#69). Ouça cada trecho e comente aqui se o aviso **acertou** ou foi "
@@ -265,7 +307,7 @@ class IncidentesDeTexto:
 
 @dataclass(frozen=True)
 class QaDeTexto:
-    transcritores: tuple[Transcritor, Transcritor]
+    transcritores: tuple[Transcritor, ...]
     equivalencias: Mapping[str, str]
     incidentes: RegistroDeTexto | None = None
     recortar: Callable[[Path, tuple[float, float]], bytes] = lambda mp3, trecho: recortar_mp3(mp3, trecho)
@@ -274,14 +316,19 @@ class QaDeTexto:
 
     @classmethod
     def de_config(cls, config: Mapping[str, Any], incidentes: RegistroDeTexto | None = None,
-                  criar_transcritor: Callable[[str], Transcritor] | None = None) -> "QaDeTexto":
+                  criar_transcritor: Callable[[str], Transcritor] | None = None,
+                  criar_whisper: Callable[[Mapping[str, Any]], Transcritor] | None = None) -> "QaDeTexto":
         criar = criar_transcritor or (lambda modelo: GeminiTranscritor(modelo, timeout_s=config.get("timeout_s", 300)))
         primeiro, segundo = config["modelos"]
+        transcritores = [criar(primeiro), criar(segundo)]
+        # Depois dos Gemini: eles dão 503 com mais frequência, e falhar antes poupa os minutos do Whisper.
+        if whisper := config.get("whisper"):
+            transcritores.append((criar_whisper or _whisper_da_config)(whisper))
         equivalencias = {}
         for forma, escrita in (config.get("equivalencias") or {}).items():
             [palavra] = normalizar(forma)  # a forma falada é uma palavra só; a escrita pode ter várias
             equivalencias[palavra] = " ".join(normalizar(escrita))
-        return cls((criar(primeiro), criar(segundo)), equivalencias, incidentes,
+        return cls(tuple(transcritores), equivalencias, incidentes,
                    janela_maxima_s=config.get("janela_maxima_s", JANELA_MAXIMA_PADRAO_S),
                    cobertura_minima=config.get("cobertura_minima", COBERTURA_MINIMA_PADRAO))
 
@@ -303,35 +350,39 @@ class QaDeTexto:
 
         transcritas = [normalizar(transcricao, self.equivalencias) for transcricao in transcricoes]
         modelos = tuple(transcritor.nome for transcritor in self.transcritores)
-        for modelo, palavras_transcritas in zip(modelos, transcritas):
+        for modelo, palavras_transcritas in zip(modelos, transcritas, strict=True):
             cobertura = len(palavras_transcritas) / max(len(palavras), 1)
             if cobertura < self.cobertura_minima:
                 raise TranscricaoIncompleta(
                     f"{modelo} transcreveu {len(palavras_transcritas)} palavras para {len(palavras)} do roteiro "
                     f"({cobertura:.0%}, mínimo {self.cobertura_minima:.0%})")
 
-        primeira, segunda = (divergencias(palavras, transcrita) for transcrita in transcritas)
+        confirmacoes = confirmadas(*(divergencias(palavras, transcrita) for transcrita in transcritas))
         achadas = []
-        for inicio, fim, ouvidos in _juntar(confirmadas(primeira, segunda)):
+        for inicio, fim, ouvidos in _juntar(confirmacoes):
             fala = falas[fala_da_palavra[min(inicio, len(palavras) - 1)]]
             achadas.append(Divergencia(fala.persona.nome, fala.texto, _contexto(palavras, inicio, fim),
                                        dict(zip(modelos, ouvidos))))
         return LaudoDeTexto(modelos, tuple(achadas))
 
 
-def _juntar(pares: Sequence[tuple[Trecho, Trecho]]) -> list[tuple[int, int, tuple[str, str]]]:
-    """Pares que se sobrepõem no roteiro viram uma divergência só, com o que cada modelo ouviu ali."""
-    grupos: list[list[tuple[Trecho, Trecho]]] = []
-    for a, b in pares:
-        if grupos and min(a.inicio, b.inicio) <= max(max(x.fim, y.fim) for x, y in grupos[-1]):
-            grupos[-1].append((a, b))
+def _juntar(confirmacoes: Sequence[tuple[Trecho, ...]]) -> list[tuple[int, int, tuple[str, ...]]]:
+    """Confirmações que se sobrepõem no roteiro viram uma divergência só, com o que cada modelo ouviu ali."""
+    grupos: list[list[tuple[Trecho, ...]]] = []
+    for confirmacao in confirmacoes:
+        if grupos and min(t.inicio for t in confirmacao) <= max(t.fim for anterior in grupos[-1] for t in anterior):
+            grupos[-1].append(confirmacao)
         else:
-            grupos.append([(a, b)])
+            grupos.append([confirmacao])
     return [
-        (min(min(a.inicio, b.inicio) for a, b in grupo), max(max(a.fim, b.fim) for a, b in grupo),
-         (_ouvido(a for a, _ in grupo), _ouvido(b for _, b in grupo)))
+        (min(t.inicio for c in grupo for t in c), max(t.fim for c in grupo for t in c),
+         tuple(_ouvido(coluna) for coluna in zip(*grupo)))
         for grupo in grupos
     ]
+
+
+def _whisper_da_config(config: Mapping[str, Any]) -> Transcritor:
+    return WhisperTranscritor(config["modelo"], config.get("revisao"), config.get("compute_type", "int8"))
 
 
 def _ouvido(trechos: Iterable[Trecho]) -> str:

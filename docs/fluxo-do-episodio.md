@@ -57,7 +57,7 @@ flowchart TD
         registro["Grava <code>publicacao.json</code><br/>e commita"]
         qa{"QA do áudio: pico real, loudness,<br/>música × fala, pausa entre blocos.<br/>Passou?"}
         incidente(["Issue incidente do episódio<br/>(Áudio do &lt;id&gt; fora do padrão)<br/>reprovar de novo só comenta"]):::falha
-        qa_texto{"QA de texto: dois modelos<br/>transcrevem a fala. Divergência<br/>do roteiro nos dois?"}
+        qa_texto{"QA de texto: dois Gemini<br/>e o Whisper transcrevem<br/>a fala. Divergência do<br/>roteiro nos três?"}
         incidente_texto(["Issue incidente do episódio<br/>(Texto do &lt;id&gt; diverge do roteiro)<br/>o Lucas ouve e fecha"]):::falha
         qa_pronuncia{"QA de pronúncia: dois modelos<br/>julgam os termos do dicionário.<br/>Erro marcado pelos dois?"}
         incidente_pronuncia(["Issue incidente do episódio<br/>(Pronúncia do &lt;id&gt; diverge do dicionário)<br/>o Lucas ouve e fecha"]):::falha
@@ -163,7 +163,7 @@ As quatro medidas, com aprovado ou reprovado, vão para o resumo da execução n
 
 ## QA de texto
 
-Depois do QA do áudio, dois modelos transcrevem a fala do MP3 e o código compara com o roteiro, palavra por palavra. Só conta a divergência que os dois ouviram igual. Em modo aviso: abre a issue `incidente` "Texto do &lt;id&gt; diverge do roteiro" e nunca segura a publicação, nem quando a transcrição está fora do ar ([pipeline.md](pipeline.md#qa-de-texto)).
+Depois do QA do áudio, dois Gemini e o Whisper transcrevem a fala do MP3 e o código compara cada transcrição com o roteiro, palavra por palavra. Só conta a divergência que os três ouviram no mesmo trecho: os dois Gemini, da mesma família, erram juntos, e o Whisper, de outra família e rodando no próprio runner, sem cota, é o portão ([ADR 0015](adr/0015-whisper-portao-do-qa-de-texto.md)). Em modo aviso: abre a issue `incidente` "Texto do &lt;id&gt; diverge do roteiro" e nunca segura a publicação. Se qualquer um dos três falhar, inclusive o Whisper, o QA de texto não roda: vai para o resumo e para um aviso no log, sem issue, e não volta a confirmar só com os dois Gemini ([pipeline.md](pipeline.md#qa-de-texto)).
 
 ## QA de voz
 

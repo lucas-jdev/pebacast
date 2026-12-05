@@ -18,6 +18,9 @@ motion = ["playwright==1.63.0", "faster-whisper==1.2.1", "scipy>=1.14"]
 # QA de voz (src/podcast/qualidade_voz.py, ADR 0012). Versões fixas: os limites de qa_voz dependem do valor
 # exato do embedding, e atualizar uma delas é PR com os episódios medidos de novo.
 qa-voz = ["onnxruntime==1.32.0", "kaldi-native-fbank==1.23.3"]
+# Portão do QA de texto (src/podcast/qualidade_texto.py, ADR 0015): o Whisper roda local no job publicar.
+# Versão fixa, com a revisão do modelo em qualidade_texto.whisper: trocar é PR.
+qa-texto = ["faster-whisper==1.2.1"]
 
 [dependency-groups]
 dev = ["pytest>=8"]
