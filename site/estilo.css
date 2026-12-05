@@ -1,3 +1,25 @@
+/* Papéis de cor (#153). Os valores do visual Cordel estão no :root do tema, mais abaixo; componente novo
+   escolhe o token pelo papel, não pelo tom.
+   --fundo, --fundo-2, --fundo-3   papel da página, da seção alternada e dos trilhos (barra, progresso).
+   --texto                          tinta: texto, bordas, sombra dos cards e fundo da ação principal.
+   --texto-suave                    texto de apoio (meta, legendas); tem contraste AA sobre os três papéis.
+   --linha                          divisórias e bordas finas.
+   --acento, --acento-forte        ação principal (.botao, play) e o seu hover; no Cordel, a própria tinta.
+   --sobre-acento                   texto e ícone sobre --acento.
+   --destaque                       amarelo: só o selecionado ou ativo (filtro, voto, página atual, item
+                                    aberto, play tocando, posição do player, hover de link) e o desafio.
+                                    Ilustração da toca e grifo do título do hero usam o amarelo como desenho.
+   --texto-sobre-destaque           texto sobre --destaque.
+   --acento-2                       faixas e o nome de quem fala na transcrição.
+   --verde                          selo de revisão.
+   --foco                           contorno de foco do teclado; não se usa para outra coisa.
+   --escura-fundo, --escura-texto  seção escura ("Como funciona").
+   --capa-fundo, --capa-texto, --capa-peba   capa do episódio; [data-saga] troca --capa-fundo pela cor da saga.
+   --camada-1..3, --tunel, --corte           ilustração da toca e recorte do tatu.
+   --topo-fundo, --sombra           cabeçalho fixo e sombra do tema base (o Cordel não usa sombra borrada).
+   --papel, --cena-cor              halo das letras e traço da paisagem de fundo.
+   O secundário (.botao--contorno) é contorno de tinta sobre papel claro, sem amarelo. */
+
 @font-face { font-family: 'Alfa Slab One'; font-style: normal; font-weight: 400; font-display: swap; src: url('fontes/alfa-slab-one-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Literata'; font-style: normal; font-weight: 400; font-display: swap; src: url('fontes/literata-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Literata'; font-style: normal; font-weight: 500; font-display: swap; src: url('fontes/literata-latin-500-normal.woff2') format('woff2'); }
@@ -411,7 +433,7 @@ button { font: inherit; }
 .passo p { margin: 0; font-size: 0.98rem; }
 /* O número fica dentro do título para o leitor de tela, mas na tela é o nó no cordão, na altura do título. */
 .passo__num { position: absolute; top: 0.9rem; display: grid; place-items: center; width: var(--no); height: var(--no);
-  border-radius: 2px; background: var(--destaque); color: #15110c; font: 400 1.1rem/1 var(--fonte-titulo);
+  border-radius: 2px; background: var(--sisal); color: #15110c; font: 400 1.1rem/1 var(--fonte-titulo);
   box-shadow: 0 0 0 4px var(--escura-fundo); }
 .passo:nth-child(odd) .passo__num { right: calc(-1 * var(--meio) / 2 - var(--no) / 2 - 2px); }
 .passo:nth-child(even) .passo__num { left: calc(-1 * var(--meio) / 2 - var(--no) / 2 - 2px); }
@@ -427,7 +449,7 @@ button { font: inherit; }
 .passo__quem--humano { background: #15110c; border-color: #15110c; color: #fffaf0; }
 /* As duas pontas: gente, centrada no cordão, em folheto de papel. */
 .cordao .passo--humano { grid-column: 1 / -1; justify-self: center; width: min(100%, 36rem); padding: 1.6rem 1.6rem 1.3rem;
-  text-align: center; background: #fffaf0; color: #15110c; border: 3px solid #15110c; box-shadow: 6px 6px 0 var(--destaque);
+  text-align: center; background: #fffaf0; color: #15110c; border: 3px solid #15110c; box-shadow: 6px 6px 0 var(--sisal);
   text-shadow: none; }
 .passo--humano:first-child { margin-bottom: 1.4rem; }
 .passo--humano:last-child { margin-top: 1.4rem; }
@@ -440,7 +462,7 @@ button { font: inherit; }
 /* A regra da revisão, carimbada na borda do cartão, do lado do cordão. */
 .passo:has(.carimbo-regra) { padding-bottom: 3.4rem; }
 .passo .carimbo-regra { position: absolute; right: 1.2rem; bottom: -1rem; margin: 0; padding: 0.4rem 0.7rem; rotate: -4deg;
-  border: 3px solid var(--destaque); background: var(--escura-fundo); color: var(--destaque); text-shadow: none;
+  border: 3px solid var(--escura-texto); background: var(--escura-fundo); color: var(--escura-texto); text-shadow: none;
   font: 400 0.95rem/1.3 var(--fonte-titulo); letter-spacing: 0.04em; text-transform: uppercase; }
 @media (max-width: 760px) {
   .cordao { --meio: 0px; grid-template-columns: 1fr; row-gap: 0; margin-top: 2rem; padding-left: 58px; }
@@ -499,7 +521,7 @@ button { font: inherit; }
   --fonte-titulo: "Alfa Slab One", Rockwell, serif; --fonte-texto: "Literata", Georgia, serif;
   --peso-titulo: 400; --espaco-letras-titulo: 0;
   --raio: 2px; --raio-cartao: 2px; --raio-botao: 2px; --borda: 3px;
-  --tamanho-texto: 1.08rem; --texto-sobre-destaque: #15110c; --texto-sobre-acento-2: #fff;
+  --tamanho-texto: 1.08rem; --texto-sobre-destaque: #15110c;
 }
 body { line-height: 1.7; }
 .topo { border-bottom: 4px solid var(--texto); backdrop-filter: none; }
@@ -526,11 +548,8 @@ body { line-height: 1.7; }
 @media (max-width: 860px) { .hero__grade { grid-template-columns: 1fr; } .hero__texto { order: 0; } }
 .sobretitulo { color: var(--texto); font-family: var(--fonte-titulo); font-weight: 400; font-size: 1rem; letter-spacing: 0.04em; }
 .botao { border-width: 3px; }
-.botao--contorno { background: var(--destaque); color: var(--texto); border-color: var(--texto); }
-.botao--contorno:hover:not(:disabled) { background: var(--texto); color: var(--destaque); }
-/* Na assinatura, o Spotify é a ação principal (#116): o AntennaPod fica só no contorno, sem o amarelo.
-   Some quando a #153 der esse papel ao secundário no site todo. */
-.assinar__acoes .botao--contorno:not(:hover) { background: transparent; }
+.botao--contorno { background: #fffaf0; color: var(--texto); border-color: var(--texto); }
+.botao--contorno:hover:not(:disabled) { background: var(--texto); color: #fffaf0; }
 
 .faixa { height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14' viewBox='0 0 20 14'%3E%3Cpath d='M0 11L10 3l10 8' fill='none' stroke='%2315110c' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") left top / auto 14px repeat-x; }
 .faixa--fina { height: 10px; background-size: auto 10px; }
@@ -539,9 +558,9 @@ body { line-height: 1.7; }
 .secao__lead { color: var(--texto-suave); }
 .secao--alternada { background: #f2b9c9; --texto-suave: #3b2730; --fundo: #f8d6df; }
 .secao--escura { --texto-suave: #e2d4b2; }
-.secao--escura .sobretitulo { color: var(--destaque); }
+.secao--escura .sobretitulo { color: var(--escura-texto); }
 
-.episodio { box-shadow: 9px 9px 0 var(--destaque), 9px 9px 0 3px var(--texto); border: 4px solid var(--texto); background: #fffaf0; }
+.episodio { box-shadow: 9px 9px 0 var(--texto); border: 4px solid var(--texto); background: #fffaf0; }
 .episodio__capa { border-right: 4px solid var(--texto); outline: 2px solid var(--texto); outline-offset: -12px; background-image: repeating-linear-gradient(-45deg, transparent 0 7px, rgba(21, 17, 12, 0.15) 7px 8px); }
 @media (max-width: 760px) { .episodio__capa { border-right: 0; border-bottom: 4px solid var(--texto); } }
 .episodio__codigo { font-weight: 400; }
@@ -559,7 +578,7 @@ body { line-height: 1.7; }
 .player__play { border-radius: 2px; }
 .player__barra::-webkit-slider-runnable-track { height: 10px; border-radius: 0; border: 2px solid var(--texto); background: linear-gradient(to right, var(--texto) var(--progresso), #fff var(--progresso)); }
 .player__barra::-webkit-slider-thumb { border-radius: 0; background: var(--destaque); border: 2px solid var(--texto); margin-top: -6px; }
-.player__velocidade { border: 3px solid var(--texto); background: var(--destaque); border-radius: 2px; }
+.player__velocidade { border: 3px solid var(--texto); border-radius: 2px; }
 .player__pular { border: 3px solid var(--texto); border-radius: 2px; }
 .player__volume-botao { border: 3px solid var(--texto); border-radius: 2px; }
 .player__volume-painel { border: 3px solid var(--texto); border-radius: 2px; background: #fffaf0; box-shadow: 4px 4px 0 var(--texto); }
@@ -580,7 +599,7 @@ body { line-height: 1.7; }
 .proximo__capa { border-right: 4px dashed var(--texto); background: repeating-linear-gradient(-45deg, transparent 0 7px, rgba(21, 17, 12, 0.1) 7px 8px); }
 .proximo__codigo { font-size: 4.2rem; font-weight: 400; letter-spacing: 0.02em; color: transparent; -webkit-text-stroke: 3px var(--texto); paint-order: stroke fill; }
 @media (max-width: 760px) { .proximo__codigo { font-size: 3.2rem; } }
-.proximo .sobretitulo { display: inline-block; background: var(--destaque); border: 2px solid var(--texto); padding: 0.1rem 0.6rem; margin-bottom: 0.9rem; }
+.proximo .sobretitulo { display: inline-block; border: 2px solid var(--texto); padding: 0.1rem 0.6rem; margin-bottom: 0.9rem; }
 .proximo__estado { border-top: 2px dashed var(--texto); font-weight: 600; color: var(--texto); }
 .proximo--vazio .proximo__peba { color: var(--texto); --corte: #fffaf0; }
 .proximo--vazio .proximo__texto { color: var(--texto); }
@@ -654,7 +673,7 @@ body { line-height: 1.7; }
 .varal__corda path { fill: none; stroke: var(--texto); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 .varal--vivo .saga::before { display: none; }
 .saga[data-frente] { z-index: 3; }
-.feed { border: 4px solid var(--texto); background: #fffaf0; box-shadow: 8px 8px 0 var(--destaque), 8px 8px 0 3px var(--texto); }
+.feed { border: 4px solid var(--texto); background: #fffaf0; box-shadow: 8px 8px 0 var(--texto); }
 .feed__url { border: 3px solid var(--texto); }
 .feed__copiar { min-width: 7.4rem; }
 .rodape { border-top: 0; }
@@ -765,12 +784,12 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 30; pointer-event
 @media (max-width: 420px) { .sobre__nome { grid-template-columns: 1fr; } }
 
 .criador { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem; max-width: 44rem; padding: clamp(1.4rem, 3vw, 2rem);
-  border: 4px solid var(--texto); background: #fffaf0; box-shadow: 9px 9px 0 var(--destaque), 9px 9px 0 3px var(--texto); }
+  border: 4px solid var(--texto); background: #fffaf0; box-shadow: 9px 9px 0 var(--texto); }
 @media (max-width: 560px) { .criador { grid-template-columns: 1fr; gap: 1rem; } }
 .criador__inicial { display: grid; place-items: center; width: 72px; height: 72px; border: 3px solid var(--texto); border-radius: 50%;
-  background: var(--destaque); color: var(--texto-sobre-destaque, #1d1814); font-family: var(--fonte-titulo); font-size: 2.2rem; }
+  background: var(--fundo-2); color: var(--texto); font-family: var(--fonte-titulo); font-size: 2.2rem; }
 .criador__foto { display: block; width: 104px; height: 104px; border-radius: 50%; object-fit: cover;
-  border: 3px solid var(--texto); box-shadow: 4px 4px 0 var(--destaque); background: var(--fundo-2); }
+  border: 3px solid var(--texto); box-shadow: 4px 4px 0 var(--texto); background: var(--fundo-2); }
 .criador__parte { white-space: nowrap; }
 .criador__nome { font-size: clamp(1.6rem, 3vw, 2rem); }
 .criador__papel { font-weight: 600; color: var(--texto); margin: 0.25rem 0 0.9rem; }
@@ -821,9 +840,9 @@ h1.episodio__titulo { font-size: clamp(1.9rem, 4vw, 2.8rem); }
 
 /* "Deixar um recado": ação secundária ao lado dos votos, com cara de link para não competir com o Curti. */
 .votos__recado { min-height: 44px; padding: 0 0.4rem; border: 0; background: none; color: var(--texto); font: inherit;
-  font-size: 0.95rem; font-weight: 650; text-decoration: underline 2px var(--destaque); text-underline-offset: 0.25em;
+  font-size: 0.95rem; font-weight: 650; text-decoration: underline 2px; text-underline-offset: 0.25em;
   cursor: pointer; }
-.votos__recado[aria-expanded="true"] { text-decoration-color: var(--texto); }
+.votos__recado:hover, .votos__recado[aria-expanded="true"] { text-decoration-color: var(--destaque); text-decoration-thickness: 4px; }
 .recado__aviso a { color: var(--texto); font-weight: 650; }
 
 /* Página do episódio: quem chega por um link sabe o que é o podcast, o que ouvir antes e o que vem depois. */
@@ -900,9 +919,11 @@ h1.secao__titulo { font-size: clamp(2.4rem, 5.5vw, 3.8rem); }
   .antes { margin-bottom: 1rem; padding: 0.5rem 0.8rem; font-size: 0.92rem; line-height: 1.5; }
 }
 
-/* Play como carimbo: o amarelo marca a ação principal. A velocidade volta a ser papel. */
-.player__play { background: var(--destaque); color: var(--texto); border: 3px solid var(--texto); box-shadow: 4px 4px 0 var(--texto); }
-.player__play:hover { background: #ffd54f; }
+/* Play como carimbo: em tinta, como a ação principal; acende no amarelo enquanto toca. */
+.player__play { background: var(--texto); color: #fffaf0; border: 3px solid var(--texto); box-shadow: 4px 4px 0 var(--texto); }
+.player__play:hover { background: var(--acento-forte); border-color: var(--acento-forte); }
+.player--tocando .player__play { background: var(--destaque); color: var(--texto); border-color: var(--texto); }
+.player--tocando .player__play:hover { background: #ffd54f; }
 .player__play:active { box-shadow: 1px 1px 0 var(--texto); translate: 3px 3px; }
 .player__velocidade, .player__volume-botao, .player__pular { background: #fffaf0; }
 .player__pular:hover, .player__velocidade:hover, .player__volume-botao:hover { background: #fff; }
