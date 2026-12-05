@@ -1277,7 +1277,17 @@ def test_pagina_do_episodio_marca_o_card_para_o_titulo_vencer_o_codigo(projeto):
 
     assert 'class="episodio episodio--destaque episodio--pagina"' in gerar_pagina_do_episodio(projeto, "feed.xml", "sw-002")
     assert "episodio--pagina" not in gerar_index(projeto, "feed.xml")
-    assert re.search(r"\.episodio--pagina h1\.episodio__titulo \{ font-size: clamp\(2\.2rem", CSS)
+    assert ".episodio--pagina h1.episodio__titulo { font-size: var(--alfa-6); }" in CSS
+
+
+def test_css_so_pede_pesos_da_literata_que_tem_arquivo():
+    fontes = Path(__file__).resolve().parents[1] / "site" / "fontes"
+    pesos = set(re.findall(r"font-weight: (\d+)", CSS)) | set(re.findall(r"font: (\d{3}) ", CSS))
+
+    assert pesos <= {"400", "600", "700"}
+    assert sorted(re.findall(r"font-family: 'Literata'; font-style: (\w+); font-weight: (\d+)", CSS)) == [
+        ("italic", "400"), ("normal", "400"), ("normal", "600"), ("normal", "700")]
+    assert not (fontes / "literata-latin-500-normal.woff2").exists()
 
 
 def test_play_vem_antes_do_ponto_de_partida_so_na_pagina_do_episodio(projeto):
