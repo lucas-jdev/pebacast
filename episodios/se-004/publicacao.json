@@ -1,0 +1,12 @@
+{
+  "guid": "pebacast-se-004",
+  "url_audio": "https://github.com/lucas-jdev/pebacast/releases/download/episodio-se-004/pebacast-se-004.mp3",
+  "tamanho_bytes": 8125676,
+  "duracao_segundos": 1016,
+  "publicado_em": "2026-12-05T22:25:12+00:00",
+  "tts": {
+    "provedor": "gemini-3.8-flash-tts",
+    "fallback": false
+  },
+  "vinheta": true
+}
