@@ -1,0 +1,186 @@
+{
+  "aprovado": true,
+  "roteiro_sha256": "d99e472a562ed7e63a1c2918216f2ce663da40a909f223510fc5b51d88b6bccb",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "No primeiro, a gente comparou modelos de dados: relacional, documento e grafo. No segundo, falou de governança e de por que dado sem dono é dado errado.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/dados.yaml, episódios da-001 e da-002"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "um pull request público no GitHub da Base dos Dados, uma iniciativa brasileira que pega dados públicos, trata e publica em tabelas prontas pra consulta. O pull request foi aberto no dia dezenove de novembro.",
+      "veredito": "correta",
+      "fonte": "https://github.com/basedosdados/pipelines/pull/2334 (descrição do PR e schema.yml de models/br_senado_dados_abertos no main); aberto em 19/11/2026"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "A tabela de processos do Senado Federal, montada a partir da API de dados abertos do Senado. Ela tem duas colunas que contam quando cada processo foi atualizado pela última vez: a data da última atualização e a última informação atualizada.",
+      "veredito": "correta",
+      "fonte": "https://github.com/basedosdados/pipelines/pull/2334 (descrição do PR e schema.yml de models/br_senado_dados_abertos no main): colunas data_ultima_atualizacao e ultima_informacao_atualizada da tabela br_senado_dados_abertos.processo"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "olhando o ano mais recente, pelo menos noventa e cinco por cento dos valores dessas colunas não podem ser nulos.",
+      "veredito": "correta",
+      "fonte": "https://github.com/basedosdados/pipelines/pull/2334 (descrição do PR e schema.yml de models/br_senado_dados_abertos no main): teste not_null_proportion_multiple_columns com at_least 0.95 e where __most_recent_year__"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "No dia quinze de novembro, na tabela de produção, estava em noventa e cinco vírgula quarenta e um por cento. Na rodada do dia dezessete, caiu pra noventa e quatro vírgula vinte e quatro.",
+      "veredito": "correta",
+      "fonte": "https://github.com/basedosdados/pipelines/pull/2334 (descrição do PR e schema.yml de models/br_senado_dados_abertos no main): 95,41% (prod, 15/11) para 94,24% (dev, 17/11)"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "O teste reprovou, e a tabela ficou parada desde o dia quinze.",
+      "veredito": "correta",
+      "fonte": "https://github.com/basedosdados/pipelines/pull/2334 (descrição do PR e schema.yml de models/br_senado_dados_abertos no main): tabela parada desde 15/11/2026, build_and_promote falhou em 17/11"
+    },
+    {
+      "fala": 10,
+      "afirmacao": "o DAMA-DMBOK, o corpo de conhecimento de gestão de dados da DAMA International, na segunda edição, de 2017. Os capítulos que interessam são o de gestão de metadados e o de qualidade de dados.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/dados.yaml (referencias_base dmbok; da-003, caps. 12 e 13)"
+    },
+    {
+      "fala": 10,
+      "afirmacao": "o livro trata a dimensão como uma característica do dado que dá pra medir, e mostra que vários autores propuseram conjuntos diferentes de dimensões. Não existe uma lista única e oficial.",
+      "veredito": "correta",
+      "fonte": "DAMA-DMBOK, 2ª edição (2017), cap. 13 (Data Quality), seção 1.3.3 Data Quality Dimensions: 'A Data Quality dimension is a measurable feature or characteristic of data'; o livro apresenta os conjuntos de Strong e Wang, Redman, English e DAMA UK e diz que não há um conjunto único acordado"
+    },
+    {
+      "fala": 12,
+      "afirmacao": "Completude: o dado que deveria estar lá está lá? Validade: o valor obedece às regras do domínio, como o tipo, o formato e a faixa permitida? E atualidade: o dado está em dia com o mundo, na velocidade que o uso precisa?",
+      "veredito": "correta",
+      "fonte": "DAMA-DMBOK, 2ª edição (2017), cap. 13 (Data Quality), seção 1.3.3 Data Quality Dimensions; definições consolidadas de completeness, validity e timeliness (white paper DAMA UK, 2013). O roteiro não atribui a lista ao livro"
+    },
+    {
+      "fala": 14,
+      "afirmacao": "Se cinquenta estão sem CEP, a completude do CEP é de noventa e cinco por cento. Se outras vinte têm um CEP de quatro dígitos, elas estão preenchidas, mas não são válidas, porque CEP tem oito.",
+      "veredito": "correta",
+      "fonte": "Aritmética (950/1000 = 95%); CEP brasileiro tem 8 dígitos (Correios)"
+    },
+    {
+      "fala": 16,
+      "afirmacao": "o DMBOK amarra qualidade ao propósito: dado de qualidade é o que atende às necessidades de quem vai usar.",
+      "veredito": "correta",
+      "fonte": "DAMA-DMBOK, 2ª edição (2017), cap. 13: dado é de alta qualidade na medida em que atende às expectativas e necessidades dos consumidores (fit for purpose)"
+    },
+    {
+      "fala": 16,
+      "afirmacao": "tem outras dimensões que você vai encontrar por aí, como exatidão, que é bater com a realidade, consistência e unicidade.",
+      "veredito": "correta",
+      "fonte": "DAMA-DMBOK, 2ª edição (2017), cap. 13 (Data Quality), seção 1.3.3 Data Quality Dimensions; dimensões DAMA UK (accuracy, consistency, uniqueness)"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "Trinta e nove processos que tinham a data preenchida em produção voltaram nulos na rodada do dia dezessete. E todos eles tinham a última atualização entre treze e dezesseis de março de 2026.",
+      "veredito": "correta",
+      "fonte": "https://github.com/basedosdados/pipelines/pull/2334 (descrição do PR e schema.yml de models/br_senado_dados_abertos no main): 39 processos, última atualização em prod entre 13 e 16/03/2026"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "essa listagem só preenche os dois campos quando a última atualização do processo aconteceu nos últimos oito meses, mais ou menos. Passou disso, o campo vem nulo. O pull request chama isso de uma janela móvel da própria API.",
+      "veredito": "correta",
+      "fonte": "https://github.com/basedosdados/pipelines/pull/2334 (descrição do PR e schema.yml de models/br_senado_dados_abertos no main): listagem /processo?ano=<ano>, janela de ~8 meses, 'janela móvel da própria API'"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "Eles até mediram, no dia dezenove: dos processos de 2020, só quatro por cento tinham a data preenchida. Dos de 2026, noventa e quatro por cento.",
+      "veredito": "correta",
+      "fonte": "https://github.com/basedosdados/pipelines/pull/2334 (descrição do PR e schema.yml de models/br_senado_dados_abertos no main): consulta de 19/11/2026, 2020: 256 de 5.808 (4%); 2026: 3.159 de 3.368 (94%)"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "O argumento do pull request é que a proporção de nulos do ano corrente só cresce ao longo do ano, então um piso mais baixo ia falhar de novo.",
+      "veredito": "correta",
+      "fonte": "https://github.com/basedosdados/pipelines/pull/2334 (descrição do PR e schema.yml de models/br_senado_dados_abertos no main): seção 'Por que ignore_values e não baixar o piso'"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "deixaram essas duas colunas de fora da regra dos noventa e cinco por cento",
+      "veredito": "correta",
+      "fonte": "https://github.com/basedosdados/pipelines/pull/2334 (descrição do PR e schema.yml de models/br_senado_dados_abertos no main): as duas colunas entram em ignore_values do teste not_null_proportion_multiple_columns"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "reescreveram a descrição das colunas e da tabela. Agora está escrito que a API só preenche esses campos quando a atualização aconteceu nos últimos oito meses, mais ou menos, e que um nulo ali não significa que o processo nunca foi atualizado. E registraram a descoberta e a decisão na documentação do conjunto de dados.",
+      "veredito": "correta",
+      "fonte": "https://github.com/basedosdados/pipelines/pull/2334 (descrição do PR e schema.yml de models/br_senado_dados_abertos no main): descrições em schema.yml e nova subseção no README.md"
+    },
+    {
+      "fala": 38,
+      "afirmacao": "A definição de bolso de metadado é dado sobre dado. O DMBOK avisa que essa definição é simples demais",
+      "veredito": "correta",
+      "fonte": "DAMA-DMBOK, 2ª edição (2017), cap. 12 (Metadata Management): \"The most common definition of Metadata, 'data about data', is misleadingly simple\""
+    },
+    {
+      "fala": 40,
+      "afirmacao": "O DMBOK separa os metadados em três tipos. Os de negócio, que dizem o que o dado significa: a definição, as regras, quem é o dono. Os técnicos, que dizem como ele está guardado e por onde passa: tabela, coluna, tipo, as transformações. E os operacionais, que contam o que aconteceu quando os processos rodaram: quando rodou, quantas linhas, se deu erro.",
+      "veredito": "correta",
+      "fonte": "DAMA-DMBOK, 2ª edição (2017), cap. 12 (Metadata Management): business, technical e operational Metadata"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "O resultado do teste, noventa e quatro vírgula vinte e quatro no dia dezessete, é metadado operacional. A lista de colunas e de onde cada uma vem é metadado técnico. E a frase nova na descrição, a de que nulo não quer dizer nunca atualizado, é metadado de negócio.",
+      "veredito": "correta",
+      "fonte": "DAMA-DMBOK, 2ª edição (2017), cap. 12 (Metadata Management): operacionais incluem logs de execução, erros e resultados de controles; técnicos incluem nomes e propriedades de colunas e linhagem; de negócio incluem definições e descrições de colunas"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "vê a data de última atualização nula em noventa e seis por cento deles",
+      "veredito": "correta",
+      "fonte": "https://github.com/basedosdados/pipelines/pull/2334 (descrição do PR e schema.yml de models/br_senado_dados_abertos no main): 2020 com 4% preenchidos, logo 96% nulos"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "Linhagem é o caminho de um dado desde a origem até onde ele é consumido, com cada transformação que ele sofreu no meio. No DMBOK, ela aparece dentro do capítulo de metadados",
+      "veredito": "correta",
+      "fonte": "DAMA-DMBOK, 2ª edição (2017), cap. 12 (Metadata Management): data lineage documentada como metadado"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "A primeira olha pra trás: esse número está estranho, de onde ele veio? É a busca da causa. A segunda olha pra frente: se eu mudar esta coluna, quem quebra lá na frente? É a análise de impacto.",
+      "veredito": "correta",
+      "fonte": "DAMA-DMBOK, 2ª edição (2017), cap. 12 (Metadata Management): lineage e impact analysis; conhecimento consolidado"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "A proporção caiu. Quais linhas mudaram? Trinta e nove processos. O que esses processos têm em comum? A última atualização em março. De onde vem essa coluna? Da listagem da API.",
+      "veredito": "correta",
+      "fonte": "https://github.com/basedosdados/pipelines/pull/2334 (descrição do PR e schema.yml de models/br_senado_dados_abertos no main)"
+    },
+    {
+      "fala": 66,
+      "afirmacao": "Perda: levou dias, a tabela ficou parada nesse meio-tempo, e agora existem duas colunas sem piso nenhum de completude.",
+      "veredito": "correta",
+      "fonte": "https://github.com/basedosdados/pipelines/pull/2334 (descrição do PR e schema.yml de models/br_senado_dados_abertos no main): parada desde 15/11, PR aberto em 19/11 e mergeado em 23/11; colunas em ignore_values"
+    },
+    {
+      "fala": 68,
+      "afirmacao": "Quando ele reprova e impede a tabela de ser atualizada, você troca atualidade por confiança.",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado; no caso, o build_and_promote falhou e a tabela não foi promovida (PR #2334)"
+    },
+    {
+      "fala": 70,
+      "afirmacao": "a linhagem técnica que dá pra extrair do código",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado: ferramentas de catálogo e observabilidade extraem linhagem de SQL e de manifestos de transformação"
+    },
+    {
+      "fala": 79,
+      "afirmacao": "abre o repositório aberto do Pebacast no GitHub e segue esse número desde o código que monta o site até o arquivo de publicação do episódio, e de lá até o código que mede o áudio, anotando cada transformação, como os segundos que viram minutos.",
+      "veredito": "correta",
+      "fonte": "Repositório github.com/lucas-jdev/pebacast: src/podcast/site.py lê publicacao['duracao_segundos'] e _minutos faz round(segundos / 60); episodios/<id>/publicacao.json existe; src/podcast/publicacao.py mede com duracao_mp3. Feito sem emprego, só com material aberto"
+    },
+    {
+      "fala": 83,
+      "afirmacao": "o próximo episódio da saga Dados e Informação é sobre o ciclo de vida do dado, da origem ao consumo",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/dados.yaml, da-004 'O ciclo de vida do dado: da origem ao consumo'"
+    }
+  ]
+}

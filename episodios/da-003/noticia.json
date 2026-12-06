@@ -1,0 +1,9 @@
+{
+  "tipo": "noticia",
+  "titulo": "[Bugfix] br_senado_dados_abertos: colunas de última atualização fora do piso de não-nulos de processo",
+  "url": "https://github.com/basedosdados/pipelines/pull/2334",
+  "fonte": "GitHub, repositório basedosdados/pipelines da Base dos Dados",
+  "data": "2026-11-19",
+  "nota_relevancia": 9,
+  "justificativa": "Na tabela de processos do Senado publicada pela Base dos Dados, um teste de completude que exige pelo menos 95% de valores não nulos no ano mais recente reprovou o build de 17/11/2026: duas colunas de data de última atualização caíram de 95,41% para 94,24%, e a tabela ficou parada desde 15/11. Isso ilustra o objetivo 1, medir qualidade por dimensões: completude medida com um piso explícito, e atualidade, porque a tabela parou de atualizar. A investigação seguiu os 39 processos que perderam o valor até a origem, a listagem da API do Senado, que só preenche esses campos para processos atualizados nos últimos 8 meses, mais ou menos: é o objetivo 3, rastrear a linhagem de um número até a origem. A correção foi documentar nas descrições das colunas e no README que nulo ali não significa 'nunca atualizado', ilustrando o objetivo 2, o papel dos metadados para confiar num dado."
+}
