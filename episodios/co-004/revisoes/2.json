@@ -1,0 +1,177 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "4c1cca41cad45ae84077bf38273f94185b0dd0c13cd0a8dac433b1d69bcefc40",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Até aqui a gente subiu e desceu o elevador do arquiteto, entendeu o modelo operacional e desenhou o mapa de capacidades de negócio",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/corporativa.yaml, co-001 a co-003"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "No fim de novembro, no GitHub, apareceu uma issue no projeto hyp, da organização hyphae-to. É um projeto em Rust, com cliente de linha de comando, partes que rodam no navegador e várias bibliotecas.",
+      "veredito": "correta",
+      "fonte": "https://github.com/hyphae-to/hyp/issues/78 (aberta em 26/11/2026) e repositório hyphae-to/hyp (workspace Cargo com hyp-cli, crates e site)"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "O autor fez uma auditoria só de leitura do código e concluiu que a maior parte do código que dava pra remover vinha de uns poucos hábitos repetidos",
+      "veredito": "correta",
+      "fonte": "https://github.com/hyphae-to/hyp/issues/78: 'The audit found that most of the removable code came from a few repeated habits' e 'From the read-only simplification audit'"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "escritas no AGENTS ponto md, que é o arquivo de instruções para os assistentes de programação com inteligência artificial",
+      "veredito": "correta",
+      "fonte": "https://github.com/hyphae-to/hyp/issues/78 e convenção AGENTS.md (agents.md)"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "E propôs checagens automáticas na integração contínua pra garantir cada uma.",
+      "veredito": "imprecisa",
+      "correcao": "Dizer que ele propôs uma lista de checagens na integração contínua (nove, começando em modo só relatório), sem dizer que havia uma checagem para cada regra: a issue lista as checagens à parte, sem ligá-las uma a uma às doze regras, e várias regras não têm checagem própria.",
+      "fonte": "https://github.com/hyphae-to/hyp/issues/78: seção 'CI checks' separada das regras, sem correspondência regra a regra"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "cada primitiva compartilhada tem uma casa só, tipo um único módulo pra JSON canônico, pra horário, pra cliente HTTPS",
+      "veredito": "correta",
+      "fonte": "https://github.com/hyphae-to/hyp/issues/78, regra 2 (canonical JSON, timestamps, HTTPS client etc. têm uma casa)"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "Outra dizia que o binário roda o código testado, ou seja, a linha de comando não guarda lógica de protocolo.",
+      "veredito": "correta",
+      "fonte": "https://github.com/hyphae-to/hyp/issues/78, regra 3"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "E uma dizia que nenhum algoritmo é implementado em duas linguagens.",
+      "veredito": "correta",
+      "fonte": "https://github.com/hyphae-to/hyp/issues/78, regra 9: 'No algorithm is implemented in two languages'"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "No dia seguinte veio uma revisão da proposta, regra por regra, comparando com o código.",
+      "veredito": "correta",
+      "fonte": "https://github.com/hyphae-to/hyp/issues/78: comentário de revisão de 27/11/2026 contra main @ 0d1f4775, com tabela por regra"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "Poucas coisas ficaram como exigência firme: algumas checagens que já existiam e umas poucas regras cobradas na revisão. Várias viraram orientação de revisão ou lista de conferência manual. Outras viraram só relatório, sem bloquear nada.",
+      "veredito": "correta",
+      "fonte": "https://github.com/hyphae-to/hyp/issues/78: regras 3 e 12 como requisito P0 de revisão, regras 4 e 9 mantendo checagens existentes, regra 5 checklist manual, regras 1, 6 e 8 como relatório"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "E algumas foram descartadas, inclusive aquela do algoritmo em duas linguagens.",
+      "veredito": "imprecisa",
+      "correcao": "Nenhuma regra foi descartada inteira: a revisão manteve, estreitou ou reclassificou todas as doze. O que caiu foram exigências dentro delas, como 'nenhum algoritmo em duas linguagens' (parte da regra 9, que manteve as checagens de gerador e paridade), as datas obrigatórias de remoção da regra 7 e a exigência absoluta da regra 1. Dizer, por exemplo: 'e algumas exigências foram cortadas, inclusive a do algoritmo em duas linguagens'.",
+      "fonte": "https://github.com/hyphae-to/hyp/issues/78: tabela de resultados da revisão (drop aparece só para partes das regras)"
+    },
+    {
+      "fala": 11,
+      "afirmacao": "Porque o projeto tem, de propósito, implementações independentes de criptografia em Rust e no navegador, e uma confere a outra em testes de interoperabilidade nos dois sentidos. Apagar uma delas tiraria o oráculo do teste.",
+      "veredito": "correta",
+      "fonte": "https://github.com/hyphae-to/hyp/issues/78: 'Rust/browser cryptography deliberately has independent implementations checked by bidirectional interop'; apagar uma removeria 'the oracle'"
+    },
+    {
+      "fala": 11,
+      "afirmacao": "A recomendação final foi: só promover um relatório a checagem que bloqueia depois de mostrar que ele faz pouco barulho, e num pull request revisado à parte.",
+      "veredito": "correta",
+      "fonte": "https://github.com/hyphae-to/hyp/issues/78: 'Promote only a demonstrated low-noise report to blocking, in a separately reviewed PR'"
+    },
+    {
+      "fala": 11,
+      "afirmacao": "E até a última atualização, nenhuma regra nova tinha entrado e a issue seguia aberta.",
+      "veredito": "correta",
+      "fonte": "https://github.com/hyphae-to/hyp/issues/78: comentário de status, nenhuma regra instalada; issue aberta"
+    },
+    {
+      "fala": 12,
+      "afirmacao": "quis amarrar cada regra a uma checagem automática que um dia ia bloquear",
+      "veredito": "imprecisa",
+      "correcao": "A proposta trazia uma lista de checagens separada das regras, não uma checagem para cada regra. Dizer que ele quis apoiar as regras com checagens automáticas que começariam como relatório e um dia passariam a bloquear.",
+      "fonte": "https://github.com/hyphae-to/hyp/issues/78: seção 'CI checks' e 'Start the checks in report-only mode'"
+    },
+    {
+      "fala": 22,
+      "afirmacao": "se ninguém em sã consciência defenderia o oposto, aquilo não é princípio, é um desejo",
+      "veredito": "correta",
+      "fonte": "Heurística consolidada sobre princípios (o oposto precisa ser plausível), apresentada como experiência da persona"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "O TOGAF, o padrão do The Open Group, propõe um formato para descrever um princípio: um nome, um enunciado, uma justificativa e as implicações.",
+      "veredito": "correta",
+      "fonte": "TOGAF 10, ADM Techniques 2.3, Tabela 2-1 (Name, Statement, Rationale, Implications)"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "A justificativa liga a regra a um benefício para o negócio. E as implicações contam o que muda na prática: quem paga, o que deixa de ser feito, que sistemas precisam ser ajustados.",
+      "veredito": "correta",
+      "fonte": "TOGAF 10, ADM Techniques 2.3: rationale destaca benefícios para o negócio; implications cobrem recursos, custos e atividades para negócio e TI"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "Um ADR registra uma decisão tomada, num contexto, num momento.",
+      "veredito": "correta",
+      "fonte": "Michael Nygard, Documenting Architecture Decisions (2011); conhecimento consolidado"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "Um requisito pertence a um sistema ou a um projeto e você verifica se foi cumprido [...] O princípio atravessa projetos e vale por anos.",
+      "veredito": "correta",
+      "fonte": "Greefhorst & Proper, Architecture Principles, cap. 3; TOGAF 10 ADM Techniques 2.4.1 (princípios duradouros)"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "Danny Greefhorst e Erik Proper, no livro Architecture Principles, The Cornerstones of Enterprise Architecture, distinguem dois tipos de princípio. Um é o credo, uma crença que orienta, mais aberta. O outro é a norma, mais específica, formulada de um jeito que permite verificar se está sendo seguida.",
+      "veredito": "correta",
+      "fonte": "Greefhorst & Proper, Architecture Principles (Springer, 2011), cap. 3, seções 3.3.2 e 3.3.3"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "Os mesmos autores têm um artigo, A Practical Approach to the Formulation and Use of Architecture Principles, que descreve o princípio como um ciclo: formular a partir dos motivos do negócio, especificar, validar e aceitar com quem vai usá-lo, aplicar nas decisões, acompanhar a aderência e mudar quando o contexto muda.",
+      "veredito": "correta",
+      "fonte": "Greefhorst & Proper, EDOCW 2011: processo com determinar drivers, determinar, especificar, classificar, validar e aceitar, aplicar, gerenciar conformidade e tratar mudanças"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "Gregor Hohpe tem uma parte do The Software Architect Elevator com um título que eu gosto muito: Principles Drive Decisions, princípios guiam decisões.",
+      "veredito": "correta",
+      "fonte": "Hohpe, The Software Architect Elevator, Parte II, introdução 'Principles Drive Decisions' (referência do episódio)"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "O próprio TOGAF reconhece que princípios podem competir entre si, e que aplicá-los exige julgamento.",
+      "veredito": "correta",
+      "fonte": "TOGAF 10, ADM Techniques 2.5: princípios competem às vezes (acessibilidade e segurança) e é preciso decidir qual prevalece"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "Mas a parte que proibia o mesmo algoritmo em duas linguagens conflitava com outra necessidade daquele projeto: ter duas implementações independentes que se conferem.",
+      "veredito": "correta",
+      "fonte": "https://github.com/hyphae-to/hyp/issues/78: revisão da regra 9"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "Reparou que a própria proposta já falava em começar como relatório? E a revisão foi além: só promover a bloqueio o que mostrar pouco barulho, numa revisão separada.",
+      "veredito": "correta",
+      "fonte": "https://github.com/hyphae-to/hyp/issues/78: 'Start the checks in report-only mode' e 'Promote only a demonstrated low-noise report to blocking, in a separately reviewed PR'"
+    },
+    {
+      "fala": 72,
+      "afirmacao": "abra a pasta docs barra adr no repositório do Pebacast, no GitHub, leia três ADRs e extraia deles um princípio que esteja por trás das decisões, com enunciado, justificativa e implicação. Depois procure um outro ADR que entre em conflito com esse princípio.",
+      "veredito": "correta",
+      "fonte": "Repositório público github.com/lucas-jdev/pebacast, pasta docs/adr com 16 ADRs; dá para fazer sem trabalhar na área"
+    },
+    {
+      "fala": 76,
+      "afirmacao": "O próximo episódio da saga Corporativa é sobre os estágios de maturidade da arquitetura corporativa",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/corporativa.yaml, co-005"
+    }
+  ]
+}

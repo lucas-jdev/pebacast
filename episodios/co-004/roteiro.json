@@ -1,0 +1,327 @@
+{
+  "episodio": "co-004",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Salve, salve, senta aí que a conversa de hoje vale a pena! Bem-vindo ao Pebacast, o podcast pra quem estuda arquitetura de software. Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o tema é princípio de arquitetura, mas daquele que alguém usa de verdade na hora de decidir."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o quarto episódio da saga Corporativa. Até aqui a gente subiu e desceu o elevador do arquiteto, entendeu o modelo operacional e desenhou o mapa de capacidades de negócio. E quem volta pra conversa é o Otávio, arquiteto corporativo com vinte e cinco anos de carreira, que já foi gerente de TI de uma seguradora e coordenou a arquitetura de um órgão público na digitalização de serviços. Otávio, bem-vindo de volta!"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Obrigado, Davi. Olá, você que está ouvindo. Se o mapa de capacidades é a planta da cidade, os princípios são o código de obras: dizem como se constrói em qualquer terreno."
+    },
+    {
+      "persona": "davi",
+      "texto": "Gostei. E pra começar, eu trouxe um caso fresquinho. No fim de novembro, no GitHub, apareceu uma issue no projeto hyp, da organização hyphae-to. É um projeto em Rust, com cliente de linha de comando, partes que rodam no navegador e várias bibliotecas."
+    },
+    {
+      "persona": "otavio",
+      "texto": "E o que dizia a issue?"
+    },
+    {
+      "persona": "davi",
+      "texto": "O autor fez uma auditoria só de leitura do código e concluiu que a maior parte do código que dava pra remover vinha de uns poucos hábitos repetidos. Aí ele propôs doze regras de arquitetura, escritas no AGENTS ponto md, que é o arquivo de instruções para os assistentes de programação com inteligência artificial. E, à parte, propôs uma lista de nove checagens automáticas na integração contínua, que começariam só como relatório."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Me dá alguns exemplos das regras."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tinha coisas como: cada primitiva compartilhada tem uma casa só, tipo um único módulo pra JSON canônico, pra horário, pra cliente HTTPS. Outra dizia que o binário roda o código testado, ou seja, a linha de comando não guarda lógica de protocolo. E uma dizia que nenhum algoritmo é implementado em duas linguagens."
+    },
+    {
+      "persona": "otavio",
+      "texto": "E o que aconteceu?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Aí que fica bom. No dia seguinte veio uma revisão da proposta, regra por regra, comparando com o código. Poucas coisas ficaram como exigência firme: algumas checagens que já existiam e umas poucas regras cobradas na revisão. Várias viraram orientação de revisão ou lista de conferência manual. Outras viraram só relatório, sem bloquear nada. E algumas exigências foram cortadas, inclusive a do algoritmo em duas linguagens."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Por quê?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Porque o projeto tem, de propósito, implementações independentes de criptografia em Rust e no navegador, e uma confere a outra em testes de interoperabilidade nos dois sentidos. Apagar uma delas tiraria o oráculo do teste. A recomendação final foi: só promover um relatório a checagem que bloqueia depois de mostrar que ele faz pouco barulho, e num pull request revisado à parte. E até a última atualização, nenhuma regra nova tinha entrado e a issue seguia aberta.",
+      "estilo": "animado"
+    },
+    {
+      "persona": "otavio",
+      "texto": "É um caso pequeno, Davi, mas tem a arquitetura corporativa inteira dentro dele. Alguém escreveu regras com boa intenção, quis apoiar as regras com checagens automáticas que começariam como relatório e um dia passariam a bloquear, e a primeira conversa séria mostrou que algumas protegiam uma coisa e quebravam outra."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. A ideia era boa, né? Se o problema eram hábitos repetidos, escrever regras e travar no pipeline parece a solução óbvia. Eu faria igual."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Então faz. Imagina que eu te dou o cargo de arquiteto da sua empresa de logística amanhã. Como você faria?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Eu juntaria o time, faria uma lista de princípios bem objetivos e colocaria uma checagem pra cada um. Tipo: toda comunicação entre serviços é por API REST. Todo serviço novo roda em nuvem pública. Código limpo sempre. Testes acima de oitenta por cento de cobertura. E nada entra em produção sem passar por essas regras. Pronto, acabou a discussão no corredor.",
+      "estilo": "confiante"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Vamos olhar cada uma com calma. Toda comunicação entre serviços é por API REST. Por quê?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah, porque é o padrão, todo mundo conhece, é fácil de depurar."
+    },
+    {
+      "persona": "otavio",
+      "texto": "E se amanhã aparecer um caso em que dez sistemas precisam saber que uma entrega saiu do galpão? Um evento publicado uma vez não serviria melhor?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Talvez. Mas aí eu abro uma exceção."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Quantas exceções até a regra virar enfeite? Repara numa coisa. O que você escreveu é uma decisão de projeto, boa para um contexto, que você promoveu a lei geral. E código limpo sempre, alguém no seu time defenderia o contrário?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Não, né. Ninguém vai dizer que quer código sujo.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Então essa frase não ajuda ninguém a decidir nada. Eu uso um teste que aprendi com os anos: se ninguém em sã consciência defenderia o oposto, aquilo não é princípio, é um desejo. Agora, nuvem pública para todo serviço novo, o oposto é razoável? Ter data center próprio?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Pra algumas empresas, é sim. Banco, governo, quem tem dado sensível."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Ótimo. Essa frase passa no teste, porque alguém poderia escolher o contrário. Falta o resto. Por que a sua empresa de logística escolheria nuvem? O que isso muda pro time amanhã de manhã?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah, aí eu precisaria explicar."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Pois é exatamente o que falta. O TOGAF, o padrão do The Open Group, propõe um formato para descrever um princípio: um nome, um enunciado, uma justificativa e as implicações. O enunciado diz a regra em poucas palavras. A justificativa liga a regra a um benefício para o negócio. E as implicações contam o que muda na prática: quem paga, o que deixa de ser feito, que sistemas precisam ser ajustados."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então é tipo um ADR, só que pra uma decisão que vale pra todo mundo?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "A comparação ajuda, mas com uma diferença importante. Um ADR registra uma decisão tomada, num contexto, num momento. O princípio é anterior: é ele que você consulta quando vai escrever o ADR. É a diferença entre o código de obras da cidade e o alvará de uma casa específica."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu tentar fazer um direito então. Me ajuda?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Vamos usar um caso que eu vivi. Na seguradora onde eu fui gerente de TI, havia quatro sistemas de cadastro de clientes, cada um defendido por uma diretoria. Como você escreveria o enunciado?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Cada cliente tem um cadastro só?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Quase. Eu escreveria assim: os dados de cliente têm uma única fonte oficial, e os demais sistemas consultam essa fonte em vez de manter cópias próprias. A justificativa: o cliente reclamava de atualizar o endereço e continuar recebendo correspondência no endereço antigo, e a capacidade de relacionamento com o cliente dependia de enxergar a pessoa inteira. E as implicações: os três cadastros restantes viram leitores, alguém precisa ser dono do dado, e projetos novos não podem criar tabela de cliente própria sem passar pela governança."
+    },
+    {
+      "persona": "davi",
+      "texto": "Nossa, as implicações já dizem quem vai chorar.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "otavio",
+      "texto": "E é por isso que elas são a parte mais honesta. Um princípio sem implicação não custa nada, e o que não custa nada ninguém leva a sério. Quando a diretoria comercial leu que ia perder o cadastro dela, aí sim a discussão começou de verdade."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas agora fiquei confuso com uma coisa. Qual a diferença entre isso e um requisito? Requisito também diz o que o sistema tem que fazer."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Boa pergunta, e é a confusão mais comum. Um requisito pertence a um sistema ou a um projeto e você verifica se foi cumprido: a tela de cotação responde em dois segundos, o relatório sai em PDF. O princípio atravessa projetos e vale por anos. Ele não diz o que um sistema entrega, ele orienta como a organização faz escolhas em muitos sistemas."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então a gente tem quatro coisas que parecem iguais. Princípio, requisito, decisão de projeto pontual e, sei lá, gosto pessoal."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Exatamente. E essa quarta é a mais perigosa, porque ela se disfarça. Use Kotlin em vez de Java, sem dizer por quê, é preferência. Pode até ser uma boa preferência, mas sem justificativa ela não convence quem pensa diferente e não sobrevive à saída de quem a escreveu."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se eu colocar uma justificativa no Kotlin?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Aí você precisa perguntar se a justificativa sobe até o negócio. Isso serve a qual capacidade do negócio? Se a resposta for: nossa estratégia é contratar desenvolvedores de Android e reaproveitar o conhecimento no servidor, talvez vire princípio. Se for: eu acho a sintaxe mais bonita, continua sendo gosto."
+    },
+    {
+      "persona": "davi",
+      "texto": "E as regras daquela issue do hyp? Onde elas caem?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Isso é o mais interessante. Pelo que você contou, cada regra tinha um título e uma explicação curta, mas não uma justificativa e implicações em seções separadas. Algumas parecem decisões de projeto daquele código, como manter uma tabela única de rotas. Outras se aproximam de princípio, como uma casa só para cada primitiva. E a revisão fez justamente o trabalho de separar: o que é exigência, o que é orientação, o que vira só medida."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí. Então a revisão foi meio que uma classificação."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Foi. Danny Greefhorst e Erik Proper, no livro Architecture Principles, The Cornerstones of Enterprise Architecture, distinguem dois tipos de princípio. Um é o credo, uma crença que orienta, mais aberta. O outro é a norma, mais específica, formulada de um jeito que permite verificar se está sendo seguida. Os dois têm lugar. O erro é tratar todo credo como norma e transformar tudo em portão."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah, entendi. Na minha lista, código limpo seria no máximo um credo, e eu tava querendo travar o deploy com ele."
+    },
+    {
+      "persona": "otavio",
+      "texto": "E travar com o quê? Você teria que inventar uma métrica, e a métrica vira o objetivo. Os mesmos autores têm um artigo, A Practical Approach to the Formulation and Use of Architecture Principles, que descreve o princípio como um ciclo: formular a partir dos motivos do negócio, especificar, validar e aceitar com quem vai usá-lo, aplicar nas decisões, acompanhar a aderência e mudar quando o contexto muda. Repara que aplicar não é a mesma coisa que bloquear."
+    },
+    {
+      "persona": "davi",
+      "texto": "E qual é a diferença, na prática?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Aplicar é levar o princípio pra conversa da decisão. Quando um time vai escolher um banco de dados ou comprar um sistema, ele abre a lista e pergunta: o que os nossos princípios dizem sobre isso? Gregor Hohpe tem uma parte do The Software Architect Elevator com um título que eu gosto muito: Principles Drive Decisions, princípios guiam decisões. Na minha leitura, o princípio só vale alguma coisa no momento em que alguém está em dúvida entre dois caminhos."
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Então se ninguém nunca consulta, ele não existe."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Existe no slide. Eu já vi órgão público com uma página bonita de princípios na intranet e nenhum projeto que tivesse lido. Quando eu coordenei a arquitetura na digitalização de serviços, a gente fez diferente: cada projeto, ao pedir orçamento, tinha que dizer quais princípios afetavam aquela escolha e onde se afastava deles. Não era pra reprovar. Era pra que o afastamento fosse uma decisão consciente, com dono."
+    },
+    {
+      "persona": "davi",
+      "texto": "Mas aí vem a minha dúvida. E quando dois princípios brigam? Tipo, um diz reuse o que existe, outro diz entregue rápido pro cidadão."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Isso vai acontecer, e é sinal de que os princípios são de verdade. Princípios que nunca conflitam geralmente não dizem nada. O próprio TOGAF reconhece que princípios podem competir entre si, e que aplicá-los exige julgamento. Um exemplo clássico: dado compartilhado facilita a vida de todo mundo, mas proteção de dado pessoal pede restrição. Os dois são bons. A pergunta é qual pesa mais naquela decisão."
+    },
+    {
+      "persona": "davi",
+      "texto": "E quem decide?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Aí entra a governança. O que eu defendo é: quando dois princípios conflitam, o conflito vai escrito na decisão. O time diz: aqui a gente priorizou a entrega rápida sobre o reuso, por tal motivo, com tal prazo pra rever. Isso é muito diferente de travar o projeto até alguém resolver a contradição no abstrato. Lembra da issue do hyp?"
+    },
+    {
+      "persona": "davi",
+      "texto": "A regra do algoritmo em duas linguagens!",
+      "estilo": "percebendo"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Isso. Uma fonte só para cada coisa é um bom princípio, porque evita duplicação. Mas a parte que proibia o mesmo algoritmo em duas linguagens conflitava com outra necessidade daquele projeto: ter duas implementações independentes que se conferem. Se a regra tivesse virado portão automático, ela teria apagado o oráculo de teste. Foi uma conversa, e não um bloqueio, que expôs o conflito."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então colocar princípio na integração contínua é errado?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Não, e eu não quero que você saia daqui com essa ideia. Algumas normas são estreitas o bastante pra virar checagem, e aí a automação é ótima, porque ninguém precisa lembrar. Reparou que a própria proposta já falava em começar como relatório? E a revisão foi além: só promover a bloqueio o que mostrar pouco barulho, numa revisão separada. É um caminho gradual. O que eu questiono é tratar o portão como destino de toda regra."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. Mas me dá um trade-off honesto. O que eu ganho com princípio que só orienta?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Você ganha adesão e aprendizado. O time entende o porquê, aplica em situações que você não previu e te avisa quando o princípio ficou velho. E perde previsibilidade: duas equipes podem interpretar o mesmo texto de jeitos diferentes, e o desvio só aparece na revisão, ou nem aparece."
+    },
+    {
+      "persona": "davi",
+      "texto": "E com o portão automático?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Ganha consistência e escala: mil pull requests por semana e nenhum arquiteto precisa olhar. Perde nos falsos positivos, que ensinam o time a contornar a regra, e perde nos casos que a regra não previu, como o do oráculo. E tem um custo mais sutil: quando a máquina decide, as pessoas param de pensar no motivo."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se eu não escrever princípio nenhum? Deixar cada time decidir?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Também é uma escolha, e às vezes é a certa, quando os times são muito independentes. O custo aparece depois: na seguradora, foi exatamente assim que nasceram os quatro cadastros. Cada decisão local fazia sentido. A soma não fazia.",
+      "estilo": "mais sério"
+    },
+    {
+      "persona": "davi",
+      "texto": "E quantos princípios uma empresa deveria ter?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Eu não tenho um número mágico, e desconfio de quem tem. Na minha experiência, menos do que as pessoas querem escrever. Se a lista não cabe na memória de quem decide, ela não vai ser consultada. E mais uma coisa: cada princípio novo precisa de um dono, de um motivo e de uma data em que alguém vai olhar de novo se ele ainda faz sentido."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi tudo. Um princípio de arquitetura tem enunciado, justificativa e implicações. O enunciado precisa ser algo que alguém razoável poderia contrariar, senão é só um desejo. A justificativa sobe até o negócio, senão é preferência. As implicações dizem quem paga e o que muda, senão ninguém leva a sério."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Até aqui, perfeito."
+    },
+    {
+      "persona": "davi",
+      "texto": "Depois, princípio não é requisito, que vale pra um sistema e se verifica. Não é decisão de projeto pontual, que vai num ADR e consulta o princípio. E não é gosto pessoal, por mais bem escrito que esteja. E por último, o princípio serve pra guiar a decisão, não pra travar. Quando dois brigam, o conflito vai escrito na decisão, com dono e prazo. E dá pra automatizar algumas normas, mas começando como relatório, e não como portão. Foi isso?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Foi, e você ainda trouxe o caso do hyp como prova. Eu só acrescentaria uma imagem: o código de obras não impede ninguém de construir. Ele diz o que a cidade espera, e quem quer fazer diferente pede licença e explica."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então bora pro desafio. Escreva três princípios de arquitetura para o seu time, cada um com uma justificativa e uma implicação concreta. Depois teste cada um contra uma decisão recente: ele teria ajudado a decidir? Teria mudado alguma coisa?"
+    },
+    {
+      "persona": "davi",
+      "texto": "E se você ainda não trabalha na área, abra a pasta docs barra adr no repositório do Pebacast, no GitHub, leia três ADRs e extraia deles um princípio que esteja por trás das decisões, com enunciado, justificativa e implicação. Depois procure um outro ADR que entre em conflito com esse princípio."
+    },
+    {
+      "persona": "otavio",
+      "texto": "E não esqueça do teste do oposto: se ninguém defenderia o contrário, risque e comece de novo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Otávio, muito obrigado. Eu entrei querendo um portão e saio querendo um código de obras. Valeu demais, em nome de todo o Pebacast."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Eu que agradeço, Davi. E você que ouviu até aqui: princípio bom é o que alguém abre na hora da dúvida."
+    },
+    {
+      "persona": "davi",
+      "texto": "O próximo episódio da saga Corporativa é sobre os estágios de maturidade da arquitetura corporativa, ou seja, como saber em que ponto a sua organização está. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Até a próxima!"
+    }
+  ],
+  "desafio": "Escreva três princípios de arquitetura para o seu time, cada um com uma justificativa e uma implicação concreta. Teste cada um contra uma decisão recente.",
+  "desafio_iniciante": "Abra a pasta docs/adr no repositório do Pebacast, github.com/lucas-jdev/pebacast, leia três ADRs e extraia deles um princípio implícito, com enunciado, justificativa e implicação. Depois procure outro ADR da mesma pasta que entre em conflito com esse princípio.",
+  "fontes": [
+    "The TOGAF Standard, The Open Group, 10ª edição, ADM Techniques 2.3, 2.4.1 e 2.5",
+    "Architecture Principles: The Cornerstones of Enterprise Architecture, Danny Greefhorst e Erik Proper, cap. 3",
+    "A Practical Approach to the Formulation and Use of Architecture Principles, Danny Greefhorst e Henderik A. Proper, EDOCW 2011",
+    "The Software Architect Elevator, Gregor Hohpe, Parte II, introdução: Principles Drive Decisions"
+  ]
+}
