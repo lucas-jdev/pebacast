@@ -16,10 +16,23 @@ referencias_base:
     url: https://sre.google/sre-book/table-of-contents/
     tipo: livro
   - id: finops
-    titulo: "Cloud FinOps: Collaborative, Real-Time Cloud Value"
+    titulo: "Cloud FinOps: Collaborative, Real-Time Cloud Value Decision Making"
     autores: [J. R. Storment, Mike Fuller]
     edicao: 2ª edição (2023)
+    url: https://www.oreilly.com/library/view/cloud-finops-2nd/9781492098348/
     tipo: livro
+  - id: finops-framework
+    titulo: FinOps Framework
+    autores: [FinOps Foundation]
+    edicao: 2026
+    url: https://www.finops.org/framework/
+    tipo: site
+  - id: aws-wa-custo
+    titulo: "AWS Well-Architected Framework: Cost optimization"
+    autores: [Amazon Web Services]
+    ano: 2026 (atualizado em 16/11/2026)
+    url: https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html
+    tipo: norma
 
 episodios:
   - id: in-001
@@ -112,16 +125,45 @@ episodios:
   - id: in-005
     titulo: "FinOps: a fatura também é arquitetura"
     objetivos:
-      - Explicar as fases de informar, otimizar e operar do FinOps
+      - Explicar o ciclo iterativo de informar, otimizar e operar do FinOps
       - Relacionar decisões de arquitetura com o custo de nuvem
       - Atribuir custo a times e produtos para que alguém se responsabilize
     pre_requisitos: [in-001]
     referencias:
       - fonte: finops
-    referencias_verificadas: false
+        capitulos: [9, 10, 11, 12, 14, 15, 20, 24]
+      - fonte: finops-framework
+        secoes: ["Phases", "Principles", "Allocation", "Invoicing & Chargeback"]
+      - fonte: aws-wa-custo
+        secoes: ["Design principles", "COST02-BP01", "COST04", "COST05", "COST08"]
+    # Conferido em 2026-12-06 no sumário da 2ª edição na O'Reilly (jan. 2023) e nas prévias dos
+    # caps. 9, 11 e 15; no FinOps Framework em finops.org (Phases, Principles, Allocation, Invoicing
+    # & Chargeback, Architecting & Workload Placement e notas das versões 2024, 2025 e 2026); e no
+    # pilar Cost optimization do AWS Well-Architected (atualizado em 16/11/2026). Cap. 9 ("The
+    # FinOps Lifecycle": seis princípios e as fases como ciclo iterativo) e as aberturas de fase dos
+    # caps. 10, 14 e 20, base do objetivo 1; o framework confirma que se percorre o ciclo várias
+    # vezes e que partes do time podem estar em fases diferentes. Cap. 15 ("Usage Reduction by
+    # Redesigning": escala e operação agendada; "Networking"; "Serverless Computing"), cap. 14
+    # ("Using Less Versus Paying Less") e cap. 24 (restrição financeira cedo no produto), base do
+    # objetivo 2, reforçada no AWS por COST04 (custo de transferência segue escolhas de
+    # arquitetura), COST05 (custo total do serviço, não só preço de lista) e COST08 (capacidade
+    # casada com a demanda). Caps. 11 ("Allocation: No Dollar Left Behind": showback versus
+    # chargeback, custos compartilhados) e 12 (tags, labels e contas), base do objetivo 3, com a
+    # capacidade Allocation do framework e o AWS COST02-BP01. Do livro só se leram sumário e
+    # prévias: as definições finas vêm do framework e do AWS. Não afirmar que as fases são etapas
+    # lineares feitas uma vez; que FinOps é cortar custo (o livro pergunta "Is Savings the Goal?" e
+    # o framework fala em maximizar valor); que chargeback é mais maduro que showback (o framework
+    # diz que nenhum é: showback é sempre necessário, chargeback depende da contabilidade); que na
+    # nuvem se paga só pelo que se usa (paga-se pelo que se provisiona); porcentagens de desperdício
+    # ou números do State of FinOps; nem que os princípios e domínios do cap. 7 são os atuais (hoje
+    # são quatro domínios, há Scopes desde 2025 e princípios reescritos). A numeração COST difere de
+    # versões anteriores do Well-Architected: citar título e data.
+    referencias_verificadas: true
     desafio: >-
-      Encontre os três maiores itens de custo de infraestrutura do seu time
-      e, para cada um, aponte a decisão de arquitetura que o explica.
+      Encontre os três maiores itens de custo de infraestrutura do seu time e,
+      para cada um, diga se ele vem de quanto se usa ou do preço pago, e aponte
+      a decisão de arquitetura (ou a falta dela) que o explica. Se não conseguir
+      separar o custo do seu time, anote o que falta para atribuí-lo.
 
   - id: in-006
     titulo: "Toil: o trabalho que não deveria existir"

@@ -8,6 +8,7 @@ referencias_base:
     titulo: Fundamentals of Software Architecture
     autores: [Mark Richards, Neal Ford]
     edicao: 1ª edição (2020)
+    url: https://www.oreilly.com/library/view/fundamentals-of-software/9781492043447/
     tipo: livro
   - id: nygard-adr
     titulo: Documenting Architecture Decisions
@@ -146,16 +147,35 @@ episodios:
     objetivos:
       - Explicar camadas abertas e fechadas e o isolamento entre elas
       - Reconhecer o antipadrão do sumidouro, a requisição que só atravessa camadas
-      - Decidir quando o estilo em camadas ainda é a melhor escolha
+      - Decidir quando o estilo em camadas ainda é uma boa escolha
     pre_requisitos: [sw-005]
     referencias:
       - fonte: fosa
         capitulos: [10]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+    # Conferido em 2026-12-06 no sumário da 1ª edição na O'Reilly, na prévia do cap. 10 (abertura
+    # e início de "Topology"), na amostra oficial da tradução da Alta Books (2024) e no cap. 1
+    # gratuito da Thoughtworks; o resto do cap. 10 só por notas de leitura independentes, e não no
+    # livro. Seções: Topology, Layers of Isolation, Adding Layers, Other Considerations, Why Use
+    # This Architecture Style e Architecture Characteristics Ratings. Camadas fechadas e abertas,
+    # "layers of isolation" e a camada de serviços marcada como aberta em "Adding Layers", base do
+    # objetivo 1. O architecture sinkhole e a regra 80-20, em "Other Considerations" (sem subtítulo
+    # próprio), base do objetivo 2 e do desafio: uns 20% de requisições só de passagem são
+    # aceitáveis; 80% indicam que o estilo não serve ao problema. É heurística dos autores, não
+    # lei. "Why Use This Architecture Style" (apps pequenas e simples, orçamento e prazo apertados,
+    # ponto de partida quando ainda não se sabe o estilo) e custo e simplicidade como pontos
+    # fortes, base do objetivo 3. A abertura do capítulo cita "architecture by implication" e
+    # "accidental architecture". "Sumidouro" é tradução do episódio, não da edição brasileira:
+    # dizer o nome em inglês uma vez. Não afirmar as estrelas exatas da tabela (a da 2ª edição é
+    # outra), que o livro manda abrir todas as camadas (só conferido na 2ª), nem que camadas são
+    # MVC. O livro chama o estilo também de n-tier e mostra as mesmas camadas lógicas implantadas
+    # de vários jeitos, sem distinção rígida entre layer e tier. Na 2ª edição (2025) o tema também
+    # é o cap. 10, com outras seções ("When Not to Use", "Governance", "Cloud Considerations"):
+    # citar só a 1ª.
+    referencias_verificadas: true
     desafio: >-
-      Escolha uma funcionalidade de um sistema em camadas que você mantém e
-      conte quantas camadas só repassam a chamada sem acrescentar nada.
+      Escolha cinco requisições de um sistema em camadas que você mantém e
+      conte quantas só atravessam as camadas sem acrescentar lógica. Compare
+      a proporção com a regra 80-20 e diga se o estilo ainda serve.
 
   - id: sw-007
     titulo: "Bounded contexts: onde um modelo termina e outro começa"

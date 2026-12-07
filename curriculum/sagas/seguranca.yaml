@@ -21,10 +21,22 @@ referencias_base:
     url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
     tipo: site
   - id: owasp-top10
-    titulo: OWASP Top 10
+    titulo: "OWASP Top 10:2025"
     autores: [OWASP]
-    edicao: 2021
-    url: https://owasp.org/Top10/
+    edicao: 2025
+    url: https://top10.owasp.org/2025/
+    tipo: site
+  - id: nist-ssdf
+    titulo: "NIST SP 800-218: Secure Software Development Framework (SSDF) Version 1.1"
+    autores: [Murugiah Souppaya, Karen Scarfone, Donna Dodson]
+    ano: 2022
+    url: https://csrc.nist.gov/pubs/sp/800/218/final
+    tipo: norma
+  - id: owasp-devsecops
+    titulo: OWASP DevSecOps Guideline
+    autores: [OWASP]
+    edicao: sem versão (revisada para 2025/2026)
+    url: https://owasp.github.io/DevSecOpsGuideline/
     tipo: site
   - id: nist-800-63b
     titulo: "NIST SP 800-63B: Digital Identity Guidelines, Authentication and Lifecycle Management"
@@ -155,17 +167,44 @@ episodios:
   - id: se-005
     titulo: "Segurança no ciclo de desenvolvimento"
     objetivos:
-      - Reconhecer as categorias de risco mais comuns em aplicações web
-      - Posicionar análise estática, dependências e revisão no ciclo de desenvolvimento
-      - Equilibrar o bloqueio automático com o tempo de resposta do time
+      - Reconhecer as categorias de risco mais críticas em aplicações web segundo o OWASP Top 10
+      - Posicionar análise estática, verificação de dependências e revisão de código no ciclo de desenvolvimento
+      - Decidir o que bloqueia o pipeline e o que só alerta, com critérios e exceções registradas
     pre_requisitos: [se-002]
     referencias:
       - fonte: owasp-top10
-    referencias_verificadas: false
+        secoes: ["Introduction", "Establishing a Modern Application Security Program"]
+      - fonte: nist-ssdf
+        secoes: ["1", "PO.3", "PO.4", "PW.4.4", "PW.7", "PW.8"]
+      - fonte: owasp-devsecops
+        secoes: ["2.2.3 Secure Code Review", "2.3.1.1 SAST", "2.3.5 Security Gates"]
+    # Conferido em 2026-12-06 no OWASP Top 10:2025, aberto em top10.owasp.org (edição vigente; o
+    # endereço owasp.org/Top10/ redireciona para ela), no NIST SP 800-218 (SSDF versão 1.1,
+    # fevereiro de 2022), aberto em csrc.nist.gov, e no OWASP DevSecOps Guideline, aberto em
+    # owasp.github.io. Top 10: Introduction (as dez categorias e o que mudou desde 2021), base do
+    # objetivo 1; seção "Using the OWASP Top 10 as a standard" (documento de conscientização;
+    # ferramentas não cobrem o Top 10 inteiro, ex. A06:2025 Design Inseguro), base do desafio.
+    # SSDF: seção 1 (shifting left), PW.7 (revisão e análise de código, com ferramenta de análise
+    # estática), PW.8 (teste do código executável), PW.4.4 (detecção automática de
+    # vulnerabilidades conhecidas em componentes) e PO.3 (ferramentas na toolchain), base do
+    # objetivo 2. SSDF PO.4 (critérios das verificações; registrar aprovações, rejeições e
+    # exceções) e as páginas Security Gates, SAST e Secure Code Review do Guideline (o que bloqueia,
+    # o que só alerta, ruído, exceção com prazo), base do objetivo 3. Não afirmar que o Top 10 é
+    # padrão ou checklist de conformidade (para verificar é o ASVS, se-012); que lista os riscos
+    # "mais comuns" (são os mais críticos, por dados e pesquisa); que a A10 veio da pesquisa com a
+    # comunidade (o texto aponta A03 e A09); que a A03 é toda nova (amplia a A06:2021); a data exata
+    # da versão final; que o SSDF usa as siglas SAST e SCA ou fala de quality gate (isso é do
+    # Guideline); nem dar os números do Guideline (15% de falso positivo, 3 dias) como norma: são
+    # exemplos. Não misturar a ordem das edições (Injection é A03 em 2021 e A05 em 2025) e preferir
+    # os nomes das categorias em inglês, porque a tradução pt-BR está incompleta. O SSDF 1.2 ainda
+    # é rascunho e o Guideline não tem versão: conferir de novo se o episódio voltar. Proveniência,
+    # SBOM, assinatura e SLSA ficam para o se-010.
+    referencias_verificadas: true
     desafio: >-
-      Escolha três categorias do OWASP Top 10 e confira se o pipeline do seu
-      time detecta alguma delas automaticamente. Proponha uma verificação
-      para a que não é detectada.
+      Escolha três categorias do OWASP Top 10:2025 e confira se o pipeline do
+      seu time tem alguma verificação automática para cada uma. Para a que não
+      tem, proponha uma verificação (ferramenta, teste ou item de revisão de
+      código) e diga se ela deve bloquear o merge ou só alertar.
 
   - id: se-006
     titulo: "Árvores de ataque: pensar no objetivo do atacante"

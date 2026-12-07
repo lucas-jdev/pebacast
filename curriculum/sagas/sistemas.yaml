@@ -13,7 +13,20 @@ referencias_base:
     titulo: "Release It!: Design and Deploy Production-Ready Software"
     autores: [Michael T. Nygard]
     edicao: 2ª edição (2018)
+    url: https://pragprog.com/titles/mnee2/release-it-second-edition/
     tipo: livro
+  - id: builders-timeouts
+    titulo: "Timeouts, retries, and backoff with jitter"
+    autores: [Marc Brooker]
+    ano: 2019
+    url: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+    tipo: artigo
+  - id: builders-idempotencia
+    titulo: "Making retries safe with idempotent APIs"
+    autores: [Malcolm Featonby]
+    ano: a conferir (Amazon Builders' Library)
+    url: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
+    tipo: artigo
   - id: falacias
     titulo: Fallacies of Distributed Computing Explained
     autores: [Arnon Rotem-Gal-Oz]
@@ -136,18 +149,46 @@ episodios:
   - id: si-005
     titulo: "Timeouts, retentativas e circuit breakers"
     objetivos:
-      - Reconhecer os antipadrões de estabilidade, como reações em cadeia e integrações sem timeout
-      - Aplicar timeout, retentativa com limite e circuit breaker
-      - Entender por que retentativa sem idempotência multiplica o problema
+      - Reconhecer os antipadrões de estabilidade, como integrações sem timeout, reações em cadeia e falhas em cascata
+      - Aplicar timeout, retentativa com espera crescente e limite, e circuit breaker
+      - Entender por que repetir uma chamada com efeito colateral só é seguro se ela for idempotente
     pre_requisitos: [si-001]
     referencias:
       - fonte: release-it
         capitulos: [4, 5]
-    referencias_verificadas: false
+        secoes: ["Integration Points", "Chain Reactions", "Cascading Failures", "Blocked Threads",
+                 "Slow Responses", "Timeouts", "Circuit Breaker"]
+      - fonte: builders-timeouts
+        secoes: ["Timeouts", "Retries and backoff", "Jitter"]
+      - fonte: builders-idempotencia
+        secoes: ["Retrying and side effects", "Reducing client complexity"]
+    # Conferido em 2026-12-06. Release It (2ª ed., 2018): sumário da pragprog e da O'Reilly e PDF
+    # oficial de excerto do cap. 4, que confirmam cap. 4 "Stability Antipatterns" e cap. 5
+    # "Stability Patterns"; o conteúdo das demais seções por prévias da O'Reilly e três notas de
+    # leitura independentes que concordam, e não no livro. Cap. 4: "Integration Points" (lido no
+    # excerto: socket e RPC podem travar, o read() pode bloquear para sempre, o timeout de conexão
+    # do SO é medido em minutos), "Chain Reactions", "Cascading Failures", "Blocked Threads" e "Slow
+    # Responses", base do objetivo 1. Reação em cadeia é horizontal: a queda de uma instância joga a
+    # carga nas irmãs da mesma camada. Falha em cascata é vertical: a falha de uma camada contamina a
+    # camada que a chama. Cap. 5: "Timeouts" (retentativa imediata tende a falhar de novo; prefira
+    # retentar depois) e "Circuit Breaker" (fechado, aberto e meio-aberto; usado junto com timeouts),
+    # base do objetivo 2. Backoff exponencial com teto, limite de tentativas, jitter e timeout
+    # escolhido pelo percentil de latência do serviço chamado: Brooker, "Timeouts", "Retries and
+    # backoff" e "Jitter", lido no original. Objetivo 3: Featonby, "Retrying and side effects" (o
+    # timeout não diz se o efeito ocorreu, e repetir pode duplicá-lo), lido no original; o Release It
+    # não trata de idempotência nas seções conferidas. Não afirmar que Nygard inventou o circuit
+    # breaker (ele o popularizou, por analogia com o disjuntor elétrico) nem que o padrão veio do
+    # Hystrix; não datar a manutenção do Hystrix; não dar números fixos de timeout ou de tentativas
+    # como regra; não atribuir backoff com jitter ao Nygard; não usar reação em cadeia e falha em
+    # cascata como sinônimos; não dizer que o circuit breaker resolve sobrecarga sozinho; não
+    # detalhar consumidores idempotentes (si-008) nem amplificação de retentativas entre camadas e
+    # descarte de carga (si-011).
+    referencias_verificadas: true
     desafio: >-
       Escolha uma integração de um sistema que você mantém e confira o
-      timeout, a política de retentativa e o que acontece quando o outro
-      lado fica fora do ar por dez minutos.
+      timeout, a política de retentativa (quantas vezes e com que espera) e o
+      que acontece quando o outro lado fica fora do ar por dez minutos. Se a
+      chamada grava algo, diga se repeti-la pode duplicar o efeito.
 
   - id: si-006
     titulo: "Transações e níveis de isolamento"

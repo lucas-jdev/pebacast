@@ -34,6 +34,13 @@ referencias_base:
     autores: [Martin Fowler]
     ano: 2004
     tipo: artigo
+  - id: sei-qaw
+    titulo: "Quality Attribute Workshops (QAWs), Third Edition"
+    autores: [Mario R. Barbacci, Robert Ellison, Anthony J. Lattanze, Judith A. Stafford,
+              Charles B. Weinstock, William G. Wood]
+    edicao: CMU/SEI-2003-TR-016 (agosto de 2003)
+    url: https://www.sei.cmu.edu/library/quality-attribute-workshops-qaws-third-edition/
+    tipo: artigo
 
 episodios:
   - id: sl-001
@@ -138,13 +145,33 @@ episodios:
     objetivos:
       - Transformar um requisito vago como rápido em cenário mensurável
       - Usar cenários para conversar com stakeholders de negócio
-      - Priorizar cenários quando eles entram em conflito
+      - Priorizar cenários pela importância para os stakeholders e pelo risco
     pre_requisitos: [sl-001]
     referencias:
       - fonte: rozanski
         capitulos: [10]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+      - fonte: sei-qaw
+        secoes: ["2", "3.2", "3.5", "3.7", "3.8", "4"]
+    # Conferido em 2026-12-06. Rozanski: sumário e índice remissivo da amostra oficial da editora
+    # (InformIT), modelo de descrição de arquitetura dos próprios autores (2011) e duas notas de
+    # curso independentes que resumem o cap. 10 (CSCE 742, 2018; COMP 529 da McGill, 2021); o texto
+    # do capítulo não foi lido. SEI: relatório CMU/SEI-2003-TR-016 lido inteiro. Rozanski cap. 10,
+    # "Identifying and Using Scenarios": cenários funcionais e de qualidade do sistema; usos, entre
+    # eles comunicar com os stakeholders; identificar e priorizar pela importância para os
+    # stakeholders e pelo risco, base do objetivo 3; bom cenário é crível, valioso, específico,
+    # preciso e compreensível; uso eficaz pede um conjunto focado (até 15 a 20) e stakeholders
+    # envolvidos, base do objetivo 2. QAW, seção 2 e passo 5 (seção 3.5): o atributo abstrato vira
+    # cenário com estímulo, ambiente e resposta com medida clara, base do objetivo 1 e do desafio;
+    # passo 2 (apresentação dos drivers de negócio), passo 8 (cenário ligado aos objetivos de
+    # negócio) e seção 4 (comunicação, premissas conflitantes), base do objetivo 2; passo 7
+    # (votação dos stakeholders), base do objetivo 3. Não atribuir ao Rozanski a estrutura do SEI
+    # nem um campo de medida: no cenário de qualidade dele os campos são ambiente, mudanças no
+    # ambiente e comportamento requerido. Os números dos exemplos (cinco segundos, duas
+    # pessoas-semana) não são metas recomendadas. Cenário de qualidade não é caso de uso. O QAW
+    # acontece antes de existir a arquitetura e não é avaliação nem obrigatório. Promover um
+    # atributo costuma prejudicar outro (QAW, seção 2), mas resolver o conflito por análise de
+    # trade-off, ATAM e árvore de utilidade fica para o sl-011.
+    referencias_verificadas: true
     desafio: >-
       Pegue um requisito não funcional vago de um projeto seu e reescreva-o
       como cenário com estímulo, ambiente e resposta mensurável.
