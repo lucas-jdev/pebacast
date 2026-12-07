@@ -142,33 +142,37 @@ episodios:
     pre_requisitos: [co-002]
     referencias:
       - fonte: togaf
-        secoes: ["ADM Techniques 2", "ADM Techniques 10", "ADM, Fase Preliminar"]
+        secoes: ["ADM Techniques 2.3", "ADM Techniques 2.4.1", "ADM Techniques 2.5", "ADM 2.3.4"]
       - fonte: greefhorst-proper-edocw
         secoes: ["IV.B.2", "IV.C", "IV.F"]
       - fonte: greefhorst-proper
         capitulos: [3]
       - fonte: elevator
         secoes: ["Parte II, introdução: Principles Drive Decisions"]
-    # PENDENTE em 2026-12-06: o TOGAF 10 não foi lido, porque pubs.opengroup.org passou a exigir
-    # login da Open Group. Pelo índice de busca, togaf-standard/adm-techniques/chap02.html é
-    # "Architecture Principles" e chap10.html é "Architecture Alternatives and Trade-Offs". O
-    # modelo (Name, Statement, Rationale, Implications), as qualidades (Understandable, Robust,
-    # Complete, Consistent, Stable) e a aplicação (princípios competem; documentar qual prevaleceu
-    # e por quê) foram lidos só num rascunho oficial antigo em opengroup.org/architecture/doc-review:
-    # reconferir no TOGAF 10, com a numeração das seções e o passo da Fase Preliminar, antes de
-    # marcar verificadas. Greefhorst & Proper lidos em fonte legítima: cap. 3 do livro (amostra da
-    # editora; 3.3.2 e 3.3.3, credo e norma) e o artigo EDOCW 2011 no site do autor (IV.B.2 testes
-    # do que é princípio, IV.C especificação, IV.F aplicação). Hohpe: seção confirmada no sumário da
-    # O'Reilly; conteúdo lido só no livro anterior do autor (37 Things). Objetivo 1: TOGAF cap. 2 e
-    # G&P IV.C. Objetivo 2: G&P IV.B.2 (princípio não é requisito, ação nem decisão de design;
-    # exige argumentos objetivos); "preferência sem justificativa" é inferência do episódio.
-    # Objetivo 3: TOGAF cap. 2 (aplicação) e cap. 10, Hohpe e G&P IV.F. Não afirmar que o TOGAF
-    # diz "princípio não é regra" (ele define princípios como regras e diretrizes gerais); não
+    # Conferido em 2026-12-07 no TOGAF 10, aberto com login em pubs.opengroup.org: ADM Techniques,
+    # cap. 2 "Architecture Principles" (sumário, 2.3, 2.4.1 e 2.5 lidos na tela) e ADM, Fase
+    # Preliminar, passo 2.3.4 "Identify and Establish Architecture Principles". 2.3, Tabela 2-1:
+    # o princípio tem Name, Statement, Rationale e Implications; o nome não cita plataforma
+    # tecnológica e evita palavras vagas ("support", "consider"); a justificativa fala a língua do
+    # negócio e diz quando um princípio tem precedência sobre outro; as implicações dizem o que
+    # muda para negócio e TI, base do objetivo 1 e do desafio. 2.4.1: poucos princípios, voltados
+    # ao futuro e apoiados pela alta gestão; cinco qualidades de um bom conjunto (Understandable,
+    # Robust, Complete, Consistent, Stable). 2.5: sete usos, entre eles critério de avaliação e
+    # guia para decisões difíceis com objetivos em conflito; os princípios são aplicados em
+    # conjunto e às vezes competem (exemplo: acessibilidade e segurança), e a justificativa de qual
+    # prevaleceu deve ser registrada; princípio que parece óbvio também precisa estar escrito, base
+    # do objetivo 3. Greefhorst & Proper, lidos em fonte legítima: cap. 3 do livro (amostra da
+    # editora; 3.3.2 e 3.3.3, credo e norma) e artigo EDOCW 2011 no site do autor (IV.B.2 testes do
+    # que é princípio, IV.C especificação, IV.F aplicação), base do objetivo 2. Hohpe: seção
+    # confirmada no sumário da O'Reilly; conteúdo lido só no livro anterior do autor (37 Things).
+    # Não afirmar que o TOGAF diz "princípio não é regra" (a Tabela 2-1 chama o enunciado de regra
+    # fundamental); "preferência sem justificativa" é inferência do episódio, não do TOGAF; não
     # atribuir ao TOGAF o limite de cerca de dez princípios, os critérios SMART nem credo e norma
-    # (são de G&P); não dar como obrigatórios os princípios-exemplo do TOGAF nem dizer quantos são;
-    # não usar a numeração do 9.2 (Parte III, cap. 20); deixar conselho de arquitetura, conformidade
-    # e dispensas para o co-010.
-    referencias_verificadas: false
+    # (são de G&P); não dar como obrigatórios os 21 princípios-exemplo da seção 2.6; não usar a
+    # numeração do 9.2 (Parte III, cap. 20). O capítulo de alternativas e trade-offs é o 9 das ADM
+    # Techniques e não foi lido. Aprovação pelo Architecture Board (2.4), conformidade e dispensas
+    # (uso 7 da 2.5) ficam para o co-010.
+    referencias_verificadas: true
     desafio: >-
       Escreva três princípios de arquitetura para o seu time, cada um com
       uma justificativa e uma implicação concreta. Teste cada um contra uma
