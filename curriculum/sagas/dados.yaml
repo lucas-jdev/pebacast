@@ -137,17 +137,39 @@ episodios:
     titulo: "Data mesh: dado como produto"
     objetivos:
       - Explicar os quatro princípios do data mesh
-      - Diferenciar dado como produto de dado como subproduto
+      - Diferenciar dado como produto de dado tratado como ativo a acumular ou subproduto de pipelines
       - Reconhecer quando a organização não está pronta para descentralizar
     pre_requisitos: [da-002]
     referencias:
       - fonte: data-mesh
-        capitulos: [2, 3, 4, 5]
-    referencias_verificadas: false
+        capitulos: [1, 2, 3, 4, 5, 15]
+    # Conferido em 2026-12-06 no próprio livro: cap. 1 (pp. 5-16, capítulo gratuito publicado pela
+    # Thoughtworks), cap. 15 (pp. 271-275, trecho publicado pela TechTarget com permissão da
+    # O'Reilly) e sumário da O'Reilly. O corpo dos caps. 2 a 5 não foi lido: o roteiro fica nos
+    # títulos de seção e no resumo dos princípios do cap. 1. Objetivo 1: cap. 1, "The Principles"
+    # (pp. 8-10), os quatro princípios, que a autora diz serem necessários e suficientes em conjunto
+    # (p. 11); os caps. 2 a 5 levam o nome "Principle of ...". Objetivo 2: cap. 1, "The Shifts"
+    # (p. 6): o dado deixa de ser ativo a coletar e vira produto, e deixa de ser subproduto do código
+    # de pipeline para formar uma unidade com o código; cap. 1 (p. 9) lista oito características de
+    # usabilidade (discoverable, addressable, understandable, trustworthy and truthful, natively
+    # accessible, interoperable and composable, valuable on its own, secure); cap. 3, seções
+    # "Baseline Usability Attributes of a Data Product" e "Think of Data as a Product, Not a Mere
+    # Asset". Objetivo 3: cap. 15, "Should You Adopt Data Mesh Today?", com oito eixos de
+    # autoavaliação (complexidade organizacional, estratégia orientada a dados, apoio executivo,
+    # tecnologia de dados no centro do negócio, early adopter, engenharia moderna, organização por
+    # domínios, compromisso de longo prazo): quem pontua médio ou alto em todos está mais bem
+    # posicionado para adotar. O desafio cobre seis das oito características; não apresentá-lo como
+    # a lista do livro. Não afirmar que data mesh é ferramenta, produto à venda ou "uma arquitetura"
+    # (o livro o chama de paradigma sociotécnico), que exige microsserviços (diz que compartilha
+    # pré-requisitos com eles), nada sobre data fabric como se fosse do livro, que são seis
+    # características (eram seis no artigo de 2019), que a Daff, Inc. é empresa real, nem casos de
+    # adoção de empresas.
+    referencias_verificadas: true
     desafio: >-
       Escolha um conjunto de dados que outras áreas consomem e escreva o que
-      faltaria para tratá-lo como produto: dono, documentação, garantia de
-      qualidade e forma de acesso.
+      faltaria para tratá-lo como produto: dono no domínio, como alguém o
+      encontra, documentação, garantia de qualidade, forma de acesso e quem
+      pode acessá-lo.
 
   - id: da-006
     titulo: "Privacidade desde a modelagem: a LGPD na arquitetura"

@@ -37,6 +37,18 @@ referencias_base:
     autores: [Matthew Skelton, Manuel Pais]
     edicao: 1ª edição (2019)
     tipo: livro
+  - id: greefhorst-proper
+    titulo: "Architecture Principles: The Cornerstones of Enterprise Architecture"
+    autores: [Danny Greefhorst, Erik Proper]
+    edicao: The Enterprise Engineering Series, Springer (2011)
+    url: https://link.springer.com/book/10.1007/978-3-642-20279-7
+    tipo: livro
+  - id: greefhorst-proper-edocw
+    titulo: "A Practical Approach to the Formulation and Use of Architecture Principles"
+    autores: [Danny Greefhorst, Henderik A. Proper]
+    edicao: EDOCW 2011 (IEEE), pp. 330-339
+    url: https://www.erikproper.eu/publications/greefhorst2011principlesformulation.pdf
+    tipo: artigo
 
 episodios:
   - id: co-001
@@ -124,12 +136,38 @@ episodios:
   - id: co-004
     titulo: "Princípios de arquitetura que alguém usa"
     objetivos:
-      - Escrever um princípio de arquitetura com justificativa e implicações
-      - Diferenciar princípio de regra e de preferência pessoal
-      - Usar os princípios para destravar decisões, em vez de bloqueá-las
+      - Escrever um princípio de arquitetura com enunciado, justificativa e implicações
+      - Diferenciar princípio de requisito, de decisão de projeto pontual e de preferência sem justificativa
+      - Usar os princípios para orientar decisões e explicitar conflitos entre eles, em vez de bloqueá-las
     pre_requisitos: [co-002]
     referencias:
       - fonte: togaf
+        secoes: ["ADM Techniques 2", "ADM Techniques 10", "ADM, Fase Preliminar"]
+      - fonte: greefhorst-proper-edocw
+        secoes: ["IV.B.2", "IV.C", "IV.F"]
+      - fonte: greefhorst-proper
+        capitulos: [3]
+      - fonte: elevator
+        secoes: ["Parte II, introdução: Principles Drive Decisions"]
+    # PENDENTE em 2026-12-06: o TOGAF 10 não foi lido, porque pubs.opengroup.org passou a exigir
+    # login da Open Group. Pelo índice de busca, togaf-standard/adm-techniques/chap02.html é
+    # "Architecture Principles" e chap10.html é "Architecture Alternatives and Trade-Offs". O
+    # modelo (Name, Statement, Rationale, Implications), as qualidades (Understandable, Robust,
+    # Complete, Consistent, Stable) e a aplicação (princípios competem; documentar qual prevaleceu
+    # e por quê) foram lidos só num rascunho oficial antigo em opengroup.org/architecture/doc-review:
+    # reconferir no TOGAF 10, com a numeração das seções e o passo da Fase Preliminar, antes de
+    # marcar verificadas. Greefhorst & Proper lidos em fonte legítima: cap. 3 do livro (amostra da
+    # editora; 3.3.2 e 3.3.3, credo e norma) e o artigo EDOCW 2011 no site do autor (IV.B.2 testes
+    # do que é princípio, IV.C especificação, IV.F aplicação). Hohpe: seção confirmada no sumário da
+    # O'Reilly; conteúdo lido só no livro anterior do autor (37 Things). Objetivo 1: TOGAF cap. 2 e
+    # G&P IV.C. Objetivo 2: G&P IV.B.2 (princípio não é requisito, ação nem decisão de design;
+    # exige argumentos objetivos); "preferência sem justificativa" é inferência do episódio.
+    # Objetivo 3: TOGAF cap. 2 (aplicação) e cap. 10, Hohpe e G&P IV.F. Não afirmar que o TOGAF
+    # diz "princípio não é regra" (ele define princípios como regras e diretrizes gerais); não
+    # atribuir ao TOGAF o limite de cerca de dez princípios, os critérios SMART nem credo e norma
+    # (são de G&P); não dar como obrigatórios os princípios-exemplo do TOGAF nem dizer quantos são;
+    # não usar a numeração do 9.2 (Parte III, cap. 20); deixar conselho de arquitetura, conformidade
+    # e dispensas para o co-010.
     referencias_verificadas: false
     desafio: >-
       Escreva três princípios de arquitetura para o seu time, cada um com
