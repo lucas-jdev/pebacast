@@ -22,7 +22,6 @@
 
 @font-face { font-family: 'Alfa Slab One'; font-style: normal; font-weight: 400; font-display: swap; src: url('fontes/alfa-slab-one-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Literata'; font-style: normal; font-weight: 400; font-display: swap; src: url('fontes/literata-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Literata'; font-style: normal; font-weight: 500; font-display: swap; src: url('fontes/literata-latin-500-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Literata'; font-style: normal; font-weight: 600; font-display: swap; src: url('fontes/literata-latin-600-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Literata'; font-style: normal; font-weight: 700; font-display: swap; src: url('fontes/literata-latin-700-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Literata'; font-style: italic; font-weight: 400; font-display: swap; src: url('fontes/literata-latin-400-italic.woff2') format('woff2'); }
@@ -107,14 +106,14 @@ button { font: inherit; }
 .pular { position: absolute; left: 16px; top: -80px; background: var(--texto); color: var(--fundo); padding: 10px 14px; border-radius: 10px; z-index: 30; }
 .pular:focus { top: 12px; }
 
-.sobretitulo { font-size: 0.85rem; font-weight: 650; letter-spacing: 0.08em; color: var(--acento); margin-bottom: 0.75rem; text-wrap: balance; }
+.sobretitulo { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; color: var(--acento); margin-bottom: 0.75rem; text-wrap: balance; }
 
 .botao {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
   min-height: 48px; padding: 0 1.4rem;
   border: 2px solid var(--acento); border-radius: var(--raio-botao);
   background: var(--acento); color: var(--sobre-acento);
-  font: 650 1rem/1.1 var(--fonte-texto);
+  font: 700 1rem/1.1 var(--fonte-texto);
   text-decoration: none; cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
@@ -144,8 +143,8 @@ button { font: inherit; }
 @media (max-height: 560px) { .topo { position: static; } }
 .marca { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; }
 .marca__peba { width: 46px; height: 29px; color: var(--texto); }
-.marca__nome { font-family: var(--fonte-titulo); font-weight: 750; font-size: 1.4rem; }
-.topo__nav { display: flex; align-items: center; gap: 1.5rem; font-size: 0.95rem; font-weight: 550; }
+.marca__nome { font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--alfa-4); }
+.topo__nav { display: flex; align-items: center; gap: 1.5rem; font-size: 0.95rem; font-weight: 600; }
 .topo__nav a:not(.botao) { text-decoration: none; color: var(--texto-suave); }
 .topo__nav a:not(.botao):hover { color: var(--texto); text-decoration: underline; }
 @media (max-width: 720px) {
@@ -160,7 +159,7 @@ button { font: inherit; }
 /* hero */
 .hero { padding-block: clamp(2.5rem, 7vw, 5.5rem) clamp(2rem, 5vw, 3.5rem); }
 .hero__grade { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
-.hero h1 { font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: 0.98; }
+.hero h1 { line-height: 0.98; }
 .hero h1 em { font-style: italic; }
 .hero__lead { margin-top: 1.4rem; font-size: clamp(1.1rem, 1.8vw, 1.28rem); color: var(--texto-suave); max-width: 34rem; }
 .hero__acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
@@ -177,8 +176,8 @@ button { font: inherit; }
 .toca__chao { stroke: var(--texto); stroke-width: 3; }
 .toca__mato { fill: none; stroke: var(--verde); stroke-width: 3; stroke-linecap: round; }
 .toca__boca { fill: var(--tunel); }
-.toca__rotulos { font-family: var(--fonte-titulo); font-weight: 600; font-size: 22px; fill: var(--texto); opacity: 0.8; }
-.toca__rotulos .toca__rotulo-fundo { fill: var(--destaque); opacity: 1; font-size: 26px; font-weight: 750; }
+.toca__rotulos { font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--alfa-3); fill: var(--texto); opacity: 0.8; }
+.toca__rotulos .toca__rotulo-fundo { fill: var(--destaque); opacity: 1; font-size: var(--alfa-4); font-weight: 400; }
 .toca__peba { color: var(--destaque); --corte: var(--tunel); }
 .toca__brilho { fill: var(--destaque); }
 @media (prefers-reduced-motion: no-preference) {
@@ -194,8 +193,7 @@ button { font: inherit; }
 .secao--alternada { background: var(--fundo-2); }
 .secao--escura { background: var(--escura-fundo); color: var(--escura-texto); --texto: var(--escura-texto); --texto-suave: color-mix(in srgb, var(--escura-texto) 75%, transparent); --linha: color-mix(in srgb, var(--escura-texto) 18%, transparent); }
 .secao__cabeca { max-width: 46rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
-.secao__titulo { font-size: clamp(2rem, 4.2vw, 3rem); }
-.secao__titulo--menor { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 1.5rem; }
+.secao__titulo--menor { margin-bottom: 1.5rem; }
 .secao__lead { margin-top: 1rem; font-size: 1.12rem; color: var(--texto-suave); }
 .vazio { color: var(--texto-suave); }
 
@@ -203,20 +201,20 @@ button { font: inherit; }
 .episodio { display: grid; grid-template-columns: 280px 1fr; background: var(--fundo-2); border: var(--borda) solid var(--linha); border-radius: var(--raio-cartao); box-shadow: var(--sombra); }
 .episodio + .episodio { margin-top: 1.5rem; }
 .episodio__capa { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 1.6rem; min-height: 280px; background: var(--capa-fundo); color: var(--capa-texto); isolation: isolate; overflow: hidden; }
-.episodio__codigo { font-family: var(--fonte-titulo); font-size: 6.5rem; font-weight: 800; line-height: 0.85; letter-spacing: -0.04em; }
+.episodio__codigo { font-family: var(--fonte-titulo); font-size: var(--alfa-7); font-weight: 400; line-height: 0.85; letter-spacing: -0.04em; }
 .episodio__peba { width: 112px; height: 70px; align-self: flex-end; color: var(--capa-peba); --corte: var(--capa-fundo); }
 .episodio__corpo { padding: clamp(1.4rem, 3vw, 2.2rem); min-width: 0; }
 .episodio__meta { font-size: 0.95rem; color: var(--texto-suave); display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; }
-.episodio__titulo { font-size: clamp(1.6rem, 3.2vw, 2.3rem); margin-top: 0.5rem; }
+.episodio__titulo { font-size: var(--alfa-5); margin-top: 0.5rem; }
 .caso { margin-top: 1rem; font-size: 1rem; color: var(--texto-suave); }
-.caso__rotulo { display: block; font-size: 0.8rem; font-weight: 650; letter-spacing: 0.06em; color: var(--acento); margin-bottom: 0.15rem; }
-.caso a { color: var(--texto); font-weight: 550; }
+.caso__rotulo { display: block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; color: var(--acento); margin-bottom: 0.15rem; }
+.caso a { color: var(--texto); font-weight: 600; }
 .caso__fonte { white-space: nowrap; }
 .caso__fonte::before { content: "· "; }
 @media (max-width: 760px) {
   .episodio { grid-template-columns: 1fr; }
   .episodio__capa { min-height: 0; flex-direction: row; align-items: flex-end; padding: 1.2rem 1.4rem; gap: 1rem; }
-  .episodio__codigo { font-size: 4.2rem; margin-top: 1.6rem; }
+  .episodio__codigo { margin-top: 1.6rem; }
   .episodio__peba { width: 92px; height: 58px; }
 }
 
@@ -251,10 +249,10 @@ button { font: inherit; }
 .player__barra::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--texto); border: 3px solid var(--fundo); }
 .player__tempos { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--texto-suave); font-variant-numeric: tabular-nums; margin-top: -2px; }
 .player__pular { place-items: center; min-width: 44px; height: 44px; padding: 0 0.45rem; border-radius: var(--raio-botao); cursor: pointer;
-  border: var(--borda) solid var(--linha); background: var(--fundo-2); color: var(--texto); font-weight: 650; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+  border: var(--borda) solid var(--linha); background: var(--fundo-2); color: var(--texto); font-weight: 700; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
 .player__pular:hover { border-color: var(--texto); }
 /* Largura fixa: de 1× para 1,75× o botão não pode empurrar a trilha. */
-.player__velocidade { width: 4.4rem; height: 44px; padding: 0; border-radius: var(--raio-botao); cursor: pointer; border: var(--borda) solid var(--linha); background: var(--fundo-2); color: var(--texto); font-weight: 650; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.player__velocidade { width: 4.4rem; height: 44px; padding: 0; border-radius: var(--raio-botao); cursor: pointer; border: var(--borda) solid var(--linha); background: var(--fundo-2); color: var(--texto); font-weight: 700; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
 .player__velocidade:hover { border-color: var(--texto); }
 .player__volume { display: none; position: relative; }
 .js .player__volume { display: block; }
@@ -288,14 +286,14 @@ button { font: inherit; }
 .lista-marcada li { position: relative; padding-left: 1.5rem; }
 .lista-marcada li::before { content: ""; position: absolute; left: 0.1rem; top: 0.55em; width: 9px; height: 9px; background: var(--destaque); transform: rotate(45deg); }
 .desafio { background: var(--fundo); border: var(--borda) solid var(--linha); border-left: 5px solid var(--acento); border-radius: calc(var(--raio) * 0.66); padding: 1.1rem 1.25rem; }
-.desafio .detalhes__titulo { color: var(--acento); }
-.desafio p { font-family: var(--fonte-titulo); font-size: 1.12rem; line-height: 1.45; overflow-wrap: anywhere; }
-.selo { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem; padding: 0.45rem 0.9rem 0.45rem 0.6rem; border-radius: var(--raio-botao); font-size: 0.92rem; font-weight: 550; background: color-mix(in srgb, var(--verde) 16%, transparent); color: color-mix(in srgb, var(--verde) 55%, var(--texto)); }
+.desafio .detalhes__titulo { color: var(--acento); font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--alfa-2); letter-spacing: 0.04em; }
+.desafio p { font-weight: 600; font-size: 1.15rem; line-height: 1.5; overflow-wrap: anywhere; }
+.selo { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem; padding: 0.45rem 0.9rem 0.45rem 0.6rem; border-radius: var(--raio-botao); font-size: 0.92rem; font-weight: 600; background: color-mix(in srgb, var(--verde) 16%, transparent); color: color-mix(in srgb, var(--verde) 55%, var(--texto)); }
 .selo svg { width: 18px; height: 18px; flex: none; }
 
 .dobra { margin-top: 1rem; border-top: var(--borda) solid var(--linha); }
 .dobra + .dobra { margin-top: 0; }
-.dobra summary { display: flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0.7rem 0; cursor: pointer; list-style: none; font-weight: 650; }
+.dobra summary { display: flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0.7rem 0; cursor: pointer; list-style: none; font-weight: 700; }
 .dobra summary::-webkit-details-marker { display: none; }
 .dobra summary::after { content: ""; margin-left: auto; width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 0.2s ease; margin-right: 4px; }
 .dobra[open] summary::after { transform: rotate(-135deg); }
@@ -309,16 +307,15 @@ button { font: inherit; }
 /* próximo episódio */
 .proximo { display: grid; grid-template-columns: 220px 1fr; border: var(--borda) dashed var(--linha); border-radius: var(--raio-cartao); background: var(--fundo-2); }
 .proximo__capa { display: grid; place-items: center; padding: 1.4rem; border-right: var(--borda) dashed var(--linha); }
-.proximo__codigo { font-family: var(--fonte-titulo); font-size: 5.5rem; font-weight: 800; line-height: 0.85; letter-spacing: -0.04em; color: var(--texto-suave); }
+.proximo__codigo { font-family: var(--fonte-titulo); font-size: var(--alfa-6); font-weight: 400; line-height: 0.85; letter-spacing: -0.04em; color: var(--texto-suave); }
 .proximo__corpo { padding: clamp(1.4rem, 3vw, 2.2rem); min-width: 0; }
-.proximo__titulo { font-size: clamp(1.6rem, 3.2vw, 2.3rem); }
+.proximo__titulo { font-size: var(--alfa-5); }
 .proximo__vez { margin-top: 0.7rem; max-width: 40rem; font-weight: 600; }
 .proximo__rotulo { font-family: var(--fonte-texto); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; color: var(--texto-suave); margin: 1.4rem 0 0.7rem; text-transform: none; }
 .proximo__estado { margin-top: 1.4rem; padding-top: 1rem; border-top: var(--borda) solid var(--linha); font-size: 0.95rem; color: var(--texto-suave); }
 @media (max-width: 760px) {
   .proximo { grid-template-columns: 1fr; }
   .proximo__capa { justify-items: start; padding: 1rem 1.4rem; border-right: 0; border-bottom: var(--borda) dashed var(--linha); }
-  .proximo__codigo { font-size: 3.6rem; }
 }
 
 /* chamada para o arquivo, logo abaixo do episódio mais recente */
@@ -341,13 +338,13 @@ button { font: inherit; }
 .filtro__opcao[aria-pressed="true"] { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
 .filtro__total { font-size: 0.85rem; font-variant-numeric: tabular-nums; opacity: 0.75; }
 .arquivo { display: grid; gap: 3rem; }
-.mes__titulo { font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin-bottom: 4rem; }
+.mes__titulo { font-size: var(--alfa-5); margin-bottom: 4rem; }
 .mes__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 4rem; }
 .item { display: grid; grid-template-columns: 150px 1fr; background: var(--fundo-2); border: var(--borda) solid var(--linha); border-radius: var(--raio-cartao); scroll-margin-top: 96px; }
 .item__capa { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.2rem; background: var(--capa-fundo); color: var(--capa-texto); }
-.item__codigo { font-family: var(--fonte-titulo); font-size: 3.4rem; line-height: 0.85; letter-spacing: -0.02em; }
+.item__codigo { font-family: var(--fonte-titulo); font-size: var(--alfa-6); line-height: 0.85; letter-spacing: -0.02em; }
 .item__corpo { padding: clamp(1.2rem, 2.6vw, 1.8rem); min-width: 0; }
-.item__titulo { font-size: clamp(1.35rem, 2.6vw, 1.75rem); margin-top: 0.4rem; }
+.item__titulo { font-size: var(--alfa-4); margin-top: 0.4rem; }
 .item .player { margin-top: 1.2rem; }
 .item .dobra:first-of-type { margin-top: 1.3rem; }
 .item .dobra .episodio__detalhes { margin: 0.2rem 0 1.2rem; }
@@ -355,14 +352,13 @@ button { font: inherit; }
 @media (max-width: 760px) {
   .item { grid-template-columns: 1fr; }
   .item__capa { flex-direction: row; align-items: center; padding: 0.75rem 1.2rem; }
-  .item__codigo { font-size: 2.2rem; }
 }
 
 /* Etiqueta da saga, amarrada ao card com cordão de sisal (scripts/gerar_amarracao.py).
    A etiqueta gira em torno do próprio furo, que precisa bater com o furo desenhado no SVG. */
 .episodio, .item, .proximo { position: relative; }
 .etiqueta { position: absolute; z-index: 2; top: -44px; left: 26px; height: 42px; margin: 0; transform: rotate(-3deg); transform-origin: 18px 21px; filter: drop-shadow(3px 4px 0 rgba(21, 17, 12, 0.9)); }
-.etiqueta__papel { position: relative; isolation: isolate; display: flex; align-items: center; gap: 0.45rem; height: 100%; padding: 0 1rem 0 36px; background: var(--texto); clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%); font-family: var(--fonte-titulo); font-size: 1rem; line-height: 1; white-space: nowrap; color: var(--texto); }
+.etiqueta__papel { position: relative; isolation: isolate; display: flex; align-items: center; gap: 0.45rem; height: 100%; padding: 0 1rem 0 36px; background: var(--texto); clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%); font-family: var(--fonte-titulo); font-size: var(--alfa-2); line-height: 1; white-space: nowrap; color: var(--texto); }
 .etiqueta__papel::before { content: ""; position: absolute; inset: 3px; z-index: -1; background-color: var(--capa-fundo); background-image: repeating-linear-gradient(-45deg, transparent 0 7px, rgba(21, 17, 12, 0.08) 7px 8px); clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%); }
 .etiqueta__posicao { font-family: var(--fonte-texto); font-weight: 700; font-size: 0.88rem; }
 .etiqueta__curto { display: none; }
@@ -373,9 +369,9 @@ button { font: inherit; }
 .item__capa { justify-content: flex-end; }
 #proximo .largura { padding-top: 4.6rem; }
 @media (max-width: 760px) {
-  /* Encolhe com a tela abaixo de ~380 px: a etiqueta não quebra linha e "Dados e Informação" passava da
+  /* Encolhe com a tela abaixo de ~375 px: a etiqueta não quebra linha e "Dados e Informação" passava da
      borda em 320 e 340 px. A posição não muda, porque o furo tem de casar com o cordão (.amarracao). */
-  .etiqueta__papel { font-size: min(0.9rem, 3.75vw); padding-right: 0.8rem; }
+  .etiqueta__papel { font-size: min(var(--alfa-1), 3.75vw); padding-right: 0.8rem; }
   .etiqueta__posicao { font-size: min(0.8rem, 3.4vw); }
   .etiqueta__longo { display: none; }
   .etiqueta__curto { display: inline; }
@@ -387,20 +383,20 @@ button { font: inherit; }
 /* vozes */
 .vozes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.5rem; }
 .voz { position: relative; background: var(--fundo); border: var(--borda) solid var(--linha); border-radius: var(--raio); padding: 1.8rem; box-shadow: var(--sombra); }
-.voz h3 { font-size: 1.7rem; }
+.voz h3 { font-size: var(--alfa-4); }
 .voz__papel { font-size: 0.95rem; font-weight: 600; color: var(--acento); margin: 0.2rem 0 0.9rem; }
 .voz > p:not(.voz__papel) { color: var(--texto-suave); }
-.voz__bordao { margin: 1.3rem 0 0; padding-top: 1rem; border-top: 1px dashed var(--linha); font-family: var(--fonte-titulo); font-style: italic; font-size: 1.2rem; }
+.voz__bordao { margin: 1.3rem 0 0; padding-top: 1rem; border-top: 1px dashed var(--linha); font-style: italic; font-size: 1.2rem; }
 .voz__bordao::before { content: "“"; color: var(--acento); }
 .voz__bordao::after { content: "”"; color: var(--acento); }
 
 /* sagas */
 .sagas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 1rem; }
 .saga { position: relative; display: flex; flex-direction: column; gap: 0.5rem; padding: 1.4rem; min-height: 210px; border-radius: var(--raio); border: var(--borda) solid var(--linha); overflow: hidden; }
-.saga__numero { font-family: var(--fonte-titulo); font-weight: 800; font-size: 0.95rem; color: var(--texto-suave); }
-.saga h3 { font-size: 1.45rem; }
+.saga__numero { font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--alfa-2); color: var(--texto-suave); }
+.saga h3 { font-size: var(--alfa-4); }
 .saga p { color: var(--texto-suave); font-size: 1rem; line-height: 1.45; }
-.saga__estado { margin-top: auto; padding-top: 0.6rem; font-size: 0.85rem; font-weight: 650; letter-spacing: 0.06em; color: var(--texto-suave); }
+.saga__estado { margin-top: auto; padding-top: 0.6rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; color: var(--texto-suave); }
 .saga--ativa { background: var(--fundo-2); border-color: var(--acento); }
 .saga__estado--ativa { color: var(--acento); }
 .saga__progresso { display: block; height: 6px; border-radius: 999px; background: var(--fundo-3); position: relative; overflow: hidden; }
@@ -429,11 +425,11 @@ button { font: inherit; }
 .passo:nth-child(5) { grid-row: 5 / span 2; }
 .passo:nth-child(6) { grid-row: 6 / span 2; }
 .passo:nth-child(7) { grid-row: 8; }
-.passo h3 { margin: 0 0 0.4rem; font-size: 1.25rem; }
+.passo h3 { margin: 0 0 0.4rem; font-size: var(--alfa-3); }
 .passo p { margin: 0; font-size: 0.98rem; }
 /* O número fica dentro do título para o leitor de tela, mas na tela é o nó no cordão, na altura do título. */
 .passo__num { position: absolute; top: 0.9rem; display: grid; place-items: center; width: var(--no); height: var(--no);
-  border-radius: 2px; background: var(--sisal); color: #15110c; font: 400 1.1rem/1 var(--fonte-titulo);
+  border-radius: 2px; background: var(--sisal); color: #15110c; font: 400 var(--alfa-3)/1 var(--fonte-titulo);
   box-shadow: 0 0 0 4px var(--escura-fundo); }
 .passo:nth-child(odd) .passo__num { right: calc(-1 * var(--meio) / 2 - var(--no) / 2 - 2px); }
 .passo:nth-child(even) .passo__num { left: calc(-1 * var(--meio) / 2 - var(--no) / 2 - 2px); }
@@ -453,17 +449,17 @@ button { font: inherit; }
   text-shadow: none; }
 .passo--humano:first-child { margin-bottom: 1.4rem; }
 .passo--humano:last-child { margin-top: 1.4rem; }
-.passo--humano h3 { color: #15110c; font-size: 1.5rem; }
+.passo--humano h3 { color: #15110c; font-size: var(--alfa-4); }
 .passo--humano p { max-width: 30rem; margin-inline: auto; color: #3a3026; text-wrap: balance; }
 .passo--humano .passo__quem { align-self: center; }
 .cordao .passo--humano .passo__num { left: 50%; right: auto; top: calc(-1 * var(--no) / 2 - 6px); translate: -50% 0;
-  width: 48px; height: 48px; font-size: 1.35rem; border: 3px solid #15110c; }
+  width: 48px; height: 48px; font-size: var(--alfa-4); border: 3px solid #15110c; }
 .cordao .passo--humano::after { content: none; }
 /* A regra da revisão, carimbada na borda do cartão, do lado do cordão. */
 .passo:has(.carimbo-regra) { padding-bottom: 3.4rem; }
 .passo .carimbo-regra { position: absolute; right: 1.2rem; bottom: -1rem; margin: 0; padding: 0.4rem 0.7rem; rotate: -4deg;
   border: 3px solid var(--escura-texto); background: var(--escura-fundo); color: var(--escura-texto); text-shadow: none;
-  font: 400 0.95rem/1.3 var(--fonte-titulo); letter-spacing: 0.04em; text-transform: uppercase; }
+  font: 400 var(--alfa-2)/1.3 var(--fonte-titulo); letter-spacing: 0.04em; text-transform: uppercase; }
 @media (max-width: 760px) {
   .cordao { --meio: 0px; grid-template-columns: 1fr; row-gap: 0; margin-top: 2rem; padding-left: 58px; }
   .cordao::before { left: 22px; translate: none; top: 1rem; bottom: 3rem; }
@@ -503,12 +499,12 @@ button { font: inherit; }
 .rodape__links { margin-inline: -0.5rem; }
 .rodape__links a { padding-inline: 0.5rem; }
 .rodape__marca svg { width: 64px; height: 40px; color: var(--texto); flex: none; }
-.rodape__marca strong { color: var(--texto); font-family: var(--fonte-titulo); font-size: 1.1rem; }
+.rodape__marca strong { color: var(--texto); font-family: var(--fonte-titulo); font-size: var(--alfa-3); }
 .rodape__texto { display: grid; gap: 0.5rem; max-width: 40rem; justify-self: end; }
 @media (max-width: 760px) { .rodape__grade { grid-template-columns: 1fr; } .rodape__texto { justify-self: start; } }
 
 
-/* Folheto de cordel: xilogravura em tinta preta, molduras grossas e papel colorido de banca de feira. fontes: alfa-slab-one 400; literata 400 500 600 700 400i */
+/* Folheto de cordel: xilogravura em tinta preta, molduras grossas e papel colorido de banca de feira. fontes: alfa-slab-one 400; literata 400 600 700 400i */
 :root {
   --fundo: #efe4c8; --fundo-2: #e6d6b0; --fundo-3: #cbb689;
   --texto: #15110c; --texto-suave: #4a3e2e; --linha: #15110c;
@@ -522,16 +518,19 @@ button { font: inherit; }
   --peso-titulo: 400; --espaco-letras-titulo: 0;
   --raio: 2px; --raio-cartao: 2px; --raio-botao: 2px; --borda: 3px;
   --tamanho-texto: 1.08rem; --texto-sobre-destaque: #15110c;
+  /* Os 7 tamanhos da Alfa Slab (#154): carimbo, rótulo, título de cartão, nome, título de card, título de seção, vitrine. */
+  --alfa-1: 0.875rem; --alfa-2: 1rem; --alfa-3: 1.25rem; --alfa-4: 1.6rem;
+  --alfa-5: clamp(1.6rem, 3.2vw, 2.3rem); --alfa-6: clamp(2rem, 4.6vw, 3.2rem); --alfa-7: clamp(2.8rem, 7vw, 5.4rem);
 }
 body { line-height: 1.7; }
 .topo { border-bottom: 4px solid var(--texto); backdrop-filter: none; }
-.marca__nome { font-size: 1.6rem; font-weight: 400; }
+.marca__nome { font-weight: 400; }
 .topo__nav a:not(.botao) { color: var(--texto); font-weight: 600; }
 .topo__nav a[aria-current="page"] { text-decoration: underline 4px var(--destaque); text-underline-offset: 0.35em; }
 
 .hero__grade { grid-template-columns: 0.9fr 1.1fr; }
 .hero__texto { order: 2; }
-.hero h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); line-height: 1.02; }
+.hero h1 { font-size: var(--alfa-7); line-height: 1.02; }
 .hero h1 em { font-style: normal; text-decoration: underline 6px var(--destaque); text-underline-offset: 0.08em; }
 .hero__lead { color: var(--texto); }
 .toca { border: 18px solid var(--texto); border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='54' height='54' viewBox='0 0 54 54'%3E %3Crect width='54' height='54' fill='%2315110c'/%3E %3Cg fill='%23efe4c8'%3E %3Cpath d='M18 14l9-9 9 9zM18 40l9 9 9-9zM14 18l-9 9 9 9zM40 18l9 9-9 9z'/%3E %3Cpath d='M9 4l5 5-5 5-5-5zM45 4l5 5-5 5-5-5zM9 40l5 5-5 5-5-5zM45 40l5 5-5 5-5-5z'/%3E %3C/g%3E %3C/svg%3E") 18 round; background: #fff; padding: 0; }
@@ -546,7 +545,7 @@ body { line-height: 1.7; }
 .toca__peba { color: var(--fundo); --corte: var(--texto); }
 .toca__brilho { fill: var(--destaque); }
 @media (max-width: 860px) { .hero__grade { grid-template-columns: 1fr; } .hero__texto { order: 0; } }
-.sobretitulo { color: var(--texto); font-family: var(--fonte-titulo); font-weight: 400; font-size: 1rem; letter-spacing: 0.04em; }
+.sobretitulo { color: var(--texto); font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--alfa-2); letter-spacing: 0.04em; }
 .botao { border-width: 3px; }
 .botao--contorno { background: #fffaf0; color: var(--texto); border-color: var(--texto); }
 .botao--contorno:hover:not(:disabled) { background: var(--texto); color: #fffaf0; }
@@ -554,7 +553,7 @@ body { line-height: 1.7; }
 .faixa { height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14' viewBox='0 0 20 14'%3E%3Cpath d='M0 11L10 3l10 8' fill='none' stroke='%2315110c' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") left top / auto 14px repeat-x; }
 .faixa--fina { height: 10px; background-size: auto 10px; }
 
-.secao__titulo { font-size: clamp(2rem, 4.6vw, 3.2rem); }
+.secao__titulo { font-size: var(--alfa-6); }
 .secao__lead { color: var(--texto-suave); }
 .secao--alternada { background: #f2b9c9; --texto-suave: #3b2730; --fundo: #f8d6df; }
 .secao--escura { --texto-suave: #e2d4b2; }
@@ -597,8 +596,8 @@ body { line-height: 1.7; }
 /* Próximo episódio: um folheto ainda no prelo, de moldura tracejada e número vazado. */
 .proximo { border: 4px dashed var(--texto); background: #fffaf0; }
 .proximo__capa { border-right: 4px dashed var(--texto); background: repeating-linear-gradient(-45deg, transparent 0 7px, rgba(21, 17, 12, 0.1) 7px 8px); }
-.proximo__codigo { font-size: 4.2rem; font-weight: 400; letter-spacing: 0.02em; color: transparent; -webkit-text-stroke: 3px var(--texto); paint-order: stroke fill; }
-@media (max-width: 760px) { .proximo__codigo { font-size: 3.2rem; } }
+.proximo__codigo { font-weight: 400; letter-spacing: 0.02em; color: transparent; -webkit-text-stroke: 3px var(--texto); paint-order: stroke fill; }
+@media (max-width: 760px) { .proximo__codigo { font-size: var(--alfa-7); } }
 .proximo .sobretitulo { display: inline-block; border: 2px solid var(--texto); padding: 0.1rem 0.6rem; margin-bottom: 0.9rem; }
 .proximo__estado { border-top: 2px dashed var(--texto); font-weight: 600; color: var(--texto); }
 .proximo--vazio .proximo__peba { color: var(--texto); --corte: #fffaf0; }
@@ -616,7 +615,7 @@ body { line-height: 1.7; }
 .js .votos { display: flex; }
 .votos__pergunta { margin: 0 0.3rem 0 0; font-weight: 700; font-size: 0.95rem; }
 @media (max-width: 760px) { .votos__pergunta { flex-basis: 100%; } }
-.votos__opcao { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0 0.85rem; border: 3px solid var(--texto); border-radius: 2px; background: #fffaf0; color: var(--texto); font: inherit; font-weight: 650; font-size: 0.95rem; cursor: pointer; }
+.votos__opcao { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0 0.85rem; border: 3px solid var(--texto); border-radius: 2px; background: #fffaf0; color: var(--texto); font: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
 .votos__opcao svg { width: 18px; height: 18px; flex: none; }
 .votos__opcao:hover:not(:disabled) { background: var(--fundo-2); }
 .votos__opcao:active:not(:disabled) { translate: 1px 1px; }
@@ -628,9 +627,9 @@ body { line-height: 1.7; }
 .recado__rotulo span { display: block; font-weight: 400; font-size: 0.85rem; color: var(--texto-suave); }
 .recado__texto { width: 100%; min-height: 5.5rem; padding: 0.6rem 0.75rem; border: 3px solid var(--texto); border-radius: 2px; background: #fffaf0; color: var(--texto); font: inherit; font-size: 1rem; resize: vertical; }
 .recado__isca { display: none; }
-.recado__aviso { margin: 0; font-size: 0.9rem; font-weight: 650; }
+.recado__aviso { margin: 0; font-size: 0.9rem; font-weight: 700; }
 .recado__aviso:empty { display: none; }
-.filtro__total { opacity: 1; font-family: var(--fonte-titulo); }
+.filtro__total { opacity: 1; font-family: var(--fonte-titulo); font-size: var(--alfa-2); }
 .mes__titulo { display: flex; align-items: center; gap: 1rem; }
 .mes__titulo::after { content: ""; flex: 1; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='14' viewBox='0 0 20 14'%3E%3Cpath d='M0 11L10 3l10 8' fill='none' stroke='%2315110c' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E") left center / auto 14px repeat-x; }
 .item { border: 4px solid var(--texto); border-radius: 2px; background: #fffaf0; box-shadow: 6px 6px 0 var(--texto); }
@@ -645,7 +644,7 @@ body { line-height: 1.7; }
 /* A voz convidada veste a cor da saga dela ([data-saga] mais abaixo); o apresentador, que está em todas, fica no papel cru. */
 .voz { --chapa: #fffaf0; }
 .voz[data-saga] { --chapa: var(--capa-fundo); }
-.voz__papel { color: var(--texto); font-style: italic; }
+.voz__papel { color: var(--texto); }
 
 /* O vão entre colunas cabe a moldura das duas folhas (7px cada) e o giro de ±0.7° no pé dos cards de 2 colunas. */
 .sagas { --vao: 1.75rem; column-gap: var(--vao); row-gap: 3rem; padding-top: 30px; }
@@ -765,8 +764,10 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 30; pointer-event
 /* A máscara recorta pela caixa do elemento: com line-height baixo e letter-spacing negativo, as bordas dos dígitos e as pernas do p e do q ficavam de fora. */
 .episodio__codigo, .proximo__codigo, .item__codigo { padding: 0.14em 0.1em; margin-inline: -0.1em; }
 /* A sigla da saga vai em cima do número, menor, para o código caber na capa sem perder o peso do número. */
-.codigo__sigla { display: block; font-size: 0.5em; letter-spacing: 0.06em; margin-bottom: 0.18em; }
+.codigo__sigla { display: block; font-size: var(--alfa-5); letter-spacing: 0.06em; margin-bottom: 0.18em; }
 .proximo__codigo .codigo__sigla { -webkit-text-stroke-width: 2px; }
+.item__codigo .codigo__sigla, .proximo__codigo .codigo__sigla, .episodio--pagina .codigo__sigla { font-size: var(--alfa-4); }
+@media (max-width: 760px) { .item__codigo .codigo__sigla { font-size: var(--alfa-2); } }
 .hero h1 { padding-bottom: 0.2em; margin-bottom: -0.2em; }
 
 /* Sobre: o que é o podcast e quem faz. Título à esquerda e texto à direita, como um folheto aberto. */
@@ -777,7 +778,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 30; pointer-event
 .sobre__texto > p + p { margin-top: 1rem; }
 .sobre__sagas { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
 .sobre__sagas li { border: 3px solid var(--texto); border-left-width: 14px; border-left-color: var(--capa-fundo); background: #fffaf0; padding: 0.7rem 1rem; }
-.sobre__sagas strong { display: block; font-family: var(--fonte-titulo); font-weight: 400; font-size: 1.15rem; }
+.sobre__sagas strong { display: block; font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--alfa-3); }
 .sobre__acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 .sobre__nome { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center; }
 .sobre__peba { width: 96px; height: 60px; color: var(--texto); }
@@ -787,11 +788,11 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 30; pointer-event
   border: 4px solid var(--texto); background: #fffaf0; box-shadow: 9px 9px 0 var(--texto); }
 @media (max-width: 560px) { .criador { grid-template-columns: 1fr; gap: 1rem; } }
 .criador__inicial { display: grid; place-items: center; width: 72px; height: 72px; border: 3px solid var(--texto); border-radius: 50%;
-  background: var(--fundo-2); color: var(--texto); font-family: var(--fonte-titulo); font-size: 2.2rem; }
+  background: var(--fundo-2); color: var(--texto); font-family: var(--fonte-titulo); font-size: var(--alfa-5); }
 .criador__foto { display: block; width: 104px; height: 104px; border-radius: 50%; object-fit: cover;
   border: 3px solid var(--texto); box-shadow: 4px 4px 0 var(--texto); background: var(--fundo-2); }
 .criador__parte { white-space: nowrap; }
-.criador__nome { font-size: clamp(1.6rem, 3vw, 2rem); }
+.criador__nome { font-size: var(--alfa-5); }
 .criador__papel { font-weight: 600; color: var(--texto); margin: 0.25rem 0 0.9rem; }
 .criador__bio { color: var(--texto); }
 .criador__links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
@@ -800,14 +801,14 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 30; pointer-event
 /* Página do episódio: o mesmo folheto do destaque, com o título como h1, a volta para a saga e os vizinhos. */
 .episodio__titulo a, .item__titulo a { text-decoration: none; }
 .episodio__titulo a:hover, .item__titulo a:hover { text-decoration: underline 3px var(--destaque); text-underline-offset: 0.12em; }
-h1.episodio__titulo { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+h1.episodio__titulo { font-size: var(--alfa-6); }
 .voltar { margin-bottom: 1.6rem; font-weight: 600; }
 .voltar a { text-decoration: none; }
 .voltar a:hover { text-decoration: underline 3px var(--destaque); text-underline-offset: 0.3em; }
 .vizinhos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2.5rem; }
 @media (max-width: 560px) { .vizinhos { grid-template-columns: 1fr; } }
 .vizinhos__link { display: block; padding: 1rem 1.2rem; border: 3px solid var(--texto); background: #fffaf0; text-decoration: none;
-  font-family: var(--fonte-titulo); font-size: 1.15rem; line-height: 1.3; }
+  font-family: var(--fonte-titulo); font-size: var(--alfa-3); line-height: 1.3; }
 .vizinhos__link:hover { background: var(--destaque); }
 .vizinhos__link--proximo { grid-column: 2; text-align: right; }
 @media (max-width: 560px) { .vizinhos__link--proximo { grid-column: auto; } }
@@ -820,7 +821,7 @@ h1.episodio__titulo { font-size: clamp(1.9rem, 4vw, 2.8rem); }
 .carimbo-beta { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
   text-decoration: none; }
 .carimbo-beta__tinta { padding: 0.05rem 0.4rem; border: 2px solid #b0154f; border-radius: 2px;
-  color: #b0154f; font: 400 0.75rem/1.3 var(--fonte-titulo); letter-spacing: 0.08em; text-transform: uppercase;
+  color: #b0154f; font: 400 var(--alfa-1)/1.3 var(--fonte-titulo); letter-spacing: 0.08em; text-transform: uppercase;
   rotate: -4deg; background: rgba(255, 250, 240, 0.6); }
 .carimbo-beta:hover .carimbo-beta__tinta, .carimbo-beta:focus-visible .carimbo-beta__tinta { background: #b0154f; color: #fffaf0; }
 
@@ -829,7 +830,7 @@ h1.episodio__titulo { font-size: clamp(1.9rem, 4vw, 2.8rem); }
   .topo__linha { column-gap: 0.6rem; }
   .marca { gap: 0.4rem; }
   .marca__peba { width: 34px; height: 21px; }
-  .marca__nome { font-size: 1.3rem; }
+  .marca__nome { font-size: var(--alfa-3); }
   .topo__marca { gap: 0.35rem; }
   .carimbo-beta__tinta { padding: 0.25rem; letter-spacing: 0.05em; }
   .topo__nav .botao--pequeno { padding-inline: 0.75rem; font-size: 0.9rem; }
@@ -840,25 +841,25 @@ h1.episodio__titulo { font-size: clamp(1.9rem, 4vw, 2.8rem); }
 
 /* "Deixar um recado": ação secundária ao lado dos votos, com cara de link para não competir com o Curti. */
 .votos__recado { min-height: 44px; padding: 0 0.4rem; border: 0; background: none; color: var(--texto); font: inherit;
-  font-size: 0.95rem; font-weight: 650; text-decoration: underline 2px; text-underline-offset: 0.25em;
+  font-size: 0.95rem; font-weight: 700; text-decoration: underline 2px; text-underline-offset: 0.25em;
   cursor: pointer; }
 .votos__recado:hover, .votos__recado[aria-expanded="true"] { text-decoration-color: var(--destaque); text-decoration-thickness: 4px; }
-.recado__aviso a { color: var(--texto); font-weight: 650; }
+.recado__aviso a { color: var(--texto); font-weight: 700; }
 
 /* Página do episódio: quem chega por um link sabe o que é o podcast, o que ouvir antes e o que vem depois. */
 .apresenta { margin-bottom: 0.6rem; font-size: 0.95rem; color: var(--texto-suave); }
-.apresenta a { color: var(--texto); font-weight: 650; }
+.apresenta a { color: var(--texto); font-weight: 700; }
 .antes { max-width: 46rem; margin: -0.6rem 0 1.4rem; padding: 0.7rem 1rem; border-left: 6px solid var(--capa-fundo, var(--destaque));
   background: rgba(255, 250, 240, 0.7); }
-.antes a { color: var(--texto); font-weight: 650; }
+.antes a { color: var(--texto); font-weight: 700; }
 .vizinhos__em-breve { font-family: var(--fonte-texto); font-size: 1rem; line-height: 1.5; text-align: left; border-style: dashed; }
 .vizinhos__em-breve:hover { background: #fffaf0; }
 .vizinhos__em-breve .botao { display: flex; width: max-content; margin-top: 0.8rem; }
 /* O "Enquanto isso" é a única saída que mantém a pessoa ouvindo: pesa mais que o assinar (#120). */
 .vizinhos { align-items: start; }
 .vizinhos__enquanto { display: block; margin-top: 0.8rem; }
-.vizinhos__enquanto a { display: block; margin-top: 0.2rem; color: var(--texto); font-family: var(--fonte-titulo); font-size: 1.1rem; line-height: 1.3; }
-.vizinhos__assinar { display: inline-block; margin-top: 0.8rem; color: var(--texto); font-weight: 650; white-space: nowrap; }
+.vizinhos__enquanto a { display: block; margin-top: 0.2rem; color: var(--texto); font-family: var(--fonte-titulo); font-size: var(--alfa-3); line-height: 1.3; }
+.vizinhos__assinar { display: inline-block; margin-top: 0.8rem; color: var(--texto); font-weight: 700; white-space: nowrap; }
 /* Fim do arquivo filtrado por saga: o próximo dela, no mesmo papel e borda tracejada do "em breve". */
 .arquivo__proximo { max-width: 46rem; margin: 1.6rem 0 0; padding: 0.9rem 1.1rem; border: 3px dashed var(--texto); background: #fffaf0; line-height: 1.55; }
 .arquivo__proximo[hidden] { display: none; }
@@ -876,11 +877,11 @@ h1.episodio__titulo { font-size: clamp(1.9rem, 4vw, 2.8rem); }
 .player__retomar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin: -0.25rem 0 0;
   font-size: 0.95rem; font-variant-numeric: tabular-nums; }
 .player__retomar[hidden] { display: none; }
-.player__do-comeco { min-height: 44px; padding: 0 0.2rem; border: 0; background: none; color: var(--texto); font: inherit; font-weight: 650;
+.player__do-comeco { min-height: 44px; padding: 0 0.2rem; border: 0; background: none; color: var(--texto); font: inherit; font-weight: 700;
   text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .player__do-comeco:hover { text-decoration-thickness: 2px; }
 .progresso { padding: 0 0.45rem; border: 2px solid currentColor; border-radius: 2px; color: var(--texto); font-size: 0.85rem;
-  font-weight: 650; line-height: 1.6; font-variant-numeric: tabular-nums; }
+  font-weight: 700; line-height: 1.6; font-variant-numeric: tabular-nums; }
 /* Contorno nos dois estados: tinta cheia faria o selo parecer o botão "Assinar". */
 .progresso--ouvido::before { content: "✓" / ""; margin-right: 0.3em; }
 .progresso[hidden] { display: none; }
@@ -894,27 +895,27 @@ h1.episodio__titulo { font-size: clamp(1.9rem, 4vw, 2.8rem); }
 #transcricao { scroll-margin-top: 110px; }
 /* Nas listas, o mesmo lugar da dobra vira um link para a transcrição na página do episódio. */
 .dobra--link { display: flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0.7rem 0;
-  font-weight: 650; color: var(--texto); text-decoration: none; }
+  font-weight: 700; color: var(--texto); text-decoration: none; }
 .dobra--link > span[aria-hidden] { margin-left: auto; margin-right: 2px; }
 .dobra--link:hover { text-decoration: underline 3px var(--destaque); text-underline-offset: 0.25em; }
 
 /* ---------------------------------------------------------------- acabamento (#57) */
 /* Títulos: um tamanho para o h1 das páginas internas (maior que os h2 delas) e sem viúvas. */
 h1, h2, h3 { text-wrap: balance; }
-h1.secao__titulo { font-size: clamp(2.4rem, 5.5vw, 3.8rem); }
-.secao__titulo--menor { font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
+h1.secao__titulo { font-size: var(--alfa-6); }
+.secao__titulo--menor { font-size: var(--alfa-5); }
 
 /* Página do episódio: o título vence o código. A etiqueta da saga continua sendo o identificador legível. */
-.episodio--pagina h1.episodio__titulo { font-size: clamp(2.2rem, 4.6vw, 3.4rem); }
-.episodio--pagina .episodio__codigo { font-size: clamp(2.6rem, 5vw, 4rem); }
+.episodio--pagina h1.episodio__titulo { font-size: var(--alfa-6); }
+.episodio--pagina .episodio__codigo { font-size: var(--alfa-6); }
 
 /* No celular, a página do episódio põe o play na primeira tela: capa em faixa, título e aviso mais compactos. */
 @media (max-width: 560px) {
   .episodio--pagina .episodio__capa { padding: 2.6rem 1.2rem 0.9rem; align-items: center; }
-  .episodio--pagina .episodio__codigo { font-size: 2.3rem; }
+  .episodio--pagina .episodio__codigo { font-size: var(--alfa-6); }
   .episodio--pagina .codigo__sigla { display: inline; font-size: 1em; margin: 0 0.25em 0 0; }
   .episodio--pagina .episodio__peba { width: 60px; height: 38px; }
-  .episodio--pagina h1.episodio__titulo { font-size: 1.85rem; }
+  .episodio--pagina h1.episodio__titulo { font-size: var(--alfa-5); }
   .episodio--pagina .player { margin-top: 1rem; }
   .antes { margin-bottom: 1rem; padding: 0.5rem 0.8rem; font-size: 0.92rem; line-height: 1.5; }
 }
@@ -972,9 +973,9 @@ h1.secao__titulo { font-size: clamp(2.4rem, 5.5vw, 3.8rem); }
   background: none; color: var(--texto); font: inherit; font-weight: 700; text-decoration: underline 2px; cursor: pointer; }
 
 /* Desafio para quem ainda não trabalha na área (#58), dentro do bloco amarelo do desafio. O seletor leva
-   .desafio para vencer .desafio p, que antes impunha a fonte de título a este parágrafo. */
+   .desafio para vencer .desafio p, que dá ao desafio principal o peso 600 e o corpo maior. */
 .desafio .desafio__iniciante { margin-top: 0.9rem; padding-top: 0.8rem; border-top: 2px dashed currentColor; font-family: var(--fonte-texto);
-  font-size: 0.98rem; font-weight: 500; line-height: 1.55; }
+  font-size: 0.98rem; font-weight: 400; line-height: 1.55; }
 .desafio__iniciante strong { display: block; font-weight: 700; }
 
 /* Retratos em xilogravura (experimentos/avatares-cordel): no card de cada voz e ao lado de quem fala na transcrição. */
@@ -1036,7 +1037,7 @@ h1.secao__titulo { font-size: clamp(2.4rem, 5.5vw, 3.8rem); }
 .compartilhar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 1rem 0 0; }
 /* Mesmo carimbo dos votos logo acima: tamanho de letra, ícone de 18 px e hover. */
 .compartilhar__botao { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0 0.85rem; border: 3px solid var(--texto);
-  border-radius: 2px; background: #fffaf0; color: var(--texto); font: inherit; font-weight: 650; font-size: 0.95rem; cursor: pointer; }
+  border-radius: 2px; background: #fffaf0; color: var(--texto); font: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
 .compartilhar__botao svg { width: 18px; height: 18px; flex: none; }
 .compartilhar__botao:hover { background: var(--fundo-2); }
 .compartilhar__botao:active { translate: 1px 1px; }
@@ -1045,9 +1046,9 @@ h1.secao__titulo { font-size: clamp(2.4rem, 5.5vw, 3.8rem); }
 /* Caixa no traço do Cordel: borda de 3 px e canto reto, como os outros controles do card. */
 .compartilhar__minuto input { appearance: none; display: grid; place-content: center; width: 1.3rem; height: 1.3rem; margin: 0;
   border: 3px solid var(--texto); border-radius: 0; background: #fffaf0; cursor: pointer; }
-.compartilhar__minuto input:checked::before { content: "✓" / ""; font-weight: 800; line-height: 1; color: var(--texto); }
-.compartilhar__aviso { font-weight: 650; overflow-wrap: anywhere; }
+.compartilhar__minuto input:checked::before { content: "✓" / ""; font-weight: 700; line-height: 1; color: var(--texto); }
+.compartilhar__aviso { font-weight: 700; overflow-wrap: anywhere; }
 .compartilhar__aviso:empty { display: none; }
-.player__onde-parei { min-height: 44px; padding: 0 0.2rem; text-align: left; border: 0; background: none; color: var(--texto); font: inherit; font-weight: 650;
+.player__onde-parei { min-height: 44px; padding: 0 0.2rem; text-align: left; border: 0; background: none; color: var(--texto); font: inherit; font-weight: 700;
   text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .player__onde-parei[hidden] { display: none; }
