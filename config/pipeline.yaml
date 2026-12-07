@@ -115,11 +115,18 @@ audio:
       fade_entrada_s: 1.0
       fade_saida_s: 0.5
 
-# QA de texto (#69, src/podcast/qualidade_texto.py): transcreve a fala do MP3 com dois modelos e
-# só avisa da divergência com o roteiro que os dois ouviram igual. Não segura a publicação.
+# QA de texto (#69, src/podcast/qualidade_texto.py): transcreve a fala do MP3 com dois Gemini e o Whisper
+# e só avisa da divergência com o roteiro que os três ouviram no mesmo trecho. Não segura a publicação.
 qualidade_texto:
   modelos: [gemini-3.6-flash, gemini-3.5-flash]
   timeout_s: 300
+  # Portão de outra família (#177, ADR 0015): os dois Gemini erram juntos (#70). Roda local, com o extra
+  # qa-texto. A revisão fixa o modelo no Hugging Face e é a chave do cache no Actions: trocar é PR.
+  # Sem esta chave, o QA volta a confirmar só com os dois Gemini.
+  whisper:
+    modelo: small
+    revisao: 536b0662742c02347bc0e980a01041f333bce120
+    compute_type: int8
   # O episódio inteiro numa requisição saía cortado (se-002: os dois modelos pararam em 69%).
   # Cada modelo transcreve janelas de até 5 min, cortadas nas trocas de bloco.
   janela_maxima_s: 300

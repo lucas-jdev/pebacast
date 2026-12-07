@@ -93,9 +93,9 @@ jobs:
       - name: Instalar ffmpeg
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
 
-      # Sem o Kokoro (ADR 0014), sem PyTorch: o qa-voz roda em ONNX.
+      # Sem o Kokoro (ADR 0014), sem PyTorch: o qa-voz roda em ONNX e o Whisper do qa-texto, em CTranslate2.
       - name: Instalar a pipeline
-        run: pip install -e ".[gemini,qa-voz]"
+        run: pip install -e ".[gemini,qa-voz,qa-texto]"
 
       # O modelo do QA de voz (ADR 0012): a chave é o SHA-256 da config. O Python baixa se faltar e
       # confere o hash antes de carregar, com cache ou sem.
@@ -108,6 +108,19 @@ jobs:
         with:
           path: ~/.cache/pebacast/modelos
           key: qa-voz-modelo-${{ steps.modelo-voz.outputs.sha }}
+
+      # O Whisper do QA de texto (ADR 0015), uns 460 MB: a chave é o modelo e a revisão fixa da config.
+      # Sem cache, o faster-whisper baixa do Hugging Face; se o download falhar, o QA de texto não roda.
+      # A pasta hub inteira: o huggingface_hub guarda os arquivos grandes num blobs/ fora da pasta do modelo.
+      - name: Modelo do Whisper do QA de texto
+        id: modelo-whisper
+        run: echo "chave=$(python -c "import yaml; w = yaml.safe_load(open('config/pipeline.yaml', encoding='utf-8'))['qualidade_texto']['whisper']; print(w['modelo'] + '-' + w['revisao'])")" >> "$GITHUB_OUTPUT"
+
+      - name: Modelo do Whisper do QA de texto (cache)
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/huggingface/hub
+          key: whisper-${{ steps.modelo-whisper.outputs.chave }}
 
       # Faixa de terceiros: só a versão cifrada fica no repositório (docs/vinheta.md).
       - name: Decifrar a vinheta

@@ -545,6 +545,19 @@ def test_qa_de_texto_que_nao_roda_nao_segura_a_publicacao_nem_vira_aviso(projeto
     assert "QA de texto não rodou" in resumo_da_qualidade(resultado)
 
 
+@precisa_ffmpeg
+def test_whisper_que_falha_vira_qa_de_texto_que_nao_rodou_sem_aviso_e_o_episodio_sai(projeto, tmp_path):
+    _escrever_episodio(projeto, "sw-001")
+    qa = QaDeTexto((TranscritorQueRepete("a"), TranscritorQueRepete("b"), TranscritorIndisponivel()), {})
+
+    resultado = publicar_pendentes(projeto, StorageFalso(), _fabrica(), tmp_path / "trabalho", lambda: AGORA, qa_texto=qa)
+
+    assert resultado.publicados == ["sw-001"]
+    assert "sw-001" not in resultado.texto
+    assert resultado.texto_nao_rodou["sw-001"].startswith("QA de texto não rodou")
+    assert resultado.avisos == []
+
+
 def test_nome_nos_apps_vai_para_o_titulo_do_feed_e_da_capa(projeto):
     _gravar(projeto.raiz / "config" / "pipeline.yaml",
             {**CONFIG, "feed": {**CONFIG["feed"], "nome_nos_apps": "Pebacast: arquitetura de software"}})
