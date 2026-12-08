@@ -1,0 +1,1 @@
+{"desde": "2026-12-08T22:23:09+00:00", "motivo": "indisponivel", "erro": "APIStatusError: Error code: 402 - {'error': {'message': 'Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your project and billing. Learn more at https://ai.google.dev/gemini-api/docs/billing#prepay. ', 'code': 'payment_required'}}"}
