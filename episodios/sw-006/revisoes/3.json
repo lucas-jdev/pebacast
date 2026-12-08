@@ -1,0 +1,234 @@
+{
+  "aprovado": true,
+  "roteiro_sha256": "92227b680b697fd40b53b7d079823f1e39dfb69fdf22b1c606a4c563a2418f3b",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "No episódio anterior, a gente falou de componentes e de onde cortar o sistema: por camada técnica ou por domínio de negócio.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/software.yaml, sw-005 (objetivo: particionamento técnico x por domínio)"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "Este é o sexto episódio da saga Software.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/software.yaml: sw-006 é o sexto da saga"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "No dia oito de dezembro, foi aberta uma issue no GitHub, no repositório da ferramenta de linha de comando do Camunda 8.",
+      "veredito": "correta",
+      "fonte": "https://github.com/camunda/c8ctl/issues/984 (corpo da issue e comentário de análise da parte (d) do mantenedor jwulf, 08/12/2026)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "A Camunda é uma empresa de automação de processos",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado; camunda.com"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "O título da issue é algo como: impor a camada de serviço gerada.",
+      "veredito": "correta",
+      "fonte": "https://github.com/camunda/c8ctl/issues/984 (corpo da issue e comentário de análise da parte (d) do mantenedor jwulf, 08/12/2026)"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "A regra é que comando não chama o kit direto. Tem que passar pelo serviço. E tem até um teste automatizado que procura comando chamando o kit e falha se achar.",
+      "veredito": "correta",
+      "fonte": "https://github.com/camunda/c8ctl/issues/984 (corpo da issue e comentário de análise da parte (d) do mantenedor jwulf, 08/12/2026) (tests/unit/commands-sdk-boundary.test.ts)"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "Um dos mantenedores classificou os serviços escritos à mão. Deu mais ou menos dez que só repassam a chamada para o kit, sem acrescentar nada. Uns trinta e sete que ele chamou de finos: devolvem a chave que receberam, conferem se um parâmetro obrigatório veio, colocam um valor padrão. E uns quarenta que acrescentam significado de verdade",
+      "veredito": "correta",
+      "fonte": "https://github.com/camunda/c8ctl/issues/984 (corpo da issue e comentário de análise da parte (d) do mantenedor jwulf, 08/12/2026): ~10 pass-through, 37 thin (echo a key, check required flags, set defaults), 40 add meaning"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "como montar filtro ou decidir se a chamada vai para o escopo global ou para o de um tenant",
+      "veredito": "correta",
+      "fonte": "https://github.com/camunda/c8ctl/issues/984 (corpo da issue e comentário de análise da parte (d) do mantenedor jwulf, 08/12/2026): filter building; global vs tenant routing for cluster variables"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "serviço gerado por padrão, e serviço escrito à mão só quando acrescenta significado.",
+      "veredito": "correta",
+      "fonte": "https://github.com/camunda/c8ctl/issues/984 (corpo da issue e comentário de análise da parte (d) do mantenedor jwulf, 08/12/2026) (proposta 1, reescrita da regra do AGENTS.md)"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "Os que só repassam passariam a usar uma chamada genérica, gerada, e o nome antigo ficaria como um apelido fino por cima, para não quebrar quem usa por fora.",
+      "veredito": "correta",
+      "fonte": "https://github.com/camunda/c8ctl/issues/984 (corpo da issue e comentário de análise da parte (d) do mantenedor jwulf, 08/12/2026): callOperation/callPagedOperation; export mantido como thin alias por causa do contrato com hosts (@camunda8/cli/internal)"
+    },
+    {
+      "fala": 18,
+      "afirmacao": "Uma camada fechada é uma camada que a requisição não pode pular: ela desce de uma camada para a imediatamente abaixo.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 10; notas do currículo sw-006 (Topology: closed layers)"
+    },
+    {
+      "fala": 18,
+      "afirmacao": "os autores chamam de camadas de isolamento. A mudança numa camada não afeta as outras, desde que o contrato entre elas continue o mesmo.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 10; notas do currículo sw-006 (Layers of Isolation)"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "o antipadrão do sumidouro. Em inglês, architecture sinkhole. É quando a requisição atravessa as camadas só passando, sem regra de negócio, sem agregação, sem cálculo, sem transformação.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 10; notas do currículo sw-006 (Other Considerations: architecture sinkhole anti-pattern)"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "Cada camada que só repassa é código para escrever, testar, revisar e manter, e às vezes é processamento a mais também, sem nada de volta.",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado; Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 10; notas do currículo sw-006"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "Se umas vinte por cento das requisições são sumidouro, está aceitável, faz parte do estilo. Se umas oitenta por cento são, é um sinal de que o estilo em camadas não é o certo para aquele problema.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 10; notas do currículo sw-006 (regra 80-20)"
+    },
+    {
+      "fala": 31,
+      "afirmacao": "Dez que só repassam, de uns oitenta e sete. Dá uns onze por cento.",
+      "veredito": "correta",
+      "fonte": "aritmética: 10+37+40=87; 10/87≈11,5%"
+    },
+    {
+      "fala": 33,
+      "afirmacao": "Se eu somar, dá uns quarenta e sete de oitenta e sete. Passa da metade.",
+      "veredito": "correta",
+      "fonte": "aritmética: 47/87≈54%"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "a issue contou funções, e a regra fala de requisições.",
+      "veredito": "correta",
+      "fonte": "https://github.com/camunda/c8ctl/issues/984 (corpo da issue e comentário de análise da parte (d) do mantenedor jwulf, 08/12/2026) (contagem de serviços exportados); Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 10; notas do currículo sw-006"
+    },
+    {
+      "fala": 38,
+      "afirmacao": "Uma camada aberta é uma camada que pode ser pulada.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 10; notas do currículo sw-006"
+    },
+    {
+      "fala": 38,
+      "afirmacao": "O exemplo do livro é uma camada de serviços compartilhados, com utilitários comuns, que fica abaixo da camada de negócio. Ela é marcada como aberta, então a camada de negócio pode ir direto para a persistência quando não precisa dela.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 10; notas do currículo sw-006 (Adding Layers)"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "Um deles decide se a chamada vai para o escopo global ou para o de um tenant.",
+      "veredito": "correta",
+      "fonte": "https://github.com/camunda/c8ctl/issues/984 (corpo da issue e comentário de análise da parte (d) do mantenedor jwulf, 08/12/2026)"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "algumas listagens põem o tenant dentro de um filtro aninhado, e a chamada genérica só preenche o tenant no primeiro nível. Migrar essas listagens faria o escopo de tenant sumir em silêncio. Por isso elas ficam de fora.",
+      "veredito": "correta",
+      "fonte": "https://github.com/camunda/c8ctl/issues/984 (corpo da issue e comentário de análise da parte (d) do mantenedor jwulf, 08/12/2026): tenant caveat (filter.tenantId; withTenantDefault só preenche tenantId de topo)"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "A proposta mantém a camada fechada e até amplia o teste que impede o comando de chamar o kit.",
+      "veredito": "correta",
+      "fonte": "https://github.com/camunda/c8ctl/issues/984 (corpo da issue e comentário de análise da parte (d) do mantenedor jwulf, 08/12/2026): sub-issue #986 estende o guard a src/framework, src/utils e default-plugins"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "existe uma chamada genérica, na camada de serviço gerada.",
+      "veredito": "correta",
+      "fonte": "https://github.com/camunda/c8ctl/issues/984 (corpo da issue e comentário de análise da parte (d) do mantenedor jwulf, 08/12/2026) (callOperation/callPagedOperation)"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "Os autores insistem num ponto que eu assino embaixo: deixar claro para o time quais camadas são abertas, quais são fechadas, e por quê. Se isso não está escrito, cada pessoa decide do seu jeito, e o sistema fica acoplado e frágil.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 10; notas do currículo sw-006 (falha em documentar camadas abertas/fechadas leva a arquiteturas tightly coupled and brittle)"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "um trecho pedia serviço gerado por padrão, e os itens logo abaixo mandavam embrulhar toda chamada ao kit num serviço escrito à mão.",
+      "veredito": "correta",
+      "fonte": "https://github.com/camunda/c8ctl/issues/984 (corpo da issue e comentário de análise da parte (d) do mantenedor jwulf, 08/12/2026): AGENTS.md linhas 123-124 x bullets 'Cluster-API services' a partir da 126 (embrulhar toda chamada SDK em callCluster)"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "o teste que procura comando chamando o kit só olhava a pasta dos comandos. Um dos plugins padrão, em outra pasta, chamava o kit direto, e ninguém via.",
+      "veredito": "correta",
+      "fonte": "https://github.com/camunda/c8ctl/issues/984 (corpo da issue e comentário de análise da parte (d) do mantenedor jwulf, 08/12/2026): guard só varre src/commands/**; default-plugins/setup chama createProcessInstance direto e default-plugins não é verificado"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "O estilo em camadas é particionado tecnicamente.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 10; notas do currículo sw-006"
+    },
+    {
+      "fala": 64,
+      "afirmacao": "No quadro de avaliação que os autores fazem, custo e simplicidade aparecem como os pontos fortes do estilo.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 10; notas do currículo sw-006 (Architecture Characteristics Ratings)"
+    },
+    {
+      "fala": 64,
+      "afirmacao": "Os autores lembram da lei de Conway, a ideia de que o sistema tende a copiar a estrutura de comunicação da organização.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 10; notas do currículo sw-006 (abertura do cap. 10 liga o estilo à lei de Conway e aos times por especialidade); Conway, 1968"
+    },
+    {
+      "fala": 66,
+      "afirmacao": "escalabilidade, elasticidade e tolerância a falhas aparecem entre os pontos mais fracos.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 10; notas do currículo sw-006 (Ratings, sem citar estrelas)"
+    },
+    {
+      "fala": 66,
+      "afirmacao": "Testar e implantar também ficam mais difíceis conforme o sistema cresce, porque qualquer mudança pequena pede a implantação da aplicação toda.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 10; notas do currículo sw-006"
+    },
+    {
+      "fala": 68,
+      "afirmacao": "Aplicação pequena e simples, ou um site. Orçamento e prazo apertados, em que simplicidade e custo pesam mais. E quando você ainda não sabe qual estilo o problema pede",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 10; notas do currículo sw-006 (Why Use This Architecture Style)"
+    },
+    {
+      "fala": 68,
+      "afirmacao": "mantenha o reaproveitamento baixo e as hierarquias de objetos rasas.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 10; notas do currículo sw-006 (keep reuse at a minimum and object hierarchies fairly shallow)"
+    },
+    {
+      "fala": 70,
+      "afirmacao": "Quando o sistema cresce e a dor começa a aparecer em manutenção, agilidade, testes e implantação.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed., cap. 10; notas do currículo sw-006"
+    },
+    {
+      "fala": 73,
+      "afirmacao": "A proposta é migrar só os que repassam e alguns dos finos, um lote de cada vez, começando pelos de menor risco.",
+      "veredito": "correta",
+      "fonte": "https://github.com/camunda/c8ctl/issues/984 (corpo da issue e comentário de análise da parte (d) do mantenedor jwulf, 08/12/2026): batches 1-4, lowest risk first, um PR por lote; thin com extras não migram"
+    },
+    {
+      "fala": 77,
+      "afirmacao": "abra a pasta votos no repositório do Pebacast, no GitHub, leia os arquivos index e votos e, para cada requisição que aquele serviço de votos atende, anote o que acontece entre receber o pedido e chegar no banco",
+      "veredito": "correta",
+      "fonte": "votos/src/index.js e votos/src/votos.js existem no repositório público lucas-jdev/pebacast; o Worker atende GET/POST /votos e POST /recados e grava no D1; dá para fazer só lendo o código aberto"
+    },
+    {
+      "fala": 81,
+      "afirmacao": "O próximo episódio da saga Software é sobre bounded contexts, e onde um modelo termina e outro começa.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/software.yaml, sw-007"
+    }
+  ]
+}

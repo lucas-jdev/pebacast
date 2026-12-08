@@ -1,0 +1,341 @@
+{
+  "episodio": "sw-006",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Chega mais, pega o seu café e vem com a gente! Bem-vindo ao Pebacast. Antes de tudo, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o tema é a arquitetura em camadas, e o momento em que o simples vira armadilha."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o sexto episódio da saga Software. No episódio anterior, a gente falou de componentes e de onde cortar o sistema: por camada técnica ou por domínio de negócio. Hoje a gente olha de perto o corte por camada, que é o estilo que quase todo mundo já usou sem perceber. E pra isso a Helena está de volta. Ela é arquiteta de software há quinze anos, começou num monólito legado de banco e hoje é a pessoa que o time chama antes de uma decisão difícil, e não depois."
+    },
+    {
+      "persona": "helena",
+      "texto": "Oi, Davi. Oi, você que está ouvindo, aqui é a Helena. Hoje a gente vai falar do estilo mais confortável que existe, e conforto, em arquitetura, sempre merece uma segunda olhada."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos pro caso. No dia oito de dezembro, foi aberta uma issue no GitHub, no repositório da ferramenta de linha de comando do Camunda 8. A Camunda é uma empresa de automação de processos, e essa ferramenta é o jeito de mexer na plataforma pelo terminal. O título da issue é algo como: impor a camada de serviço gerada."
+    },
+    {
+      "persona": "helena",
+      "texto": "E o que essa camada de serviço gerada resolve? Antes da solução, me conta o problema."
+    },
+    {
+      "persona": "davi",
+      "texto": "O código tem camadas. Em cima ficam os comandos, que é o que o usuário digita. No meio, os serviços. Embaixo, o kit de desenvolvimento da Camunda, que faz as chamadas de verdade para a plataforma. A regra é que comando não chama o kit direto. Tem que passar pelo serviço. E tem até um teste automatizado que procura comando chamando o kit e falha se achar."
+    },
+    {
+      "persona": "helena",
+      "texto": "Tá. E o que a issue encontrou quando olhou os serviços?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Aí que fica bom. Um dos mantenedores classificou os serviços escritos à mão. Deu mais ou menos dez que só repassam a chamada para o kit, sem acrescentar nada. Uns trinta e sete que ele chamou de finos: devolvem a chave que receberam, conferem se um parâmetro obrigatório veio, colocam um valor padrão. E uns quarenta que acrescentam significado de verdade, como montar filtro ou decidir se a chamada vai para o escopo global ou para o de um tenant, que é um espaço isolado dentro da plataforma."
+    },
+    {
+      "persona": "helena",
+      "texto": "E qual foi a proposta?"
+    },
+    {
+      "persona": "davi",
+      "texto": "A regra que eles querem deixar escrita é: serviço gerado por padrão, e serviço escrito à mão só quando acrescenta significado. Os que só repassam passariam a usar uma chamada genérica, gerada, e o nome antigo ficaria como um apelido fino por cima, para não quebrar quem usa por fora."
+    },
+    {
+      "persona": "helena",
+      "texto": "Guarda essa issue, porque ela vai voltar várias vezes. Mas antes eu quero ouvir você. Imagina que você vai começar um sistema novo amanhã, lá na empresa de logística. Como você organizaria?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah, eu ia de camadas, sem pensar duas vezes. Apresentação, negócio, persistência e banco. Controller chama service, service chama repository, repository fala com o banco. Todo mundo no time conhece, o framework já vem montado assim, e cada pessoa sabe onde colocar cada coisa. E eu ia ser rigoroso: ninguém pula camada. Controller nunca toca no repository. Se precisa de dado, passa pelo service, sempre."
+    },
+    {
+      "persona": "helena",
+      "texto": "Sempre?",
+      "estilo": "curiosa, mais devagar"
+    },
+    {
+      "persona": "davi",
+      "texto": "Sempre. Regra é regra. Senão vira bagunça."
+    },
+    {
+      "persona": "helena",
+      "texto": "Tá, e qual é o trade-off? Que preço você está pagando por esse sempre?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Sinceramente, eu não sei se tem preço. Parece só organização."
+    },
+    {
+      "persona": "helena",
+      "texto": "Então vamos por partes. Primeiro, por que ninguém pode pular camada? O que você ganha com isso?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ganho que, se eu trocar o banco, só a persistência muda. O controller nem fica sabendo."
+    },
+    {
+      "persona": "helena",
+      "texto": "Isso tem nome. No Fundamentals of Software Architecture, do Mark Richards e do Neal Ford, o capítulo dez chama isso de camadas fechadas. Uma camada fechada é uma camada que a requisição não pode pular: ela desce de uma camada para a imediatamente abaixo. E o que você descreveu, de trocar uma camada sem as outras perceberem, os autores chamam de camadas de isolamento. A mudança numa camada não afeta as outras, desde que o contrato entre elas continue o mesmo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então eu estava certo!"
+    },
+    {
+      "persona": "helena",
+      "texto": "Estava. Agora a segunda pergunta. Pensa numa tela do seu sistema que mostra o nome e o endereço de um cliente. O que o service faz nessa requisição?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ele recebe o pedido do controller, chama o repository, pega o cliente e devolve."
+    },
+    {
+      "persona": "helena",
+      "texto": "E o que ele acrescenta? Alguma regra, algum cálculo, alguma transformação?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Nesse caso, nada. Ele só repassa. É um método de uma linha."
+    },
+    {
+      "persona": "helena",
+      "texto": "E quantas requisições do seu sistema são assim?",
+      "estilo": "leve ironia"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. No sistema de rastreio lá da empresa? Acho que a maioria das telas de consulta. Buscar entrega, buscar motorista, listar rotas. Tudo passa pelo service sem ganhar nada."
+    },
+    {
+      "persona": "helena",
+      "texto": "Pois é. O livro dá nome a isso também: o antipadrão do sumidouro. Em inglês, architecture sinkhole. É quando a requisição atravessa as camadas só passando, sem regra de negócio, sem agregação, sem cálculo, sem transformação. Ela entra por cima, desce, pega o dado e sobe do mesmo jeito que desceu."
+    },
+    {
+      "persona": "davi",
+      "texto": "Sumidouro, tipo ralo?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Tipo ralo. O esforço escorre e nada fica. Cada camada que só repassa é código para escrever, testar, revisar e manter, e às vezes é processamento a mais também, sem nada de volta."
+    },
+    {
+      "persona": "davi",
+      "texto": "Mas toda aplicação em camadas tem um pouco disso, não tem? Sempre vai ter uma consulta simples."
+    },
+    {
+      "persona": "helena",
+      "texto": "Tem, e os autores reconhecem. É por isso que eles propõem uma régua, a regra oitenta vinte. Se umas vinte por cento das requisições são sumidouro, está aceitável, faz parte do estilo. Se umas oitenta por cento são, é um sinal de que o estilo em camadas não é o certo para aquele problema."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então a gente volta pra issue da Camunda. Deixa eu fazer a conta. Dez que só repassam, de uns oitenta e sete. Dá uns onze por cento. Tá dentro dos vinte, tá tranquilo."
+    },
+    {
+      "persona": "helena",
+      "texto": "E os trinta e sete finos? Você contou eles onde?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah. Se eu somar, dá uns quarenta e sete de oitenta e sete. Passa da metade."
+    },
+    {
+      "persona": "helena",
+      "texto": "Viu como a pergunta muda a resposta? Esse é o primeiro cuidado com a regra oitenta vinte: o que é acrescentar lógica. Conferir se um parâmetro obrigatório veio é lógica? Colocar um valor padrão é? Eu acho que é pouca, mas é alguma. E o segundo cuidado: a issue contou funções, e a regra fala de requisições. Uma função que só repassa e é chamada o tempo todo pesa mais do que dez funções ricas que quase ninguém chama."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então a conta da issue é uma aproximação."
+    },
+    {
+      "persona": "helena",
+      "texto": "É uma boa aproximação, e é muito melhor do que não contar. Mas, na minha opinião, o número certo vem de olhar as requisições reais, de preferência as mais usadas."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas aí eu fico confuso. Se tem sumidouro, por que a Camunda não deixou os comandos chamarem o kit direto? Era só abrir a camada."
+    },
+    {
+      "persona": "helena",
+      "texto": "Ótima pergunta. E é aqui que entra a outra metade do capítulo: camadas abertas. Uma camada aberta é uma camada que pode ser pulada. A requisição pode passar direto por ela e ir para a de baixo. O exemplo do livro é uma camada de serviços compartilhados, com utilitários comuns, que fica abaixo da camada de negócio. Ela é marcada como aberta, então a camada de negócio pode ir direto para a persistência quando não precisa dela."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então eu abro a camada de serviço e pronto, acabou o sumidouro."
+    },
+    {
+      "persona": "helena",
+      "texto": "E o que você perde?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Perco o isolamento. Se o comando chama o kit direto e o kit muda, eu tenho que mexer em todos os comandos."
+    },
+    {
+      "persona": "helena",
+      "texto": "Exato. E não é só isso. Lembra do que a issue disse sobre os quarenta serviços que acrescentam significado? Um deles decide se a chamada vai para o escopo global ou para o de um tenant. Se o comando puder pular o serviço, o que acontece quando alguém escreve um comando novo e esquece essa regra?"
+    },
+    {
+      "persona": "davi",
+      "texto": "O comando chama o kit direto e a regra some."
+    },
+    {
+      "persona": "helena",
+      "texto": "Some sem fazer barulho. A própria análise da issue aponta um caso desses: algumas listagens põem o tenant dentro de um filtro aninhado, e a chamada genérica só preenche o tenant no primeiro nível. Migrar essas listagens faria o escopo de tenant sumir em silêncio. Por isso elas ficam de fora."
+    },
+    {
+      "persona": "davi",
+      "texto": "Nossa. Então a camada fechada está protegendo regra de negócio, mesmo quando, na maioria das vezes, parece que ela não faz nada."
+    },
+    {
+      "persona": "helena",
+      "texto": "Isso. E aí você entende a proposta deles, que eu acho elegante. Eles não querem abrir a camada. A proposta mantém a camada fechada e até amplia o teste que impede o comando de chamar o kit. O que eles querem mudar é o custo de atravessar. Em vez de alguém escrever à mão um serviço de uma linha para cada operação, existe uma chamada genérica, na camada de serviço gerada. O sumidouro continuaria existindo, mas ficaria barato."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. O problema do sumidouro não é a requisição passar pela camada. É o custo de manter um monte de código que só repassa."
+    },
+    {
+      "persona": "helena",
+      "texto": "Em boa parte, sim. Eu diria assim: o sumidouro é um sintoma. Se ele é raro, você paga e segue. Se ele é a regra, o estilo está errado para aquele sistema. E se ele é frequente, mas a camada fechada protege regras importantes, dá para reduzir o custo da passagem, como eles propõem, em vez de derrubar a parede."
+    },
+    {
+      "persona": "davi",
+      "texto": "E abrir a camada nunca é uma boa?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Depende. E eu sei que você esperava esse depende.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "Eu já estava contando quantos episódios faltavam pra ele aparecer."
+    },
+    {
+      "persona": "helena",
+      "texto": "Abrir pode ser boa ideia quando a camada pulada não guarda regra que alguém possa esquecer, como no exemplo dos utilitários compartilhados. O perigo é abrir sem dizer. Os autores insistem num ponto que eu assino embaixo: deixar claro para o time quais camadas são abertas, quais são fechadas, e por quê. Se isso não está escrito, cada pessoa decide do seu jeito, e o sistema fica acoplado e frágil."
+    },
+    {
+      "persona": "davi",
+      "texto": "E é por isso que a issue quer corrigir o arquivo de instruções do repositório."
+    },
+    {
+      "persona": "helena",
+      "texto": "Exatamente. A issue conta que as instruções se contradiziam: um trecho pedia serviço gerado por padrão, e os itens logo abaixo mandavam embrulhar toda chamada ao kit num serviço escrito à mão. Ou seja, o próprio documento ensinava a criar sumidouro. E tem outro detalhe de que eu gosto: o teste que procura comando chamando o kit só olhava a pasta dos comandos. Um dos plugins padrão, em outra pasta, chamava o kit direto, e ninguém via. Uma regra de camada que nenhum teste verifica tende a ser quebrada."
+    },
+    {
+      "persona": "davi",
+      "texto": "Me conta um caso seu. Você sempre tem um."
+    },
+    {
+      "persona": "helena",
+      "texto": "Tenho. No banco onde eu comecei, a gente tinha quatro camadas fechadas e uma regra de ouro: tudo passa pela camada de negócio. Um dia, a área de relatórios precisava de uma tela de extrato com uns trinta campos. Os trinta campos desciam do banco, viravam objeto na persistência, eram copiados campo a campo para outro objeto no negócio, e de novo para outro na apresentação. Cada campo novo no extrato era uma mudança em quatro lugares."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a camada de negócio fazia o quê nessa tela?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Nada. Era um sumidouro perfeito. E o pior: como cada mudança tocava em todas as camadas, ela tocava no trabalho de três times diferentes. Uma alteração boba de relatório virava uma reunião."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso me lembra o episódio passado. Cortar por camada técnica espalha o domínio por todas as camadas."
+    },
+    {
+      "persona": "helena",
+      "texto": "É a mesma moeda. O estilo em camadas é particionado tecnicamente. O conceito de extrato não mora num lugar: ele está um pouco na apresentação, um pouco no negócio, um pouco na persistência. Quando quase toda mudança é de domínio, toda mudança atravessa todas as camadas."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, Helena, agora eu fiquei com medo. Eu não deveria usar camadas nunca mais?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Calma. Vamos para os trade-offs, e você me ajuda. O que esse estilo tem de bom, de verdade?"
+    },
+    {
+      "persona": "davi",
+      "texto": "É simples. É barato. Todo mundo entende. Dá pra começar rápido."
+    },
+    {
+      "persona": "helena",
+      "texto": "Concordo, e o capítulo também. No quadro de avaliação que os autores fazem, custo e simplicidade aparecem como os pontos fortes do estilo. Tem também uma razão humana: o time costuma estar organizado por especialidade, gente de tela, gente de backend, gente de banco. Os autores lembram da lei de Conway, a ideia de que o sistema tende a copiar a estrutura de comunicação da organização. Camadas encaixam nesse tipo de time quase sem esforço."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o que tem de ruim?"
+    },
+    {
+      "persona": "helena",
+      "texto": "No mesmo quadro, escalabilidade, elasticidade e tolerância a falhas aparecem entre os pontos mais fracos. É uma unidade só de implantação, então uma falha num pedaço pode derrubar tudo, e para escalar uma parte você escala o sistema inteiro. Testar e implantar também ficam mais difíceis conforme o sistema cresce, porque qualquer mudança pequena pede a implantação da aplicação toda."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então quando é uma boa escolha?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Na minha leitura do capítulo, três situações. Aplicação pequena e simples, ou um site. Orçamento e prazo apertados, em que simplicidade e custo pesam mais. E quando você ainda não sabe qual estilo o problema pede, e precisa começar por algum lugar. Nesse último caso, os autores dão um conselho que eu acho valioso: mantenha o reaproveitamento baixo e as hierarquias de objetos rasas. Assim, se um dia precisar mudar de estilo, a mudança dói menos."
+    },
+    {
+      "persona": "davi",
+      "texto": "E quando é armadilha?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Quando o sistema cresce e a dor começa a aparecer em manutenção, agilidade, testes e implantação. E quando a sua conta da regra oitenta vinte, feita com requisições reais, mostra que quase tudo é sumidouro. Aí a pergunta honesta é: essas camadas estão protegendo alguma coisa, ou estão só cobrando pedágio?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Pedágio. Gostei."
+    },
+    {
+      "persona": "helena",
+      "texto": "E uma última pergunta pra você, Davi. Na issue da Camunda, o que eles fazem com os quarenta serviços que acrescentam significado?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixam como estão. A proposta é migrar só os que repassam e alguns dos finos, um lote de cada vez, começando pelos de menor risco."
+    },
+    {
+      "persona": "helena",
+      "texto": "Isso. Ninguém jogou o estilo fora. Eles mediram, separaram o que protege regra do que só repassa, e propõem atacar o custo onde ele é desperdício. Isso é tratar arquitetura como decisão, e não como hábito."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu tentar resumir com as minhas palavras. Camada fechada é aquela que ninguém pula, e ela dá isolamento: mudo uma camada sem as outras perceberem, enquanto o contrato for o mesmo. Camada aberta pode ser pulada, e serve quando a camada não guarda regra importante, mas tem que estar escrito quais são abertas e por quê. O sumidouro é a requisição que só atravessa as camadas sem acrescentar nada. Um pouco é normal. Se for perto de oitenta por cento, o estilo provavelmente está errado. E camadas continuam sendo uma boa escolha para sistema pequeno, prazo curto ou quando ainda não se sabe o estilo certo, desde que eu não me apegue a elas."
+    },
+    {
+      "persona": "helena",
+      "texto": "Resumo ótimo. Eu só acrescento: antes de abrir a camada, pergunte o que ela protege. Às vezes dá para baratear a passagem em vez de derrubar a parede, como a issue da Camunda propõe."
+    },
+    {
+      "persona": "davi",
+      "texto": "Anotado. Agora o desafio. Escolha cinco requisições de um sistema em camadas que você mantém e conte quantas só atravessam as camadas sem acrescentar lógica. Compare a proporção com a regra oitenta vinte e diga se o estilo ainda serve. E se você ainda não trabalha na área, abra a pasta votos no repositório do Pebacast, no GitHub, leia os arquivos index e votos e, para cada requisição que aquele serviço de votos atende, anote o que acontece entre receber o pedido e chegar no banco, e se alguma etapa só repassa."
+    },
+    {
+      "persona": "helena",
+      "texto": "E não esqueça de anotar o critério que você usou para dizer que algo acrescenta lógica. Ele muda a conta."
+    },
+    {
+      "persona": "davi",
+      "texto": "Helena, muito obrigado por mais uma conversa. Eu vou olhar para os meus services de uma linha com outros olhos."
+    },
+    {
+      "persona": "helena",
+      "texto": "Obrigada você, Davi. E pra quem está ouvindo: antes de criar mais uma camada, pergunte o que ela vai acrescentar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Esse foi o Pebacast. A fonte do episódio foi Fundamentals of Software Architecture, de Mark Richards e Neal Ford, capítulo dez. O próximo episódio da saga Software é sobre bounded contexts, e onde um modelo termina e outro começa. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio."
+    }
+  ],
+  "desafio": "Escolha cinco requisições de um sistema em camadas que você mantém e conte quantas só atravessam as camadas sem acrescentar lógica. Compare a proporção com a regra 80-20 e diga se o estilo ainda serve.",
+  "desafio_iniciante": "Abra votos/src/index.js e votos/src/votos.js no repositório do Pebacast, em github.com/lucas-jdev/pebacast, e, para cada requisição que o Worker de votos atende, anote o que acontece entre receber o pedido e chegar no banco e se alguma etapa só repassa a chamada.",
+  "fontes": [
+    "Fundamentals of Software Architecture, Mark Richards e Neal Ford, cap. 10"
+  ]
+}
