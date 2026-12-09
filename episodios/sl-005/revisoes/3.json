@@ -1,0 +1,168 @@
+{
+  "aprovado": true,
+  "roteiro_sha256": "584457b96f73cb314beb1e17f7b11d3bea1dd44b3549f0d549e4b813bfa375ad",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "No anterior, a gente falou de diagrama de arquitetura que comunica, com contexto e contêineres",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/solucoes.yaml, sl-004"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "É um app pensado pra médicos da zona rural da Austrália, começando pelo estado de New South Wales",
+      "veredito": "correta",
+      "fonte": "docs/Satchel-PRD.md do repositório Aayan2629/satchel (versão 2.7, 5 dez 2026): personas de médicos rurais; R10 e Q7: a demo segue NSW antes de ir a outros estados"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "manter os documentos e credenciais de cada médico em dia em todos os hospitais onde ele trabalha, e trocar aquela maratona de ligações da transferência de paciente por um único chamado",
+      "veredito": "correta",
+      "fonte": "docs/Satchel-PRD.md do repositório Aayan2629/satchel (versão 2.7, 5 dez 2026), seção 1.1: 'one ticket instead of 5 to 8 calls', 'keeping the doctor's file current everywhere'"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "No dia cinco de dezembro, abriram uma issue pra acompanhar um requisito não funcional do documento de requisitos do produto",
+      "veredito": "correta",
+      "fonte": "https://github.com/Aayan2629/satchel/issues/83 (aberta em 5 dez 2026, rótulos non-functional e prd)"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "as páginas carregam em menos de dois segundos numa conexão de celular, e a extração de documento volta em menos de dez segundos",
+      "veredito": "correta",
+      "fonte": "https://github.com/Aayan2629/satchel/issues/83; NFR-8 do PRD"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "Que está parcialmente pronto. As páginas do lado do cliente são estáticas e a extração faz uma única chamada de API",
+      "veredito": "correta",
+      "fonte": "https://github.com/Aayan2629/satchel/issues/83"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "tem um atraso mínimo de um vírgula oito segundo colocado no código da página de documentos",
+      "veredito": "correta",
+      "fonte": "https://github.com/Aayan2629/satchel/issues/83; src/app/doctor/documents/[typeId]/page.tsx linha 61 (setTimeout com 1800 ms)"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "não existe medição nem evidência de que as páginas carregam em menos de dois segundos no celular, e a chamada ao modelo de IA que lê o documento não tem tempo limite, então nada garante os dez segundos",
+      "veredito": "correta",
+      "fonte": "https://github.com/Aayan2629/satchel/issues/83"
+    },
+    {
+      "fala": 20,
+      "afirmacao": "A issue fala que a chamada de IA não tem tempo limite",
+      "veredito": "correta",
+      "fonte": "https://github.com/Aayan2629/satchel/issues/83"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "relatório Quality Attribute Workshops, terceira edição, do Software Engineering Institute da Carnegie Mellon, escrito por Mario Barbacci e colegas",
+      "veredito": "correta",
+      "fonte": "Barbacci et al., Quality Attribute Workshops (QAWs), 3rd ed., CMU/SEI-2003-TR-016"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "um atributo abstrato, como performance ou disponibilidade, não serve pra decidir nada. Ele precisa virar um cenário com três partes: um estímulo, um ambiente e uma resposta com uma medida clara",
+      "veredito": "correta",
+      "fonte": "Barbacci et al., Quality Attribute Workshops (QAWs), 3rd ed., CMU/SEI-2003-TR-016, seção 2 e passo 5 (seção 3.5)"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "no Software Systems Architecture, do Nick Rozanski e do Eoin Woods. Tem um capítulo inteiro sobre identificar e usar cenários",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, Software Systems Architecture, 2ª ed., cap. 10 (notas de curadoria do currículo): cap. 10, 'Identifying and Using Scenarios'"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "Eles separam cenários funcionais, sobre o que o sistema faz, de cenários de qualidade do sistema, sobre como ele reage a uma situação",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, Software Systems Architecture, 2ª ed., cap. 10 (notas de curadoria do currículo)"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "no cenário de qualidade deles as peças têm outros nomes: o ambiente, a mudança que acontece nesse ambiente e o comportamento que se espera do sistema",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, Software Systems Architecture, 2ª ed., cap. 10 (notas de curadoria do currículo): campos ambiente, mudanças no ambiente e comportamento requerido"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "Pra eles, um bom cenário é crível, valioso, específico, preciso e compreensível",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, Software Systems Architecture, 2ª ed., cap. 10 (notas de curadoria do currículo)"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "Logo no começo, alguém do negócio apresenta os objetivos do negócio, o que está motivando o sistema. Depois vem a apresentação do plano de arquitetura, a identificação dos fatores que mais pesam, e então os participantes fazem um brainstorm de cenários",
+      "veredito": "correta",
+      "fonte": "Barbacci et al., Quality Attribute Workshops (QAWs), 3rd ed., CMU/SEI-2003-TR-016, seção 3: passos 2 (business/mission presentation), 3 (architectural plan), 4 (architectural drivers) e 5 (scenario brainstorming)"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "Os parecidos são juntados, as pessoas votam nos mais importantes, e os mais votados são refinados, inclusive dizendo a quais objetivos de negócio cada um está ligado",
+      "veredito": "correta",
+      "fonte": "Barbacci et al., Quality Attribute Workshops (QAWs), 3rd ed., CMU/SEI-2003-TR-016, passos 6 (consolidação), 7 (priorização por voto) e 8 (refinamento, com os objetivos de negócio afetados)"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "esse workshop acontece cedo, antes de a arquitetura existir. Ele não é uma avaliação da arquitetura, nem é obrigatório",
+      "veredito": "correta",
+      "fonte": "Barbacci et al., Quality Attribute Workshops (QAWs), 3rd ed., CMU/SEI-2003-TR-016, seção 2"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "O próprio relatório comenta que um dos ganhos é a comunicação entre os stakeholders, e que o processo ajuda a expor premissas conflitantes",
+      "veredito": "correta",
+      "fonte": "Barbacci et al., Quality Attribute Workshops (QAWs), 3rd ed., CMU/SEI-2003-TR-016, seção 4"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "O Rozanski e o Woods falam em priorizar os cenários por dois critérios: a importância pros stakeholders e o risco",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, Software Systems Architecture, 2ª ed., cap. 10 (notas de curadoria do currículo)"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "E eles recomendam um conjunto enxuto e focado, de no máximo uns quinze a vinte cenários, com os stakeholders envolvidos",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, Software Systems Architecture, 2ª ed., cap. 10 (notas de curadoria do currículo)"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "Ele diz que, se as ligações automáticas feitas pela IA, a linha telefônica ou o próprio Satchel falharem, cada chamado mostra os telefones de contato com um botão pra ligar manualmente. E que o Satchel nunca vira o único jeito de transferir um paciente",
+      "veredito": "correta",
+      "fonte": "docs/Satchel-PRD.md do repositório Aayan2629/satchel (versão 2.7, 5 dez 2026), NFR-16"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "tem risco real, porque depende de um serviço externo de IA sem tempo limite, como a própria issue reconhece",
+      "veredito": "correta",
+      "fonte": "https://github.com/Aayan2629/satchel/issues/83: 'the Claude fetch has no timeout'"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "A votação dá a visão de importância de quem está na sala",
+      "veredito": "correta",
+      "fonte": "Barbacci et al., Quality Attribute Workshops (QAWs), 3rd ed., CMU/SEI-2003-TR-016, passo 7: a votação é dos stakeholders presentes"
+    },
+    {
+      "fala": 66,
+      "afirmacao": "quando você puxa um atributo pra cima, costuma empurrar outro pra baixo. Aquele relatório do workshop comenta isso",
+      "veredito": "correta",
+      "fonte": "Barbacci et al., Quality Attribute Workshops (QAWs), 3rd ed., CMU/SEI-2003-TR-016, seção 2"
+    },
+    {
+      "fala": 70,
+      "afirmacao": "abra o arquivo docs barra fluxo do episódio, no repositório aberto do Pebacast no GitHub, leia o trecho sobre o que acontece quando a cota diária do serviço de voz acaba",
+      "veredito": "correta",
+      "fonte": "docs/fluxo-do-episodio.md existe no repositório público lucas-jdev/pebacast (git ls-remote anônimo funciona) e tem a seção 'Gemini sem cota ou fora do ar'; a tarefa usa só material aberto e não exige trabalhar na área"
+    },
+    {
+      "fala": 74,
+      "afirmacao": "o próximo episódio da saga Soluções é sobre o documento de solução, ou seja, o que precisa estar lá",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/solucoes.yaml, sl-006"
+    }
+  ]
+}

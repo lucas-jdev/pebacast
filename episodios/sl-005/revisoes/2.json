@@ -1,0 +1,151 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "a19cb1b7764c6e31001e9aa24a1f87b2ef38ebb58e84d6d791d2571383d386cc",
+  "afirmacoes": [
+    {
+      "fala": 0,
+      "afirmacao": "Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA",
+      "veredito": "correta",
+      "fonte": "rotina/roteirista.md e rotina/revisor.md do Pebacast"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "Este é o quinto episódio da saga Soluções. No anterior, a gente falou de diagrama de arquitetura que comunica, com contexto e contêineres.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/solucoes.yaml (sl-004: Diagramas que comunicam: contexto e contêineres com C4)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "É um app pensado pra médicos da zona rural da Austrália, começando pelo estado de New South Wales.",
+      "veredito": "correta",
+      "fonte": "docs/Satchel-PRD.md do repositório Aayan2629/satchel, versão 2.7 (brief de saúde rural; demo segue NSW)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "A ideia é manter os documentos e credenciais de cada médico em dia em todos os hospitais onde ele trabalha, e trocar aquela maratona de ligações da transferência de paciente por um único chamado.",
+      "veredito": "correta",
+      "fonte": "docs/Satchel-PRD.md do repositório Aayan2629/satchel, versão 2.7, seção 1.1: 'patient transfers take one ticket instead of 5 to 8 calls'"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "No dia cinco de dezembro, abriram uma issue pra acompanhar um requisito não funcional do documento de requisitos do produto.",
+      "veredito": "correta",
+      "fonte": "https://github.com/Aayan2629/satchel/issues/83 (aberta em 5 dez 2026)"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "as páginas carregam em menos de dois segundos numa conexão de celular, e a extração de documento volta em menos de dez segundos.",
+      "veredito": "correta",
+      "fonte": "docs/Satchel-PRD.md do repositório Aayan2629/satchel, versão 2.7, NFR-8"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "As páginas do lado do cliente são estáticas e a extração faz uma única chamada de API. Mas tem um atraso mínimo de um vírgula oito segundo colocado no código da página de documentos.",
+      "veredito": "correta",
+      "fonte": "https://github.com/Aayan2629/satchel/issues/83 (aberta em 5 dez 2026): 1.8 s minimum delay em documents/[typeId]/page.tsx"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "não existe medição nem evidência de que as páginas carregam em menos de dois segundos no celular, e a chamada ao modelo de IA que lê o documento não tem tempo limite, então nada garante os dez segundos.",
+      "veredito": "correta",
+      "fonte": "https://github.com/Aayan2629/satchel/issues/83 (aberta em 5 dez 2026)"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "Eu gosto da forma que aparece no relatório Quality Attribute Workshops, terceira edição, do Software Engineering Institute da Carnegie Mellon, escrito por Mario Barbacci e colegas.",
+      "veredito": "correta",
+      "fonte": "Quality Attribute Workshops (QAWs), 3rd ed., CMU/SEI-2003-TR-016 (Barbacci et al.); notas de curadoria em curriculum/sagas/solucoes.yaml (relatório lido inteiro)"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "A ideia é que um atributo abstrato, como performance ou disponibilidade, não serve pra decidir nada. Ele precisa virar um cenário com três partes: um estímulo, um ambiente e uma resposta com uma medida clara.",
+      "veredito": "correta",
+      "fonte": "Quality Attribute Workshops (QAWs), 3rd ed., CMU/SEI-2003-TR-016 (Barbacci et al.); notas de curadoria em curriculum/sagas/solucoes.yaml (relatório lido inteiro), seção 2 e passo 5 (3.5)"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "Tem um capítulo inteiro sobre identificar e usar cenários. Eles separam cenários funcionais, sobre o que o sistema faz, de cenários de qualidade do sistema, sobre como ele reage a uma situação.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, Software Systems Architecture, 2ª ed., cap. 10 'Identifying and Using Scenarios'; notas de curadoria em curriculum/sagas/solucoes.yaml"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "no cenário de qualidade deles as peças têm outros nomes: o ambiente, a mudança que acontece nesse ambiente e o comportamento que se espera do sistema.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, Software Systems Architecture, 2ª ed., cap. 10 'Identifying and Using Scenarios'; notas de curadoria em curriculum/sagas/solucoes.yaml"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "Pra eles, um bom cenário é crível, valioso, específico, preciso e compreensível.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, Software Systems Architecture, 2ª ed., cap. 10 'Identifying and Using Scenarios'; notas de curadoria em curriculum/sagas/solucoes.yaml"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "Logo no começo, alguém do negócio apresenta os objetivos do negócio, o que está motivando o sistema. Depois vem a apresentação do plano de arquitetura, a identificação dos fatores que mais pesam, e então os participantes fazem um brainstorm de cenários.",
+      "veredito": "correta",
+      "fonte": "Quality Attribute Workshops (QAWs), 3rd ed., CMU/SEI-2003-TR-016 (Barbacci et al.); notas de curadoria em curriculum/sagas/solucoes.yaml (relatório lido inteiro), passos 2 a 5"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "Os parecidos são juntados, as pessoas votam nos mais importantes, e os mais votados são refinados, inclusive dizendo a quais objetivos de negócio cada um está ligado.",
+      "veredito": "correta",
+      "fonte": "Quality Attribute Workshops (QAWs), 3rd ed., CMU/SEI-2003-TR-016 (Barbacci et al.); notas de curadoria em curriculum/sagas/solucoes.yaml (relatório lido inteiro), passos 6 a 8"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "esse workshop acontece cedo, antes de a arquitetura existir. Ele não é uma avaliação da arquitetura, nem é obrigatório.",
+      "veredito": "correta",
+      "fonte": "Quality Attribute Workshops (QAWs), 3rd ed., CMU/SEI-2003-TR-016 (Barbacci et al.); notas de curadoria em curriculum/sagas/solucoes.yaml (relatório lido inteiro)"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "O próprio relatório comenta que um dos ganhos é a comunicação entre os stakeholders, e que o processo ajuda a expor premissas conflitantes.",
+      "veredito": "correta",
+      "fonte": "Quality Attribute Workshops (QAWs), 3rd ed., CMU/SEI-2003-TR-016 (Barbacci et al.); notas de curadoria em curriculum/sagas/solucoes.yaml (relatório lido inteiro), seção 4"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "O Rozanski e o Woods falam em priorizar os cenários por dois critérios: a importância pros stakeholders e o risco.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, Software Systems Architecture, 2ª ed., cap. 10 'Identifying and Using Scenarios'; notas de curadoria em curriculum/sagas/solucoes.yaml"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "E eles recomendam um conjunto enxuto e focado, de no máximo uns quinze a vinte cenários, com os stakeholders envolvidos.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, Software Systems Architecture, 2ª ed., cap. 10 'Identifying and Using Scenarios'; notas de curadoria em curriculum/sagas/solucoes.yaml"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "Ele diz que, se a IA, a linha telefônica ou o próprio Satchel falharem, cada chamado mostra os telefones de contato com um botão pra ligar manualmente. E que o Satchel nunca vira o único jeito de transferir um paciente.",
+      "veredito": "imprecisa",
+      "correcao": "O NFR-16 fala das ligações automáticas feitas por IA (\"AI calls\", as chamadas de acompanhamento por voz), não da IA em geral. Dizer: se as ligações automáticas feitas pela IA, a linha telefônica ou o próprio Satchel falharem, cada chamado mostra os telefones de contato com um botão pra ligar manualmente.",
+      "fonte": "docs/Satchel-PRD.md do repositório Aayan2629/satchel, versão 2.7, NFR-16: 'if the AI calls, the phone line or Satchel itself fails, every ticket shows the contact numbers with \"Call manually\" buttons'"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "porque depende de um serviço externo de IA sem tempo limite, como a própria issue reconhece.",
+      "veredito": "correta",
+      "fonte": "https://github.com/Aayan2629/satchel/issues/83 (aberta em 5 dez 2026): 'The Claude fetch has no timeout'"
+    },
+    {
+      "fala": 66,
+      "afirmacao": "quando você puxa um atributo pra cima, costuma empurrar outro pra baixo. Aquele relatório do workshop comenta isso.",
+      "veredito": "correta",
+      "fonte": "Quality Attribute Workshops (QAWs), 3rd ed., CMU/SEI-2003-TR-016 (Barbacci et al.); notas de curadoria em curriculum/sagas/solucoes.yaml (relatório lido inteiro), seção 2"
+    },
+    {
+      "fala": 70,
+      "afirmacao": "abra o arquivo docs barra fluxo do episódio, no repositório aberto do Pebacast no GitHub, leia o trecho sobre o que acontece quando a cota diária do serviço de voz acaba",
+      "veredito": "correta",
+      "fonte": "docs/fluxo-do-episodio.md existe no repositório público lucas-jdev/pebacast, seção 'Gemini sem cota ou fora do ar'; dá para fazer só com material aberto"
+    },
+    {
+      "fala": 74,
+      "afirmacao": "o próximo episódio da saga Soluções é sobre o documento de solução, ou seja, o que precisa estar lá.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/solucoes.yaml (sl-006)"
+    }
+  ]
+}

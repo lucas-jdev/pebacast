@@ -1,0 +1,133 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "a82abe6cc49f3ab4ac29f9e9f0314eb4ef63b6bca282229cf33df68cc43fa978",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Este é o quinto episódio da saga Soluções. No anterior, a gente falou de diagrama de arquitetura que comunica, com contexto e contêineres.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/solucoes.yaml: sl-004 'Diagramas que comunicam: contexto e contêineres com C4'"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "a Beatriz, arquiteta de soluções com doze anos de carreira, que começou como analista de negócios num hospital",
+      "veredito": "correta",
+      "fonte": "curriculum/personas/beatriz.yaml"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "É um app pensado pra médicos da zona rural da Austrália, começando pelo estado de New South Wales. A ideia é manter os documentos e credenciais de cada médico em dia em todos os hospitais onde ele trabalha, e trocar aquela maratona de ligações da transferência de paciente por um único chamado.",
+      "veredito": "correta",
+      "fonte": "docs/Satchel-PRD.md do repositório Aayan2629/satchel, seções 1.1 a 1.4 e escopo (demo segue NSW; 'one ticket instead of 5 to 8 calls')"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "No dia cinco de dezembro, abriram uma issue pra acompanhar um requisito não funcional do documento de requisitos do produto. [...] as páginas carregam em menos de dois segundos numa conexão de celular, e a extração de documento volta em menos de dez segundos.",
+      "veredito": "correta",
+      "fonte": "https://github.com/Aayan2629/satchel/issues/83 (aberta em 5/12/2026) e NFR-8 em docs/Satchel-PRD.md"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "Que está parcialmente pronto. As páginas do lado do cliente são estáticas e a extração faz uma única chamada de API. Mas tem um atraso mínimo de um vírgula oito segundo colocado no código da página de documentos.",
+      "veredito": "correta",
+      "fonte": "issue #83 do Satchel; src/app/doctor/documents/[typeId]/page.tsx linha 61 (setTimeout com mínimo de 1800 ms)"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "não existe medição nem evidência de que as páginas carregam em menos de dois segundos no celular, e a chamada ao modelo de IA que lê o documento não tem tempo limite, então nada garante os dez segundos.",
+      "veredito": "correta",
+      "fonte": "issue #83 do Satchel ('the Claude fetch has no timeout')"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "relatório Quality Attribute Workshops, terceira edição, do Software Engineering Institute da Carnegie Mellon, escrito por Mario Barbacci e colegas",
+      "veredito": "correta",
+      "fonte": "Barbacci et al., CMU/SEI-2003-TR-016 (referência do episódio)"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "um atributo abstrato, como performance ou disponibilidade, não serve pra decidir nada. Ele precisa virar um cenário com três partes: um estímulo, um ambiente e uma resposta com uma medida clara.",
+      "veredito": "correta",
+      "fonte": "QAW, CMU/SEI-2003-TR-016, seção 2 e passo 5 (seção 3.5), conforme notas de curadoria em solucoes.yaml"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "no Software Systems Architecture, do Nick Rozanski e do Eoin Woods. Tem um capítulo inteiro sobre identificar e usar cenários. Eles separam cenários funcionais, sobre o que o sistema faz, de cenários de qualidade do sistema, sobre como ele reage a uma situação.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, 2ª ed., cap. 10 'Identifying and Using Scenarios' (notas de curadoria)"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "no cenário de qualidade deles as peças têm outros nomes: o ambiente, a mudança que acontece nesse ambiente e o comportamento que se espera do sistema.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, cap. 10; notas de curadoria: 'os campos são ambiente, mudanças no ambiente e comportamento requerido'"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "Pra eles, um bom cenário é crível, valioso, específico, preciso e compreensível.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, cap. 10 (notas de curadoria)"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "Logo no começo, alguém do negócio apresenta os objetivos do negócio, o que está motivando o sistema. Depois vem a apresentação do plano de arquitetura, a identificação dos fatores que mais pesam, e então os participantes fazem um brainstorm de cenários. Os parecidos são juntados, as pessoas votam nos mais importantes, e os mais votados são refinados, inclusive dizendo a quais objetivos de negócio cada um está ligado.",
+      "veredito": "correta",
+      "fonte": "QAW, CMU/SEI-2003-TR-016, seção 3: passos 2 a 8 (apresentação de negócio, plano de arquitetura, drivers, brainstorm, consolidação, votação, refinamento)"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "esse workshop acontece cedo, antes de a arquitetura existir. Ele não é uma avaliação da arquitetura, nem é obrigatório.",
+      "veredito": "correta",
+      "fonte": "QAW, CMU/SEI-2003-TR-016; notas de curadoria em solucoes.yaml"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "O próprio relatório comenta que um dos ganhos é a comunicação entre os stakeholders, e que o processo ajuda a expor premissas conflitantes.",
+      "veredito": "correta",
+      "fonte": "QAW, CMU/SEI-2003-TR-016, seção 4"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "O Rozanski e o Woods falam em priorizar os cenários por dois critérios: a importância pros stakeholders e o risco.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, cap. 10 (notas de curadoria)"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "E eles recomendam um conjunto enxuto e focado, na casa de quinze a vinte cenários, com os stakeholders envolvidos.",
+      "veredito": "imprecisa",
+      "correcao": "O número é um teto, não uma meta: dizer que eles recomendam um conjunto enxuto e focado, de no máximo uns quinze a vinte cenários, com os stakeholders envolvidos. 'Na casa de' sugere que quinze a vinte é o tamanho recomendado.",
+      "fonte": "Notas de curadoria do sl-005 em solucoes.yaml: 'uso eficaz pede um conjunto focado (até 15 a 20)'"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "o documento de requisitos do Satchel tem outro requisito, o de fallback. Ele diz que, se a IA, a linha telefônica ou o próprio Satchel falharem, cada chamado mostra os telefones de contato com um botão pra ligar manualmente. E que o Satchel nunca vira o único jeito de transferir um paciente.",
+      "veredito": "correta",
+      "fonte": "NFR-16 em docs/Satchel-PRD.md do Satchel"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "depende de um serviço externo de IA sem tempo limite, como a própria issue reconhece.",
+      "veredito": "correta",
+      "fonte": "issue #83 do Satchel"
+    },
+    {
+      "fala": 66,
+      "afirmacao": "quando você puxa um atributo pra cima, costuma empurrar outro pra baixo. Aquele relatório do workshop comenta isso.",
+      "veredito": "correta",
+      "fonte": "QAW, CMU/SEI-2003-TR-016, seção 2 (notas de curadoria)"
+    },
+    {
+      "fala": 70,
+      "afirmacao": "abra o arquivo docs barra fluxo do episódio, no repositório aberto do Pebacast no GitHub, leia o trecho sobre o que acontece quando a cota diária do serviço de voz acaba, e escreva isso como cenário de qualidade",
+      "veredito": "correta",
+      "fonte": "docs/fluxo-do-episodio.md existe e tem a seção 'Gemini sem cota ou fora do ar'; repositório lucas-jdev/pebacast é público (git ls-remote anônimo funcionou); não exige emprego nem sistema privado"
+    },
+    {
+      "fala": 74,
+      "afirmacao": "o próximo episódio da saga Soluções é sobre o documento de solução, ou seja, o que precisa estar lá",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/solucoes.yaml: sl-006 'O documento de solução: o que precisa estar lá'"
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "episodio": "sl-005",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "E aí, tudo certo? Que bom que você apertou o play! Bem-vindo ao Pebacast. Antes de começar, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o tema é como transformar um requisito vago, tipo o sistema tem que ser rápido, num cenário de qualidade que o negócio entende e que dá pra medir."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o quinto episódio da saga Soluções. No anterior, a gente falou de diagrama de arquitetura que comunica, com contexto e contêineres. Só que diagrama mostra as peças, e não diz o quanto cada peça precisa aguentar. É aí que entra o assunto de hoje. E quem volta pra conversa é a Beatriz, arquiteta de soluções com doze anos de carreira, que começou como analista de negócios num hospital. Beatriz, bem-vinda!"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Obrigada, Davi! Oi, você que está ouvindo. Esse tema é dos meus preferidos, porque é onde negócio e tecnologia mais brigam sem perceber."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então bora pro caso. Ele está no GitHub, num projeto chamado Satchel. É um app pensado pra médicos da zona rural da Austrália, começando pelo estado de New South Wales. A ideia é manter os documentos e credenciais de cada médico em dia em todos os hospitais onde ele trabalha, e trocar aquela maratona de ligações da transferência de paciente por um único chamado."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Hospital pequeno no interior mandando paciente pro hospital de referência. Conheço bem esse filme. E o que aconteceu?"
+    },
+    {
+      "persona": "davi",
+      "texto": "No dia cinco de dezembro, abriram uma issue pra acompanhar um requisito não funcional do documento de requisitos do produto. É o requisito de performance, e ele diz assim: as páginas carregam em menos de dois segundos numa conexão de celular, e a extração de documento volta em menos de dez segundos."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E o que a issue fala sobre o estado disso?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Que está parcialmente pronto. As páginas do lado do cliente são estáticas e a extração faz uma única chamada de API. Mas tem um atraso mínimo de um vírgula oito segundo colocado no código da página de documentos. E o que falta, segundo a própria issue: não existe medição nem evidência de que as páginas carregam em menos de dois segundos no celular, e a chamada ao modelo de IA que lê o documento não tem tempo limite, então nada garante os dez segundos."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Olha que interessante. Esse requisito tem número. Muita gente olharia e diria: pronto, está mensurável. E mesmo assim ninguém conseguiu dizer se ele está cumprido."
+    },
+    {
+      "persona": "davi",
+      "texto": "Pois é, e aí eu confesso que a minha primeira reação foi bem de dev. Eu pensei: o problema é só que falta medir. Bota uma ferramenta de monitoramento, roda um teste de carga, e se passar de dois segundos a gente coloca cache, joga os arquivos numa rede de distribuição de conteúdo e acabou. E de quebra eu colocava essa meta de dois segundos em todas as telas do sistema, pra ficar padronizado."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Que problema a gente tá resolvendo mesmo?",
+      "estilo": "sorrindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixar o app rápido?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Rápido pra quem, fazendo o quê, e em que situação? Vamos por partes. Quando você roda esse teste de carga, de onde sai a conexão de celular que você vai simular?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah, eu usaria um perfil de rede móvel padrão do navegador, tipo um quatro gê razoável."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E o médico desse app está onde?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Na zona rural. Peraí. Talvez numa estrada, com sinal ruim, ou num hospital pequeno com internet fraca."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Então o seu teste pode passar com folga e o médico continuar esperando. O número estava lá, mas faltava dizer em que ambiente ele vale. Segunda pergunta: dois segundos até o quê? Até aparecer alguma coisa na tela, ou até ele conseguir tocar no botão e seguir o trabalho?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Eu ia medir o carregamento da página, mas são coisas bem diferentes, né."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "São. E terceira: menos de dois segundos sempre? Em toda requisição? Ou na grande maioria das vezes, aceitando que uma ou outra demore mais?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Se for sempre, vai falhar no primeiro dia."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Exatamente. E aí vem a pergunta que eu mais gosto: o que acontece quando passa do limite? A issue fala que a chamada de IA não tem tempo limite. Se ela demorar trinta segundos, o que o médico vê? Uma tela girando pra sempre?"
+    },
+    {
+      "persona": "davi",
+      "texto": "É, nada no requisito diz o que fazer nesse caso."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Pois é. Repara que nenhuma dessas perguntas é sobre cache ou rede de distribuição. Elas são sobre o que o negócio espera. Cache pode até ser a resposta depois, mas, se você aplica antes, pode estar otimizando a tela errada."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, entendi o recado. Mas então como é que se escreve isso direito?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Tem uma ferramenta bem antiga e muito útil pra isso, que é o cenário de qualidade. Eu gosto da forma que aparece no relatório Quality Attribute Workshops, terceira edição, do Software Engineering Institute da Carnegie Mellon, escrito por Mario Barbacci e colegas. A ideia é que um atributo abstrato, como performance ou disponibilidade, não serve pra decidir nada. Ele precisa virar um cenário com três partes: um estímulo, um ambiente e uma resposta com uma medida clara."
+    },
+    {
+      "persona": "davi",
+      "texto": "Estímulo, ambiente e resposta. Me dá no caso do Satchel?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Vamos montar juntos. Estímulo: o que dispara a situação. Por exemplo, um médico envia a foto de um documento pra extração. Ambiente: em que condição o sistema está. Digamos, celular numa conexão móvel lenta, como a de uma cidade pequena, num horário de uso normal. Resposta: o que o sistema faz e como se mede. Os campos extraídos aparecem pra confirmação em até tantos segundos na grande maioria dos envios, e, se a extração não voltar nesse prazo, o médico vê um aviso e pode preencher à mão."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Você não falou o número."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "De propósito. O número não é meu, e não é seu. Ele sai da conversa com quem usa e com quem paga. O meu papel é garantir que a frase tenha lugar pra ele e que todo mundo entenda o que ele quer dizer. E repara que a resposta inclui o que acontece quando dá errado. Isso já é uma decisão de negócio."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. E esse cenário fica muito mais fácil de testar. Eu sei exatamente que rede simular e o que medir."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E fica mais fácil de discordar também, o que é ótimo. Requisito vago não gera discussão, porque todo mundo concorda que o sistema tem que ser rápido. Cenário específico gera, e é essa discussão que você quer ter cedo."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o outro livro? Vocês falam de cenário em outro lugar, né?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Sim, no Software Systems Architecture, do Nick Rozanski e do Eoin Woods. Tem um capítulo inteiro sobre identificar e usar cenários. Eles separam cenários funcionais, sobre o que o sistema faz, de cenários de qualidade do sistema, sobre como ele reage a uma situação. E no cenário de qualidade deles as peças têm outros nomes: o ambiente, a mudança que acontece nesse ambiente e o comportamento que se espera do sistema."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então são dois jeitos de escrever a mesma ideia."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "A ideia de fundo é parecida, mas não vou misturar as duas, porque cada uma tem a sua estrutura. O que eu gosto muito no Rozanski e no Woods é a lista do que faz um cenário ser bom. Pra eles, um bom cenário é crível, valioso, específico, preciso e compreensível. Crível, porque ninguém vai investir num cenário que nunca acontece. Valioso, porque precisa importar pra alguém. E compreensível, porque precisa ser lido por gente que não é técnica."
+    },
+    {
+      "persona": "davi",
+      "texto": "Esse último me pegou. Porque se eu escrevo percentil noventa e cinco de latência, o diretor do hospital não entende nada."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E nem precisa. Ele precisa entender: quando o médico estiver na estrada e mandar o documento, ele vê o resultado rapidinho na maioria das vezes, e, quando não der, ele sabe o que fazer. O percentil é a forma de medir isso, e fica no detalhe técnico do cenário. Esse é o ponto do episódio: o cenário é uma ponte. Ele é preciso o bastante pra você testar e concreto o bastante pro negócio dizer se é isso mesmo."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como é que se usa isso na conversa com o pessoal de negócio? Porque eu já tentei perguntar quanto tempo de resposta vocês querem, e a resposta foi o mais rápido possível.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Essa é a resposta clássica, e é culpa da pergunta. Ninguém sabe responder em milissegundos. Mas todo mundo sabe contar uma história. Quando eu trabalhava no hospital, se você perguntasse pra enfermeira quanto tempo o sistema de prescrição podia demorar, ela dizia: não pode demorar. Se você perguntasse o que acontece quando ele trava na troca de plantão, ela contava a cena inteira, com fila, papel e médico esperando."
+    },
+    {
+      "persona": "davi",
+      "texto": "E essa cena já é um cenário."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "É quase um. O estímulo é a troca de plantão, o ambiente é o horário de pico, e a resposta esperada ela mesma diz quando você pergunta quanto tempo de espera ainda é tolerável. O número aparece no fim, ancorado numa situação real, e não num chute."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o tal workshop do relatório, como funciona?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "É um encontro organizado em passos com os stakeholders. Logo no começo, alguém do negócio apresenta os objetivos do negócio, o que está motivando o sistema. Depois vem a apresentação do plano de arquitetura, a identificação dos fatores que mais pesam, e então os participantes fazem um brainstorm de cenários. Os parecidos são juntados, as pessoas votam nos mais importantes, e os mais votados são refinados, inclusive dizendo a quais objetivos de negócio cada um está ligado."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então não é a TI escrevendo sozinha numa planilha."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Não. E um detalhe que muita gente confunde: esse workshop acontece cedo, antes de a arquitetura existir. Ele não é uma avaliação da arquitetura, nem é obrigatório. É um jeito estruturado de fazer as pessoas falarem a mesma língua. O próprio relatório comenta que um dos ganhos é a comunicação entre os stakeholders, e que o processo ajuda a expor premissas conflitantes."
+    },
+    {
+      "persona": "davi",
+      "texto": "Premissas conflitantes tipo o quê?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Tipo, no caso do Satchel, alguém achar que o médico sempre está num lugar com sinal bom e outra pessoa saber que não. Ou alguém achar que a extração por IA é o centro do produto e outra pessoa achar que é um detalhe. Enquanto o requisito diz só dez segundos, as duas pessoas concordam. Quando você escreve o cenário com o ambiente, a diferença aparece na hora."
+    },
+    {
+      "persona": "davi",
+      "texto": "Gostei. Agora, Beatriz, se cada stakeholder traz as suas histórias, vai virar uma lista de cem cenários."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Vai, e é por isso que priorizar é metade do trabalho. O Rozanski e o Woods falam em priorizar os cenários por dois critérios: a importância pros stakeholders e o risco. E eles recomendam um conjunto enxuto e focado, de no máximo uns quinze a vinte cenários, com os stakeholders envolvidos."
+    },
+    {
+      "persona": "davi",
+      "texto": "Importância eu entendo. Mas risco aqui é risco de quê?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Risco de o sistema não conseguir cumprir aquilo, ou de a gente não saber se consegue. Pensa no Satchel. Um cenário é o médico abrindo o perfil pra atualizar a foto. Outro é o hospital pequeno abrindo um chamado de transferência de paciente, com o serviço de ambulância acompanhando. Qual dos dois você trataria primeiro?"
+    },
+    {
+      "persona": "davi",
+      "texto": "A transferência, claro. Ali tem paciente esperando."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Importância alta. E risco?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Depende do quanto aquilo é difícil. A transferência envolve vários hospitais, telefone, ambulância. Tem muito mais coisa que pode dar errado do que trocar a foto do perfil."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Então ela é alta nos dois critérios, e vai pro topo. Agora repara numa coisa: o documento de requisitos do Satchel tem outro requisito, o de fallback. Ele diz que, se as ligações automáticas feitas pela IA, a linha telefônica ou o próprio Satchel falharem, cada chamado mostra os telefones de contato com um botão pra ligar manualmente. E que o Satchel nunca vira o único jeito de transferir um paciente."
+    },
+    {
+      "persona": "davi",
+      "texto": "Caramba. Então pro chamado de transferência o mais importante talvez nem seja ser rápido, é ter saída quando falha.",
+      "estilo": "surpreso"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Essa é a sacada. Quando você prioriza pela importância e pelo risco, às vezes descobre que o atributo que você estava otimizando não é o que mais importa naquele fluxo. Por isso a sua ideia de colocar dois segundos em todas as telas me preocupa. Ela trata igual o que é diferente."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o perfil do médico com a foto?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Importância baixa, risco baixo. Pode até ter um cenário, mas ele vai lá pro fim da fila. E a extração de documento fica no meio: importa pro médico, que não quer digitar tudo, e tem risco real, porque depende de um serviço externo de IA sem tempo limite, como a própria issue reconhece."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como a votação do workshop entra nisso? É só a turma votar?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "A votação dá a visão de importância de quem está na sala. Na minha experiência, o arquiteto complementa com o olhar de risco, que nem sempre aparece no voto. E um cuidado: se o serviço de ambulância não estiver na sala, o cenário dele pode perder a votação sem merecer. Por isso escolher quem participa é parte da priorização."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. Bom, vamos aos trade-offs. O que eu perco escrevendo cenário em vez de só colocar o requisito vago?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Tempo, pra começar. Escrever, discutir e votar dá trabalho, e o requisito vago custa uma linha. Segundo, compromisso. Quando você escreve o número e o ambiente, alguém vai cobrar. E terceiro, uma armadilha: cenário demais vira burocracia e ninguém lê."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o que ganha?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Você ganha algo que dá pra testar, como a issue do Satchel está pedindo. Ganha uma conversa honesta com o negócio, com os conflitos aparecendo antes do código. E ganha prioridade: você sabe onde gastar esforço de engenharia. Sem isso, o time otimiza o que é fácil de medir, e não o que importa."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o caminho do meio, que era o meu? Só colocar um número sem o resto?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "É o mais perigoso, na minha opinião, porque dá uma falsa sensação de precisão. O Satchel tinha números e ainda assim não sabia se estava cumprindo. E tem mais um efeito colateral: quando você puxa um atributo pra cima, costuma empurrar outro pra baixo. Aquele relatório do workshop comenta isso. Uma extração mais rápida pode pedir um modelo menor, que acerta menos campos. Como resolver esse conflito é assunto pra outro dia, mas o cenário ao menos deixa ele visível."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi tudo. Requisito do tipo tem que ser rápido não serve, e nem um número solto resolve. Eu preciso dizer o que dispara a situação, em que ambiente ela acontece e qual resposta eu espero, com uma medida clara e com o que fazer quando falhar. Esse cenário é a língua comum com o negócio: eu pergunto pela história, não pelos milissegundos, e o número sai dela. E como vão aparecer cenários demais, eu priorizo pela importância pros stakeholders e pelo risco, com um conjunto enxuto e com as pessoas certas na conversa. E às vezes a prioridade mostra que o atributo certo nem era performance."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Resumiu melhor do que muito relatório que eu já li. Só acrescento: cenário bom é aquele que um stakeholder lê e diz, é isso mesmo, ou, não, não é isso. Os dois resultados são vitória."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos ao desafio. Pegue um requisito não funcional vago de um projeto seu e reescreva como cenário, com estímulo, ambiente e resposta mensurável."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se você ainda não trabalha na área: abra o arquivo docs barra fluxo do episódio, no repositório aberto do Pebacast no GitHub, leia o trecho sobre o que acontece quando a cota diária do serviço de voz acaba, e escreva isso como cenário de qualidade, com estímulo, ambiente e resposta mensurável."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E uma dica: depois de escrever, leia em voz alta pra alguém que não é da área. Se a pessoa não entender, o cenário ainda não está pronto."
+    },
+    {
+      "persona": "davi",
+      "texto": "Boa demais. Beatriz, muito obrigado por mais essa conversa."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Eu que agradeço, Davi. Até a próxima, pessoal!"
+    },
+    {
+      "persona": "davi",
+      "texto": "E o próximo episódio da saga Soluções é sobre o documento de solução, ou seja, o que precisa estar lá. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Este foi o Pebacast. Até a próxima!"
+    }
+  ],
+  "desafio": "Pegue um requisito não funcional vago de um projeto seu e reescreva-o como cenário com estímulo, ambiente e resposta mensurável.",
+  "desafio_iniciante": "Abra docs/fluxo-do-episodio.md no repositório do Pebacast, github.com/lucas-jdev/pebacast, leia o trecho sobre o que acontece quando a cota diária do Gemini TTS acaba e reescreva esse comportamento como cenário de qualidade, com estímulo, ambiente e resposta mensurável.",
+  "fontes": [
+    "Software Systems Architecture: Working with Stakeholders Using Viewpoints and Perspectives, Nick Rozanski e Eoin Woods, 2ª edição, cap. 10",
+    "Quality Attribute Workshops (QAWs), Third Edition, Barbacci, Ellison, Lattanze, Stafford, Weinstock e Wood, CMU/SEI-2003-TR-016, seções 2, 3.2, 3.5, 3.7, 3.8 e 4"
+  ]
+}
