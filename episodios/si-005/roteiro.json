@@ -1,0 +1,348 @@
+{
+  "episodio": "si-005",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Oi, oi, que bom ter você por aqui de novo! Bem-vindos ao Pebacast. Antes de tudo, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o tema é o que fazer quando a outra ponta da chamada não responde: timeouts, retentativas e circuit breakers."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o quinto episódio da saga Sistemas. No episódio anterior, a gente falou de consistência e consenso, de como várias máquinas concordam sobre um valor. E lá no primeiro episódio da saga, a gente desmontou a ideia de que a rede é confiável. Hoje é a parte prática dessa desconfiança. Quem está comigo é o Rafael, engenheiro de sistemas distribuídos com catorze anos de carreira. Ele começou com sensores em máquinas agrícolas, onde a rede caía todo dia, e depois foi para uma empresa de pagamentos. Rafael, bem-vindo de volta!"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Obrigado, Davi. Oi, você que está ouvindo. Hoje é o assunto que mais me tirou da cama de madrugada.",
+      "estilo": "com humor seco"
+    },
+    {
+      "persona": "davi",
+      "texto": "Então eu trouxe um caso desta semana. É uma issue no GitHub, a de número vinte e dois do repositório middleware openfeature, da Supabase. Foi aberta no dia sete de dezembro de dois mil e vinte e seis, e até onde eu vi estava aberta, sem resposta ainda."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Antes do bug, me conta o que esse middleware faz."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ele liga feature flags ao tratamento de cada requisição. Antes de o seu código rodar, o middleware pergunta a um provedor de flags quais estão ligadas, usando o padrão OpenFeature. Aí o seu handler recebe as flags já resolvidas."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Beleza. E quando o provedor de flags não responder?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Pois é, foi isso que o autor da issue testou. Ele montou um cliente de flags que devolve promises que nunca se resolvem. Nem sucesso, nem erro. Depois de um segundo e meio, o handler ainda estava pendente. Segundo ele, o código só trata o caso em que a avaliação da flag falha com erro. Uma promise pendurada não falha, então o middleware fica esperando todas as flags para sempre, e a requisição nunca chega no seu código."
+    },
+    {
+      "persona": "rafael",
+      "texto": "E repara num detalhe que a issue levanta. A documentação trata a queda do provedor como inofensiva, porque nesse caso a flag cai no valor padrão. Isso é verdade quando o provedor está fora do ar e a conexão é recusada na hora. O problema é o provedor que aceita a conexão e fica em silêncio. Aí a requisição espera até alguma camada de fora, a plataforma, cortar."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o que o autor sugere?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Três caminhos. Um timeout opcional, em milissegundos, depois do qual as flags que não chegaram usam o valor padrão declarado. Passar o sinal de cancelamento da requisição para o cliente de flags. E, no mínimo, documentar que o cliente precisa ter o próprio timeout. Ele até se ofereceu para abrir o pull request."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas aí é fácil, né? Coloca um timeout e, se der timeout, tenta de novo. Três vezes, por garantia. Lá no trabalho a gente tem um cliente HTTP com retentativa automática, e eu confesso que acho lindo. A chamada falhou, ele repete sozinho, e ninguém fica sabendo.",
+      "estilo": "empolgado"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Ninguém fica sabendo. Guarda essa frase, que a gente volta nela. Antes, me responde uma coisa. Quantas requisições por segundo passam por esse middleware num serviço movimentado?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Sei lá, umas mil?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Mil. Agora monta o cenário comigo, devagar. O provedor de flags fica lento. Não cai, fica lento. Cada requisição espera. Enquanto espera, ela segura alguma coisa: uma conexão, uma thread, memória, uma vaga no pool. O que acontece com esses recursos depois de alguns segundos?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Acabam. As requisições novas chegam e não tem onde encaixar."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Isso. E agora o serviço que chama o seu, lá em cima, também está esperando. Ele também segura threads e conexões. Quanto tempo até ele acabar os recursos dele?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Um provedor de feature flags, que nem é o coração do produto, ficou lento, e isso sobe camada por camada até derrubar quem não tem nada a ver com flags?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Exatamente. E é por isso que eu gosto tanto do Release It, do Michael Nygard. Nos capítulos quatro e cinco, ele separa antipadrões de estabilidade e padrões de estabilidade. O primeiro antipadrão que ele apresenta é justamente o ponto de integração. Toda chamada para fora do seu processo, seja banco, fila, serviço de terceiro ou provedor de flags, é um lugar onde o seu sistema pode morrer. O Nygard trata os pontos de integração como o assassino número um de sistemas."
+    },
+    {
+      "persona": "davi",
+      "texto": "Assassino número um. Pesado."
+    },
+    {
+      "persona": "rafael",
+      "texto": "E tem nome para cada pedaço do cenário que a gente montou. Threads bloqueadas é quando os trabalhadores do seu servidor ficam presos esperando algo que não vem. Falha em cascata é quando a falha de uma camada contamina a camada que chama ela. E respostas lentas é o motivo de tudo: uma resposta lenta costuma ser pior do que um erro rápido, porque o erro libera os recursos na hora, e a lentidão segura tudo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. Um não rápido me deixa seguir a vida. Um talvez infinito me prende."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Tem mais um antipadrão que pouca gente conhece, a reação em cadeia. Imagina que você tem quatro instâncias iguais atrás de um balanceador. Uma morre, por exemplo por um vazamento de memória. O que acontece com a carga dela?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Vai para as outras três."
+    },
+    {
+      "persona": "rafael",
+      "texto": "E as outras três têm o mesmo vazamento, porque rodam o mesmo código. Agora com mais carga, elas chegam ao limite mais cedo. Cai a segunda, a carga se divide em duas, e assim por diante. A diferença para a cascata é a direção. A cascata atravessa camadas. A reação em cadeia acontece dentro da mesma camada, entre irmãos."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, entendi os antipadrões. Mas a minha solução continua de pé. Timeout e retentativa resolvem."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Metade dela está certa. Vamos pelo timeout. Qual valor você colocaria?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Trinta segundos. É o que eu sempre vejo por aí."
+    },
+    {
+      "persona": "rafael",
+      "texto": "E de onde veio o trinta?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Sinceramente? Não sei. Acho que é o padrão de alguma biblioteca.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "rafael",
+      "texto": "É a resposta mais honesta que eu ouço sobre timeout. O Marc Brooker tem um artigo na Amazon Builders' Library chamado Timeouts, retries, and backoff with jitter, e ele propõe olhar para os dados. Você mede a latência da dependência e escolhe um percentil alto, aceitando que uma fração pequena de chamadas que iam dar certo vai estourar o tempo. Se você chuta alto demais, o timeout não protege nada. Se chuta baixo demais, corta chamadas boas e gera mais trabalho."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então trinta segundos para um provedor de flags que normalmente responde em poucos milissegundos..."
+    },
+    {
+      "persona": "rafael",
+      "texto": "É praticamente não ter timeout. Mil requisições por segundo vezes trinta segundos de espera dá quantas requisições presas ao mesmo tempo?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Trinta mil. Nenhum pool aguenta isso.",
+      "estilo": "surpreso"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Pois é. E repara no que a issue propõe, que é a parte bonita: quando o tempo acaba, a flag cai no valor padrão. Não é só cortar a espera, é decidir antes o que a aplicação faz sem aquela resposta. Para uma flag, o valor padrão é uma resposta razoável. Para um pagamento, talvez não seja. Essa decisão é de arquitetura, não de biblioteca."
+    },
+    {
+      "persona": "davi",
+      "texto": "Beleza, timeout curto e com plano B. Agora a retentativa. Aí não tem como dar errado: deu timeout, tenta de novo."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Volta para o cenário. O provedor de flags está lento porque está sobrecarregado. Você tem mil requisições por segundo chegando nele. Todas dão timeout. Todas tentam de novo, três vezes. Quanto ele recebe agora?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ai. Até quatro vezes a carga. Justo quando ele está pior."
+    },
+    {
+      "persona": "rafael",
+      "texto": "O Brooker chama as retentativas de egoístas. O cliente que repete está pedindo mais tempo do servidor para ele. Quando a falha é rara, tudo bem, a repetição salva a chamada. Quando a falha é por sobrecarga, a repetição vira mais sobrecarga. E fica pior quando cada camada repete por conta própria."
+    },
+    {
+      "persona": "davi",
+      "texto": "Como assim, cada camada?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "O navegador repete, o gateway repete, o seu serviço repete, o cliente do banco repete. Cada um três vezes. A carga que chega no fundo se multiplica, camada por camada. Por isso o artigo do Brooker recomenda repetir num ponto só da pilha, e não em todos."
+    },
+    {
+      "persona": "davi",
+      "texto": "Lembrou do meu cliente HTTP lindo que repete sozinho e ninguém fica sabendo.",
+      "estilo": "meio sem graça"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Agora você entende por que eu pedi para guardar a frase. Ninguém fica sabendo é exatamente o problema. Uma retentativa invisível esconde a falha de quem opera e multiplica a carga sem ninguém ver."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá. Então qual é a retentativa certa?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Três ingredientes. O primeiro é um limite: um número máximo de tentativas, e o artigo vai além, sugerindo limitar a taxa de retentativas do cliente com um token bucket. Cada repetição gasta uma ficha, e quando as fichas acabam, você para de repetir. O segundo é a espera crescente, o backoff exponencial: a primeira repetição espera pouco, a segunda espera o dobro, e assim por diante, sempre com um teto para a espera não crescer sem fim."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o terceiro?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Jitter. Uma dose de aleatoriedade na espera. Pensa: o provedor cai às três da manhã. Mil clientes falham no mesmo segundo. Se todos esperam exatamente um segundo, depois dois, depois quatro, quando eles voltam?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Todos juntos. Uma onda batendo no mesmo instante."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Isso. O jitter espalha essas ondas. Cada cliente sorteia uma espera um pouco diferente, e a carga chega distribuída. O Brooker lembra que vale o mesmo para qualquer tarefa periódica, não só para retentativa. Um job que roda à meia-noite cravada em todas as máquinas faz a mesma onda."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, e o circuit breaker? Está no título do episódio e a gente ainda não falou dele."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Chegou a hora. O circuit breaker é um dos padrões de estabilidade que o Nygard descreve no Release It, e o nome vem do disjuntor da sua casa. Ele fica em volta de um ponto de integração e conta as falhas. Enquanto está tudo bem, ele está fechado, e as chamadas passam."
+    },
+    {
+      "persona": "davi",
+      "texto": "Fechado é o bom? Para mim fechado parecia bloqueado."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Pensa no disjuntor: circuito fechado, a corrente passa. Quando as falhas passam de um limite, ele abre. Aberto, ele nem tenta chamar a dependência: falha na hora, e a aplicação usa o plano B. Depois de um tempo, ele entra no estado meio aberto e deixa passar uma chamada de teste. Se ela der certo, fecha de novo. Se der errado, volta a abrir."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah, então ele resolve duas coisas. Protege quem chama, porque ninguém fica esperando. E dá um respiro para quem está caído se recuperar."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Exato. O timeout protege uma chamada. O circuit breaker protege o sistema de insistir numa dependência que já provou que está doente. E ele precisa de monitoramento: um disjuntor que abriu é um evento que alguém precisa ver."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então é só colocar circuit breaker em tudo.",
+      "estilo": "provocando"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Calma. Ele tem custo. O próprio Brooker comenta que circuit breakers criam um comportamento modal, o sistema funciona de um jeito com o disjuntor fechado e de outro com ele aberto, e esse segundo jeito é difícil de testar. Você só vê o modo aberto em produção, no pior dia. E tem a calibragem: limite de falhas, tempo até tentar de novo. Errou para um lado, ele abre à toa. Errou para o outro, ele nunca abre."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas agora vem a parte que me incomoda. Se eu repito uma chamada que grava alguma coisa, tipo um pagamento..."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Agora você chegou na minha madrugada. Uma vez eu passei a noite inteira caçando uma transação que foi processada duas vezes. Deixa eu montar o cenário. O cliente manda cobrar cem reais. O servidor recebe, cobra, e a resposta se perde na rede. O cliente vê o quê?",
+      "estilo": "mais devagar"
+    },
+    {
+      "persona": "davi",
+      "texto": "Um timeout. Ele não sabe se cobrou ou não."
+    },
+    {
+      "persona": "rafael",
+      "texto": "E aí ele faz o que a sua política manda: tenta de novo. O servidor recebe uma nova ordem de cobrar cem reais, e cobra. Dois débitos. O timeout não diz que deu errado. Ele diz que você não sabe o que aconteceu."
+    },
+    {
+      "persona": "davi",
+      "texto": "Nossa. Essa frase muda tudo. Então retentativa em escrita é proibida?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "É segura se a operação for idempotente. Idempotente quer dizer que fazer uma vez ou várias dá o mesmo efeito. Ler um saldo é naturalmente idempotente. Definir o endereço de entrega para um valor também. Cobrar cem reais não é: cada chamada soma um efeito novo."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como faz uma cobrança virar idempotente?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "O Malcolm Featonby escreveu outro artigo da Builders' Library, Making retries safe with idempotent APIs, sobre como a Amazon faz isso. A ideia central é o cliente mandar um identificador único da requisição junto com o pedido. O servidor guarda esse identificador com o resultado. Se chegar de novo o mesmo identificador, ele não cobra outra vez: devolve uma resposta equivalente à primeira."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se alguém mandar o mesmo identificador com um valor diferente? Tipo, primeiro cem reais, depois duzentos?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Ótima pergunta, e o artigo trata disso. O servidor não deve fingir que é a mesma coisa. Mesmo identificador com parâmetros diferentes é um erro do cliente, e ele responde com erro em vez de adivinhar."
+    },
+    {
+      "persona": "davi",
+      "texto": "E por que o servidor tem que fazer esse trabalho todo? Não dava para o cliente consultar antes se a cobrança já foi feita?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Dava, e é o que o artigo chama de complexidade no cliente. Cada cliente teria que consultar, comparar, decidir, e cada um faria de um jeito. E a consulta também pode dar timeout. Quando a API é idempotente, o cliente só precisa saber uma regra: na dúvida, repete com o mesmo identificador. A complexidade fica num lugar só, no servidor."
+    },
+    {
+      "persona": "davi",
+      "texto": "E isso tem custo também, né? Imagino que não seja de graça."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Nada é. O servidor precisa guardar os identificadores por algum tempo, e decidir por quanto tempo. Precisa garantir que gravar o identificador e fazer a cobrança aconteçam juntos, senão o problema volta por outra porta. Mas é um custo que você paga uma vez, em vez de pagar em toda madrugada de incidente."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu tentar juntar tudo, para ver se eu entendi mesmo."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Vai."
+    },
+    {
+      "persona": "davi",
+      "texto": "Toda chamada para fora do meu processo é um ponto de integração, e é ali que o sistema morre. Sem timeout, uma dependência lenta prende threads e conexões, e a falha sobe em cascata até quem nem usa aquela dependência. No caso da Supabase, um provedor de flags calado travava todas as requisições. O timeout tem que vir de medição, não de chute, e precisa de um plano B, como o valor padrão da flag."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Até aqui, perfeito."
+    },
+    {
+      "persona": "davi",
+      "texto": "A retentativa salva falha rara, mas piora sobrecarga. Então ela precisa de limite, espera crescente com teto, e jitter para os clientes não voltarem todos juntos. E de preferência num ponto só da pilha. O circuit breaker para de insistir numa dependência doente e dá tempo para ela voltar, ao preço de um modo de operação que quase nunca é testado. E repetir uma escrita só é seguro se ela for idempotente, com um identificador de requisição que o servidor reconhece. Porque timeout não significa que falhou, significa que eu não sei."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Eu não mudaria uma palavra. Só acrescento que nenhum desses padrões faz a falha sumir. Eles escolhem como ela acontece."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos ao desafio. Escolha uma integração de um sistema que você mantém e confira o timeout, a política de retentativa, quantas vezes e com que espera, e o que acontece quando o outro lado fica fora do ar por dez minutos. Se a chamada grava algo, diga se repeti-la pode duplicar o efeito. E se você ainda não trabalha na área, abra o arquivo src barra podcast barra retentativa ponto py no repositório do Pebacast, no GitHub, e responda as mesmas perguntas sobre as chamadas que ele repete: quantas vezes, com que espera, se tem jitter, e se repetir pode duplicar algum efeito."
+    },
+    {
+      "persona": "rafael",
+      "texto": "E uma dica para os dois casos: procure também o timeout de quem está chamando. Muita vez ele está escondido num padrão de biblioteca que ninguém escolheu."
+    },
+    {
+      "persona": "davi",
+      "texto": "Rafael, muito obrigado por mais essa conversa. Agora eu vou olhar aquele cliente HTTP com outros olhos.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Eu que agradeço, Davi. E para você que ouviu: a rede vai cair. Decida hoje quanto tempo você espera e o que faz quando a espera acabar."
+    },
+    {
+      "persona": "davi",
+      "texto": "O próximo episódio da saga Sistemas é sobre transações e níveis de isolamento, ou seja, o que o banco promete quando várias operações acontecem ao mesmo tempo. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Este foi o Pebacast. Até a próxima!"
+    }
+  ],
+  "desafio": "Escolha uma integração de um sistema que você mantém e confira o timeout, a política de retentativa (quantas vezes e com que espera) e o que acontece quando o outro lado fica fora do ar por dez minutos. Se a chamada grava algo, diga se repeti-la pode duplicar o efeito.",
+  "desafio_iniciante": "Abra src/podcast/retentativa.py no repositório do Pebacast, github.com/lucas-jdev/pebacast, e responda sobre as chamadas que ele repete: quantas vezes, com que espera, se tem jitter e se repetir pode duplicar algum efeito.",
+  "fontes": [
+    "Release It!: Design and Deploy Production-Ready Software, Michael T. Nygard, caps. 4 e 5",
+    "Timeouts, retries, and backoff with jitter, Marc Brooker, Amazon Builders' Library",
+    "Making retries safe with idempotent APIs, Malcolm Featonby, Amazon Builders' Library"
+  ]
+}
