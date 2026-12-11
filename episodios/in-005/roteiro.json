@@ -1,0 +1,376 @@
+{
+  "episodio": "in-005",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Olá, olá, que bom que você deu o play! Bem-vindo ao Pebacast, o podcast pra quem quer entender arquitetura de verdade. Antes de tudo, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o assunto é dinheiro: por que a fatura da nuvem também é uma decisão de arquitetura."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o quinto episódio da saga Infraestrutura. A gente já passou por infraestrutura como código, por quanta confiabilidade é suficiente, por monitoramento sem afogar o time e, no último, descobriu que backup não é recuperação. E quem continua comigo é o Jorge, que começou a carreira passando cabo num datacenter de universidade, viveu a migração para a nuvem numa empresa de mídia e hoje lidera o time de plataforma de um marketplace. Jorge, bem-vindo de volta!"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Obrigado, Davi. Oi, você que está ouvindo, hoje a gente vai abrir aquela fatura que ninguém lê."
+    },
+    {
+      "persona": "davi",
+      "texto": "E eu trouxe um caso real pra isso. É uma issue no GitHub, no repositório do time de otimização e responsabilidade de nuvem do Ministério da Justiça do Reino Unido. O nome do time em inglês é Cloud Optimisation and Accountability Team."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Accountability. Responsabilidade. Guarda essa palavra, que ela vai voltar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Guardada. Então, esse time está montando um painel de showback, que mostra para cada área do ministério quanto ela gasta de nuvem. Para isso, existe um conjunto de regras que decide a qual área cada custo pertence. A issue foi aberta no dia vinte e quatro de novembro, e o problema estava na ordem dessas regras."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Qual era a ordem?"
+    },
+    {
+      "persona": "davi",
+      "texto": "A primeira regra olhava o nome da conta. Depois vinha a etiqueta do próprio recurso, depois a etiqueta da conta e, se nada batesse, o custo ia para não alocado. Só que, como a regra do nome da conta vinha primeiro, ela passava por cima de todo o resto."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E o que acontecia na prática?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Tem uma conta chamada Cloud Platform. Lá dentro tinha recurso etiquetado com o nome de outras áreas do ministério. E tudo isso caía numa categoria só, chamada Hosting. Ou seja: a área dona do recurso tinha feito a lição de casa, tinha posto a etiqueta, e o relatório ignorava."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E como resolveram?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Inverteram a ordem. Primeiro a etiqueta do recurso, depois a etiqueta da conta, e a regra pelo nome da conta virou um fallback temporário, antes do não alocado. Mudaram as regras em Terraform, fecharam a issue no dia dez de dezembro e pediram para reprocessar os dados antigos com as regras novas."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Repara numa coisa, Davi. Ninguém ali estava discutindo desconto, nem tamanho de máquina. A issue inteira é sobre quem é o dono de cada real gasto. E isso é o começo de tudo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. O problema não era gastar demais, era não saber de quem era o gasto?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Pode ser que gastassem demais também. Mas sem saber de quem é, ninguém consegue responder. Um custo atribuído para a área errada é pior que um custo não alocado, porque o não alocado pelo menos grita que está faltando informação."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. Lá na empresa, quando a fatura sobe, a solução é sempre a mesma. Alguém do financeiro reclama, o time de infraestrutura compra um plano de desconto, liga uma ferramenta que manda recomendação automática de corte, e pronto. Por que não centralizar tudo assim? Deixa o pessoal da plataforma cuidar da conta e o resto do time continua entregando funcionalidade."
+    },
+    {
+      "persona": "jorge",
+      "texto": "É uma proposta honesta, e muita empresa começa exatamente aí. Então me responde umas perguntas. A ferramenta recomenda diminuir uma máquina. Quem sabe se aquela máquina está grande porque alguém errou ou porque ela segura o pico da Black Friday?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. O time que mantém o serviço."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E o plano de desconto. Você se compromete a pagar por um ano um certo volume de uso. Se no mês que vem o seu time decide trocar a arquitetura e aquele uso some?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Aí eu pago por uma coisa que não estou usando."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E a última. O seu serviço de rastreamento de entregas manda dados para outro serviço em outra região, o tempo todo. Isso aparece na fatura como transferência de dados, uma linha genérica. Quem decidiu que os dois iam ficar em regiões diferentes?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Quem desenhou a arquitetura. Ou seja, o meu time, não o pessoal da plataforma."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Pois é. A conta chega para quem paga, mas a decisão que gera a conta foi tomada por quem escreve o código. Se você centraliza tudo num time só, separa quem decide de quem enxerga o custo. E aí ninguém aprende nada."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas então o que fazer com essa separação?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Primeiro, uma conta simples. O custo de qualquer coisa na nuvem é quanto você usa vezes o preço que você paga por unidade. No livro Cloud FinOps, do J. R. Storment e do Mike Fuller, essas são as duas alavancas: usar menos e pagar menos pelo que se usa."
+    },
+    {
+      "persona": "davi",
+      "texto": "Quanto se usa e o preço. Tá. E qual é a diferença na prática?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "O preço é mais fácil de negociar de forma central. Desconto por compromisso pede uma visão da empresa inteira, e quem tem essa visão é um time central. Já o uso é decidido lá na ponta. Quantas réplicas, que tamanho de banco, quanto tempo guarda log, se o ambiente de teste fica ligado no fim de semana. Na minha experiência, quando o time central tenta decidir o uso pelos outros, vira briga."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então a minha proposta resolvia metade. O plano de desconto mexe no preço, mas não no uso."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Isso. E tem um detalhe. Se você compra desconto antes de arrumar o uso, você trava o desperdício com desconto. Paga mais barato por uma coisa que nem deveria existir."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ai. Isso dói."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Dói no bolso. Eu já vi a conta de nuvem dobrar num mês por causa de um ambiente de teste que ninguém desligou. Alguém subiu o ambiente para testar uma migração, a migração deu certo, o pessoal comemorou e foi para a próxima tarefa. O ambiente ficou lá, rodando."
+    },
+    {
+      "persona": "davi",
+      "texto": "E ninguém viu?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Ninguém viu, porque ninguém olhava a fatura por time. Ela chegava inteira, um número só, para o financeiro. Quando alguém perguntou de quem era aquilo, ninguém sabia. Os recursos não tinham etiqueta nenhuma."
+    },
+    {
+      "persona": "davi",
+      "texto": "É o problema da issue do ministério, só que sem nem ter a regra."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Exatamente. E é aqui que entra o FinOps. A FinOps Foundation, que mantém o FinOps Framework, descreve o trabalho em três fases: informar, otimizar e operar. E não é uma escada que você sobe uma vez. É um ciclo que você percorre de novo e de novo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Me explica cada uma, devagar."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Informar é enxergar. É ter os dados de custo, atribuir cada custo a um dono, comparar com o orçamento e com a previsão. A issue do ministério está inteira nessa fase. Antes de discutir economia, eles precisam que o relatório mostre o dono certo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá. E otimizar?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Otimizar é agir em cima do que você enxergou. Desligar o que não se usa, ajustar o tamanho das máquinas, rever a arquitetura e comprar desconto com cuidado, só para o uso que você tem certeza que vai continuar. As duas alavancas que eu falei entram aqui."
+    },
+    {
+      "persona": "davi",
+      "texto": "E operar? Parece a mesma coisa que otimizar."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Não é. Operar é transformar isso em rotina da empresa. Quem aprova um gasto novo, de quanto em quanto tempo cada time olha o próprio custo, o que acontece quando um alerta dispara, como o custo entra na hora de planejar um projeto. É o processo, as pessoas e as regras. E aí a operação gera dados novos, que voltam para a fase de informar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Por isso é ciclo. Quando você opera, aparece coisa nova para enxergar."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Isso. A própria issue do ministério mostra isso: eles já tinham as regras de alocação funcionando, olharam o resultado, perceberam que estava errado e corrigiram. Isso é uma volta no ciclo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Gostei. Mas agora quero entender o título do episódio. Por que a fatura também é arquitetura? Pra mim, arquitetura é desenho de componente, não é planilha."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Vamos pegar uma decisão sua. Você quer quebrar o monólito de logística em microsserviços. Quanto isso custa?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Sei lá, o mesmo tanto de máquina, só que dividido?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Raramente. Cada serviço precisa de um mínimo de réplicas para ficar de pé, mesmo sem tráfego. Cada um tem o seu banco, o seu log, a sua métrica. E as chamadas que antes eram dentro do mesmo processo agora atravessam a rede. Se cruzarem zonas ou regiões, você paga transferência de dados em cada uma. O AWS Well-Architected Framework, no pilar de otimização de custo, tem uma pergunta inteira só sobre planejar o custo de transferência de dados."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então a fatura é tipo o raio X da arquitetura."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Boa imagem. Ela mostra decisões que ninguém escreveu. Guardar log para sempre porque ninguém definiu retenção é decisão de arquitetura. Escolher um serviço gerenciado em vez de manter o seu próprio também é."
+    },
+    {
+      "persona": "davi",
+      "texto": "Esse último eu achava que era sempre mais caro. O gerenciado cobra mais pela mesma coisa."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Pela mesma máquina, muitas vezes cobra. Mas quanto isso custa às três da manhã? Se o banco que você mantém sozinho cair de madrugada, alguém do seu time acorda, e esse tempo também é custo, só que não aparece na fatura. O mesmo pilar do Well-Architected tem um princípio de design sobre isso: parar de gastar dinheiro com trabalho pesado que não diferencia o seu negócio. E tem outra pergunta sobre como avaliar o custo na hora de escolher um serviço."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então não é que o gerenciado seja mais barato. É que a comparação certa inclui as pessoas."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Isso. Às vezes o gerenciado ganha, às vezes perde. O erro é comparar só a linha da fatura."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o ambiente de teste esquecido? Isso também é arquitetura?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "É, e é dos mais comuns. O Well-Architected tem uma pergunta específica sobre como você desativa recursos. Se o seu ambiente sobe por infraestrutura como código, ele pode ter data para morrer, pode desligar fora do horário comercial, pode ser recriado em minutos quando alguém precisar. Se foi montado à mão, ninguém tem coragem de apagar, porque ninguém sabe se dá para montar de novo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Aí volta o primeiro episódio da saga. O que não está em código não existe."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E o que não existe não dá para desligar com segurança."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, então vamos para o terceiro ponto, que é o da issue. Atribuir o custo a alguém. Como isso funciona, na prática?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Tem duas ferramentas principais. A primeira é a estrutura de contas. Se cada produto ou cada time tem a sua conta na nuvem, metade do trabalho está feito: tudo que roda ali é dele. A segunda são as etiquetas nos recursos, as tags: o nome do time, do produto, do ambiente. O FinOps Framework chama essa capacidade de alocação."
+    },
+    {
+      "persona": "davi",
+      "texto": "E por que o ministério precisava de regra? Não era só ler a etiqueta?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Porque a vida real é bagunçada. Tem conta antiga que mistura tudo, tem recurso sem etiqueta, tem área que etiqueta direitinho e área que nunca etiquetou. E tem a conta compartilhada, como aquela Cloud Platform, onde várias áreas rodam coisas juntas. A regra é a política que diz: na dúvida, em quem eu confio primeiro?"
+    },
+    {
+      "persona": "davi",
+      "texto": "E eles confiavam primeiro no nome da conta, que era a informação mais genérica."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Exatamente. A correção põe na frente a informação mais específica, a etiqueta do recurso, e deixa a mais genérica para o final. Na minha opinião, essa é uma boa regra geral para alocação: o dado mais perto do recurso ganha."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o custo compartilhado? Tipo o próprio cluster, a rede, o time de plataforma? Isso não tem uma etiqueta de área."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Esse é o pedaço mais difícil. Você pode dividir por igual, pode dividir proporcional ao uso, pode deixar como custo central da empresa. Qualquer escolha é discutível, e alguém vai achar injusta. O que não dá é esconder. Eu prefiro uma regra simples e publicada a uma regra perfeita que ninguém entende."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí. E depois que você sabe de quem é o custo, você cobra da área?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Aí tem dois caminhos. Showback é mostrar: cada área vê quanto gastou, mas o dinheiro sai do mesmo lugar. Chargeback é cobrar de verdade: o custo sai do orçamento da área. O FinOps Framework trata disso numa capacidade sobre faturamento e chargeback."
+    },
+    {
+      "persona": "davi",
+      "texto": "Chargeback parece mais eficiente. Se sai do meu orçamento, eu presto atenção."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Presta. E também vai brigar por cada centavo que acha que foi parar na sua conta por engano. Imagina o chargeback rodando no ministério com aquela regra errada. A área que etiquetou certinho ia ver o custo dela sumir para Hosting, e Hosting ia pagar por coisa que não é dela."
+    },
+    {
+      "persona": "davi",
+      "texto": "Verdade. Com showback, o erro vira uma conversa. Com chargeback, vira uma disputa de orçamento."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Por isso eu acho prudente começar pelo showback, como o ministério está fazendo, e só cobrar quando a alocação já for confiável. Cobrar com dado errado destrói a confiança no próprio dado."
+    },
+    {
+      "persona": "davi",
+      "texto": "E onde entra a responsabilidade, aquela palavra que você mandou guardar?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Entra aqui. Um dos princípios do FinOps Framework é que cada um se responsabiliza pelo próprio uso de tecnologia. Mas ninguém se responsabiliza por um número que não consegue ver, ou que está atribuído a outro. A alocação é o que transforma uma fatura da empresa em vários custos com dono. Sem dono, a fatura é problema de todo mundo, o que na prática quer dizer de ninguém."
+    },
+    {
+      "persona": "davi",
+      "texto": "E no Well-Architected? Ele fala disso também?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Fala. Entre os princípios de design do pilar de custo tem um que é justamente analisar e atribuir os gastos. E a primeira boa prática de governança de uso é definir políticas a partir das necessidades da organização. A nuvem deixa qualquer pessoa gastar com uma linha de código, então a responsabilidade precisa estar perto de quem escreve a linha."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas agora o outro lado. Isso não vira um monte de burocracia? Eu não quero pedir permissão para subir uma máquina."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E nem deveria. Uma das vantagens da nuvem é poder experimentar rápido, sem comprar máquina antes, e pagar só enquanto o recurso existe. O equilíbrio é dar autonomia com visibilidade: o time sobe o que precisa, mas vê o custo rápido e tem um alerta quando foge do esperado."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então os trade-offs, deixa eu juntar. Centralizar tudo é simples, mas separa quem decide de quem vê o custo. Descentralizar dá dono, mas exige alocação bem feita e trabalho de cada time."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Isso. E tem mais alguns. Desconto por compromisso baixa o preço, mas tira flexibilidade se a arquitetura mudar. Etiqueta em tudo dá precisão, mas custa disciplina, e precisa de regra para quando falta. Chargeback dá incentivo forte, mas transforma erro de alocação em briga."
+    },
+    {
+      "persona": "davi",
+      "texto": "E otimizar cedo demais?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Também é trade-off. Um time que passa a semana caçando dez reais de economia enquanto o produto não tem cliente está otimizando a coisa errada. Na minha visão, a pergunta não é se está caro, é se o custo faz sentido para o valor que entrega. Custo por pedido entregue, por exemplo, diz muito mais do que o total do mês. Se a fatura sobe porque o número de entregas dobrou, isso pode ser uma ótima notícia."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso eu nunca tinha pensado. A fatura subir pode ser sucesso."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Pode. Ou pode ser um ambiente de teste esquecido. A única forma de saber a diferença é ter alocação e uma unidade de negócio para comparar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu resumir com as minhas palavras. A fatura da nuvem é o resultado de decisões de arquitetura: quantos serviços, em que região, quanto log, se é gerenciado ou não, se o ambiente desliga sozinho. O custo é quanto se usa vezes o preço. O preço dá para negociar de forma central, mas o uso é decidido por quem escreve o código. O FinOps organiza isso num ciclo de informar, otimizar e operar, que se repete. E nada disso funciona se o custo não tiver dono, porque ninguém se responsabiliza pelo que não vê. A issue do ministério mostrou que até a regra que define o dono pode estar errada, e que vale a pena começar mostrando antes de cobrar."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Resumo bom. Eu só acrescentaria: leia a fatura. Não precisa ser todo dia, mas precisa ser alguém do time, e não só o financeiro."
+    },
+    {
+      "persona": "davi",
+      "texto": "Anotado. Então vamos ao desafio. Encontre os três maiores itens de custo de infraestrutura do seu time e, para cada um, diga se ele vem de quanto se usa ou do preço pago, e aponte a decisão de arquitetura, ou a falta dela, que o explica. Se não conseguir separar o custo do seu time, anote o que falta para atribuí-lo."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se você ainda não trabalha na área, use o repositório aberto do Pebacast, em github.com barra lucas-jdev barra pebacast: leia o arquivo de configuração do pipeline e os ADRs zero zero zero um, zero zero zero dois e zero zero onze, e escreva, para cada serviço com cota gratuita, se o risco é de quanto se usa ou de preço, e qual decisão segura o gasto."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E não se assusta se não achar o dono de algum custo. Isso já é a primeira descoberta."
+    },
+    {
+      "persona": "davi",
+      "texto": "Jorge, muito obrigado por mais essa conversa. Hoje eu vou abrir a fatura do meu time pela primeira vez."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Abra, Davi. E pra você que ouviu até aqui: que a sua fatura nunca tenha um ambiente de teste esquecido. Obrigado."
+    },
+    {
+      "persona": "davi",
+      "texto": "Esse foi o Pebacast. O próximo episódio da saga Infraestrutura é sobre toil, aquele trabalho repetitivo que não deveria existir. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Valeu por ouvir!"
+    }
+  ],
+  "desafio": "Encontre os três maiores itens de custo de infraestrutura do seu time e, para cada um, diga se ele vem de quanto se usa ou do preço pago, e aponte a decisão de arquitetura (ou a falta dela) que o explica. Se não conseguir separar o custo do seu time, anote o que falta para atribuí-lo.",
+  "desafio_iniciante": "No repositório do Pebacast, github.com/lucas-jdev/pebacast, leia config/pipeline.yaml e os ADRs 0001, 0002 e 0011 em docs/adr e escreva, para cada serviço usado com cota gratuita, se o risco de gasto vem de quanto se usa ou do preço, e qual decisão de arquitetura segura esse gasto.",
+  "fontes": [
+    "Cloud FinOps: Collaborative, Real-Time Cloud Value Decision Making, J. R. Storment e Mike Fuller, 2ª edição",
+    "FinOps Framework, FinOps Foundation: Phases, Principles, Allocation, Invoicing & Chargeback",
+    "AWS Well-Architected Framework: Cost optimization, Amazon Web Services: Design principles, COST02-BP01, COST04, COST05, COST08"
+  ]
+}

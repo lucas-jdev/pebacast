@@ -1,0 +1,174 @@
+{
+  "aprovado": true,
+  "roteiro_sha256": "948a2f0b70b4a030349be414d35da6cc48767946f5e60b8995884f8fec105a7b",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "A gente já passou por infraestrutura como código, por quanta confiabilidade é suficiente, por monitoramento sem afogar o time e, no último, descobriu que backup não é recuperação.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/infraestrutura.yaml, episódios in-001 a in-004"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "É uma issue no GitHub, no repositório do time de otimização e responsabilidade de nuvem do Ministério da Justiça do Reino Unido. O nome do time em inglês é Cloud Optimisation and Accountability Team.",
+      "veredito": "correta",
+      "fonte": "https://github.com/ministryofjustice/cloud-optimisation-and-accountability/issues/1267"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "esse time está montando um painel de showback, que mostra para cada área do ministério quanto ela gasta de nuvem. [...] A issue foi aberta no dia vinte e quatro de novembro, e o problema estava na ordem dessas regras.",
+      "veredito": "correta",
+      "fonte": "Issue #1267 (aberta em 24/11/2026, filha do épico #904 'Showback Reporting for Service Areas MVP')"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "A primeira regra olhava o nome da conta. Depois vinha a etiqueta do próprio recurso, depois a etiqueta da conta e, se nada batesse, o custo ia para não alocado.",
+      "veredito": "correta",
+      "fonte": "Issue #1267, ordem atual: Account Name Override, Resource service-area Tag, Account service-area Tag, Default Unallocated"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "Tem uma conta chamada Cloud Platform. Lá dentro tinha recurso etiquetado com o nome de outras áreas do ministério. E tudo isso caía numa categoria só, chamada Hosting.",
+      "veredito": "correta",
+      "fonte": "Issue #1267: recursos da conta Cloud Platform etiquetados HMPPS, LAA e CFT resolviam para Hosting"
+    },
+    {
+      "fala": 11,
+      "afirmacao": "Inverteram a ordem. Primeiro a etiqueta do recurso, depois a etiqueta da conta, e a regra pelo nome da conta virou um fallback temporário, antes do não alocado. Mudaram as regras em Terraform, fecharam a issue no dia dez de dezembro e pediram para reprocessar os dados antigos com as regras novas.",
+      "veredito": "correta",
+      "fonte": "Issue #1267 (nova ordem proposta; 'Request to backfill submitted' e fechada em 10/12/2026); implementação em ministryofjustice/aws-root-account PR #1707, mesclado em 10/12/2026: management-account/terraform/cost-categories-service-area.tf e cost-categories-business-unit.tf avaliam etiqueta do recurso, depois etiqueta da conta, e o nome da conta (Cloud Platform etc.) só como último recurso para Hosting antes do default Unallocated"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "O custo de qualquer coisa na nuvem é quanto você usa vezes o preço que você paga por unidade. No livro Cloud FinOps, do J. R. Storment e do Mike Fuller, essas são as duas alavancas: usar menos e pagar menos pelo que se usa.",
+      "veredito": "correta",
+      "fonte": "Cloud FinOps, 2ª ed., cap. 14 'Using Less Versus Paying Less' (custo = uso x taxa); nota de verificação do currículo"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "O preço é mais fácil de negociar de forma central. Desconto por compromisso pede uma visão da empresa inteira, e quem tem essa visão é um time central. Já o uso é decidido lá na ponta.",
+      "veredito": "correta",
+      "fonte": "Cloud FinOps, 2ª ed. (otimização de taxa centralizada, otimização de uso descentralizada); FinOps Framework, princípio 'FinOps should be enabled centrally'"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "Se você compra desconto antes de arrumar o uso, você trava o desperdício com desconto. Paga mais barato por uma coisa que nem deveria existir.",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado de FinOps: compromisso dimensionado sobre uso inflado prende o desperdício"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "A FinOps Foundation, que mantém o FinOps Framework, descreve o trabalho em três fases: informar, otimizar e operar. E não é uma escada que você sobe uma vez. É um ciclo que você percorre de novo e de novo.",
+      "veredito": "correta",
+      "fonte": "FinOps Framework, Phases (Inform, Optimize, Operate; ciclo iterativo); Cloud FinOps, cap. 9"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "Informar é enxergar. É ter os dados de custo, atribuir cada custo a um dono, comparar com o orçamento e com a previsão.",
+      "veredito": "correta",
+      "fonte": "FinOps Framework, fase Inform (visibilidade, alocação, orçamento, previsão)"
+    },
+    {
+      "fala": 38,
+      "afirmacao": "Otimizar é agir em cima do que você enxergou. Desligar o que não se usa, ajustar o tamanho das máquinas, rever a arquitetura e comprar desconto com cuidado, só para o uso que você tem certeza que vai continuar.",
+      "veredito": "correta",
+      "fonte": "FinOps Framework, fase Optimize (otimização de uso e de taxa); Cloud FinOps, 2ª ed., cap. 14 'Using Less Versus Paying Less'"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "Operar é transformar isso em rotina da empresa. [...] É o processo, as pessoas e as regras. E aí a operação gera dados novos, que voltam para a fase de informar.",
+      "veredito": "correta",
+      "fonte": "FinOps Framework, fase Operate; Cloud FinOps, cap. 20"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "Cada serviço precisa de um mínimo de réplicas para ficar de pé, mesmo sem tráfego. [...] Se cruzarem zonas ou regiões, você paga transferência de dados em cada uma. O AWS Well-Architected Framework, no pilar de otimização de custo, tem uma pergunta inteira só sobre planejar o custo de transferência de dados.",
+      "veredito": "correta",
+      "fonte": "AWS Well-Architected, Cost optimization: pergunta 'How do you plan for data transfer charges?'; preços de transferência entre AZs e regiões da AWS; custo base de réplicas mínimas por serviço é conhecimento consolidado para microsserviços em contêiner ou VM (a fala responde a 'o mesmo tanto de máquina' com 'Raramente', sem negar exceções como serverless)"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "O mesmo pilar do Well-Architected tem um princípio de design sobre isso: parar de gastar dinheiro com trabalho pesado que não diferencia o seu negócio. E tem outra pergunta sobre como avaliar o custo na hora de escolher um serviço.",
+      "veredito": "correta",
+      "fonte": "AWS Well-Architected, Cost optimization: princípio 'Stop spending money on undifferentiated heavy lifting' e COST05 'How do you evaluate cost when you select services?'"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "O Well-Architected tem uma pergunta específica sobre como você desativa recursos.",
+      "veredito": "correta",
+      "fonte": "AWS Well-Architected, Cost optimization: COST04 'How do you decommission resources?'"
+    },
+    {
+      "fala": 55,
+      "afirmacao": "Aí volta o primeiro episódio da saga. O que não está em código não existe.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/infraestrutura.yaml, título de in-001"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "A primeira é a estrutura de contas. [...] A segunda são as etiquetas nos recursos, as tags: o nome do time, do produto, do ambiente. O FinOps Framework chama essa capacidade de alocação.",
+      "veredito": "correta",
+      "fonte": "FinOps Framework, capacidade Allocation; Cloud FinOps, cap. 12 (tags, labels e contas)"
+    },
+    {
+      "fala": 62,
+      "afirmacao": "A correção põe na frente a informação mais específica, a etiqueta do recurso, e deixa a mais genérica para o final.",
+      "veredito": "correta",
+      "fonte": "Issue #1267 (nova ordem: tag do recurso, tag da conta, nome da conta, Unallocated)"
+    },
+    {
+      "fala": 64,
+      "afirmacao": "Você pode dividir por igual, pode dividir proporcional ao uso, pode deixar como custo central da empresa.",
+      "veredito": "correta",
+      "fonte": "Cloud FinOps, cap. 11 (custos compartilhados: divisão igual, proporcional, fixa ou centralizada); FinOps Framework, Allocation"
+    },
+    {
+      "fala": 66,
+      "afirmacao": "Showback é mostrar: cada área vê quanto gastou, mas o dinheiro sai do mesmo lugar. Chargeback é cobrar de verdade: o custo sai do orçamento da área. O FinOps Framework trata disso numa capacidade sobre faturamento e chargeback.",
+      "veredito": "correta",
+      "fonte": "FinOps Framework, capacidade Invoicing & Chargeback; Cloud FinOps, cap. 11"
+    },
+    {
+      "fala": 70,
+      "afirmacao": "Por isso eu acho prudente começar pelo showback, como o ministério está fazendo, e só cobrar quando a alocação já for confiável.",
+      "veredito": "correta",
+      "fonte": "Opinião declarada; o fato do ministério confere com o épico #904 'Showback Reporting for Service Areas MVP'"
+    },
+    {
+      "fala": 72,
+      "afirmacao": "Um dos princípios do FinOps Framework é que cada um se responsabiliza pelo próprio uso de tecnologia.",
+      "veredito": "correta",
+      "fonte": "FinOps Framework, Principles: 'Everyone takes ownership for their technology usage'"
+    },
+    {
+      "fala": 74,
+      "afirmacao": "Entre os princípios de design do pilar de custo tem um que é justamente analisar e atribuir os gastos. E a primeira boa prática de governança de uso é definir políticas a partir das necessidades da organização.",
+      "veredito": "correta",
+      "fonte": "AWS Well-Architected, Cost optimization: princípio 'Analyze and attribute expenditure'; COST02-BP01 'Develop policies based on your organization requirements' (COST02 'How do you govern usage?')"
+    },
+    {
+      "fala": 76,
+      "afirmacao": "Uma das vantagens da nuvem é poder experimentar rápido, sem comprar máquina antes, e pagar só enquanto o recurso existe.",
+      "veredito": "correta",
+      "fonte": "AWS Well-Architected, Cost optimization, princípio 'Adopt a consumption model'; nota de verificação de in-005 (paga-se pelo que se provisiona)"
+    },
+    {
+      "fala": 80,
+      "afirmacao": "Custo por pedido entregue, por exemplo, diz muito mais do que o total do mês. Se a fatura sobe porque o número de entregas dobrou, isso pode ser uma ótima notícia.",
+      "veredito": "correta",
+      "fonte": "Cloud FinOps, 2ª ed. (unit economics); FinOps Framework, capacidade Unit Economics; AWS WA princípio 'Measure overall efficiency'"
+    },
+    {
+      "fala": 86,
+      "afirmacao": "use o repositório aberto do Pebacast, em github.com barra lucas-jdev barra pebacast: leia o arquivo de configuração do pipeline e os ADRs zero zero zero um, zero zero zero dois e zero zero onze, e escreva, para cada serviço com cota gratuita, se o risco é de quanto se usa ou de preço, e qual decisão segura o gasto.",
+      "veredito": "correta",
+      "fonte": "config/pipeline.yaml, docs/adr/0001-tts-gemini-com-fallback-kokoro.md, docs/adr/0002-hospedagem-pages-releases.md e docs/adr/0011-cota-esgotada-espera.md existem no repositório e tratam do free tier do Gemini e do GitHub Pages/Releases gratuitos; dá para fazer só com material aberto"
+    },
+    {
+      "fala": 90,
+      "afirmacao": "O próximo episódio da saga Infraestrutura é sobre toil, aquele trabalho repetitivo que não deveria existir.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/infraestrutura.yaml, in-006 'Toil: o trabalho que não deveria existir'"
+    }
+  ]
+}
