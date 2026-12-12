@@ -1,0 +1,284 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "c6c2bc3950c7523ffff3cc31188f48bb94e96e9feb929ad6c1fb724c7e99ea03",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "A gente já aprendeu a pensar como atacante, modelou ameaças com STRIDE, trocou a confiança na rede pela confiança na identidade e, no episódio passado, falou de segredos",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/seguranca.yaml, títulos de se-001 a se-004"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "uma issue aberta no dia nove de dezembro num projeto de código aberto chamado wideboi",
+      "veredito": "correta",
+      "fonte": "Issue lmorchard/wideboi#411 (https://github.com/lmorchard/wideboi/issues/411): aberta em 9 de dezembro de 2026, repositório público"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "O projeto tem um passo no pipeline chamado Run dependency audits, que roda o npm audit na parte web",
+      "veredito": "correta",
+      "fonte": "Issue lmorchard/wideboi#411 (https://github.com/lmorchard/wideboi/issues/411) e .github/workflows/ci.yml + Makefile do wideboi (make audit roda npm audit --prefix web, além de govulncheck)"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "Ninguém mexeu em nada. Saíram alertas de segurança novos contra as versões que o projeto usava do vite e do vitest",
+      "veredito": "correta",
+      "fonte": "Issue lmorchard/wideboi#411 (https://github.com/lmorchard/wideboi/issues/411): 'dependency drift: fresh advisories published against versions the repo currently pins' (vite e @vitest/mocker)"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "O audit listou três vulnerabilidades, duas moderadas e uma alta",
+      "veredito": "correta",
+      "fonte": "Issue lmorchard/wideboi#411 (https://github.com/lmorchard/wideboi/issues/411): 3 vulnerabilities (2 moderate, 1 high)"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "Quem abriu a issue chamou isso de dependency drift",
+      "veredito": "correta",
+      "fonte": "Issue lmorchard/wideboi#411 (https://github.com/lmorchard/wideboi/issues/411)"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "A correção exigia subir de versão maior: o vite da seis pra oito, o vitest da quatro pra cinco",
+      "veredito": "correta",
+      "fonte": "Issue lmorchard/wideboi#411 (https://github.com/lmorchard/wideboi/issues/411): npm audit fix não resolve; vite ^6.4.3 -> 8.4.2, vitest ^4.1.11 -> 5.1.2"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "a issue diz com todas as letras que um salto desses pode quebrar o build e os testes, então precisa de uma mudança só pra ele",
+      "veredito": "correta",
+      "fonte": "Issue lmorchard/wideboi#411 (https://github.com/lmorchard/wideboi/issues/411): 'can break the web build and test suite' e 'needs its own change with build + test verification'"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "o passo vermelho travava o pull request de outra pessoa, uma correção no parser da linha de comando que não tinha nada a ver com o vite",
+      "veredito": "imprecisa",
+      "correcao": "Tirar 'de outra pessoa': o passo travava um pull request sem relação com o problema, uma correção no parser da linha de comando. Quem abriu a issue foi o próprio autor desse pull request, que achou o problema enquanto trabalhava nele.",
+      "fonte": "Issue lmorchard/wideboi#411 (https://github.com/lmorchard/wideboi/issues/411) e commit 4d64630 (PR #409) do wideboi: a issue e o PR #409 foram abertos pela mesma conta (MokaGnome)"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "A falha acontecia no main de qualquer jeito, com ou sem aquele pull request",
+      "veredito": "correta",
+      "fonte": "Issue lmorchard/wideboi#411 (https://github.com/lmorchard/wideboi/issues/411): 'It fails on main independently of any open PR'"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "o dono do repositório fez um commit que deixa o passo de auditoria só informativo, com continue-on-error, e escreveu na mensagem que era assim até resolver a issue quatrocentos e onze",
+      "veredito": "correta",
+      "fonte": "Issue lmorchard/wideboi#411 (https://github.com/lmorchard/wideboi/issues/411) (linha do tempo: commit 6eea13b 'ci: make dependency audit step advisory pending', de lmorchard, referenciando #411) e .github/workflows/ci.yml atual com continue-on-error: true e comentário citando #411"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "A issue continua aberta",
+      "veredito": "correta",
+      "fonte": "Issue lmorchard/wideboi#411 (https://github.com/lmorchard/wideboi/issues/411): estado Open em 12/12/2026"
+    },
+    {
+      "fala": 22,
+      "afirmacao": "um comentário no workflow, o número da issue na mensagem, um registro de por que o portão abriu",
+      "veredito": "correta",
+      "fonte": "wideboi .github/workflows/ci.yml: comentário 'Advisory until the vite/vitest advisories are resolved by major bumps (#411)'"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "O OWASP Top 10, na edição de dois mil e vinte e cinco, tem uma categoria chamada Software Supply Chain Failures, a A zero três",
+      "veredito": "correta",
+      "fonte": "OWASP Top 10:2025, Introduction (repositório oficial github.com/OWASP/Top10, 2025/docs/en/0x00_2025-Introduction.md)"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "Ela amplia o que em dois mil e vinte e um era Vulnerable and Outdated Components: não é só a biblioteca desatualizada, é a cadeia inteira de como o seu software é construído e distribuído",
+      "veredito": "correta",
+      "fonte": "OWASP Top 10:2025, Introduction (repositório oficial github.com/OWASP/Top10, 2025/docs/en/0x00_2025-Introduction.md): 'an expansion of A06:2021-Vulnerable and Outdated Components [...] dependencies, build systems, and distribution infrastructure'"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "ela é uma das duas categorias que entraram pela pesquisa com a comunidade, e não só pelos dados de teste. A outra é a A zero nove, Security Logging and Alerting Failures",
+      "veredito": "correta",
+      "fonte": "OWASP Top 10:2025, Introduction (repositório oficial github.com/OWASP/Top10, 2025/docs/en/0x00_2025-Introduction.md): A03 'overwhelmingly voted a top concern in the community survey'; A09 'again voted into a position in the list from the community survey participants'"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "É uma lista das categorias de risco mais críticas em aplicações web, montada com dados de testes enviados por empresas e com uma pesquisa com a comunidade. Mais críticas, não necessariamente mais comuns",
+      "veredito": "correta",
+      "fonte": "OWASP Top 10:2025, Introduction (repositório oficial github.com/OWASP/Top10, 2025/docs/en/0x00_2025-Introduction.md) ('The Ten Most Critical Web Application Security Risks'; seções Methodology e 'Why we use a community survey')"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "o próprio OWASP diz que é um documento de conscientização. Não é um padrão pra auditar nem um checklist de conformidade",
+      "veredito": "correta",
+      "fonte": "OWASP Top 10:2025, Establishing a Modern Application Security Program, seção 'Using the OWASP Top 10 as a standard': 'primarily an awareness document'; recomenda o ASVS para quem quer um padrão verificável"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "A zero um, Broken Access Control, que continua no topo e agora absorve o SSRF",
+      "veredito": "correta",
+      "fonte": "OWASP Top 10:2025, Introduction (repositório oficial github.com/OWASP/Top10, 2025/docs/en/0x00_2025-Introduction.md): 'SSRF has been rolled into this category'"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "A zero dois, Security Misconfiguration. A zero três, Software Supply Chain Failures. A zero quatro, Cryptographic Failures. A zero cinco, Injection. A zero seis, Insecure Design. A zero sete, Authentication Failures. A zero oito, Software or Data Integrity Failures. A zero nove, Security Logging and Alerting Failures. E A dez, Mishandling of Exceptional Conditions",
+      "veredito": "correta",
+      "fonte": "OWASP Top 10:2025, Introduction (repositório oficial github.com/OWASP/Top10, 2025/docs/en/0x00_2025-Introduction.md): lista das dez categorias"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "que é nova e fala de erro e exceção mal tratados, tipo o sistema que falha aberto em vez de falhar fechado",
+      "veredito": "correta",
+      "fonte": "OWASP Top 10:2025, Introduction (repositório oficial github.com/OWASP/Top10, 2025/docs/en/0x00_2025-Introduction.md) e A10_2025: 'improper error handling, logical errors, failing open'; CWE-636 Not Failing Securely"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "Era, em dois mil e vinte e um. Na edição de dois mil e vinte e cinco ela é a A zero cinco",
+      "veredito": "correta",
+      "fonte": "OWASP Top 10:2025, Introduction (repositório oficial github.com/OWASP/Top10, 2025/docs/en/0x00_2025-Introduction.md): Injection 'falls two spots from #3 to #5'"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "Não caiu de importância por mágica: a lista mudou de método e de dados",
+      "veredito": "correta",
+      "fonte": "OWASP Top 10:2025, Introduction (repositório oficial github.com/OWASP/Top10, 2025/docs/en/0x00_2025-Introduction.md): dados sem restrição de CWE (diferente de 2021), 589 CWEs, reestruturação das categorias; Security Misconfiguration e Software Supply Chain Failures passaram à frente"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "nenhuma ferramenta cobre as dez. O Top 10 avisa isso",
+      "veredito": "correta",
+      "fonte": "OWASP Top 10:2025, Establishing a Modern Application Security Program, seção 'Using the OWASP Top 10 as a standard': 'Tools cannot comprehensively detect, test, or protect against the OWASP Top 10 [...] A06:2025-Insecure Design'"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "Design inseguro se pega na modelagem de ameaças, que a gente fez lá no segundo episódio",
+      "veredito": "correta",
+      "fonte": "OWASP Top 10:2025, A06 (modelagem de ameaças como prevenção); curriculum se-002 'STRIDE na prática'"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "Já a A zero cinco, Injection, é terreno clássico de análise estática. E Broken Access Control, a número um, é o meio-termo: às vezes a ferramenta pega, mas na maior parte das vezes é teste e gente lendo código",
+      "veredito": "correta",
+      "fonte": "OWASP DevSecOps Guideline (github.com/OWASP/DevSecOpsGuideline, current-version), 2.2.3 Secure Code Review: 'Scanners rarely detect broken access control or business-logic flaws'; conhecimento consolidado sobre SAST e injeção"
+    },
+    {
+      "fala": 38,
+      "afirmacao": "É análise de caixa branca: a ferramenta lê o código-fonte sem executar e procura padrões perigosos",
+      "veredito": "correta",
+      "fonte": "OWASP DevSecOps Guideline (github.com/OWASP/DevSecOpsGuideline, current-version), 2.3.1.1 SAST: 'without executing it — a white-box technique'"
+    },
+    {
+      "fala": 38,
+      "afirmacao": "A vantagem é que roda cedo, no pull request ou até no editor. A desvantagem, que o próprio Guideline discute, é o falso positivo. A ferramenta não entende o contexto",
+      "veredito": "correta",
+      "fonte": "OWASP DevSecOps Guideline (github.com/OWASP/DevSecOpsGuideline, current-version), 2.3.1.1 SAST: 'runs early (in the IDE, at pre-commit, and in CI)'; 'SAST cannot see runtime or environment context — it produces false positives'"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "Compara as versões do seu lockfile com bases de vulnerabilidades conhecidas",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado (npm audit consulta o registro de advisories a partir da árvore de dependências)"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "O NIST SP oitocentos duzentos e dezoito, o Secure Software Development Framework, ou SSDF, de Murugiah Souppaya, Karen Scarfone e Donna Dodson",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-218 (SSDF 1.1); referencias_base nist-ssdf"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "a pê dáblio quatro ponto quatro: verificar se os componentes de terceiros que você usa atendem aos seus requisitos de segurança ao longo de toda a vida deles, inclusive com detecção automática de vulnerabilidades conhecidas",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-218 (SSDF 1.1), PW.4.4: 'Verify that acquired commercial, open-source, and all other third-party software components comply with the requirements [...] throughout their life cycles'; exemplo 'Build into the toolchain automatic detection of known vulnerabilities in software components'"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "O SSDF, na prática pê dáblio sete, trata revisão e análise de código como uma coisa só: revisar ou analisar o código legível por humanos pra achar vulnerabilidades",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-218 (SSDF 1.1), PW.7: 'Review and/or Analyze Human-Readable Code to Identify Vulnerabilities and Verify Compliance with Security Requirements'"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "E a primeira tarefa dela é decidir, pra cada parte do código, se vai ser revisão humana, análise por ferramenta ou as duas",
+      "veredito": "imprecisa",
+      "correcao": "Tirar 'pra cada parte do código', que o texto não diz: a primeira tarefa da PW.7 é decidir, conforme a política da organização, se vai ser revisão humana, análise por ferramenta ou as duas.",
+      "fonte": "NIST SP 800-218 (SSDF 1.1), PW.7.1: 'Determine whether code review [...] and/or code analysis [...] should be used, as defined by the organization'"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "O Guideline, na parte de Secure Code Review, também põe a revisão humana como complemento da automação, e não como substituta",
+      "veredito": "correta",
+      "fonte": "OWASP DevSecOps Guideline (github.com/OWASP/DevSecOpsGuideline, current-version), 2.2.3 Secure Code Review, 'Pairing review with automation': 'Reviewers should spend attention on what tools cannot judge. Let automation handle the repeatable checks'"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "A pê dáblio oito é testar o código executável, o sistema rodando. É onde entram os testes de segurança automatizados e, quando faz sentido, teste de intrusão",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-218 (SSDF 1.1), PW.8: 'Test Executable Code to Identify Vulnerabilities [...]'; PW.8.1/PW.8.2 (testes automatizados e teste de intrusão como exemplos)"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "A prática pê ó três do SSDF fala justamente disso: definir e manter a toolchain que apoia o desenvolvimento seguro",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-218 (SSDF 1.1), PO.3 'Implement Supporting Toolchains' (PO.3.1 especificar as ferramentas; PO.3.2 implantar, operar e manter)"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "o SSDF não manda usar esta ou aquela ferramenta. Ele descreve resultados. A introdução diz que ele é um conjunto de práticas que você encaixa no ciclo que já tem",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-218 (SSDF 1.1), seção 1: foco em resultados e não em ferramentas; práticas a serem integradas a cada implementação de SDLC"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "no SSDF, na prática pê ó quatro: definir critérios para as verificações de segurança e acompanhar esses critérios ao longo do ciclo",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-218 (SSDF 1.1), PO.4 'Define and Use Criteria for Software Security Checks'; PO.4.1 'Define criteria for software security checks and track throughout the SDLC'"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "segundo o próprio framework, registrar as aprovações, as rejeições e as exceções",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-218 (SSDF 1.1), PO.4.2, exemplo: 'Record security check approvals, rejections, and exception requests as part of the workflow and tracking system'"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "E estava no vite e no vitest, que são de build e de teste",
+      "veredito": "correta",
+      "fonte": "Issue lmorchard/wideboi#411 (https://github.com/lmorchard/wideboi/issues/411): advisories em vite e @vitest/mocker"
+    },
+    {
+      "fala": 62,
+      "afirmacao": "A própria issue sugere isso como plano B: fixar uma versão de transição com uma lista de permissões, se o salto de versão for grande demais",
+      "veredito": "correta",
+      "fonte": "Issue lmorchard/wideboi#411 (https://github.com/lmorchard/wideboi/issues/411): 'consider whether a transitional pin + allowlist is acceptable short-term'"
+    },
+    {
+      "fala": 64,
+      "afirmacao": "O Guideline, na parte de Security Gates, discute exatamente isso: o que quebra o build, o que vira só aviso, como lidar com o ruído e como tratar exceção",
+      "veredito": "correta",
+      "fonte": "OWASP DevSecOps Guideline (github.com/OWASP/DevSecOpsGuideline, current-version), 2.3.5 Security Gates: 'Decide what blocks before wiring up tools', 'Tune relentlessly', 'Exception and risk-acceptance process' (exceções com prazo, que reativam o gate ao vencer)"
+    },
+    {
+      "fala": 68,
+      "afirmacao": "regra nova entra alertando. Você observa quanto barulho ela faz no seu código e só depois promove pra bloqueio",
+      "veredito": "correta",
+      "fonte": "OWASP DevSecOps Guideline (github.com/OWASP/DevSecOpsGuideline, current-version), 2.3.5 Security Gates: 'Don't flip everything to block on day one [...] Start soft and tighten'"
+    },
+    {
+      "fala": 74,
+      "afirmacao": "Quanto mais cedo a verificação, mais barato corrigir, mas menos contexto a ferramenta tem",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-218 (SSDF 1.1), seção 1 (shifting left); OWASP DevSecOps Guideline (github.com/OWASP/DevSecOpsGuideline, current-version), 2.3.1.1 SAST (falta de contexto de execução)"
+    },
+    {
+      "fala": 77,
+      "afirmacao": "Se você ainda não trabalha na área, abra a pasta ponto github barra workflows do repositório do Pebacast, escolha três categorias do Top 10 e veja se algum workflow verifica cada uma",
+      "veredito": "correta",
+      "fonte": "Repositório público github.com/lucas-jdev/pebacast: .github/workflows existe e abre sem login (alvos.yml, testes.yml, site.yml etc.); dá para fazer sem emprego nem sistema privado"
+    },
+    {
+      "fala": 80,
+      "afirmacao": "O próximo episódio da saga Segurança é sobre árvores de ataque",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/seguranca.yaml, se-006"
+    }
+  ]
+}

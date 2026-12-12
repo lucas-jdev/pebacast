@@ -1,0 +1,344 @@
+{
+  "episodio": "se-005",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Boa noite, bom dia, boa tarde, seja qual for a hora aí, bem-vindo ao Pebacast, o podcast pra quem quer entender arquitetura de verdade! Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o assunto é como colocar segurança dentro do dia a dia de quem desenvolve, do commit até o merge."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o quinto episódio da saga Segurança. A gente já aprendeu a pensar como atacante, modelou ameaças com STRIDE, trocou a confiança na rede pela confiança na identidade e, no episódio passado, falou de segredos: onde moram, como se trocam e o que fazer quando vazam. E quem volta pra conversar comigo é a Yasmin. Ela começou em competições de CTF na faculdade, passou por testes de intrusão numa consultoria e hoje lidera segurança de aplicações num banco digital."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Oi, Davi! Oi, você que está ouvindo. Hoje o assunto é o meu preferido: o pipeline, que é onde a segurança vira hábito ou vira enfeite."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos pro caso real. Ele veio do GitHub, de uma issue aberta no dia nove de dezembro num projeto de código aberto chamado wideboi. O projeto tem um passo no pipeline chamado Run dependency audits, que roda o npm audit na parte web. E esse passo começou a falhar."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Falhar por quê? Alguém subiu código ruim?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Não! Esse é o ponto. Ninguém mexeu em nada. Saíram alertas de segurança novos contra as versões que o projeto usava do vite e do vitest, que são ferramentas de build e de teste. O audit listou três vulnerabilidades, duas moderadas e uma alta. Quem abriu a issue chamou isso de dependency drift: o código fica parado, mas o mundo em volta dele muda."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E a correção era só rodar npm audit fix?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Também não. A correção exigia subir de versão maior: o vite da seis pra oito, o vitest da quatro pra cinco. E a issue diz com todas as letras que um salto desses pode quebrar o build e os testes, então precisa de uma mudança só pra ele."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E enquanto isso?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Enquanto isso, o passo vermelho travava um pull request sem relação nenhuma com o problema, uma correção no parser da linha de comando. Foi o próprio autor dessa correção que encontrou a falha e abriu a issue. A falha acontecia no main de qualquer jeito, com ou sem aquele pull request. Aí o dono do repositório fez um commit que deixa o passo de auditoria só informativo, com continue-on-error, e escreveu na mensagem que era assim até resolver a issue quatrocentos e onze. A issue continua aberta."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Que caso bom. Pequeno, honesto e acontece em todo time toda semana. Então me diz: se você fosse montar a segurança desse pipeline do zero, o que você faria?",
+      "estilo": "animada"
+    },
+    {
+      "persona": "davi",
+      "texto": "Sinceramente? Liga tudo. Análise estática no código, auditoria de dependências, scanner de container, tudo no modo mais rigoroso, e qualquer achado quebra o build. Segurança não se negocia, né? Se tem vulnerabilidade, não entra."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Beleza. Agora finge que eu sou o atacante.",
+      "estilo": "sorrindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "Fingindo."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Primeira pergunta. No caso do wideboi, o gate estava no modo mais rigoroso, exatamente como você quer. O que o time fez quando ele travou um pull request inocente?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Desligou. Quer dizer, deixou só avisando."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Pois é. E com o continue-on-error, o que acontece se amanhã alguém adicionar uma dependência de produção com uma vulnerabilidade crítica?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. O passo roda, acha a crítica, imprime no log e o pipeline fica verde?",
+      "estilo": "mais devagar"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Fica verde. O gate não distingue mais a dívida antiga, que todo mundo já conhece, do problema novo que acabou de entrar. E quem é que lê log de passo verde?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ninguém. Eu com certeza não.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Então essa é a ironia. O bloqueio total, sem critério, é o caminho mais curto pro bloqueio nenhum. Como atacante, eu nem preciso enganar a sua ferramenta. Eu espero o seu time se cansar dela."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas o projeto não fez nada errado, fez? Ele não tinha como subir duas versões maiores na pressa."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Não fez nada errado, e a reação foi até bem honesta: um comentário no workflow, o número da issue na mensagem, um registro de por que o portão abriu. O que falta ali é o que eu chamaria de exceção bem feita. Mas antes de chegar nela, deixa eu te fazer outra pergunta. Pra que serve esse passo de auditoria?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Pra achar vulnerabilidade nas dependências."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Qual tipo de risco?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Risco de usar uma biblioteca com falha conhecida."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso tem nome na lista mais famosa da área. O OWASP Top 10, na edição de dois mil e vinte e cinco, tem uma categoria chamada Software Supply Chain Failures, a A zero três. Ela amplia o que em dois mil e vinte e um era Vulnerable and Outdated Components: não é só a biblioteca desatualizada, é a cadeia inteira de como o seu software é construído e distribuído. E segundo a introdução do próprio Top 10, ela é uma das duas categorias que entraram pela pesquisa com a comunidade, e não só pelos dados de teste. A outra é a A zero nove, Security Logging and Alerting Failures."
+    },
+    {
+      "persona": "davi",
+      "texto": "Espera, vamos dar um passo atrás. O que é exatamente esse Top 10? É uma lista dos ataques mais comuns?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Quase, e o quase importa. É uma lista das categorias de risco mais críticas em aplicações web, montada com dados de testes enviados por empresas e com uma pesquisa com a comunidade. Mais críticas, não necessariamente mais comuns. E o próprio OWASP diz que é um documento de conscientização. Não é um padrão pra auditar nem um checklist de conformidade."
+    },
+    {
+      "persona": "davi",
+      "texto": "E quais são as dez? Fala rapidinho."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Vou falar em inglês, que é como você vai encontrar nas ferramentas. A zero um, Broken Access Control, que continua no topo e agora absorve o SSRF. A zero dois, Security Misconfiguration. A zero três, Software Supply Chain Failures. A zero quatro, Cryptographic Failures. A zero cinco, Injection. A zero seis, Insecure Design. A zero sete, Authentication Failures. A zero oito, Software or Data Integrity Failures. A zero nove, Security Logging and Alerting Failures. E A dez, Mishandling of Exceptional Conditions, que é nova e fala de erro e exceção mal tratados, tipo o sistema que falha aberto em vez de falhar fechado."
+    },
+    {
+      "persona": "davi",
+      "texto": "Injection era a terceira, não era? Eu lembro de ter estudado isso."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Era, em dois mil e vinte e um. Na edição de dois mil e vinte e cinco ela é a A zero cinco. Não caiu de importância por mágica: a lista mudou de método e de dados. Por isso, quando alguém disser o número de uma categoria, pergunte de qual edição."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá. E por que essa lista importa pro meu pipeline?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Porque ela te obriga a uma pergunta desconfortável: pra cada categoria, o que no meu processo pegaria isso? E a resposta honesta é que nenhuma ferramenta cobre as dez. O Top 10 avisa isso. Pensa na A zero seis, Insecure Design. Que ferramenta acha um design inseguro?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Nenhuma, imagino. Design é decisão, não é linha de código."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Exato. Design inseguro se pega na modelagem de ameaças, que a gente fez lá no segundo episódio, e na revisão. Já a A zero cinco, Injection, é terreno clássico de análise estática. E Broken Access Control, a número um, é o meio-termo: às vezes a ferramenta pega, mas na maior parte das vezes é teste e gente lendo código."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos falar dessas ferramentas. Análise estática é aquele SAST, né?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso. O OWASP DevSecOps Guideline tem uma seção só pra SAST. É análise de caixa branca: a ferramenta lê o código-fonte sem executar e procura padrões perigosos, tipo uma entrada do usuário que chega numa consulta ao banco sem tratamento. A vantagem é que roda cedo, no pull request ou até no editor. A desvantagem, que o próprio Guideline discute, é o falso positivo. A ferramenta não entende o contexto, então ela grita em coisa que não é problema."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a verificação de dependências é outra coisa."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Outra coisa. Ela não olha o seu código, olha o que você importou. Compara as versões do seu lockfile com bases de vulnerabilidades conhecidas. O NIST SP oitocentos duzentos e dezoito, o Secure Software Development Framework, ou SSDF, de Murugiah Souppaya, Karen Scarfone e Donna Dodson, tem uma tarefa pra isso, a pê dáblio quatro ponto quatro: verificar se os componentes de terceiros que você usa atendem aos seus requisitos de segurança ao longo de toda a vida deles, inclusive com detecção automática de vulnerabilidades conhecidas."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ao longo da vida. Então é exatamente o caso do wideboi! O componente estava bom quando entrou e deixou de estar depois.",
+      "estilo": "surpreso"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso. E aqui vem a primeira lição sobre onde posicionar as coisas. Se a única auditoria de dependências roda no pull request, quem descobre o drift?"
+    },
+    {
+      "persona": "davi",
+      "texto": "O azarado que abriu o próximo pull request. Que foi o que aconteceu com a correção do parser."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Exatamente. O azarado paga por uma dívida que não é dele. Por isso eu gosto de separar duas perguntas. No pull request, a pergunta é: o que esta mudança introduziu? No main, num job agendado, a pergunta é: o que mudou no mundo desde ontem? A primeira pode bloquear o merge. A segunda abre uma issue com dono e prazo e alerta o time."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. O mesmo npm audit, rodando em dois lugares, com duas consequências diferentes."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso. A ferramenta é a mesma, a pergunta é diferente. E a revisão de código entra onde?"
+    },
+    {
+      "persona": "davi",
+      "texto": "No pull request, claro. Alguém aprova antes do merge."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E o que essa pessoa procura?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Se o código funciona, se está legível. Segurança, sinceramente, só se pular na cara."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E é aí que mora o buraco. O SSDF, na prática pê dáblio sete, trata revisão e análise de código como uma coisa só: revisar ou analisar o código legível por humanos pra achar vulnerabilidades. Na minha experiência, a ferramenta cuida do que é padrão e repetitivo, e a revisão humana fica com o que ela não enxerga: regra de negócio, controle de acesso, um endpoint novo que ninguém lembrou de proteger. O Guideline, na parte de Secure Code Review, também põe a revisão humana como complemento da automação, e não como substituta."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a pê dáblio oito?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "A pê dáblio oito é testar o código executável, o sistema rodando. É onde entram os testes de segurança automatizados e, quando faz sentido, teste de intrusão. Então, montando o ciclo: no editor e no pull request, análise estática e verificação do que entrou de dependência nova. No pull request, revisão humana com olho em controle de acesso e design. No main, auditoria agendada. E perto da entrega, teste do executável."
+    },
+    {
+      "persona": "davi",
+      "texto": "E quem escolhe todas essas ferramentas?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "A prática pê ó três do SSDF fala justamente disso: definir e manter a toolchain que apoia o desenvolvimento seguro. E repara que o SSDF não manda usar esta ou aquela ferramenta. Ele descreve resultados. A introdução diz que ele é um conjunto de práticas que você encaixa no ciclo que já tem."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, agora a parte que eu queria desde o começo. O que bloqueia e o que só alerta? Porque eu tô vendo que bloquear tudo não dá, mas alertar tudo também é desligar."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Essa é a pergunta certa. E a resposta começa no SSDF, na prática pê ó quatro: definir critérios para as verificações de segurança e acompanhar esses critérios ao longo do ciclo. Critério escrito, Davi, não humor do dia. E, segundo o próprio framework, registrar as aprovações, as rejeições e as exceções."
+    },
+    {
+      "persona": "davi",
+      "texto": "E que critério você usaria?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Vou te dar o meu, e é opinião minha, não regra de norma. Eu bloqueio o merge quando o achado foi introduzido pela mudança, tem severidade alta ou crítica, a regra que pegou tem pouco falso positivo e o código vai pra produção. Segredo no código eu bloqueio sempre, você lembra do episódio passado. O resto vira alerta com dono. Achado antigo, regra barulhenta que ainda está sendo calibrada, vulnerabilidade só em ferramenta de desenvolvimento: tudo isso alerta, entra no backlog e tem prazo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Mas peraí. No caso do wideboi era uma vulnerabilidade alta. Pelo seu critério, bloquearia?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Boa. Ela era alta, mas não foi introduzida pela mudança do pull request. E estava no vite e no vitest, que são de build e de teste. Isso não quer dizer que não importa: ferramenta de build comprometida é justamente assunto da A zero três. Mas quer dizer que a decisão não é do autor da correção do parser. Pelo meu critério, o pull request passa, e o job agendado no main alerta, com issue aberta e dono."
+    },
+    {
+      "persona": "davi",
+      "texto": "Que foi mais ou menos o que eles fizeram."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Mais ou menos. E o mais ou menos é onde está a lição. Eles abriram o portão inteiro. O que eu faria é abrir só a fresta: uma lista de exceções com aqueles alertas específicos, o motivo, o dono e uma data de validade. O resto do gate continua valendo. A própria issue sugere isso como plano B: fixar uma versão de transição com uma lista de permissões, se o salto de versão for grande demais."
+    },
+    {
+      "persona": "davi",
+      "texto": "Data de validade numa exceção? Isso existe?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Deveria existir sempre. Exceção sem prazo é decisão permanente disfarçada. Daqui a seis meses ninguém lembra por que aquele continue-on-error está lá, e ele vira parte da paisagem. O Guideline, na parte de Security Gates, discute exatamente isso: o que quebra o build, o que vira só aviso, como lidar com o ruído e como tratar exceção. E eu tenho uma regra prática. Quando a exceção vence, o pipeline volta a falhar sozinho. Aí alguém precisa decidir de novo, em voz alta."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se o time decidir renovar a exceção?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Pode, desde que fique registrado quem renovou e por quê. Eu já vi exceção ser renovada por anos. Isso não é falha da ferramenta, é uma decisão de risco. Só que tem que aparecer como decisão, com nome, e não como esquecimento.",
+      "estilo": "séria"
+    },
+    {
+      "persona": "davi",
+      "texto": "E o falso positivo da análise estática? Se eu bloqueio e a ferramenta estava errada?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Aí você precisa de um caminho rápido e rastreável pra marcar como falso positivo, com justificativa, de preferência revisado por outra pessoa. Se marcar for difícil, o time desliga a regra. Se for fácil demais e sem registro, o time marca tudo. E uma dica: regra nova entra alertando. Você observa quanto barulho ela faz no seu código e só depois promove pra bloqueio."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. É tipo um teste instável. Se ele falha de vez em quando, todo mundo aprende a rodar de novo sem ler."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Exatamente isso. E o gate que ninguém respeita é pior do que gate nenhum, porque ainda dá a sensação de que tem alguém de guarda."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então deixa eu tentar resumir os trade-offs. Bloquear muito me dá a sensação de segurança, mas gera atrito, trava gente inocente e o time acaba desligando o portão. Alertar muito é barato e não atrapalha ninguém, só que alerta sem dono não é lido. O meio-termo dá mais trabalho, porque eu preciso escrever critério, manter lista de exceção e revisar prazo."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E o que você ganha com esse trabalho?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ganho que o bloqueio, quando acontece, é levado a sério. E que a dívida antiga fica visível em vez de escondida num passo verde."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Perfeito. E tem mais um trade-off, de posição. Quanto mais cedo a verificação, mais barato corrigir, mas menos contexto a ferramenta tem. Quanto mais tarde, mais contexto e mais caro. Por isso não é escolher um lugar, é distribuir."
+    },
+    {
+      "persona": "davi",
+      "texto": "Beleza, vou resumir tudo então. O OWASP Top 10 de dois mil e vinte e cinco é uma lista das categorias de risco mais críticas em aplicações web, serve pra conscientizar, e não é checklist. Ele me ajuda a perguntar o que no meu processo pega cada categoria, e eu vou descobrir que algumas, como Insecure Design, nenhuma ferramenta pega. No ciclo, a análise estática olha o meu código cedo, a verificação de dependências olha o que eu importei e precisa rodar também no main, porque o mundo muda sem ninguém commitar, a revisão humana cuida do que a ferramenta não entende, e o teste do executável vem depois. E o que bloqueia é decidido por critério escrito: problema novo, grave, confiável e indo pra produção. O resto alerta, com dono e prazo. E toda exceção fica registrada, com motivo e validade."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Eu não teria falado melhor. E repara que nada disso exigiu comprar uma ferramenta nova.",
+      "estilo": "sorrindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "Fechado. Então vamos pro desafio. Escolha três categorias do OWASP Top 10 de dois mil e vinte e cinco e confira se o pipeline do seu time tem alguma verificação automática para cada uma. Para a que não tem, proponha uma verificação, que pode ser uma ferramenta, um teste ou um item de revisão de código, e diga se ela deve bloquear o merge ou só alertar. Se você ainda não trabalha na área, abra a pasta ponto github barra workflows do repositório do Pebacast, escolha três categorias do Top 10 e veja se algum workflow verifica cada uma; para a que faltar, proponha a verificação e diga se ela bloquearia ou só alertaria."
+    },
+    {
+      "persona": "davi",
+      "texto": "Yasmin, muito obrigado. Eu vou procurar todos os continue-on-error do meu pipeline hoje mesmo.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Eu que agradeço, Davi. E você que ouviu até aqui: um portão sempre aberto é só uma parede pintada."
+    },
+    {
+      "persona": "davi",
+      "texto": "O próximo episódio da saga Segurança é sobre árvores de ataque, e como pensar no objetivo de quem ataca. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Esse foi o Pebacast. Obrigado por ouvir, e até a próxima!"
+    }
+  ],
+  "desafio": "Escolha três categorias do OWASP Top 10:2025 e confira se o pipeline do seu time tem alguma verificação automática para cada uma. Para a que não tem, proponha uma verificação (ferramenta, teste ou item de revisão de código) e diga se ela deve bloquear o merge ou só alertar.",
+  "desafio_iniciante": "Abra a pasta .github/workflows do repositório do Pebacast, escolha três categorias do OWASP Top 10:2025 e veja se algum workflow verifica cada uma; para a que faltar, proponha a verificação e diga se ela bloquearia o merge ou só alertaria.",
+  "fontes": [
+    "OWASP Top 10:2025, OWASP, seções Introduction e Establishing a Modern Application Security Program",
+    "NIST SP 800-218: Secure Software Development Framework (SSDF) Version 1.1, Souppaya, Scarfone e Dodson, seção 1 e práticas PO.3, PO.4, PW.4.4, PW.7 e PW.8",
+    "OWASP DevSecOps Guideline, OWASP, seções 2.2.3 Secure Code Review, 2.3.1.1 SAST e 2.3.5 Security Gates"
+  ]
+}
