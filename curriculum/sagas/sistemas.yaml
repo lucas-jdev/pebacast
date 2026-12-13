@@ -52,6 +52,24 @@ referencias_base:
     autores: [OASIS]
     ano: 2019
     tipo: norma
+  - id: berenson-1995
+    titulo: A Critique of ANSI SQL Isolation Levels
+    autores: [Hal Berenson, Phil Bernstein, Jim Gray, Jim Melton, Elizabeth O'Neil, Patrick O'Neil]
+    ano: 1995
+    url: https://arxiv.org/abs/cs/0701157
+    tipo: artigo
+  - id: postgres-isolamento
+    titulo: "PostgreSQL Documentation: Transaction Isolation"
+    autores: [PostgreSQL Global Development Group]
+    edicao: current (versão 19 na leitura de 2026-12-13)
+    url: https://www.postgresql.org/docs/current/transaction-iso.html
+    tipo: site
+  - id: mysql-isolamento
+    titulo: "MySQL 8.4 Reference Manual: Transaction Isolation Levels"
+    autores: [Oracle]
+    edicao: "8.4"
+    url: https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html
+    tipo: site
 
 episodios:
   - id: si-001
@@ -193,18 +211,46 @@ episodios:
   - id: si-006
     titulo: "Transações e níveis de isolamento"
     objetivos:
-      - Explicar as garantias de atomicidade, consistência, isolamento e durabilidade
-      - Comparar níveis de isolamento pelas anomalias que eles permitem
-      - Reconhecer a anomalia de escrita enviesada num caso real
+      - Explicar atomicidade, consistência, isolamento e durabilidade, e por que a consistência depende da aplicação
+      - Comparar read committed, snapshot isolation e serializável pelas anomalias que cada um permite
+      - Reconhecer o write skew num caso real
     pre_requisitos: [si-002]
     referencias:
       - fonte: ddia
         capitulos: [7]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        secoes: ["The Meaning of ACID", "Read Committed", "Snapshot Isolation and Repeatable Read",
+                 "Preventing Lost Updates", "Write Skew and Phantoms", "Serializability"]
+      - fonte: berenson-1995
+        secoes: ["Table 4"]
+      - fonte: postgres-isolamento
+      - fonte: mysql-isolamento
+    # Conferido em 2026-12-13 no sumário e na prévia da O'Reilly (1ª ed., só títulos e abertura do
+    # cap. 7) e em notas de leitura independentes que concordam, e não no livro. Cap. 7: "The Meaning
+    # of ACID", base do objetivo 1 (atomicidade é poder abortar e descartar as escritas; o C é
+    # propriedade da aplicação, que define os invariantes, e não do banco; "ACID compliant" diz
+    # pouco, o termo virou quase marketing). "Read Committed", "Snapshot Isolation and Repeatable
+    # Read", "Preventing Lost Updates" e "Serializability", base do objetivo 2, com a Table 4 de
+    # Berenson et al. lida no original: read committed impede dirty read e dirty write; snapshot
+    # isolation impede também lost update e read skew, mas permite write skew. Lidos nas docs
+    # oficiais: o PostgreSQL usa read committed por padrão, e o repeatable read dele é snapshot
+    # isolation, sem fantasmas, que aborta quem altera uma linha já alterada por outra transação; o
+    # MySQL/InnoDB usa repeatable read por padrão, com leituras de um snapshot e travas de intervalo
+    # só em leituras com trava, UPDATE e DELETE. "Write Skew and Phantoms", base do objetivo 3: os
+    # médicos de plantão e a reserva de sala; o padrão é ler, decidir pelo que leu e gravar outro
+    # objeto. A tradução da Novatec (2026, da 2ª ed.) mantém "write skew" em inglês: no roteiro,
+    # dizer o termo em inglês e explicar uma vez ("algo como escrita enviesada"). Na 2ª edição o
+    # tema virou o cap. 8, que também traz o 2PC. Não afirmar que repeatable read é igual em todo
+    # banco (no Oracle, "serializable" é snapshot isolation; o do MySQL não impede lost update), que
+    # o ACID garante consistência sozinho, que snapshot isolation é serializável nem que o read
+    # uncommitted do PostgreSQL lê dado sujo; não usar nome de usuário nem gasto duplo como exemplo
+    # do livro nem número de figura (não conferidos). Não detalhar relógios (si-007), retentativa de
+    # transação abortada e deduplicação (si-008) nem 2PC e sagas (si-009).
+    referencias_verificadas: true
     desafio: >-
-      Descubra o nível de isolamento padrão do banco que você usa e escreva
-      uma operação do seu sistema que poderia sofrer com ele.
+      Descubra o nível de isolamento padrão do banco que você usa. Depois ache
+      uma operação do seu sistema que lê um dado, decide com base nele e grava.
+      Diga se duas execuções ao mesmo tempo poderiam quebrar uma regra do
+      negócio nesse nível.
 
   - id: si-007
     titulo: "Relógios mentem: tempo em sistemas distribuídos"
