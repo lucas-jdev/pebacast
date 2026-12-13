@@ -1,0 +1,334 @@
+{
+  "episodio": "da-005",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Fala, gente boa, aqui começa mais um Pebacast, o podcast pra quem quer entender arquitetura de verdade! Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. E hoje o assunto é data mesh e a ideia de tratar o dado como produto."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o quinto episódio da saga Dados e Informação. A gente já passou por governança, com a pergunta sobre quem é o dono do dado, por qualidade e linhagem, e no último seguiu o dado da origem até o consumo. Hoje a pergunta é outra: e se cada área cuidasse dos próprios dados? Pra isso, quem está aqui de novo é a Camila, arquiteta de dados com treze anos de carreira, que começou como administradora de banco de dados numa operadora de telecom e hoje cuida da governança de dados numa healthtech. Camila, bem-vinda!"
+    },
+    {
+      "persona": "camila",
+      "texto": "Oi, Davi! Oi, você que está ouvindo. Hoje vou tentar provar que data mesh é bem menos sobre tecnologia do que parece."
+    },
+    {
+      "persona": "davi",
+      "texto": "Começou polêmica. Então bora pro caso, que veio do GitHub. Tem um projeto aberto chamado Data Product Portal. É um portal onde os times publicam os seus produtos de dados e onde outros times encontram e pedem acesso a eles."
+    },
+    {
+      "persona": "camila",
+      "texto": "Um catálogo com fluxo de acesso, então. E o que aconteceu lá?"
+    },
+    {
+      "persona": "davi",
+      "texto": "No dia sete de dezembro, alguém abriu um pull request que propõe um ADR, um registro de decisão de arquitetura, com o título de governança computacional. A ideia é colocar uma aba chamada Scorecard na página de cada produto de dados, com uma nota."
+    },
+    {
+      "persona": "camila",
+      "texto": "Uma nota calculada como?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Com onze verificações automáticas, divididas em quatro áreas: documentação, interoperabilidade, confiabilidade e reúso. Na documentação, olha se o produto tem descrição, um texto explicando do que se trata e instruções de uso. Na interoperabilidade, olha se tem pelo menos uma porta de saída publicada, se essas portas têm recursos técnicos configurados por trás, se tem esquema e se as colunas têm tipo e descrição."
+    },
+    {
+      "persona": "camila",
+      "texto": "E confiabilidade e reúso?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Confiabilidade olha se o último relatório de qualidade enviado deu sucesso e se os produtos dos quais esse aqui depende estão com nota acima de setenta e cinco por cento. E reúso é uma verificação só: pelo menos um outro produto de dados consumindo esse, com acesso aprovado e ativo. Todas com o mesmo peso."
+    },
+    {
+      "persona": "camila",
+      "texto": "Então um produto perfeito em tudo, mas que ninguém consome..."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tira noventa vírgula nove. Dez de onze. O exemplo está no próprio ADR. A nota é recalculada quando alguma coisa muda no portal, e tem uma rodada diária de reconciliação, com histórico guardado."
+    },
+    {
+      "persona": "camila",
+      "texto": "E o que acontece com quem tira nota baixa?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Nada, por enquanto. O ADR diz que a nota é consultiva: não muda visibilidade, não bloqueia acesso nem publicação. E ainda está como proposta, num pull request aberto, só com documentação."
+    },
+    {
+      "persona": "camila",
+      "texto": "Gostei de uma coisa nesse texto. Ele admite, com todas as letras, que ter documentação preenchida e recursos configurados é um indicador, não prova de qualidade do dado. Pouca gente escreve isso num documento de decisão."
+    },
+    {
+      "persona": "davi",
+      "texto": "Pois é. E olhando pra isso eu pensei: tá aí a receita. Lá na transportadora a gente tem um data lake central, com um time de dados que vive afogado em pedido. Então a gente divide o lago por área, cada time ganha a sua pasta, instala um portal desses com nota, e pronto, viramos data mesh. Cada um cuida do seu e a nota garante o resto.",
+      "estilo": "empolgado"
+    },
+    {
+      "persona": "camila",
+      "texto": "Tá, mas quem é o dono desse dado? Quando você divide o lago em pastas, quem decide o que entra na pasta do rastreamento de entregas?"
+    },
+    {
+      "persona": "davi",
+      "texto": "O time de rastreamento, ué. Os dados são deles."
+    },
+    {
+      "persona": "camila",
+      "texto": "E esse time sabe que agora ele tem um produto? Tem alguém lá cujo trabalho é cuidar de quem consome esse dado? Ou ele vai continuar fazendo o que faz hoje, entregando funcionalidade no aplicativo, e a pasta vai ficar lá, crescendo?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Você está dizendo que mudar o lugar do arquivo não muda quem se responsabiliza por ele."
+    },
+    {
+      "persona": "camila",
+      "texto": "Exato. Pasta com nome de time não é dono. Deixa eu dar nome aos bois. Data mesh é um termo da Zhamak Dehghani, e o livro de referência é Data Mesh: Delivering Data-Driven Value at Scale, de dois mil e vinte e dois. Ela organiza a ideia em quatro princípios, e a sua receita pegou só a casca de dois deles."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então me dá os quatro, que eu anoto."
+    },
+    {
+      "persona": "camila",
+      "texto": "O primeiro é o domínio como dono do dado. Quem gera e entende o dado analítico é quem responde por ele, e não um time central que recebe tudo e tenta adivinhar o significado. O segundo é o dado como produto. O terceiro é uma plataforma de dados de autosserviço. E o quarto é a governança federada e computacional."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o portal do caso entra onde?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Entra em três. O portal em si é um pedaço da plataforma de autosserviço: ele deixa o time publicar, descrever e liberar acesso sem abrir chamado pra ninguém. A nota é uma tentativa de governança computacional: regras que viram código e rodam sozinhas, em vez de um comitê revisando planilha. E o que a nota mede é justamente o que faz um dado parecer produto: descrição, esquema, qualidade reportada, consumidores."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o primeiro princípio, o do dono?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Esse o portal não resolve. Ele pressupõe. Repara que a nota fala de produtos publicados por times. Se o time não existe, ou não se sente dono, a nota mede um vazio."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas explica melhor esse primeiro. Por que o domínio, e não um time de dados especialista?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Por causa do significado. Vou te contar um caso. Numa empresa em que eu trabalhei, dois relatórios oficiais mostravam números diferentes para a mesma coisa. Os dois estavam certos, cada um com a sua definição. Um contava o cliente ativo por compra, o outro por cadastro. O time central de dados tinha montado os dois, a pedido de diretorias diferentes, sem ninguém do negócio dizer qual era a definição oficial."
+    },
+    {
+      "persona": "davi",
+      "texto": "E quem perdeu com isso?"
+    },
+    {
+      "persona": "camila",
+      "texto": "A reunião de diretoria, que passou uma hora discutindo qual número estava errado em vez de discutir o negócio. O time central não tinha como saber. Ele estava longe demais de onde o dado nasce. A proposta do data mesh é aproximar a responsabilidade analítica de quem entende o domínio. No livro, ela fala de dados alinhados à fonte, que o domínio expõe a partir das próprias operações, e de dados alinhados ao consumidor, montados para um uso específico."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. Na logística, quem sabe o que é entrega no prazo é o time de entregas, não o analista que nunca viu um romaneio."
+    },
+    {
+      "persona": "camila",
+      "texto": "Isso. Agora, o segundo princípio, que é o coração do episódio. O que você acha que muda quando eu chamo um dado de produto?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Sinceramente? Eu achava que era jeito bonito de falar de tabela.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "camila",
+      "texto": "Muita gente acha. Vamos contrastar com as duas formas mais comuns de tratar dado. A primeira é dado como ativo a acumular. A lógica é de patrimônio: quanto mais eu guardo, mais eu valho. É a estratégia de guardar tudo e ver depois, e o resultado é o data lake que vira depósito de arquivo sem dono."
+    },
+    {
+      "persona": "davi",
+      "texto": "Culpado. A gente tem uma pasta lá chamada histórico velho que ninguém tem coragem de apagar."
+    },
+    {
+      "persona": "camila",
+      "texto": "Todo mundo tem. A segunda forma é dado como subproduto de pipeline. O dado sai como resto do processo. O sistema operacional grava do jeito que convém pra ele, alguém escreve uma extração, e a tabela que sai do outro lado existe porque o pipeline existe, não porque alguém pensou em quem vai usar."
+    },
+    {
+      "persona": "davi",
+      "texto": "E dado como produto é o contrário disso."
+    },
+    {
+      "persona": "camila",
+      "texto": "É começar pelo consumidor. Um produto tem usuário, tem dono que responde pela experiência desse usuário e tem um padrão de qualidade combinado. A Dehghani lista características que um produto de dados precisa ter pra ser usável: ele precisa ser encontrável, endereçável, compreensível, confiável, acessível de forma nativa, interoperável, valioso por si só e seguro."
+    },
+    {
+      "persona": "davi",
+      "texto": "É bastante coisa. Encontrável e compreensível eu entendo, é o catálogo e a documentação. Mas valioso por si só?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Quer dizer que o produto precisa fazer sentido sozinho para quem o consome, sem que a pessoa tenha que juntar com cinco outras tabelas pra entender alguma coisa. E aqui volta a verificação de reúso do caso. Um produto com zero consumidores reprova. Isso é pensamento de produto: dado que ninguém usa não é produto, é estoque."
+    },
+    {
+      "persona": "davi",
+      "texto": "Mas aí eu pergunto o que o ouvinte perguntaria. Um dado que acabou de ser publicado não tem consumidor ainda. Ele começa reprovado?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Boa. Começa com essa verificação reprovada, e o próprio ADR reconhece o limite: diz que reúso é um indicador, e não uma medida universal de valor, porque ele não diferencia tipos de produto nessa primeira versão. Na minha opinião, é um alerta saudável. Se depois de alguns meses ainda não tem ninguém consumindo, alguém precisa perguntar por que aquilo existe."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá. E o terceiro princípio, a plataforma. Por que ela é princípio, e não detalhe de infraestrutura?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Porque sem ela a descentralização vira duplicação. Se cada domínio tiver que montar armazenamento, controle de acesso, catálogo e monitoramento do zero, você multiplica o esforço pelo número de times. A plataforma existe pra diminuir a carga cognitiva de quem vai publicar. O time de entregas tem que pensar no significado de entrega no prazo, e não em como configurar permissão no armazenamento."
+    },
+    {
+      "persona": "davi",
+      "texto": "Que nem a gente com a esteira de deploy. Ninguém no meu time sabe montar um cluster, e nem precisa."
+    },
+    {
+      "persona": "camila",
+      "texto": "A analogia é boa. E o quarto princípio é o mais incompreendido. Governança federada quer dizer que as regras globais, como identificar um cliente, como classificar um dado sensível, quais metadados todo produto precisa ter, são decididas em conjunto, por representantes dos domínios e da plataforma. Computacional quer dizer que essas regras são automatizadas e embutidas na plataforma e nos produtos, e não um checklist que alguém confere à mão uma vez por trimestre."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a nota do portal é exatamente isso."
+    },
+    {
+      "persona": "camila",
+      "texto": "É um começo disso. Repara que no caso as verificações são definidas no código, pelo time do portal, e não por uma federação de domínios. Pra um produto de código aberto que quer ser útil sem configuração, faz sentido. Numa empresa, eu ia querer que os domínios participassem da decisão sobre o que entra na nota."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu voltar pra minha receita, então. Se eu dividir o lago e instalar o portal, o que dá errado?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Me responde umas perguntas. O seu time de rastreamento tem alguém que saiba modelar dado analítico?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Não. A gente é backend. Eu sei escrever uma consulta, mas modelagem analítica nunca fiz."
+    },
+    {
+      "persona": "camila",
+      "texto": "E a liderança da área está disposta a tirar tempo de funcionalidade pra cuidar de produto de dados?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hoje? Difícil. O quadro de entregas já está lotado."
+    },
+    {
+      "persona": "camila",
+      "texto": "E quantos domínios a transportadora tem? Quantas fontes de dados, quantos consumidores?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Uns cinco ou seis domínios grandes. O time de dados central tem quatro pessoas."
+    },
+    {
+      "persona": "camila",
+      "texto": "Então o cenário provável é esse: você divide o lago, cada time recebe uma pasta e um portal, ninguém tem tempo nem habilidade pra cuidar dela, e daqui a seis meses você tem seis pequenos lagos sem dono em vez de um grande. E todos com nota de documentação zerada, ou, pior, com a descrição preenchida com a palavra teste só pra passar na verificação."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ai. Isso doeu porque eu consigo imaginar a pessoa fazendo.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "camila",
+      "texto": "Quando a nota vira meta, as pessoas otimizam a nota. Isso é opinião minha, mas é por isso que gosto que o ADR seja honesto sobre medir presença, e não verdade. Uma descrição preenchida não diz se a descrição está certa."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então como eu sei se a organização está pronta?"
+    },
+    {
+      "persona": "camila",
+      "texto": "No capítulo quinze, a Dehghani discute se faz sentido adotar data mesh agora e levanta critérios como a complexidade da organização, o apoio da liderança, a engenharia moderna nos times e o compromisso de longo prazo. Eu traduzo isso em sinais práticos de que não é a hora. Primeiro: o time central não é gargalo de verdade. Se quatro pessoas dão conta, descentralizar cria custo sem resolver dor."
+    },
+    {
+      "persona": "davi",
+      "texto": "Segundo?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Os domínios não têm capacidade de engenharia de dados, nem orçamento pra contratar. Terceiro: não existe plataforma, e ninguém vai construir uma. Quarto: as definições não estão acordadas. Se ninguém concorda sobre o que é cliente ativo, descentralizar só espalha a briga."
+    },
+    {
+      "persona": "davi",
+      "texto": "E quinto, imagino, a liderança achar que é projeto de três meses."
+    },
+    {
+      "persona": "camila",
+      "texto": "Esse é o mais perigoso. Data mesh é mudança de organização, de quem responde pelo quê, e não instalação de ferramenta."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se a organização não está pronta, faz o quê? Fica no lago central pra sempre?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Não precisa ser tudo ou nada. Dá pra pegar a ideia de dado como produto sem descentralizar nada. Escolhe um conjunto de dados que várias áreas usam, dá um dono com nome e sobrenome, escreve a documentação, combina um padrão de qualidade e mede quem consome. Isso funciona até com o time central como dono."
+    },
+    {
+      "persona": "davi",
+      "texto": "E onde entra a LGPD nisso? Você trabalha com dado de saúde, né?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Entra no seguro, que é uma das características do produto. Dado pessoal não é um dado qualquer. Um produto que tem dado de paciente precisa saber quem pode acessar e por quê antes de ser publicado, e nenhuma nota de documentação substitui isso. Na governança federada, classificar o que é sensível é justamente uma regra global que nenhum domínio pode decidir sozinho."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, então vamos aos trade-offs. O que eu ganho e o que eu perco em cada caminho?"
+    },
+    {
+      "persona": "camila",
+      "texto": "No modelo central, você ganha consistência e especialistas concentrados. Perde escala, porque o time central vira fila, e perde proximidade com o significado. No data mesh, você ganha escala e dado mais perto de quem o entende. Perde, ou melhor, paga: cada domínio precisa de gente com habilidade de dados, a plataforma custa caro pra construir e manter, e a consistência entre domínios passa a depender de governança que funciona."
+    },
+    {
+      "persona": "davi",
+      "texto": "E na governança automática, tipo a nota do portal?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Nota consultiva é barata de adotar e não trava ninguém, mas pode ser ignorada. Nota que bloqueia publicação força o padrão, mas gera atalho e frustração quando a regra não serve pra um caso. E verificação de presença é fácil de automatizar, enquanto verificação de verdade, se o dado bate com a realidade, é bem mais difícil."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi, agora pra resumir. Data mesh tem quatro princípios: o domínio é dono do dado, o dado é tratado como produto, existe uma plataforma de autosserviço pra ninguém reinventar a roda, e a governança é decidida em conjunto e executada por código. Dado como produto é o oposto de acumular tudo pra ver depois e de deixar a tabela sair como resto do pipeline: começa por quem consome, tem dono e tem padrão combinado. E a organização não está pronta quando o time central nem é gargalo, quando os domínios não têm gente nem tempo, quando não tem plataforma ou quando ninguém concorda sobre as definições. Nesses casos, dá pra começar com um produto de dados só, mesmo sem descentralizar.",
+      "estilo": "mais devagar"
+    },
+    {
+      "persona": "camila",
+      "texto": "Perfeito. E eu acrescentaria: o portal com nota é útil, mas é o último passo. Primeiro vem o dono."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos pro desafio. Escolha um conjunto de dados que outras áreas consomem e escreva o que faltaria para tratá-lo como produto: dono no domínio, como alguém o encontra, documentação, garantia de qualidade, forma de acesso e quem pode acessá-lo. E se você ainda não trabalha na área, faça o mesmo com o placar de votos do Pebacast, descrito em docs barra votos ponto md no repositório aberto do projeto no GitHub."
+    },
+    {
+      "persona": "camila",
+      "texto": "E repara que lá os recados são privados e o placar é público. Já é meia resposta sobre quem pode acessar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Camila, muito obrigado. Eu entrei querendo dividir o lago em pastas e saio querendo achar um dono."
+    },
+    {
+      "persona": "camila",
+      "texto": "Eu que agradeço, Davi. E você que ouviu até aqui: antes de perguntar onde guardar, pergunta pra quem é."
+    },
+    {
+      "persona": "davi",
+      "texto": "O próximo episódio da saga Dados e Informação é sobre privacidade desde a modelagem, e como a LGPD entra na arquitetura. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Esse foi o Pebacast. Obrigado por ouvir, e até a próxima!"
+    }
+  ],
+  "desafio": "Escolha um conjunto de dados que outras áreas consomem e escreva o que faltaria para tratá-lo como produto: dono no domínio, como alguém o encontra, documentação, garantia de qualidade, forma de acesso e quem pode acessá-lo.",
+  "desafio_iniciante": "Abra docs/votos.md e a pasta votos/ no repositório do Pebacast, github.com/lucas-jdev/pebacast, e trate o placar de votos devolvido pela rota /votos do Worker como um produto de dados: escreva quem seria o dono, como alguém o encontra, que documentação existe e o que falta, que garantia de qualidade há e quem pode acessá-lo, comparando com os recados, que são privados.",
+  "fontes": [
+    "Data Mesh: Delivering Data-Driven Value at Scale, Zhamak Dehghani, 1ª edição, 2022, caps. 1, 2, 3, 4, 5 e 15"
+  ]
+}

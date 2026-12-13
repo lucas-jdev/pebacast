@@ -1,0 +1,217 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "3181c10281c2b16ac13a673c0f896f26d450570a2c4f4cd3780061311583e83b",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "A gente já passou por governança, com a pergunta sobre quem é o dono do dado, por qualidade e linhagem, e no último seguiu o dado da origem até o consumo",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/dados.yaml: da-002 (Governança: dado sem dono é dado errado), da-003 (Qualidade, metadados e linhagem), da-004 (O ciclo de vida do dado: da origem ao consumo)"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "Este é o quinto episódio da saga Dados e Informação",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/dados.yaml, da-005"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "Tem um projeto aberto chamado Data Product Portal. É um portal onde os times publicam os seus produtos de dados e onde outros times encontram e pedem acesso a eles.",
+      "veredito": "correta",
+      "fonte": "README do conveyordata/data-product-portal (licença Apache, self-service, fluxo de aprovação de acesso)"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "No dia sete de dezembro, alguém abriu um pull request que propõe um ADR, um registro de decisão de arquitetura, com o título de governança computacional.",
+      "veredito": "correta",
+      "fonte": "ADR 0033 no PR #5114 (docs/adr/0033-computational-governance-v1.md, head 2cbc0cc), https://github.com/conveyordata/data-product-portal/pull/5114; primeiro commit 'Initial adr for computational governance' em 7/12/2026; noticia.json"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "A ideia é colocar uma aba chamada Scorecard na página de cada produto de dados, com uma nota.",
+      "veredito": "correta",
+      "fonte": "ADR 0033 no PR #5114 (docs/adr/0033-computational-governance-v1.md, head 2cbc0cc), https://github.com/conveyordata/data-product-portal/pull/5114: 'Ship a Scorecard tab on every Data Product page [...] a weighted score and history'"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "Com onze verificações automáticas, divididas em quatro áreas: documentação, interoperabilidade, confiabilidade e reúso.",
+      "veredito": "correta",
+      "fonte": "ADR 0033 no PR #5114 (docs/adr/0033-computational-governance-v1.md, head 2cbc0cc), https://github.com/conveyordata/data-product-portal/pull/5114, tabela Initial checks"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "Na documentação, olha se o produto tem descrição, um texto explicando do que se trata e instruções de uso.",
+      "veredito": "correta",
+      "fonte": "ADR 0033 no PR #5114 (docs/adr/0033-computational-governance-v1.md, head 2cbc0cc), https://github.com/conveyordata/data-product-portal/pull/5114: Description, About, Usage instructions"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "Na interoperabilidade, olha se tem pelo menos uma porta de saída publicada, se tem esquema e se as colunas têm tipo e descrição.",
+      "veredito": "imprecisa",
+      "correcao": "Na interoperabilidade são cinco verificações: pelo menos uma porta de saída publicada, se as portas têm recursos técnicos configurados por trás, se têm esquema e se as propriedades têm tipo e descrição. Do jeito que está, o ouvinte soma 3 + 4 + 2 + 1 = 10 verificações, e não as onze anunciadas na mesma fala.",
+      "fonte": "ADR 0033 no PR #5114 (docs/adr/0033-computational-governance-v1.md, head 2cbc0cc), https://github.com/conveyordata/data-product-portal/pull/5114: Published Output Port, Configured resources, Schema present, Property types, Property descriptions"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "Confiabilidade olha se o último relatório de qualidade enviado deu sucesso e se os produtos dos quais esse aqui depende estão com nota acima de setenta e cinco por cento.",
+      "veredito": "correta",
+      "fonte": "ADR 0033 no PR #5114 (docs/adr/0033-computational-governance-v1.md, head 2cbc0cc), https://github.com/conveyordata/data-product-portal/pull/5114: Reported quality (latest status success) e Upstream stability (score greater than 75%)"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "E reúso é uma verificação só: pelo menos um outro produto de dados consumindo esse, com acesso aprovado e ativo. Todas com o mesmo peso.",
+      "veredito": "correta",
+      "fonte": "ADR 0033 no PR #5114 (docs/adr/0033-computational-governance-v1.md, head 2cbc0cc), https://github.com/conveyordata/data-product-portal/pull/5114: Active consumption; 'All checks have weight 1 in v1'; grant aprovado, válido e não revogado"
+    },
+    {
+      "fala": 11,
+      "afirmacao": "Tira noventa vírgula nove. Dez de onze. O exemplo está no próprio ADR.",
+      "veredito": "correta",
+      "fonte": "ADR 0033 no PR #5114 (docs/adr/0033-computational-governance-v1.md, head 2cbc0cc), https://github.com/conveyordata/data-product-portal/pull/5114: 'with all 11 checks applicable, 10 passing and no Consuming Data Products, the score is 100 * 10 / 11 = 90.9%'"
+    },
+    {
+      "fala": 11,
+      "afirmacao": "A nota é recalculada quando alguma coisa muda no portal, e tem uma rodada diária de reconciliação, com histórico guardado.",
+      "veredito": "correta",
+      "fonte": "ADR 0033 no PR #5114 (docs/adr/0033-computational-governance-v1.md, head 2cbc0cc), https://github.com/conveyordata/data-product-portal/pull/5114: 'Input-driven with daily reconciliation'; seção History"
+    },
+    {
+      "fala": 13,
+      "afirmacao": "O ADR diz que a nota é consultiva: não muda visibilidade, não bloqueia acesso nem publicação.",
+      "veredito": "correta",
+      "fonte": "ADR 0033 no PR #5114 (docs/adr/0033-computational-governance-v1.md, head 2cbc0cc), https://github.com/conveyordata/data-product-portal/pull/5114: 'The feature is advisory. It does not alter visibility, access approval, publishing or provisioning.'"
+    },
+    {
+      "fala": 13,
+      "afirmacao": "E ainda está como proposta, num pull request aberto, só com documentação.",
+      "veredito": "correta",
+      "fonte": "ADR 0033 no PR #5114 (docs/adr/0033-computational-governance-v1.md, head 2cbc0cc), https://github.com/conveyordata/data-product-portal/pull/5114: 'Status: Proposed'; o PR só adiciona os dois arquivos docs/adr/0033-...md e docs/adr/reference/0033-...md"
+    },
+    {
+      "fala": 14,
+      "afirmacao": "Ele admite, com todas as letras, que ter documentação preenchida e recursos configurados é um indicador, não prova de qualidade do dado.",
+      "veredito": "correta",
+      "fonte": "ADR 0033 no PR #5114 (docs/adr/0033-computational-governance-v1.md, head 2cbc0cc), https://github.com/conveyordata/data-product-portal/pull/5114: 'documentation presence and configured resources are proxies, not proof of data quality'"
+    },
+    {
+      "fala": 20,
+      "afirmacao": "Data mesh é um termo da Zhamak Dehghani, e o livro de referência é Data Mesh: Delivering Data-Driven Value at Scale, de dois mil e vinte e dois.",
+      "veredito": "correta",
+      "fonte": "Data Mesh, Zhamak Dehghani, 2022; referencias_base do currículo"
+    },
+    {
+      "fala": 22,
+      "afirmacao": "O primeiro é o domínio como dono do dado. [...] O segundo é o dado como produto. O terceiro é uma plataforma de dados de autosserviço. E o quarto é a governança federada e computacional.",
+      "veredito": "correta",
+      "fonte": "Data Mesh, Zhamak Dehghani, 2022, cap. 1, 'The Principles' (pp. 8-10); caps. 2 a 5"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "O portal em si é um pedaço da plataforma de autosserviço: ele deixa o time publicar, descrever e liberar acesso sem abrir chamado pra ninguém. A nota é uma tentativa de governança computacional: regras que viram código e rodam sozinhas",
+      "veredito": "correta",
+      "fonte": "README do Data Product Portal (self-service); ADR 0033 no PR #5114 (docs/adr/0033-computational-governance-v1.md, head 2cbc0cc), https://github.com/conveyordata/data-product-portal/pull/5114; Data Mesh, Zhamak Dehghani, 2022, cap. 1"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "No livro, ela fala de dados alinhados à fonte, que o domínio expõe a partir das próprias operações, e de dados alinhados ao consumidor, montados para um uso específico.",
+      "veredito": "correta",
+      "fonte": "Data Mesh, Zhamak Dehghani, 2022, cap. 2, seção 'Domain Data Archetypes' (source-aligned, aggregate e consumer-aligned); o roteiro omite o agregado, sem dizer que são só dois"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "A primeira é dado como ativo a acumular. A lógica é de patrimônio: quanto mais eu guardo, mais eu valho.",
+      "veredito": "correta",
+      "fonte": "Data Mesh, Zhamak Dehghani, 2022, cap. 1, 'The Shifts' (p. 6): de ativo a coletar para produto a servir"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "A segunda forma é dado como subproduto de pipeline. O dado sai como resto do processo.",
+      "veredito": "correta",
+      "fonte": "Data Mesh, Zhamak Dehghani, 2022, cap. 1, 'The Shifts' (p. 6): de subproduto do código de pipeline para dado e código como unidade"
+    },
+    {
+      "fala": 38,
+      "afirmacao": "A Dehghani lista características que um produto de dados precisa ter pra ser usável: ele precisa ser encontrável, endereçável, compreensível, confiável, acessível de forma nativa, interoperável, valioso por si só e seguro.",
+      "veredito": "correta",
+      "fonte": "Data Mesh, Zhamak Dehghani, 2022, cap. 1 (p. 9) e cap. 3, 'Baseline Usability Attributes of a Data Product': as oito características"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "Quer dizer que o produto precisa fazer sentido sozinho para quem o consome, sem que a pessoa tenha que juntar com cinco outras tabelas pra entender alguma coisa.",
+      "veredito": "correta",
+      "fonte": "Data Mesh, Zhamak Dehghani, 2022, cap. 3: valuable on its own, valioso sem precisar ser juntado e correlacionado com outros produtos"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "Um produto com zero consumidores reprova.",
+      "veredito": "correta",
+      "fonte": "ADR 0033 no PR #5114 (docs/adr/0033-computational-governance-v1.md, head 2cbc0cc), https://github.com/conveyordata/data-product-portal/pull/5114: 'Zero consumers is a failure, not an exclusion' (reprova a verificação de reúso)"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "o próprio ADR reconhece o limite: diz que reúso é um indicador, e não uma medida universal de valor, porque ele não diferencia tipos de produto nessa primeira versão",
+      "veredito": "correta",
+      "fonte": "ADR 0033 no PR #5114 (docs/adr/0033-computational-governance-v1.md, head 2cbc0cc), https://github.com/conveyordata/data-product-portal/pull/5114: 'V1 does not introduce different scoring policies for source-aligned and consumer-aligned products, so reuse is an indicator rather than a universal measure of product value.'"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "A plataforma existe pra diminuir a carga cognitiva de quem vai publicar.",
+      "veredito": "correta",
+      "fonte": "Data Mesh, Zhamak Dehghani, 2022, cap. 4 (self-serve data platform): reduzir a carga cognitiva dos times de domínio"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "Governança federada quer dizer que as regras globais, como identificar um cliente, como classificar um dado sensível, quais metadados todo produto precisa ter, são decididas em conjunto, por representantes dos domínios e da plataforma. Computacional quer dizer que essas regras são automatizadas e embutidas na plataforma e nos produtos",
+      "veredito": "correta",
+      "fonte": "Data Mesh, Zhamak Dehghani, 2022, cap. 1 e cap. 5 (federated computational governance)"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "Repara que no caso as verificações são definidas no código, pelo time do portal, e não por uma federação de domínios.",
+      "veredito": "correta",
+      "fonte": "ADR 0033 no PR #5114 (docs/adr/0033-computational-governance-v1.md, head 2cbc0cc), https://github.com/conveyordata/data-product-portal/pull/5114: 'The Portal team owns the checks, thresholds and weights in code.'"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "é por isso que gosto que o ADR seja honesto sobre medir presença, e não verdade. Uma descrição preenchida não diz se a descrição está certa.",
+      "veredito": "correta",
+      "fonte": "ADR 0033 no PR #5114 (docs/adr/0033-computational-governance-v1.md, head 2cbc0cc), https://github.com/conveyordata/data-product-portal/pull/5114, tabela 'What we can assess today': 'Whether documentation is present' / 'Whether the explanation is accurate or useful'"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "No capítulo quinze, a Dehghani discute se faz sentido adotar data mesh agora e levanta critérios como a complexidade da organização, o apoio da liderança, a engenharia moderna nos times e o compromisso de longo prazo.",
+      "veredito": "correta",
+      "fonte": "Data Mesh, Zhamak Dehghani, 2022, cap. 15, 'Should You Adopt Data Mesh Today?' (pp. 271-275)"
+    },
+    {
+      "fala": 64,
+      "afirmacao": "Data mesh é mudança de organização, de quem responde pelo quê, e não instalação de ferramenta.",
+      "veredito": "correta",
+      "fonte": "Data Mesh, Zhamak Dehghani, 2022: data mesh como paradigma sociotécnico, não ferramenta"
+    },
+    {
+      "fala": 68,
+      "afirmacao": "Entra no seguro, que é uma das características do produto.",
+      "veredito": "correta",
+      "fonte": "Data Mesh, Zhamak Dehghani, 2022, cap. 1 (p. 9): secure é uma das oito características"
+    },
+    {
+      "fala": 75,
+      "afirmacao": "E se você ainda não trabalha na área, faça o mesmo com o placar de votos do Pebacast, descrito em docs barra votos ponto md no repositório aberto do projeto no GitHub.",
+      "veredito": "correta",
+      "fonte": "docs/votos.md e votos/ existem no repositório público github.com/lucas-jdev/pebacast (git ls-remote anônimo responde); o placar é lido pela rota pública /votos; dá para fazer só lendo o material aberto"
+    },
+    {
+      "fala": 76,
+      "afirmacao": "E repara que lá os recados são privados e o placar é público.",
+      "veredito": "correta",
+      "fonte": "docs/votos.md: 'Ler o placar' (rota /votos) e 'Os recados são privados, sem rota pública'"
+    },
+    {
+      "fala": 79,
+      "afirmacao": "O próximo episódio da saga Dados e Informação é sobre privacidade desde a modelagem, e como a LGPD entra na arquitetura.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/dados.yaml, da-006 'Privacidade desde a modelagem: a LGPD na arquitetura'"
+    }
+  ]
+}
