@@ -9,6 +9,13 @@ referencias_base:
     autores: [Adam Shostack]
     edicao: 1ª edição (2014)
     tipo: livro
+  - id: schneier-arvores
+    titulo: "Attack Trees"
+    autores: [Bruce Schneier]
+    edicao: Dr. Dobb's Journal, dezembro de 1999
+    ano: 1999
+    url: https://www.schneier.com/academic/archives/1999/12/attack_trees.html
+    tipo: artigo
   - id: nist-zt
     titulo: "NIST SP 800-207: Zero Trust Architecture"
     autores: [Scott Rose, Oliver Borchert, Stu Mitchell, Sean Connelly]
@@ -209,19 +216,45 @@ episodios:
   - id: se-006
     titulo: "Árvores de ataque: pensar no objetivo do atacante"
     objetivos:
-      - Construir uma árvore de ataque a partir de um objetivo
-      - Usar a árvore para encontrar o caminho mais barato para o atacante
-      - Combinar árvores de ataque com STRIDE
+      - Construir uma árvore de ataque com o objetivo do atacante na raiz e nós OU e E
+      - Atribuir custo às folhas e propagá-lo para achar o ataque mais barato
+      - Usar o STRIDE para gerar e conferir os galhos de uma árvore de ataque
     pre_requisitos: [se-002]
     referencias:
       - fonte: shostack
         capitulos: [4]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        secoes: ["Creating New Attack Trees", "Representing a Tree", "Perspective on Attack Trees",
+                 "Apêndice B: STRIDE Threat Trees (B-0, B-1, B-11, B-15)"]
+      - fonte: schneier-arvores
+    # Conferido em 2026-12-13 no cap. 4 (pp. 87-100) e no apêndice B (pp. 429-476) da 1ª edição,
+    # lidos na íntegra nos PDFs que o autor publica em shostack.org, e no artigo de Schneier, lido
+    # na íntegra em schneier.com. Cap. 4, "Creating New Attack Trees": seis passos, de "Decide on a
+    # representation" a "Check the presentation"; raiz com objetivo do atacante ou ação de alto
+    # impacto; nós OU e E; marcar (não apagar) o que já está prevenido, base do objetivo 1. Schneier:
+    # custo nas folhas, OU vale o filho mais barato, E vale a soma, e o ataque mais barato aparece
+    # na raiz, base do objetivo 2. O cap. 4 só cita software que soma custos por nó ("Structured
+    # Representations"). Cap. 4, "Consider Completeness" e "Summary": usar o STRIDE para achar e
+    # conferir nós; apêndice B, "STRIDE Threat Trees": 15 árvores por STRIDE-por-elemento (B-1
+    # spoofing de cliente, B-11 leitura de repositório de dados, B-15 elevação de privilégio), base
+    # do objetivo 3 e do desafio. Não atribuir ao Shostack o cálculo de custo nem o "caminho mais
+    # barato" (é do Schneier, que também diz que o custo só faz sentido junto com o perfil do
+    # atacante); o livro recomenda árvores só de OU e apresenta árvores como alternativa ao STRIDE,
+    # não como etapa obrigatória. Não dizer que o livro dá critério de parada: ele aponta "como
+    # saber que acabou?" como problema em aberto. Não dizer que Schneier inventou a técnica: o nome
+    # aparece em Salter, Saydjari, Schneier e Wallner (NSPW, setembro de 1998), e o livro cita esse
+    # artigo ora como 1998, ora como 1999; use 1998. Fault trees e as threat trees de Amoroso (1994)
+    # são antecedentes conferidos só em fontes secundárias (Amenaza; Kordy et al.). As árvores do
+    # apêndice B se baseiam nas de The Security Development Lifecycle (2006), não são invenção do
+    # livro. Não usar os valores em dólar do exemplo do cofre de Schneier (figuras não conferidas).
+    # "IDOR" e "controle de acesso quebrado" não são termos do livro. Privacidade fica para o se-011
+    # e requisitos para o se-012. A 2ª edição (2027) muda o livro: não citar sua numeração.
+    referencias_verificadas: true
     desafio: >-
       Escolha um objetivo de atacante contra um sistema seu, como ler os dados
-      de outro cliente, e desenhe a árvore até três níveis. Marque o galho
-      mais barato.
+      de outro cliente, e ponha-o na raiz. Desenhe dois níveis abaixo dele,
+      diga se cada nó é OU ou E e use o STRIDE para ver se faltou galho. Dê um
+      custo aproximado a cada folha, propague (OU fica com o filho mais barato,
+      E soma os filhos) e marque o caminho mais barato.
 
   - id: se-007
     titulo: "Autenticação: senha, MFA e passkeys"
