@@ -24,6 +24,13 @@ referencias_base:
     titulo: Learning Domain-Driven Design
     autores: [Vlad Khononov]
     edicao: 1ª edição (2021)
+    url: https://www.oreilly.com/library/view/learning-domain-driven-design/9781098100124/
+    tipo: livro
+  - id: evans-ddd-reference
+    titulo: "Domain-Driven Design Reference: Definitions and Pattern Summaries"
+    autores: [Eric Evans]
+    ano: 2015
+    url: https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf
     tipo: livro
   - id: fowler-divida
     titulo: Technical Debt Quadrant
@@ -180,19 +187,50 @@ episodios:
   - id: sw-007
     titulo: "Bounded contexts: onde um modelo termina e outro começa"
     objetivos:
-      - Distinguir subdomínios centrais, de suporte e genéricos
-      - Delimitar um bounded context pela linguagem do negócio
-      - Escolher um padrão de integração entre contextos
+      - Distinguir subdomínios centrais, de suporte e genéricos pela vantagem competitiva e pela complexidade
+      - Delimitar um bounded context como a fronteira onde a linguagem ubíqua continua consistente
+      - Escolher um padrão de integração entre contextos pela relação entre os times
     pre_requisitos: [sw-005]
     referencias:
       - fonte: khononov-ddd
-        capitulos: [1, 3, 4]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        capitulos: [1, 2, 3, 4]
+        secoes: ["Types of Subdomains", "Comparing Subdomains", "What Is a Ubiquitous Language?",
+                 "Language of the Business", "Inconsistent Models", "What Is a Bounded Context?",
+                 "Ubiquitous Language Refined", "Scope of a Bounded Context",
+                 "Bounded Contexts Versus Subdomains", "Ownership Boundaries", "Cooperation",
+                 "Customer–Supplier", "Separate Ways", "Context Map"]
+      - fonte: evans-ddd-reference
+        secoes: ["Bounded Context", "Context Map", "Partnership", "Anticorruption Layer",
+                 "Open-host Service", "Published Language", "Core Domain", "Generic Subdomains"]
+    # Conferido em 2026-12-13 no sumário da 1ª edição na O'Reilly e no da tradução alemã (dpunkt,
+    # 2022), nas prévias dos caps. 1, 3 e 4 e do apêndice B, e no DDD Reference de Evans (2015),
+    # lido inteiro. O corpo dos caps. 1 a 4 só por três resumos independentes (candost.blog, nota
+    # no Scrapbox e trechos no Tencent Cloud), e não no livro. Cap. 1, "Types of Subdomains" e
+    # "Comparing Subdomains": só o central dá vantagem competitiva (apêndice B); central e genérico
+    # são complexos, o de suporte é simples; o central muda sempre. Base do objetivo 1. Comprar ou
+    # construir é só a estratégia de solução do livro: o tema é do sl-002. Caps. 2 e 3: a linguagem
+    # ubíqua é a do negócio e só é consistente dentro do seu bounded context ("What Is a Bounded
+    # Context?", "Ubiquitous Language Refined"); subdomínios são descobertos e bounded contexts são
+    # projetados ("Bounded Contexts Versus Subdomains"); um time por contexto ("Ownership
+    # Boundaries"). Base do objetivo 2; o exemplo do livro é "lead", que muda de sentido entre
+    # marketing e vendas. Cap. 4: Cooperation (Partnership, Shared Kernel), Customer–Supplier
+    # (Conformist, Anticorruption Layer, Open-Host Service) e Separate Ways, agrupados pela relação
+    # entre os times, e Context Map. O sumário é uma lista plana: o agrupamento veio dos resumos.
+    # A camada anticorrupção protege quem consome quando ele tem subdomínio central ou quando o
+    # modelo de quem fornece é ruim ou muda muito; no open-host service quem traduz é o fornecedor.
+    # Base do objetivo 3 e do desafio. Não afirmar que Evans criou a tríade central, suporte e
+    # genérico (a Reference só nomeia Core Domain e Generic Subdomains), nem que Partnership está
+    # no livro de 2003 (a Reference a marca como termo novo). Bounded context é termo de Evans
+    # (2003); published language é padrão de Evans. Não dar tamanho certo para um bounded context
+    # nem dizer que o livro manda evitar separate ways com subdomínio central (não conferidos).
+    # Bounded context não é microsserviço (tema do sw-010); não definir entidade, objeto de valor
+    # nem agregado (sw-008); não propor um modelo canônico para a empresa toda (sl-007).
+    referencias_verificadas: true
     desafio: >-
       Pegue uma palavra que muda de sentido entre duas áreas da sua empresa,
-      como cliente ou pedido, e desenhe os dois contextos e a tradução entre
-      eles.
+      como cliente ou pedido, e desenhe os dois contextos. Diga quem traduz:
+      quem consome, com uma camada anticorrupção, quem fornece, com um
+      open-host service, ou ninguém, porque um lado se conforma.
 
   - id: sw-008
     titulo: "Agregados: a fronteira da consistência dentro do domínio"

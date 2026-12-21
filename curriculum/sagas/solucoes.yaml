@@ -41,6 +41,13 @@ referencias_base:
     edicao: CMU/SEI-2003-TR-016 (agosto de 2003)
     url: https://www.sei.cmu.edu/library/quality-attribute-workshops-qaws-third-edition/
     tipo: artigo
+  - id: views-beyond
+    titulo: "Documenting Software Architectures: Views and Beyond"
+    autores: [Paul Clements, Felix Bachmann, Len Bass, David Garlan, James Ivers, Reed Little,
+              Paulo Merson, Robert Nord, Judith Stafford]
+    edicao: 2ª edição (2010)
+    url: https://www.oreilly.com/library/view/documenting-software-architectures/9780132488617/
+    tipo: livro
 
 episodios:
   - id: sl-001
@@ -180,17 +187,55 @@ episodios:
     titulo: "O documento de solução: o que precisa estar lá"
     objetivos:
       - Organizar a descrição da solução em visões e pontos de vista
-      - Escolher o que documentar pelo público de cada parte
-      - Reconhecer o documento que ninguém lê e por quê
+      - Escolher o que entra em cada visão pelo público e pelas preocupações dele
+      - Reconhecer por que um documento de arquitetura deixa de ser lido
     pre_requisitos: [sl-004]
     referencias:
       - fonte: rozanski
         capitulos: [3, 13]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        secoes: ["Architectural Views", "Viewpoints", "The Benefits of Using Viewpoints and Views",
+                 "Viewpoint Pitfalls", "Our Viewpoint Catalog",
+                 "Properties of an Effective Architectural Description",
+                 "Contents of the Architectural Description"]
+      - fonte: views-beyond
+        secoes: ["P.2.5 The Views and Beyond \"Method\"", "P.5 Seven Rules for Sound Documentation"]
+    # Conferido em 2026-12-13 na amostra oficial da Pearson da 2ª edição do Rozanski (sumário,
+    # prefácio, cap. 3 inteiro e índice remissivo), no modelo de descrição de arquitetura dos
+    # autores (revisado para a 2ª edição em novembro de 2011) e na amostra oficial da 2ª edição do
+    # Views and Beyond (prólogo, P.2.5 e P.5 lidos inteiros). O texto do cap. 13 não foi lido:
+    # seções pelo sumário e pelo índice, conteúdo por duas notas independentes (COMP 529 da McGill
+    # e um resumo do livro publicado por K. Matuliauskas), que concordam entre si.
+    # Rozanski cap. 3: um modelo único não descreve um sistema complexo; a descrição (AD) se divide
+    # em visões, e cada visão mostra como a arquitetura trata preocupações de stakeholders e segue
+    # um ponto de vista, que é o molde (como classe e objeto). "Our Viewpoint Catalog": sete pontos
+    # de vista (Context, Functional, Information, Concurrency, Development, Deployment,
+    # Operational), detalhados na Parte III (caps. 16 a 22); nem todos se aplicam a todo sistema.
+    # Base do objetivo 1. Cap. 3, "Architectural Views" (público, conhecimento do público,
+    # preocupações e nível de detalhe de cada visão) e "Communication with stakeholder groups";
+    # cap. 13, "Clarity" (pensar no leitor pretendido) e "Conciseness" (só o que é
+    # arquiteturalmente significativo); Views and Beyond, regra 1 (escrever do ponto de vista do
+    # leitor). Base do objetivo 2. Exemplo do cap. 3 (o modelo único não engaja nenhum stakeholder,
+    # fica obsoleto e é esquecido) e "Fragmentation" (eliminar visões sem preocupação
+    # significativa); cap. 13, "Currency" e "Timeliness"; Views and Beyond: documento escrito para
+    # a conveniência de quem escreve não é lido, e documento desatualizado não é usado (regras 1 e
+    # 6). Base do objetivo 3. O modelo dos autores se declara um superconjunto e manda omitir as
+    # seções que não se aplicam, e a regra 1 pede saber que pergunta cada seção responde: base do
+    # desafio. O conteúdo de uma AD (cap. 13) foi conferido pelo índice e pelas duas notas.
+    # Não afirmar: que Rozanski fala em "documento de solução" (ele fala em descrição de
+    # arquitetura, um conjunto de produtos, e o índice cita apresentação em wiki); que o diagrama
+    # de contexto do C4 corresponde ao Context viewpoint (nenhuma fonte diz; o FAQ do C4 o liga ao
+    # "Context and Scope" do arc42; dizer que ele pode compor uma visão de contexto é leitura da
+    # expert, e a visão de contexto vai além do diagrama); que a frase sobre o documento não lido é
+    # do Rozanski (é do Views and Beyond); definições literais da ISO 42010 (a edição de 2022
+    # substituiu a de 2011); a perspectiva do Rozanski como a "stakeholder perspective" da 42010.
+    # Perspectivas e regras 5 e 7 do Views and Beyond só citadas: performance fica para o sl-010,
+    # disponibilidade para o sl-009, avaliação e revisão da arquitetura para o sl-011 e registro de
+    # decisões (ADR) para o sw-004.
+    referencias_verificadas: true
     desafio: >-
-      Escolha um documento de solução do seu time e diga para quem cada seção
-      foi escrita. Corte uma seção que não tem leitor.
+      Pegue um documento de arquitetura ou de solução do seu time (ou o README
+      ou a wiki do sistema) e anote, em cada seção, para quem ela foi escrita e
+      que pergunta responde. Marque uma seção sem leitor e proponha cortá-la.
 
   - id: sl-007
     titulo: "Cada sistema fala uma língua: tradutores e modelo canônico"

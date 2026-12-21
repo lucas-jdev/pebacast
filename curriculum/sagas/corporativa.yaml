@@ -49,6 +49,24 @@ referencias_base:
     edicao: EDOCW 2011 (IEEE), pp. 330-339
     url: https://www.erikproper.eu/publications/greefhorst2011principlesformulation.pdf
     tipo: artigo
+  - id: cisr-wp335
+    titulo: "Creating a Strategic IT Architecture Competency: Learning in Stages"
+    autores: [Jeanne W. Ross]
+    edicao: MIT Sloan CISR Working Paper 335 (abril de 2003); publicado na MISQ Executive 2(1), 2003
+    url: https://dspace.mit.edu/handle/1721.1/3526
+    tipo: artigo
+  - id: cisr-wp359
+    titulo: "Enterprise Architecture: Driving Business Benefits from IT"
+    autores: [Jeanne W. Ross, Peter Weill]
+    edicao: MIT Sloan CISR Working Paper 359 (abril de 2006), coletânea de research briefings
+    url: https://dspace.mit.edu/handle/1721.1/175369
+    tipo: artigo
+  - id: cisr-rb-2012
+    titulo: "Enterprise Architecture Is Not Just for Architects"
+    autores: [Jeanne W. Ross, Anne Quaadgras]
+    edicao: MIT CISR Research Briefing, vol. XII, nº 9 (setembro de 2012)
+    url: https://dspace.mit.edu/handle/1721.1/174788
+    tipo: artigo
 
 episodios:
   - id: co-001
@@ -181,18 +199,55 @@ episodios:
   - id: co-005
     titulo: "Os estágios de maturidade da arquitetura corporativa"
     objetivos:
-      - Descrever os estágios de silos de negócio até a modularidade de negócio
-      - Identificar em que estágio uma empresa está
-      - Reconhecer o risco de pular estágios
+      - Descrever os quatro estágios, de silos de negócio a modularidade de negócio, pelo foco do investimento em TI
+      - Identificar em que estágio uma empresa ou unidade está pelo padrão de investimento e pelas práticas de gestão
+      - Reconhecer por que pular estágios atrasa os benefícios ou obriga a empresa a voltar atrás
     pre_requisitos: [co-002]
     referencias:
       - fonte: ea-strategy
-        capitulos: [4]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        capitulos: [4, 5]
+      - fonte: cisr-wp335
+        secoes: ["Four IT Architecture Stages", "Figure 2",
+                 "Lessons for Creating a Strategic IT Architecture Competency"]
+      - fonte: cisr-wp359
+        secoes: ["Maturity Matters, figuras 1 e 2", "Understanding the Benefits of EA, Table 1"]
+      - fonte: cisr-rb-2012
+        secoes: ["The Impacts of Architecture Maturity", "Figure 1"]
+    # Conferido em 2026-12-13 nos originais do MIT CISR, abertos no DSpace do MIT: WP 335 (Ross,
+    # abril de 2003), WP 359 (coletânea de 2006 com os briefings "Maturity Matters", de julho de
+    # 2004, revisto em 2006, e "Understanding the Benefits of EA", de Ross e Weill, julho de 2005) e
+    # o briefing de Ross e Quaadgras (setembro de 2012). O livro não foi lido: os caps. 4 ("Navigate
+    # the Stages of Enterprise Architecture Maturity") e 5 ("Cash In on the Learning") foram
+    # conferidos só pelo sumário da O'Reilly e por notas de leitura (Will Larson; SAP Community,
+    # 2008), que concordam que o livro apresenta os estágios em ordem e desaconselha pular.
+    # Objetivo 1: Table 1 do briefing de 2005 (silos: aplicações para necessidades locais;
+    # tecnologia padronizada: plataformas técnicas que limitam escolhas; núcleo otimizado: dados ou
+    # processos padronizados; modularidade: módulos de processo plug and play) e figura 1 do
+    # "Maturity Matters" (o investimento sai de aplicações locais para infraestrutura, sistemas
+    # corporativos e dados compartilhados; o valor vai de otimização local a agilidade estratégica).
+    # Objetivo 2: figura 2 do WP 335 (capacidade de TI, caso de negócio, locus de controle e
+    # governança por estágio), figura 2 do "Maturity Matters" (práticas de gestão por estágio) e
+    # lições do WP 335 (identificar o estágio que define a competência atual; empresas complexas têm
+    # várias arquiteturas em estágios diferentes). Objetivo 3: WP 335, seção "Four IT Architecture
+    # Stages" (quem pula estágios tem benefícios muito atrasados ou precisa recuar), lição "don't
+    # skip or rush through stages" e o caso do ERP que tentou saltar dos silos para o estágio de
+    # dados e falhou duas vezes; "Maturity Matters": práticas cumulativas e "no shortcuts".
+    # Exceções: a holding pode escolher ficar no estágio 1, e nem toda empresa deve avançar ("not
+    # all cases"). Modelo operacional: a arquitetura reflete a integração e a padronização exigidas
+    # por ele (WP 359) e o estágio 3 implementa o modelo operacional alvo (Ross e Quaadgras, 2012).
+    # Não afirmar: que os percentuais são do livro (são da pesquisa de 2004 com 103 empresas
+    # pré-qualificadas: 12%, 48%, 34% e 6% nos estágios 1 a 4, amostra não representativa); que o
+    # gasto com TI só cai (volta a subir no estágio 4, com só cinco empresas); que mais maturidade
+    # garante valor (o briefing de 2012 diz que não); os nomes de 2003 (silo de aplicação, dados
+    # racionalizados) como sendo do livro; um quinto estágio; prazos de transição; citação literal
+    # do livro sobre pular estágios. Não entrar em portfólio de aplicações (co-006), estado alvo e
+    # arquiteturas de transição (co-009) nem modelo de engajamento projeto a projeto (co-011).
+    referencias_verificadas: true
     desafio: >-
-      Classifique a sua empresa num dos estágios de maturidade e liste duas
-      evidências. Diga qual seria o próximo passo realista.
+      Classifique a sua empresa, ou a unidade em que você trabalha, num dos quatro
+      estágios de maturidade e liste duas evidências: uma de onde vai o investimento
+      em TI e outra de uma prática de gestão. Diga qual seria o próximo passo
+      realista, que pode ser se firmar no estágio atual.
 
   - id: co-006
     titulo: "Portfólio de aplicações: manter, migrar ou aposentar"

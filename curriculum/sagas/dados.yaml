@@ -30,6 +30,12 @@ referencias_base:
     ano: 2018
     url: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
     tipo: lei
+  - id: cavoukian-pbd
+    titulo: "Privacy by Design: The 7 Foundational Principles"
+    autores: [Ann Cavoukian]
+    edicao: revisão de janeiro de 2011 (original de agosto de 2009); fonte externa à LGPD
+    ano: 2011
+    tipo: artigo
   - id: kimball
     titulo: "The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling"
     autores: [Ralph Kimball, Margy Ross]
@@ -174,18 +180,56 @@ episodios:
   - id: da-006
     titulo: "Privacidade desde a modelagem: a LGPD na arquitetura"
     objetivos:
-      - Aplicar os princípios da LGPD, como finalidade, necessidade e minimização
+      - Aplicar às decisões de modelagem os princípios de finalidade, adequação e necessidade da LGPD
       - Identificar dados pessoais e sensíveis num modelo de dados
       - Projetar a privacidade desde a concepção, e não como remendo
     pre_requisitos: [da-002]
     referencias:
       - fonte: lgpd
-        artigos: [5, 6, 46]
+        artigos: [5, 6, 12, 13, 15, 16, 46, 49]
+      - fonte: cavoukian-pbd
+        secoes: ["1. Proactive not Reactive; Preventative not Remedial", "3. Privacy Embedded into Design"]
+    # Conferido em 2026-12-13 no texto atualizado da Lei 13.709/2018 publicado pela Câmara (Legin,
+    # "norma atualizada", já com a Lei 15.352/2026) e na publicação original, também da Câmara; o
+    # site do Planalto não abriu. Objetivo 1: art. 6º, I (finalidade), II (adequação) e III
+    # (necessidade: "limitação do tratamento ao mínimo necessário para a realização de suas
+    # finalidades"). "Minimização" não é termo da LGPD: é o nome do princípio no GDPR (art. 5º,
+    # n.º 1, c, "minimização dos dados"). Objetivo 2: art. 5º, I (dado pessoal), II (dado pessoal
+    # sensível, com a lista da lei), III (dado anonimizado) e XI (anonimização); art. 12 (o dado
+    # anonimizado não é dado pessoal, salvo se a anonimização for revertida com meios próprios ou
+    # puder ser revertida com esforços razoáveis); art. 13, § 4º (pseudonimização, definida "para
+    # os efeitos deste artigo", que trata de estudos em saúde pública). Objetivo 3: art. 46, § 2º
+    # (as medidas de segurança do caput "deverão ser observadas desde a fase de concepção do
+    # produto ou do serviço até a sua execução"); art. 49 (os sistemas devem ser estruturados para
+    # atender aos requisitos de segurança, às boas práticas e de governança e aos princípios gerais
+    # da lei); art. 6º, VIII (prevenção). "Privacidade desde a concepção" e "privacy by design" não
+    # estão na lei: vêm de Cavoukian (2009, revisado em 2011), fonte externa à lei, cujos
+    # princípios 1 ("Preventative not Remedial") e 3 ("not bolted on as an add-on, after the
+    # fact") sustentam o "e não como remendo". O guia da SGD/MGI de 31/08/2026, feito para a
+    # administração pública federal e não pela ANPD, liga o art. 46, § 2º a Cavoukian; o guia da
+    # ANPD para agentes de pequeno porte (versão 1.0, out/2021) cita o § 2º sem usar o termo.
+    # Desafio: art. 15, I (o tratamento termina quando a finalidade é alcançada ou o dado deixa de
+    # ser necessário ou pertinente a ela) e art. 16 (eliminação após o término, com conservação
+    # autorizada para obrigação legal ou regulatória, estudo por órgão de pesquisa, transferência a
+    # terceiro ou uso exclusivo do controlador com o dado anonimizado). Não afirmar: que a LGPD usa
+    # "minimização" ou "privacy by design"; que o art. 46, § 2º trata da privacidade em geral (trata
+    # das medidas de segurança do caput); que dado pseudonimizado deixa de ser pessoal (o art. 12
+    # só exclui o anonimizado, e a pseudonimização é reversível pelo controlador); que trocar por
+    # hash é anonimizar (o estudo preliminar da ANPD, dez/2023, trata hash como pseudonimização);
+    # prazos de retenção, valores de multa ou sanções; que a ANPD já tem guia final de
+    # anonimização (em andamento na agenda regulatória atualizada em 26/11/2026) ou guia próprio
+    # de privacy by design; se a lista de dados sensíveis é taxativa. Não dar conselho jurídico: o
+    # episódio diz o que a lei diz e como isso vira decisão de modelagem. Não invadir da-011 (legal
+    # contra ético, vieses, reaproveitar dado para outro fim), se-011 (reidentificação, vinculação,
+    # LINDDUN) nem se-009 (onde cifrar, chaves). Desde a Lei 15.352/2026, ANPD é a Agência Nacional
+    # de Proteção de Dados; os guias de 2021 e 2023 saíram com o nome de Autoridade.
     referencias_verificadas: false
     desafio: >-
       Pegue uma tabela com dados pessoais de um sistema que você mantém e
-      marque, coluna por coluna, para que ela serve. Aponte uma coluna que
-      poderia ser removida, anonimizada ou guardada por menos tempo.
+      anote, coluna por coluna, se o dado é pessoal, sensível ou nenhum dos
+      dois e para qual finalidade ele é usado. Aponte uma coluna que não é
+      necessária para essa finalidade e diga se ela poderia ser removida,
+      anonimizada ou guardada por menos tempo.
 
   - id: da-007
     titulo: "Armazenamento analítico: warehouse, lake e lakehouse"
