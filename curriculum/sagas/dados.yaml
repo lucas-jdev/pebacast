@@ -36,6 +36,24 @@ referencias_base:
     edicao: revisão de janeiro de 2011 (original de agosto de 2009); fonte externa à LGPD
     ano: 2011
     tipo: artigo
+  - id: ipc-operacionalizar-pbd
+    titulo: "Operationalizing Privacy by Design: A Guide to Implementing Strong Privacy Practices"
+    autores: [Ann Cavoukian]
+    edicao: Information and Privacy Commissioner of Ontario (dezembro de 2012)
+    url: https://www.ipc.on.ca/en/media/1769/download
+    tipo: artigo
+  - id: anpd-anonimizacao
+    titulo: "Estudo Preliminar: Anonimização e Pseudonimização para a proteção de dados pessoais"
+    autores: [ANPD]
+    edicao: versão 1.0 (dezembro de 2023)
+    url: https://www.gov.br/anpd/pt-br/assuntos/regulacao/agenda-regulatoria-1/cp-estudo-preliminar_anonimizacao_e_pseudon.pdf/@@display-file/file
+    tipo: artigo
+  - id: anpd-seguranca-atpp
+    titulo: "Guia Orientativo sobre Segurança da Informação para Agentes de Tratamento de Pequeno Porte"
+    autores: [ANPD]
+    edicao: versão 1.0 (outubro de 2021)
+    url: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte
+    tipo: artigo
   - id: kimball
     titulo: "The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling"
     autores: [Ralph Kimball, Margy Ross]
@@ -189,6 +207,11 @@ episodios:
         artigos: [5, 6, 12, 13, 15, 16, 46, 49]
       - fonte: cavoukian-pbd
         secoes: ["1. Proactive not Reactive; Preventative not Remedial", "3. Privacy Embedded into Design"]
+      - fonte: ipc-operacionalizar-pbd
+      - fonte: anpd-anonimizacao
+        secoes: ["2.2", "3.1.1", "3.1.3", "3.3"]
+      - fonte: anpd-seguranca-atpp
+        secoes: ["2.3", "3.2.2"]
     # Conferido em 2026-12-13 no texto atualizado da Lei 13.709/2018 publicado pela Câmara (Legin,
     # "norma atualizada", já com a Lei 15.352/2026) e na publicação original, também da Câmara; o
     # site do Planalto não abriu. Objetivo 1: art. 6º, I (finalidade), II (adequação) e III
@@ -223,7 +246,20 @@ episodios:
     # contra ético, vieses, reaproveitar dado para outro fim), se-011 (reidentificação, vinculação,
     # LINDDUN) nem se-009 (onde cifrar, chaves). Desde a Lei 15.352/2026, ANPD é a Agência Nacional
     # de Proteção de Dados; os guias de 2021 e 2023 saíram com o nome de Autoridade.
-    referencias_verificadas: false
+    # Reconferido em 2026-12-20, fechando as pendências de 2026-12-13: o texto compilado do
+    # planalto.gov.br foi lido por ferramenta de leitura e concorda com o da Câmara nos arts. 5º,
+    # 6º, 12, 13 § 4º, 15, 16, 46 § 2º e 49, sem nota de alteração neles; o art. 46 § 2º, o art.
+    # 12 caput, o art. 13 § 4º, o art. 5º, I a III, e o art. 6º, I conferem palavra por palavra
+    # com as citações do Guia ATPP (§ 13), do Estudo de anonimização (nota 7 e § 19) e do Glossário
+    # da ANPD, lidos direto. Guia ATPP §§ 44-45 (coletar só o necessário), base extra do objetivo
+    # 1; Estudo §§ 14-15 (identificadores diretos e indiretos), 19-25 e 79 (pseudonimizado
+    # continua pessoal), base extra do objetivo 2; Estudo § 40 (anonimizar não é medida
+    # impositiva) e Guia ATPP § 46 (criptografia como exemplo de pseudonimização), para o
+    # desafio. Os sete princípios de Cavoukian conferidos no documento oficial do IPC de Ontário
+    # de 2012, que os lista; o PDF de 2011 não abriu (Cloudflare) e os títulos variam um pouco
+    # entre documentos: citar Cavoukian só como origem do termo. Não dizer que CPF, dado
+    # financeiro ou senha são dados sensíveis (estão fora do art. 5º, II).
+    referencias_verificadas: true
     desafio: >-
       Pegue uma tabela com dados pessoais de um sistema que você mantém e
       anote, coluna por coluna, se o dado é pessoal, sensível ou nenhum dos
