@@ -30,9 +30,11 @@ referencias_base:
     edicao: 1ª edição (2020)
     tipo: livro
   - id: fowler-strangler
-    titulo: Strangler Fig Application
+    titulo: Strangler Fig
     autores: [Martin Fowler]
-    ano: 2004
+    edicao: bliki, reescrito em 22/08/2024 (original "Strangler Application", 29/06/2004; renomeado em 29/04/2019)
+    ano: 2024
+    url: https://martinfowler.com/bliki/StranglerFigApplication.html
     tipo: artigo
   - id: sei-qaw
     titulo: "Quality Attribute Workshops (QAWs), Third Edition"
@@ -48,6 +50,57 @@ referencias_base:
     edicao: 2ª edição (2010)
     url: https://www.oreilly.com/library/view/documenting-software-architectures/9780132488617/
     tipo: livro
+  - id: fowler-strangler-original
+    titulo: Original Strangler Fig Application
+    autores: [Martin Fowler]
+    edicao: bliki, 29/06/2004 (texto original, mantido no site)
+    ano: 2004
+    url: https://martinfowler.com/bliki/OriginalStranglerFigApplication.html
+    tipo: artigo
+  - id: fowler-asset-capture
+    titulo: Asset Capture
+    autores: [Martin Fowler]
+    edicao: bliki, 29/06/2004
+    ano: 2004
+    url: https://martinfowler.com/bliki/AssetCapture.html
+    tipo: artigo
+  - id: legacy-displacement
+    titulo: "Patterns of Legacy Displacement: Effective modernization of legacy software systems"
+    autores: [Ian Cartwright, Rob Horn, James Lewis]
+    edicao: martinfowler.com, publicado em 20/07/2021; padrões acrescentados até 05/03/2024
+    ano: 2024
+    url: https://martinfowler.com/articles/patterns-legacy-displacement/
+    tipo: artigo
+  - id: azure-strangler
+    titulo: Strangler Fig pattern
+    autores: [Adnan Khan, Ovais Mehboob Ahmed Khan]
+    edicao: Microsoft Azure Architecture Center, versão de 29/05/2026
+    url: https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig
+    tipo: artigo
+  - id: tw-strangler
+    titulo: "Embracing the Strangler Fig pattern for legacy modernization, part one"
+    autores: [Premanand Chandrasekaran]
+    edicao: Thoughtworks Insights, 25/10/2023
+    url: https://www.thoughtworks.com/insights/articles/embracing-strangler-fig-pattern-legacy-modernization-part-one
+    tipo: artigo
+  - id: hohpe-hub-spoke
+    titulo: "Hub and Spoke [or] Zen and the Art of Message Broker Maintenance"
+    autores: [Gregor Hohpe]
+    ano: 2003
+    url: https://www.enterpriseintegrationpatterns.com/ramblings/03_hubandspoke.html
+    tipo: artigo
+  - id: fowler-multiple-canonical
+    titulo: Multiple Canonical Models
+    autores: [Martin Fowler]
+    ano: 2003
+    url: https://martinfowler.com/bliki/MultipleCanonicalModels.html
+    tipo: artigo
+  - id: tilkov-cdm
+    titulo: Thoughts on a canonical data model
+    autores: [Stefan Tilkov]
+    ano: 2015
+    url: https://www.innoq.com/en/blog/thoughts-on-a-canonical-data-model
+    tipo: artigo
 
 episodios:
   - id: sl-001
@@ -246,13 +299,37 @@ episodios:
     pre_requisitos: [sl-003]
     referencias:
       - fonte: eip
-        capitulos: [8]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        capitulos: [3, 8]
+        secoes: ["Message Translator", "Introduction", "Normalizer", "Canonical Data Model"]
+      - fonte: hohpe-hub-spoke
+      - fonte: fowler-multiple-canonical
+      - fonte: tilkov-cdm
+    # Conferido em 2026-12-21 no cap. 3 do livro, em PDF gratuito no site dos autores
+    # (enterpriseintegrationpatterns.com/docs, capítulo 3), lido em "Message Translator" (pp.
+    # 85-94); no sumário e no índice da amostra da Pearson; e no site, na introdução do cap. 8, em
+    # "Normalizer" e em "Canonical Data Model". O corpo do cap. 8 no livro não foi lido. O tradutor
+    # é um filtro entre aplicações, o Adapter do GoF em mensageria; o livro divide a tradução em
+    # quatro camadas (transporte, representação dos dados, tipos de dados e estruturas de dados) e
+    # encadeia um tradutor por camada ("Levels of Transformation", "Chaining Transformations"). Base
+    # do objetivo 1. O modelo canônico soma um nível de indireção: se cada sistema fala com todos, 6
+    # sistemas pedem 30 tradutores diretos e 12 com o modelo; com 2 o modelo pede mais (4 contra 2)
+    # e com 3 empata (6). Base do lado do ganho do objetivo 2. O custo vem de fora do livro: Hohpe
+    # (2003, "Hub and Spoke") diz que um formato comum que sirva igualmente a todos raramente dá
+    # certo; Fowler (2003) prefere vários modelos canônicos a um modelo único da empresa, difícil de
+    # entender; Tilkov (2015) mostra o modelo único exigindo acordo de todos os times e acumulando
+    # campos opcionais. Base do lado do acoplamento do objetivo 2 e do objetivo 3. O índice do livro
+    # lista "double translation" (p. 358), "designing" e "data format dependencies" (pp. 358-359),
+    # não lidos. Não atribuir ao livro latência, custo de manutenção nem um modelo canônico para a
+    # empresa toda; a latência que Hohpe cita é do hub central, não do modelo. Não dizer que as
+    # traduções crescem de forma exponencial (crescem com o quadrado). O cap. 8 não ensina
+    # mapeamento estrutural entre modelos. Onde a tradução mora (no próprio sistema, no endpoint ou
+    # num tradutor no meio) vem do cap. 3, base do desafio. Tradutor não é camada anticorrupção: a
+    # ponte com o sw-007 é leitura da expert.
+    referencias_verificadas: true
     desafio: >-
       Escolha uma integração de um sistema que você mantém e descreva a
-      tradução que acontece entre os dois lados. Diga onde ela mora hoje e
-      onde deveria morar.
+      tradução que acontece entre os dois lados. Diga onde ela mora hoje (no
+      emissor, no receptor ou num tradutor no meio) e onde deveria morar.
 
   - id: sl-008
     titulo: "Migrar sem big bang: o padrão strangler fig"
@@ -263,12 +340,50 @@ episodios:
     pre_requisitos: [sl-003]
     referencias:
       - fonte: fowler-strangler
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+      - fonte: fowler-strangler-original
+      - fonte: fowler-asset-capture
+      - fonte: legacy-displacement
+        secoes: ["The Legacy Replacement Treadmill", "Retire an old system",
+                 "Decide how to break the problem into smaller parts", "Event Interception",
+                 "Legacy Mimic", "Divert the Flow", "Transitional Architecture"]
+      - fonte: azure-strangler
+        secoes: ["Solution", "Problems and considerations", "When to use this pattern", "Example"]
+      - fonte: tw-strangler
+        secoes: ["The pros and cons of the Strangler Fig pattern"]
+    # Conferido em 2026-12-21 nas fontes primárias, lidas inteiras: Fowler, "Strangler Fig" (bliki
+    # reescrito em 22/08/2024; original "Strangler Application" de 29/06/2004, renomeado "Strangler
+    # Fig Application" em 29/04/2019) e o texto original de 2004, mantido no site; "Asset Capture"
+    # (2004); o hub "Patterns of Legacy Displacement" (Cartwright, Horn e Lewis, 2021, padrões até
+    # 05/03/2024) e as páginas Event Interception, Legacy Mimic, Divert the Flow e Transitional
+    # Architecture; Azure Architecture Center, "Strangler Fig pattern" (versão de 29/05/2026);
+    # Chandrasekaran, Thoughtworks (25/10/2023), parte 1. Newman, "Monolith to Microservices", só
+    # pelo sumário: o texto não foi lido e o livro não entra. Metáfora: figueiras na floresta
+    # tropical de Queensland, vistas pelo Fowler nas férias de 2001. Objetivo 1: Fowler 2024
+    # (pedaços pequenos separados por "seams", valor e retorno mais cedo, arquitetura de transição
+    # para o novo e o legado conviverem, mudança na organização). As quatro atividades (resultados,
+    # quebrar em partes, entregar as partes, mudar a organização) são de Cartwright, Horn e Lewis; o
+    # Fowler só as cita. Objetivo 2: Event Interception (fila, proxy reverso, API gateway, script na
+    # página, trigger; quem usa strangler fig usa alguma forma dela), a fachada (proxy) do Azure e
+    # Asset Capture (começar por ativos simples ou pelos que o legado atende mal). Divert the Flow é
+    # outra porta de entrada: refazer primeiro o agregador crítico. Objetivo 3: o hub descreve a
+    # esteira de substituições pela metade, em que nada do legado é desligado, e diz que é comum o
+    # legado seguir em uso no fim; Chandrasekaran (parte 1) cita o risco de a migração estancar num
+    # híbrido mais difícil de manter que os dois. Contraponto: no texto de 2004 o Fowler diz que o
+    # projeto citado, mesmo se parasse ali, já tinha dado retorno. Desafio: Azure (desligar só sem
+    # dependências do legado e com o novo validado; reverter até apagar os objetos antigos) e
+    # Transitional Architecture (o andaime tem de ser removido). Não dizer que strangler fig sempre
+    # vence a reescrita: o Azure lista quando não serve (sem ponto de interceptação, sistema
+    # pequeno, legado a desligar logo) e o hub admite o custo da transição. Não citar taxa de
+    # sucesso de migrações: nenhuma fonte dá número ("at most only 50%" do hub é sobre o peso da
+    # tecnologia no problema, não sobre sucesso). Não atribuir ao Fowler Legacy Mimic, Divert the
+    # Flow nem as quatro atividades, nem ao Newman o nome Branch by Abstraction (de Paul Hammant,
+    # segundo o Fowler). Não tratar strangler fig como sinônimo de migrar para microsserviços
+    # (sw-010); decidir manter, migrar ou aposentar é do co-006.
+    referencias_verificadas: true
     desafio: >-
       Escolha um sistema legado que você conhece e proponha a primeira fatia a
       ser substituída, com o ponto de interceptação e o critério para desligar
-      o antigo.
+      a parte antiga dessa fatia.
 
   - id: sl-009
     titulo: "Disponibilidade como requisito da solução"

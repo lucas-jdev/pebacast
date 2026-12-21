@@ -46,19 +46,25 @@ referencias_base:
     url: https://owasp.github.io/DevSecOpsGuideline/
     tipo: site
   - id: nist-800-63b
-    titulo: "NIST SP 800-63B: Digital Identity Guidelines, Authentication and Lifecycle Management"
-    autores: [NIST]
-    ano: a conferir (rev. 4)
+    titulo: "NIST SP 800-63B-4: Digital Identity Guidelines, Authentication and Authenticator Management"
+    autores: [David Temoshok, James L. Fenton, Yee-Yin Choong, Naomi Lefkovitz, Andrew Regenscheid,
+              Ryan Galluzzo, Justin P. Richer]
+    edicao: revisão 4 (julho de 2025)
+    ano: 2025
+    url: https://csrc.nist.gov/pubs/sp/800/63/b/4/final
     tipo: norma
   - id: rfc6749
     titulo: "RFC 6749: The OAuth 2.0 Authorization Framework"
-    autores: [Dick Hardt]
+    autores: [Dick Hardt (editor)]
     ano: 2012
+    url: https://www.rfc-editor.org/rfc/rfc6749
     tipo: norma
   - id: rfc9700
     titulo: "RFC 9700: Best Current Practice for OAuth 2.0 Security"
     autores: [Torsten Lodderstedt, John Bradley, Andrey Labunets, Daniel Fett]
+    edicao: BCP 240, janeiro de 2025
     ano: 2025
+    url: https://www.rfc-editor.org/rfc/rfc9700
     tipo: norma
   - id: owasp-cripto
     titulo: OWASP Cryptographic Storage Cheat Sheet
@@ -77,6 +83,26 @@ referencias_base:
     titulo: OWASP Application Security Verification Standard
     autores: [OWASP]
     edicao: a conferir
+    tipo: norma
+  - id: rfc7636
+    titulo: "RFC 7636: Proof Key for Code Exchange by OAuth Public Clients"
+    autores: [Nat Sakimura (editor), John Bradley, Naveen Agarwal]
+    ano: 2015
+    url: https://www.rfc-editor.org/rfc/rfc7636
+    tipo: norma
+  - id: oidc-core
+    titulo: "OpenID Connect Core 1.0 incorporating errata set 2"
+    autores: [Nat Sakimura, John Bradley, Michael B. Jones, Breno de Medeiros, Chuck Mortimore]
+    edicao: errata set 2 (15/12/2023); publicado também como ISO/IEC 26131:2024
+    ano: 2023
+    url: https://openid.net/specs/openid-connect-core-1_0.html
+    tipo: norma
+  - id: webauthn
+    titulo: "Web Authentication: An API for accessing Public Key Credentials, Level 3"
+    autores: [W3C Web Authentication Working Group]
+    edicao: W3C Recommendation, 25 de agosto de 2026
+    ano: 2026
+    url: https://www.w3.org/TR/2026/REC-webauthn-3-20260825/
     tipo: norma
 
 episodios:
@@ -265,11 +291,50 @@ episodios:
     pre_requisitos: [se-003]
     referencias:
       - fonte: nist-800-63b
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        secoes: ["2.1", "2.2", "2.3", "2.5", "3.1.1", "3.1.3", "3.1.4", "3.1.7", "3.2.2", "3.2.5",
+                 "3.2.7", "3.2.9", "3.2.13", "Apêndice A", "Apêndice B"]
+      - fonte: webauthn
+        secoes: ["1", "1.2.1", "4", "6.1.3"]
+    # Conferido em 2026-12-21 na NIST SP 800-63B-4 (julho de 2025), lida em pages.nist.gov e
+    # conferida no PDF oficial (doi 10.6028/NIST.SP.800-63B-4), e na WebAuthn Level 3 (W3C
+    # Recommendation de 25/08/2026), aberta em w3.org. A rev. 3 foi retirada em 01/08/2025 e o
+    # suplemento de autenticadores sincronizáveis (800-63Bsup1, abril de 2024) em 31/07/2025: o
+    # conteúdo dele virou a seção 3.1.7.4 e o apêndice B; não citar nenhum dos dois. Seções 2.1 a
+    # 2.3 e tabela 1 (2.5): tipos de autenticador e combinações por AAL; 3.1.1 a 3.1.7 dizem se
+    # cada tipo é "algo que você sabe", "tem" ou "é"; 3.2.5 (senha, OTP e out-of-band não resistem
+    # a phishing) e 3.2.7 (senha não resiste a replay; OTP, look-up e chave criptográfica
+    # resistem), base do objetivo 1. Seções 3.1.3.3 e 3.2.9: SMS e voz (PSTN) são o único
+    # autenticador "restrito": permitido com avaliação de risco, alternativa não restrita e aviso
+    # ao usuário. E-mail é proibido como out-of-band (3.1.3.1), e aprovar push sem transferir um
+    # código deixou de ser aceito (3.1.3). Seções 3.1.1.1 e 3.1.1.2, base do objetivo 2, em SHALL:
+    # mínimo de 15 caracteres se a senha é fator único e 8 se faz parte de MFA; nenhuma regra de
+    # composição; nenhuma troca periódica (troca forçada só com indício de comprometimento);
+    # checar contra lista de senhas comuns ou vazadas no cadastro e na troca, dizendo o motivo da
+    # recusa; aceitar gerenciador de senhas e autopreenchimento; limitar tentativas (3.2.2: no
+    # máximo 100 falhas seguidas). Em SHOULD: máximo de pelo menos 64 caracteres, aceitar Unicode
+    # e espaço, permitir colar e mostrar a senha digitada. O apêndice A (informativo) explica o
+    # porquê. Seção 3.2.5: resistir a phishing é o protocolo não entregar segredo nem saída válida
+    # a um verificador impostor sem depender da atenção do usuário, por channel binding (3.2.5.1)
+    # ou verifier name binding (3.2.5.2), que tem WebAuthn/FIDO2 como exemplo, base do objetivo 3.
+    # WebAuthn L3, seções 1 e 4 (RP ID; "passkey" é sinônimo de credencial descoberta pelo
+    # cliente), 1.2.1 ("synced passkey") e 6.1.3 (flags BE e BS): a credencial só serve ao RP ID
+    # em que foi criada. A 800-63B-4 não usa a palavra "passkey"; fala em autenticador
+    # sincronizável. Não afirmar: números da rev. 3 como atuais (mínimo de 8 para toda senha; sem
+    # composição e sem troca periódica eram SHOULD NOT e viraram SHALL NOT); que a norma proíbe
+    # SMS (é restrito); que passkey sincronizável vale AAL3 (2.3.2 e B.2 limitam a AAL2, porque a
+    # chave é exportável); que AAL2 exige resistência a phishing (o verificador tem de oferecer
+    # uma opção; exigir, só para pessoal federal); que biometria sozinha é autenticador (2.2.1);
+    # que a norma obriga empresas no Brasil (é para órgãos federais dos EUA; outros adotam por
+    # vontade própria). Na intenção de autenticação em AAL2, usar a 2.2.2 (SHOULD), não o exemplo
+    # do B.5. Sem estatística de vazamento ou de MFA (nem as da FIDO nem o "99,9%" da Microsoft).
+    # OAuth, OIDC e federação ficam no se-008.
+    referencias_verificadas: true
     desafio: >-
-      Revise a tela de login de um sistema que você mantém contra as
-      recomendações de senha da norma e liste o que mudaria.
+      Revise o cadastro, a troca de senha e o login de um sistema que você
+      mantém contra a seção 3.1.1 da NIST SP 800-63B-4: tamanho mínimo, regras
+      de composição, troca periódica, lista de senhas proibidas, gerenciador
+      de senhas e limite de tentativas. Liste o que mudaria e diga se o
+      sistema oferece alguma opção resistente a phishing.
 
   - id: se-008
     titulo: "OAuth e OpenID Connect: delegar sem entregar a senha"
@@ -280,12 +345,51 @@ episodios:
     pre_requisitos: [se-007]
     referencias:
       - fonte: rfc6749
+        secoes: ["1.1", "1.3", "1.4", "2.1", "4.1", "10.16"]
       - fonte: rfc9700
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        secoes: ["2.1", "2.1.1", "2.1.2", "2.2", "2.3", "2.4", "2.6", "4.14.2"]
+      - fonte: oidc-core
+        secoes: ["1", "1.3", "2", "3"]
+      - fonte: rfc7636
+        secoes: ["1", "4.1", "4.2", "4.6"]
+    # Conferido em 2026-12-21 nos textos integrais, lidos em rfc-editor.org (RFC 6749, out. 2012;
+    # RFC 9700, BCP 240, jan. 2025, que atualiza a 6749; RFC 7636, set. 2015) e em openid.net
+    # (OpenID Connect Core 1.0 com errata set 2, 15/12/2023, publicado também como ISO/IEC
+    # 26131:2024, conferido em iso.org; o texto ISO, pago, não foi lido). RFC 6749: 1.1, os quatro
+    # papéis (resource owner, resource server, client, authorization server); 1.3, os quatro grants
+    # (authorization code, implicit, resource owner password credentials, client credentials); 2.1,
+    # cliente confidencial e público; 1.4, access token é string em geral opaca ao cliente, e o
+    # formato fica fora da RFC; base do objetivo 1. RFC 9700: 2.1.1, PKCE obrigatório (MUST) para
+    # cliente público e recomendado para confidencial, com S256; 2.1.2, implicit desaconselhado
+    # (SHOULD NOT, com ressalva), trocar por code; 2.4, password credentials proibido (MUST NOT);
+    # client credentials segue válido; base do fecho do objetivo 1. RFC 6749 10.16: autenticar o
+    # usuário para o cliente está fora do escopo do OAuth; OIDC Core 1 e 1.3: camada de
+    # identidade sobre o OAuth, pedida com o scope openid, que devolve o ID Token; 2: o ID Token
+    # traz claims sobre a autenticação (iss, sub, aud com o client_id, exp, nonce); 3: login pelos
+    # fluxos code, implicit ou hybrid; base do objetivo 2. RFC 9700, base do objetivo 3: 2.1,
+    # redirect URI por comparação exata de string (exceto porta em localhost de app nativo), sem
+    # open redirector e com proteção a CSRF (PKCE, nonce ou state); 2.1 e 4.4, defesa a mix-up com
+    # vários servidores; 2.2.1, access token restrito ao remetente (mTLS ou DPoP, SHOULD); 2.2.2 e
+    # 4.14.2, refresh token de cliente público restrito ao remetente ou com rotação (MUST); 2.3,
+    # privilégio mínimo e audiência restrita; 2.6, nada de redirect http fora de loopback nativo.
+    # Não afirmar que OAuth faz login: é delegação de autorização, e login é o OIDC; que o OAuth
+    # 2.1 é RFC: draft-ietf-oauth-v2-1 está na versão 18 (11/12/2026), ainda Internet-Draft, sem
+    # envio à IESG; que a RFC 9700 proíbe o implicit (ela desaconselha; proíbe é o password); que
+    # access token e ID Token são a mesma coisa ou servem à mesma parte (o ID Token tem aud do
+    # cliente; o access token vai ao resource server); que o access token tem de ser JWT (a 6749
+    # não fixa formato; JWT é obrigatório só para o ID Token); nem que PKCE é só para app mobile
+    # (a 9700 estende a todo cliente). Não atribuir à especificação a frase "não mande o ID Token
+    # para a API" (é inferência do aud) nem entrar no implicit do OIDC com id_token. Assinatura,
+    # JOSE, hash do S256, mTLS e DPoP por dentro ficam para o se-009; fatores de autenticação e MFA
+    # são do se-007.
+    referencias_verificadas: true
     desafio: >-
-      Escolha uma integração que usa OAuth no seu sistema e descubra qual
-      fluxo ela usa. Confira-a contra as boas práticas atuais.
+      Escolha uma integração do seu sistema que usa OAuth ou OpenID Connect e
+      descubra qual fluxo ela usa e se o cliente é público ou confidencial.
+      Confira-a contra a RFC 9700: usa PKCE com S256? A redirect URI é
+      conferida por inteiro? Evita implicit e a senha do usuário? Como os
+      refresh tokens são protegidos? Se ela faz login, veja se usa o ID Token
+      ou só o access token.
 
   - id: se-009
     titulo: "Criptografia aplicada: o que proteger e com qual chave"

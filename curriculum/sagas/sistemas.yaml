@@ -70,6 +70,51 @@ referencias_base:
     edicao: "8.4"
     url: https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html
     tipo: site
+  - id: kleppmann-lock
+    titulo: How to do distributed locking
+    autores: [Martin Kleppmann]
+    ano: 2016
+    url: https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html
+    tipo: artigo
+  - id: java-system
+    titulo: "Java SE 21 API: java.lang.System (nanoTime, currentTimeMillis)"
+    autores: [Oracle]
+    edicao: Java SE 21
+    url: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html
+    tipo: site
+  - id: linux-clock-gettime
+    titulo: "clock_gettime(2), Linux manual page"
+    autores: [Linux man-pages project]
+    url: https://man7.org/linux/man-pages/man2/clock_gettime.2.html
+    tipo: site
+  - id: python-time
+    titulo: "Python documentation: time (monotonic, time)"
+    autores: [Python Software Foundation]
+    url: https://docs.python.org/3/library/time.html
+    tipo: site
+  - id: lamport-1978
+    titulo: Time, Clocks, and the Ordering of Events in a Distributed System
+    autores: [Leslie Lamport]
+    ano: 1978
+    url: https://lamport.azurewebsites.net/pubs/time-clocks.pdf
+    tipo: artigo
+  - id: kafka-design
+    titulo: "Apache Kafka Documentation: Design"
+    autores: [Apache Software Foundation]
+    edicao: versão 4.4 (na leitura de 2026-12-21)
+    url: https://kafka.apache.org/44/design/design/
+    tipo: site
+  - id: kafka-producer-configs
+    titulo: "Apache Kafka Documentation: Producer Configs"
+    autores: [Apache Software Foundation]
+    edicao: versão 4.4 (na leitura de 2026-12-21)
+    url: https://kafka.apache.org/44/configuration/producer-configs/
+    tipo: site
+  - id: kip-98
+    titulo: "KIP-98: Exactly Once Delivery and Transactional Messaging"
+    autores: [Apache Kafka]
+    url: https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging
+    tipo: site
 
 episodios:
   - id: si-001
@@ -257,17 +302,56 @@ episodios:
     objetivos:
       - Diferenciar relógio de parede de relógio monotônico
       - Reconhecer o risco de ordenar eventos pelo horário da máquina
-      - Explicar pausas de processo e por que um nó pode achar que ainda é líder
+      - Explicar pausas de processo, por que um nó pode achar que ainda é líder e como o fencing token protege o recurso
     pre_requisitos: [si-001]
     referencias:
       - fonte: ddia
         capitulos: [8]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        secoes: ["Monotonic Versus Time-of-Day Clocks", "Clock Synchronization and Accuracy",
+                 "Timestamps for ordering events", "Clock readings have a confidence interval",
+                 "Process Pauses", "The leader and the lock", "Fencing tokens"]
+      - fonte: kleppmann-lock
+        secoes: ["Protecting a resource with a lock", "Making the lock safe with fencing"]
+      - fonte: java-system
+      - fonte: linux-clock-gettime
+      - fonte: python-time
+      - fonte: lamport-1978
+        secoes: ["Anomalous Behavior"]
+    # Conferido em 2026-12-21 no cap. 8 da 1ª ed., lido inteiro no excerto gratuito oficial
+    # (O'Reilly com ScyllaDB, caps. 3, 5 e 8, 16ª tiragem de 2021), sem ver as figuras: só o texto
+    # e as legendas. A paginação do excerto difere da do livro: não citar página. "Monotonic
+    # Versus Time-of-Day Clocks", base do objetivo 1: o relógio de parede dá data e hora
+    # (currentTimeMillis, CLOCK_REALTIME), sincroniza por NTP e pode pular para trás; o monotônico
+    # (nanoTime, CLOCK_MONOTONIC) só serve para medir intervalo, o valor absoluto não significa
+    # nada e não se compara entre máquinas. O NTP pode acelerar ou frear o monotônico, sem fazê-lo
+    # pular. Lidos nas docs oficiais: Javadoc de System.nanoTime (origem arbitrária, só vale a
+    # diferença dentro da mesma JVM), man clock_gettime(2) e time.monotonic do Python.
+    # "Clock Synchronization and Accuracy" e "Timestamps for ordering events", base do objetivo 2:
+    # LWW na replicação multilíder; x = 1 com carimbo 42,004 s e o incremento x = 2, posterior,
+    # com 42,003 s; o nó 2 descarta o x = 2 sem erro, mesmo com diferença menor que 3 ms entre os
+    # relógios. Um nó atrasado não sobrescreve o que um nó adiantado gravou até passar a
+    # diferença. "Process Pauses", "The leader and the lock" e "Fencing tokens", base do objetivo
+    # 3: o laço do líder com lease de 30 s, folga de 10 s e pausa de 15 s; GC que para o mundo, VM
+    # suspensa, troca de contexto e steal time, E/S de disco, swap e SIGSTOP; o cliente 1 pausa,
+    # o lease vence, o cliente 2 grava e o 1 volta e corrompe o arquivo (bug real do HBase); com
+    # fencing, o token 33 é recusado depois do 34, e quem confere é o armazenamento, não o
+    # cliente. Mesmo exemplo em Kleppmann, "How to do distributed locking" (2016), lido no
+    # original. Números só como o livro dá: deriva de 200 ppm assumida pelo Google (6 ms a cada
+    # 30 s, 17 s por dia), NTP pela internet com dezenas de ms no melhor caso e picos acima de
+    # 100 ms (proibido "o NTP erra até 100 ms"), Spanner com cerca de 7 ms (dado de 2012). Não
+    # afirmar que o monotônico é comparável entre máquinas ou entre JVMs, que nunca muda de ritmo
+    # nem que conta o tempo de suspensão no Linux; não apresentar relógio lógico como solução
+    # universal (Lamport, 1978, lido: só garante a ordem do que é causal dentro do sistema, e
+    # causa externa, como um telefonema, escapa); não dizer que relógio atômico dispensa o
+    # fencing nem que fora do Google ninguém usa relógio para transações (dado de 2017); não
+    # entrar no Redlock; não detalhar quórum, eleição de líder nem consenso (si-004) nem timeouts
+    # (si-005). Na 2ª ed. o tema virou o cap. 9, com a seção "Distributed Locks and Leases".
+    referencias_verificadas: true
     desafio: >-
       Procure no seu sistema uma lógica que compara horários de máquinas
-      diferentes e descreva o que aconteceria com um relógio dois segundos
-      adiantado.
+      diferentes (ordem de eventos, "o mais recente vence", vencimento de
+      token ou de lock) e descreva o que aconteceria se o relógio de uma delas
+      estivesse dois segundos adiantado.
 
   - id: si-008
     titulo: "Exatamente uma vez? Idempotência e ordenação de mensagens"
@@ -278,13 +362,51 @@ episodios:
     pre_requisitos: [si-005]
     referencias:
       - fonte: ddia
-        capitulos: [11]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        capitulos: [11, 12]
+        secoes: ["Messaging Systems", "Partitioned Logs", "Fault Tolerance",
+                 "The End-to-End Argument for Databases"]
+      - fonte: kafka-design
+        secoes: ["Load balancing", "Consumer Position", "Message Delivery Semantics",
+                 "Using Transactions"]
+      - fonte: kafka-producer-configs
+        secoes: ["enable.idempotence", "max.in.flight.requests.per.connection"]
+      - fonte: kip-98
+      - fonte: builders-idempotencia
+        secoes: ["Reducing client complexity", "Retries and semantic equivalence",
+                 "Same client request ID, different intent"]
+    # Conferido em 2026-12-21. DDIA (1ª ed., 2017): o sumário da O'Reilly confirma no cap. 11
+    # "Messaging Systems", "Partitioned Logs" e "Fault Tolerance" e no cap. 12 "The End-to-End
+    # Argument for Databases"; o conteúdo, por notas de leitura (keyvanakbary) e trechos destacados
+    # no Goodreads por dois leitores, que concordam, e não no livro (a prévia corta na abertura). Os
+    # subtítulos internos ("Microbatching and checkpointing", "Idempotence" etc.) não foram
+    # conferidos. Objetivo 1: as três garantias estão definidas na doc do Kafka 4.4, "Message
+    # Delivery Semantics", lida no original. O padrão é ao menos uma vez; o producer idempotente
+    # (ID do producer e número de sequência) evita duplicata no log quando o cliente reenvia; a
+    # transação grava saída e offset juntos. O exactly-once vale para ler, processar e gravar em
+    # tópicos do Kafka; outro destino precisa cooperar (gravar o offset junto da saída). No livro,
+    # exactly-once é o efeito final de uma vez só, e "effectively-once" seria o nome mais fiel;
+    # fora do processador, só commit atômico ou idempotência evitam o efeito em dobro. Objetivo 2:
+    # livro (gravar com o valor o offset da mensagem que o gerou e conferir se já foi aplicado;
+    # exige replay na mesma ordem, processamento determinístico e fencing no failover; no cap. 12,
+    # um ID da operação levado do cliente até o banco) e Featonby, lido no original ("Reducing
+    # client complexity", "Retries and semantic equivalence", "Same client request ID, different
+    # intent": gravar o token e a mudança na mesma transação, devolver resposta equivalente,
+    # recusar o mesmo ID com outros parâmetros; o artigo trata de APIs, não de filas). Objetivo 3:
+    # livro (balanceamento de carga com reentrega reordena mensagens; no log, a partição inteira
+    # vai para um consumidor, na ordem) e doc do Kafka (mesma chave, mesma partição; ordem
+    # garantida só dentro da partição; retentativa sem idempotência e com mais de uma requisição
+    # em voo pode inverter lotes). Não afirmar exactly-once ponta a ponta no Kafka nem para efeitos
+    # externos (e-mail, banco, API), ordem global num tópico com várias partições, nem que o
+    # producer idempotente deduplica entre reinícios sem transactional.id (KIP-98: vale por
+    # sessão); não usar a introdução da doc do Kafka, que fala em exactly-once sem ressalva; não
+    # descrever o Kafka atual pelo livro, anterior às transações do Kafka; não dar números de vazão
+    # ou latência; não detalhar 2PC (si-009) nem QoS do MQTT (si-012).
+    referencias_verificadas: true
     desafio: >-
       Escolha um consumidor de mensagens do seu sistema e descreva o que
       acontece se a mesma mensagem chegar duas vezes. Proponha a chave de
-      idempotência.
+      idempotência e diga onde ela fica gravada. Diga também se a ordem dessas
+      mensagens importa e qual chave de partição a preservaria.
 
   - id: si-009
     titulo: "Transações distribuídas e sagas"
