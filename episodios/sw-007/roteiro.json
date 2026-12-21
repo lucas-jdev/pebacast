@@ -1,0 +1,368 @@
+{
+  "episodio": "sw-007",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "E aí, tudo certo por aí? Bem-vindo ao Pebacast! Antes de tudo, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o assunto é bounded contexts: onde um modelo termina e outro começa."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o sétimo episódio da saga Software. No episódio anterior, a gente falou da arquitetura em camadas e de quando o simples vira armadilha. E lá no quinto, a gente viu que dá pra cortar o sistema por domínio de negócio, e não só por camada técnica. Hoje a pergunta é: corta onde, exatamente? Pra isso, está de volta a Helena, arquiteta de software há quinze anos, que começou num monólito legado de banco e hoje é quem o time chama antes de uma decisão difícil, e não depois."
+    },
+    {
+      "persona": "helena",
+      "texto": "Oi, Davi. Oi, você que está ouvindo, aqui é a Helena. Hoje a gente vai falar de palavras, e de como uma palavra mal resolvida vira um sistema mal resolvido."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos pro caso. No dia dezenove de dezembro, foi aberta uma issue no GitHub, no repositório TrainingHub, um sistema de gestão de treinamentos. O time tinha acabado de levantar a linguagem ubíqua do projeto, quer dizer, o vocabulário do negócio, e a issue lista sete nomes no código e nas telas que significam mais de uma coisa, ou o contrário do que parecem."
+    },
+    {
+      "persona": "helena",
+      "texto": "Me dá um exemplo. Qual foi o que mais te chamou a atenção?"
+    },
+    {
+      "persona": "davi",
+      "texto": "A palavra withdraw. Nas telas, retirar um treinamento quer dizer despublicar o treinamento. Só que o participante também faz withdraw, que é desistir da inscrição. Mesma palavra, duas ações diferentes, de dois personagens diferentes."
+    },
+    {
+      "persona": "helena",
+      "texto": "E o que eles propuseram?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Manter withdraw pro participante e usar unpublish pro treinamento. Tem outros casos parecidos. O código fala em occurrence, ocorrência, mas as telas e alguns nomes falam em day, dia. E tem um tal de plan que, numa tela, quer dizer criar uma sessão e, em outro lugar, quer dizer agendar uma ocorrência."
+    },
+    {
+      "persona": "helena",
+      "texto": "E qual era o próximo passo, segundo a issue?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Decidir cada nome com o especialista de domínio e registrar num ADR antes de mudar. Porque a renomeação mexe no código, nos contratos HTTP, num código de erro que faz parte da resposta pública, no cliente gerado, nas traduções e na documentação. A issue foi fechada no dia seguinte, por um pull request."
+    },
+    {
+      "persona": "helena",
+      "texto": "Gostei de duas coisas aí. Eles foram atrás do especialista de domínio, em vez de escolher o nome mais bonito. E perceberam que um nome que já saiu pela API não é mais só deles. Guarda essa segunda parte, que ela volta no fim."
+    },
+    {
+      "persona": "davi",
+      "texto": "Guardado. Mas, Helena, olhando isso, a solução me parece óbvia. Se o problema é palavra com dois sentidos, a gente faz um glossário único pra empresa inteira. Uma definição oficial de cliente, uma de pedido, uma de treinamento. E um modelo só no código, uma classe Cliente que todo mundo usa. Acabou a ambiguidade."
+    },
+    {
+      "persona": "helena",
+      "texto": "Hum. Quem define o que é cliente na sua empresa de logística?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah, sei lá. O comercial, talvez?"
+    },
+    {
+      "persona": "helena",
+      "texto": "E pro financeiro, cliente é o quê?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Pro financeiro é quem paga a fatura. Tem CNPJ, tem limite de crédito, tem prazo de pagamento."
+    },
+    {
+      "persona": "helena",
+      "texto": "E pra quem opera a entrega?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Pra operação é... quem recebe a carga, eu acho. Endereço, janela de entrega, se tem doca."
+    },
+    {
+      "persona": "helena",
+      "texto": "São a mesma pessoa?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Nem sempre. Uma loja compra, a matriz paga e o centro de distribuição recebe."
+    },
+    {
+      "persona": "helena",
+      "texto": "Então a sua classe Cliente única vai ter limite de crédito, janela de entrega, doca, prazo de pagamento, e mais o que o comercial quiser. Quem pode mudar essa classe?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Todo mundo, ué. É de todo mundo."
+    },
+    {
+      "persona": "helena",
+      "texto": "E quando o financeiro mudar a regra de crédito, quem testa se a entrega continua funcionando?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Você está dizendo que o glossário único não tira a ambiguidade, ele só esconde. Junta três conceitos numa palavra e obriga todo mundo a carregar o peso dos outros."
+    },
+    {
+      "persona": "helena",
+      "texto": "É isso. E aqui eu vou nomear direito. No Learning Domain-Driven Design, do Vlad Khononov, a linguagem ubíqua é a linguagem do negócio, usada por todo mundo envolvido, gente de negócio e gente técnica, nas conversas, nos documentos e no código. Só que ela precisa ser consistente: um termo, um significado. E o Khononov mostra que, numa empresa de verdade, especialistas diferentes têm modelos diferentes da mesma palavra. Os modelos são inconsistentes entre si, e isso não é defeito, é como o negócio funciona."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então, em vez de brigar pra unificar, a gente aceita que existem vários?"
+    },
+    {
+      "persona": "helena",
+      "texto": "A gente aceita e dá uma fronteira pra cada um. Essa fronteira é o bounded context. Dentro dela, a linguagem é consistente. Cliente, lá dentro do financeiro, quer dizer uma coisa só. Do outro lado da fronteira, na operação, a mesma palavra pode querer dizer outra, e está tudo bem."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o bounded context é tipo um módulo, um pacote?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Pode virar um módulo, um serviço, um repositório. Mas a definição não é técnica. No Domain-Driven Design Reference, o Eric Evans descreve o bounded context como o limite dentro do qual um modelo é definido e vale. O que define o contexto é até onde a linguagem continua fazendo sentido sem tradução."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como eu sei onde fica esse limite? Porque o TrainingHub já é dividido em dois contextos: um de catálogo, com os treinamentos, e um de agendamento, com sessões e inscrições. A issue não mexeu nessas fronteiras. Ela só acertou nomes."
+    },
+    {
+      "persona": "helena",
+      "texto": "Ótima pergunta. O que você acha que eles concluíram?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Acho que viram dois casos. O withdraw cruzava os dois contextos: despublicar é do catálogo, desistir é do agendamento, mas os dois apareciam nas mesmas telas. Aí deram uma palavra pra cada. Já o plan e o occurrence contra day ficavam dentro do agendamento mesmo, e ali era um conceito com dois nomes, ou um nome pra duas coisas."
+    },
+    {
+      "persona": "helena",
+      "texto": "Boa leitura. Dentro de um contexto, palavra com dois sentidos é bug de linguagem, e se corrige renomeando. Entre contextos, palavra com dois sentidos é normal, e se resolve com fronteira e tradução, e cuidado com a tela que mostra os dois lados juntos. A pergunta que eu faço pro time é: as pessoas que usam essa palavra conversam entre si todo dia e concordam no significado? Se sim, provavelmente é um contexto só e falta acertar o nome. Se são áreas que nem se falam e cada uma tem o seu jeito de pensar, é sinal de dois contextos."
+    },
+    {
+      "persona": "davi",
+      "texto": "E qual é o tamanho certo? Um contexto por tela? Um pra empresa toda?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Depende. E não estou fugindo. O Khononov discute isso no escopo do bounded context: grande demais, a linguagem perde consistência. Pequeno demais, você paga integração entre pedaços que mudam sempre juntos. A minha regra prática é olhar o que muda junto. Se toda mudança em inscrição mexe também em agenda, separar os dois é criar uma reunião a mais pra cada feature."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. Mas agora fiquei curioso com outra palavra que aparece muito junto: subdomínio. É a mesma coisa que bounded context?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Não, e essa confusão é comum. Subdomínio é uma parte do negócio. Ele existe antes do software, você descobre. Bounded context é uma decisão de design, você escolhe. O Khononov resume assim: subdomínios são descobertos, bounded contexts são desenhados."
+    },
+    {
+      "persona": "davi",
+      "texto": "E por que eu me importaria com subdomínio, se o que eu desenho é o contexto?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Porque o subdomínio diz onde gastar o seu melhor esforço. O Khononov separa três tipos. O central é o que dá vantagem competitiva à empresa, o que ela faz diferente dos concorrentes, e costuma ser complexo. O genérico também pode ser complexo, mas todo mundo resolve do mesmo jeito e não dá vantagem nenhuma: autenticação, por exemplo. E o de suporte apoia o negócio, não dá vantagem e é simples, quase um cadastro com regras óbvias."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu testar com a minha empresa. Roteirização de entrega, calcular a melhor rota com janela de horário, caminhão, trânsito. Isso é central, porque se a gente fizer melhor que o concorrente, entrega mais barato."
+    },
+    {
+      "persona": "helena",
+      "texto": "Pode ser. E emissão de nota fiscal?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Complexa pra caramba. Então é central?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Complexa, sim. Mas te dá vantagem? O cliente escolhe vocês porque a nota fiscal é mais bonita?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Não, né. Todo mundo tem que emitir igual. Então é genérico. E o cadastro de motoristas, com nome, CNH e validade, é de suporte."
+    },
+    {
+      "persona": "helena",
+      "texto": "Isso. Viu que a complexidade sozinha não decide? São as duas perguntas juntas: isso diferencia a empresa? E isso é difícil? No Domain-Driven Design Reference, o Evans fala em destilar o core domain e deixar os subdomínios genéricos fora do caminho, pra que o time mais forte trabalhe no que diferencia o negócio."
+    },
+    {
+      "persona": "davi",
+      "texto": "E na prática isso muda o quê?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Muda a estratégia. No genérico, você compra ou usa algo pronto. No de suporte, faz do jeito mais simples, pode até terceirizar. No central, você investe: o melhor time, o modelo mais cuidadoso, e é ali que você mais quer proteger a linguagem de interferência de fora."
+    },
+    {
+      "persona": "davi",
+      "texto": "Agora, Helena, se cada contexto tem a sua linguagem, eles precisam conversar em algum momento. O financeiro precisa saber o que foi entregue pra cobrar."
+    },
+    {
+      "persona": "helena",
+      "texto": "Precisa. E aqui entra a parte que eu acho mais subestimada. Antes de perguntar qual padrão técnico usar, me diz: quem cuida do contexto da entrega e quem cuida do financeiro?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Times diferentes. Na verdade, o financeiro é outra diretoria."
+    },
+    {
+      "persona": "helena",
+      "texto": "E vocês se falam?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Por ticket. Às vezes demora uma semana."
+    },
+    {
+      "persona": "helena",
+      "texto": "Então essa resposta já elimina alguns padrões. O Khononov organiza a integração entre contextos pela relação entre os times. E lembra que um bounded context deve ter um dono só: um time pode cuidar de vários contextos, mas dois times não deveriam dividir o mesmo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Quais são as relações?"
+    },
+    {
+      "persona": "helena",
+      "texto": "A primeira família é a cooperação. Times com objetivos ligados e comunicação boa. Nela tem a parceria, partnership, em que os dois coordenam as mudanças juntos e ninguém impõe nada. E o shared kernel, em que os dois compartilham um pedaço do modelo, e qualquer mudança nesse pedaço precisa dos dois."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso exige o quê?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Conversa frequente. Se a resposta demora uma semana, parceria vira bloqueio. Comigo foi assim, no banco. A palavra conta queria dizer o contrato bancário pro back office e o acesso do usuário pro aplicativo. A gente tentou parceria entre dois times que estavam em prédios diferentes e com prioridades diferentes. Cada mudança virava três reuniões."
+    },
+    {
+      "persona": "davi",
+      "texto": "E qual é a outra família?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Cliente e fornecedor, customer-supplier. Um time fornece, o outro consome, e o sucesso de um não depende do outro do mesmo jeito. Aí a pergunta é: quem paga a tradução entre os modelos? Tem três respostas."
+    },
+    {
+      "persona": "davi",
+      "texto": "Manda."
+    },
+    {
+      "persona": "helena",
+      "texto": "A primeira é o conformista. O consumidor aceita o modelo do fornecedor como ele é e pronto. Barato, rápido, e às vezes é a única saída, quando o fornecedor é muito maior que você. A segunda é a camada anticorrupção: o consumidor escreve um tradutor que converte o modelo do fornecedor pro seu modelo, e nada do formato de fora vaza pra dentro. A terceira é o open-host service: quem traduz é o fornecedor. Ele expõe um protocolo público, separado do modelo interno, e todo consumidor usa esse protocolo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Esse protocolo é a tal published language?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Isso. O Evans descreve a published language como uma linguagem compartilhada, bem documentada, que serve de meio comum entre contextos. E costuma andar junto com o open-host service."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, isso volta lá no TrainingHub! O código de erro que fazia parte da resposta HTTP. Aquele contrato é público, tem um cliente gerado em cima dele. Pra mim, aquilo já funciona como um compromisso com quem consome."
+    },
+    {
+      "persona": "helena",
+      "texto": "Era aquilo que eu pedi pra você guardar. No momento em que um nome sai pelo contrato público e alguém gera um cliente em cima dele, renomear deixa de ser refatoração interna. Por isso eles pensaram em ADR. Quem expõe um protocolo assumiu um compromisso com quem consome."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se nenhum dos dois quiser pagar a tradução?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Tem a última opção, separate ways, caminhos separados. Cada time resolve sozinho, mesmo que duplique alguma coisa. Parece desperdício, mas às vezes integrar custa mais do que duplicar. E tudo isso vai pra um desenho só, o context map, o mapa de contextos. O Evans usa o mapa pra mostrar como os modelos se tocam e onde há tradução entre eles. E o Khononov lembra que ele também ajuda a revelar problemas de comunicação entre os times."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, e qual é o trade-off? Agora eu que pergunto."
+    },
+    {
+      "persona": "helena",
+      "texto": "Aprendeu rápido. Vamos lá. Conformista sai barato hoje, mas o seu modelo passa a mudar quando o do fornecedor muda. Se o contexto é um subdomínio de suporte, tudo bem. Se é o seu core domain, você está deixando outro time desenhar o coração do seu negócio.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "E a camada anticorrupção protege, mas custa código."
+    },
+    {
+      "persona": "helena",
+      "texto": "Custa código, testes e alguém que entenda os dois modelos. Na minha opinião, ela se paga quando o modelo de fora é bagunçado, quando é legado ou muda muito, e quando o que você protege é central. Se o modelo de fora é bom e estável, ela vira só um tradutor de nomes."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o open-host service?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Desacopla os consumidores do modelo interno, mas o fornecedor carrega o peso: versionar, documentar, avisar antes de mudar. Vale quando são muitos consumidores. Pra um consumidor só, muitas vezes é cerimônia demais."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a parceria?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Parceria é a mais barata em código e a mais cara em convivência. Funciona quando os times sentam perto, metaforicamente, e têm o mesmo objetivo. Sem isso, um dia alguém faz deploy sem avisar o outro."
+    },
+    {
+      "persona": "davi",
+      "texto": "Já vivi esse deploy. Não recomendo."
+    },
+    {
+      "persona": "helena",
+      "texto": "E repara que nada disso é escolha técnica pura. O padrão de integração é um retrato da relação entre os times. Se a relação muda, o padrão provavelmente tem que mudar junto."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu resumir com as minhas palavras, pra ver se ficou de pé. Primeiro, o negócio tem partes: o subdomínio central é o que diferencia a empresa e é difícil, o genérico é difícil mas todo mundo resolve igual, e o de suporte é simples e só apoia. Isso diz onde investir e onde comprar pronto."
+    },
+    {
+      "persona": "helena",
+      "texto": "Até aqui, perfeito."
+    },
+    {
+      "persona": "davi",
+      "texto": "Segundo, a linguagem ubíqua só é consistente dentro de uma fronteira, e essa fronteira é o bounded context. Dentro dele, palavra com dois sentidos é bug, como o plan do agendamento no TrainingHub, e se corrige renomeando com o especialista de domínio. Entre contextos, a mesma palavra pode mudar de sentido, e o glossário único que eu propus só esconderia isso numa classe gigante que todo mundo mexe."
+    },
+    {
+      "persona": "helena",
+      "texto": "E o terceiro?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Terceiro, a integração depende de como os times se relacionam. Se cooperam de verdade, parceria ou shared kernel. Se um fornece e outro consome, a pergunta é quem traduz: ninguém, e o consumidor se conforma; o consumidor, com camada anticorrupção; ou o fornecedor, com open-host service e uma linguagem publicada. E, se integrar custa mais do que duplicar, cada um segue o seu caminho."
+    },
+    {
+      "persona": "helena",
+      "texto": "Só acrescento uma coisa: anota a escolha num ADR. Daqui a um ano, alguém vai perguntar por que existe um tradutor ali, e a resposta não pode ser um encolher de ombros."
+    },
+    {
+      "persona": "davi",
+      "texto": "Agora o desafio. Pegue uma palavra que muda de sentido entre duas áreas da sua empresa, como cliente ou pedido, e desenhe os dois contextos. Diga quem traduz: quem consome, com uma camada anticorrupção, quem fornece, com um open-host service, ou ninguém, porque um lado se conforma."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se você ainda não trabalha na área, faça com o repositório do Pebacast, em github.com/lucas-jdev/pebacast: compare o que a palavra episódio quer dizer em src/podcast/curriculo.py e em votos/src/votos.js, desenhe os dois contextos e diga quem traduz entre eles."
+    },
+    {
+      "persona": "helena",
+      "texto": "Uma dica: antes de desenhar, escreva em uma frase o que episódio significa em cada lado. Se as duas frases forem iguais, talvez seja um contexto só."
+    },
+    {
+      "persona": "davi",
+      "texto": "Helena, muito obrigado. Eu entrei achando que ia resolver tudo com um glossário e saio com um mapa."
+    },
+    {
+      "persona": "helena",
+      "texto": "Obrigada você, Davi. E pra quem está ouvindo: da próxima vez que duas áreas brigarem por uma palavra, pergunte se elas não estão falando de duas coisas."
+    },
+    {
+      "persona": "davi",
+      "texto": "Esse foi o Pebacast. As fontes do episódio foram Learning Domain-Driven Design, de Vlad Khononov, capítulos um a quatro, e Domain-Driven Design Reference, de Eric Evans. O próximo episódio da saga Software é sobre agregados, a fronteira da consistência dentro do domínio. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio."
+    }
+  ],
+  "desafio": "Pegue uma palavra que muda de sentido entre duas áreas da sua empresa, como cliente ou pedido, e desenhe os dois contextos. Diga quem traduz: quem consome, com uma camada anticorrupção, quem fornece, com um open-host service, ou ninguém, porque um lado se conforma.",
+  "desafio_iniciante": "No repositório do Pebacast, em github.com/lucas-jdev/pebacast, compare o que a palavra episódio quer dizer em src/podcast/curriculo.py e em votos/src/votos.js, desenhe os dois contextos e diga quem traduz entre eles.",
+  "fontes": [
+    "Learning Domain-Driven Design, Vlad Khononov, caps. 1 a 4",
+    "Domain-Driven Design Reference: Definitions and Pattern Summaries, Eric Evans"
+  ]
+}

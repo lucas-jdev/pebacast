@@ -1,0 +1,258 @@
+{
+  "aprovado": true,
+  "roteiro_sha256": "290ff6a5d025a704f5d9bcc038b1d5318b2d381c4c77c30d6641ab9a2b5f6154",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Este é o sétimo episódio da saga Software. No episódio anterior, a gente falou da arquitetura em camadas e de quando o simples vira armadilha.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/software.yaml (sw-006, sw-007)"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "E lá no quinto, a gente viu que dá pra cortar o sistema por domínio de negócio, e não só por camada técnica.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/software.yaml (sw-005, objetivo 'Diferenciar particionamento técnico de particionamento por domínio')"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "No dia dezenove de dezembro, foi aberta uma issue no GitHub, no repositório TrainingHub, um sistema de gestão de treinamentos.",
+      "veredito": "correta",
+      "fonte": "https://github.com/maxime-poulain/TrainingHub/issues/262"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "a issue lista sete nomes no código e nas telas que significam mais de uma coisa, ou o contrário do que parecem.",
+      "veredito": "correta",
+      "fonte": "https://github.com/maxime-poulain/TrainingHub/issues/262"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "Nas telas, retirar um treinamento quer dizer despublicar o treinamento. Só que o participante também faz withdraw, que é desistir da inscrição.",
+      "veredito": "correta",
+      "fonte": "https://github.com/maxime-poulain/TrainingHub/issues/262 (item 4)"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "Manter withdraw pro participante e usar unpublish pro treinamento.",
+      "veredito": "correta",
+      "fonte": "https://github.com/maxime-poulain/TrainingHub/issues/262 (item 4, candidato proposto)"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "O código fala em occurrence, ocorrência, mas as telas e alguns nomes falam em day, dia.",
+      "veredito": "correta",
+      "fonte": "https://github.com/maxime-poulain/TrainingHub/issues/262 (item 5: DayOutcome, DayNotHeld, DeclareDayNotGivenAsync)"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "E tem um tal de plan que, numa tela, quer dizer criar uma sessão e, em outro lugar, quer dizer agendar uma ocorrência.",
+      "veredito": "correta",
+      "fonte": "https://github.com/maxime-poulain/TrainingHub/issues/262 (item 6: 'Plan a session' nas telas, 'plan an occurrence' na aplicação)"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "Decidir cada nome com o especialista de domínio e registrar num ADR antes de mudar. Porque a renomeação mexe no código, nos contratos HTTP, num código de erro que faz parte da resposta pública, no cliente gerado, nas traduções e na documentação.",
+      "veredito": "correta",
+      "fonte": "https://github.com/maxime-poulain/TrainingHub/issues/262 (conferido na revisão 1); ADR 0174 do TrainingHub ('The domain expert approved all seven choices')"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "A issue foi fechada no dia seguinte, por um pull request.",
+      "veredito": "correta",
+      "fonte": "Repositório maxime-poulain/TrainingHub, commit a1d0e606 de 2026-12-20, 'Align Scheduling and Blazor with the agreed business vocabulary (#287)', com 'Closes #262.'"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "No Learning Domain-Driven Design, do Vlad Khononov, a linguagem ubíqua é a linguagem do negócio, usada por todo mundo envolvido, gente de negócio e gente técnica, nas conversas, nos documentos e no código. Só que ela precisa ser consistente: um termo, um significado.",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 2, 'What Is a Ubiquitous Language?' e 'Language of the Business'"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "E o Khononov mostra que, numa empresa de verdade, especialistas diferentes têm modelos diferentes da mesma palavra. Os modelos são inconsistentes entre si",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 3, 'Inconsistent Models' (exemplo de 'lead' entre marketing e vendas)"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "Essa fronteira é o bounded context. Dentro dela, a linguagem é consistente.",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 3, 'What Is a Bounded Context?' e 'Ubiquitous Language Refined'"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "No Domain-Driven Design Reference, o Eric Evans descreve o bounded context como o limite dentro do qual um modelo é definido e vale.",
+      "veredito": "correta",
+      "fonte": "Domain-Driven Design Reference, Eric Evans (2015), https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf, 'Bounded Context': 'a boundary [...] within which a particular model is defined and applicable'"
+    },
+    {
+      "fala": 29,
+      "afirmacao": "o TrainingHub já é dividido em dois contextos: um de catálogo, com os treinamentos, e um de agendamento, com sessões e inscrições. A issue não mexeu nessas fronteiras. Ela só acertou nomes.",
+      "veredito": "correta",
+      "fonte": "Repositório maxime-poulain/TrainingHub (commit 10b78f70): docs/strategic-design/bounded-contexts.md, docs/strategic-design/ubiquitous-language.md, docs/adr/0174-clarify-the-language-of-scheduling.md ('The two core subdomains are the only ones this repository models'; Catalog e Scheduling sem referência de projeto, DbContext ou transação em comum); commit a1d0e606 (#287) só renomeia"
+    },
+    {
+      "fala": 31,
+      "afirmacao": "O withdraw cruzava os dois contextos: despublicar é do catálogo, desistir é do agendamento, mas os dois apareciam nas mesmas telas. Aí deram uma palavra pra cada.",
+      "veredito": "correta",
+      "fonte": "Repositório maxime-poulain/TrainingHub (commit 10b78f70): docs/strategic-design/bounded-contexts.md, docs/strategic-design/ubiquitous-language.md, docs/adr/0174-clarify-the-language-of-scheduling.md (glossário: 'Publish, unpublish (a training)' em Catalog, 'Avoid withdrawn for this catalog status'; desistência em Scheduling); versão anterior de src/TrainingHub.Translations/EnrollmentResources.resx, onde a tela de inscrições tinha 'Withdraw' do participante e 'the training was withdrawn' como causa"
+    },
+    {
+      "fala": 31,
+      "afirmacao": "Já o plan e o occurrence contra day ficavam dentro do agendamento mesmo, e ali era um conceito com dois nomes, ou um nome pra duas coisas.",
+      "veredito": "correta",
+      "fonte": "Repositório maxime-poulain/TrainingHub (commit 10b78f70): docs/strategic-design/bounded-contexts.md, docs/strategic-design/ubiquitous-language.md, docs/adr/0174-clarify-the-language-of-scheduling.md (ADR 0174, itens 5 e 6: occurrence em vez de day e 'Create a session. Plan an occurrence.', ambos em Scheduling)"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "Dentro de um contexto, palavra com dois sentidos é bug de linguagem, e se corrige renomeando. Entre contextos, palavra com dois sentidos é normal, e se resolve com fronteira e tradução",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), caps. 2 e 3 (linguagem consistente só dentro do bounded context)"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "O Khononov discute isso no escopo do bounded context: grande demais, a linguagem perde consistência. Pequeno demais, você paga integração entre pedaços que mudam sempre juntos.",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 3, 'Scope of a Bounded Context' ('The smaller they are, the more integration overhead the design induces'; a consistência da linguagem marca a fronteira mais larga possível)"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "Subdomínio é uma parte do negócio. Ele existe antes do software, você descobre. Bounded context é uma decisão de design, você escolhe. O Khononov resume assim: subdomínios são descobertos, bounded contexts são desenhados.",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 3, 'Bounded Contexts Versus Subdomains'"
+    },
+    {
+      "fala": 38,
+      "afirmacao": "O central é o que dá vantagem competitiva à empresa, o que ela faz diferente dos concorrentes, e costuma ser complexo. O genérico também pode ser complexo, mas todo mundo resolve do mesmo jeito e não dá vantagem nenhuma: autenticação, por exemplo. E o de suporte apoia o negócio, não dá vantagem e é simples",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 1, 'Types of Subdomains' e 'Comparing Subdomains' (autenticação e autorização é o exemplo do livro para genérico)"
+    },
+    {
+      "fala": 43,
+      "afirmacao": "Todo mundo tem que emitir igual. Então é genérico. E o cadastro de motoristas, com nome, CNH e validade, é de suporte.",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 1 (classificação aplicada a exemplo próprio, coerente com os critérios do livro)"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "No Domain-Driven Design Reference, o Evans fala em destilar o core domain e deixar os subdomínios genéricos fora do caminho, pra que o time mais forte trabalhe no que diferencia o negócio.",
+      "veredito": "correta",
+      "fonte": "Domain-Driven Design Reference, Eric Evans (2015), https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf, 'Core Domain' (apply top talent to the core domain) e 'Generic Subdomains' (separar e não pôr os desenvolvedores do núcleo nessas tarefas)"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "No genérico, você compra ou usa algo pronto. No de suporte, faz do jeito mais simples, pode até terceirizar. No central, você investe",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 1 (estratégias por tipo de subdomínio)"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "O Khononov organiza a integração entre contextos pela relação entre os times. E lembra que um bounded context deve ter um dono só: um time pode cuidar de vários contextos, mas dois times não deveriam dividir o mesmo.",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 3, 'Ownership Boundaries', e cap. 4"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "Nela tem a parceria, partnership, em que os dois coordenam as mudanças juntos e ninguém impõe nada. E o shared kernel, em que os dois compartilham um pedaço do modelo, e qualquer mudança nesse pedaço precisa dos dois.",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 4, 'Cooperation'; Domain-Driven Design Reference, Eric Evans (2015), https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf, 'Partnership' e 'Shared Kernel'"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "Cliente e fornecedor, customer-supplier. Um time fornece, o outro consome, e o sucesso de um não depende do outro do mesmo jeito.",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 4, 'Customer–Supplier' (os times podem ter sucesso de forma independente)"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "A primeira é o conformista. O consumidor aceita o modelo do fornecedor como ele é e pronto.",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 4, 'Conformist'"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "A segunda é a camada anticorrupção: o consumidor escreve um tradutor que converte o modelo do fornecedor pro seu modelo, e nada do formato de fora vaza pra dentro.",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 4, 'Anticorruption Layer'; Domain-Driven Design Reference, Eric Evans (2015), https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf, 'Anticorruption Layer'"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "A terceira é o open-host service: quem traduz é o fornecedor. Ele expõe um protocolo público, separado do modelo interno, e todo consumidor usa esse protocolo.",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 4, 'Open-Host Service'; Domain-Driven Design Reference, Eric Evans (2015), https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf, 'Open-host Service'"
+    },
+    {
+      "fala": 62,
+      "afirmacao": "O Evans descreve a published language como uma linguagem compartilhada, bem documentada, que serve de meio comum entre contextos. E costuma andar junto com o open-host service.",
+      "veredito": "correta",
+      "fonte": "Domain-Driven Design Reference, Eric Evans (2015), https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf, 'Published Language'"
+    },
+    {
+      "fala": 63,
+      "afirmacao": "O código de erro que fazia parte da resposta HTTP. Aquele contrato é público, tem um cliente gerado em cima dele. Pra mim, aquilo já funciona como um compromisso com quem consome.",
+      "veredito": "correta",
+      "fonte": "ADR 0174 do TrainingHub, 'Consequences' (strings publicadas de domainErrors e cliente gerado preservados); a última frase é opinião declarada da persona"
+    },
+    {
+      "fala": 64,
+      "afirmacao": "No momento em que um nome sai pelo contrato público e alguém gera um cliente em cima dele, renomear deixa de ser refatoração interna.",
+      "veredito": "correta",
+      "fonte": "https://github.com/maxime-poulain/TrainingHub/issues/262 (a renomeação atinge contratos HTTP e o cliente gerado)"
+    },
+    {
+      "fala": 66,
+      "afirmacao": "Tem a última opção, separate ways, caminhos separados. Cada time resolve sozinho, mesmo que duplique alguma coisa. Parece desperdício, mas às vezes integrar custa mais do que duplicar.",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 4, 'Separate Ways'"
+    },
+    {
+      "fala": 66,
+      "afirmacao": "O Evans usa o mapa pra mostrar como os modelos se tocam e onde há tradução entre eles. E o Khononov lembra que ele também ajuda a revelar problemas de comunicação entre os times.",
+      "veredito": "correta",
+      "fonte": "Domain-Driven Design Reference, Eric Evans (2015), https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf, 'Context Map' ('Describe the points of contact between the models, outlining explicit translation'); Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 4, 'Context Map' (o mapa revela problemas organizacionais e de comunicação)"
+    },
+    {
+      "fala": 68,
+      "afirmacao": "Conformista sai barato hoje, mas o seu modelo passa a mudar quando o do fornecedor muda. Se o contexto é um subdomínio de suporte, tudo bem. Se é o seu core domain, você está deixando outro time desenhar o coração do seu negócio.",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 4 (conformista adota o modelo do fornecedor; a camada anticorrupção é indicada quando o consumidor tem subdomínio central); curriculum/sagas/software.yaml (nota de verificação do sw-007)"
+    },
+    {
+      "fala": 72,
+      "afirmacao": "Desacopla os consumidores do modelo interno, mas o fornecedor carrega o peso: versionar, documentar, avisar antes de mudar.",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 4, 'Open-Host Service' (protocolo público separado do modelo, mantido pelo fornecedor)"
+    },
+    {
+      "fala": 72,
+      "afirmacao": "Vale quando são muitos consumidores.",
+      "veredito": "correta",
+      "fonte": "Domain-Driven Design Reference, Eric Evans (2015), https://domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf, 'Open-host Service' ('When a subsystem has to be integrated with many others')"
+    },
+    {
+      "fala": 76,
+      "afirmacao": "O padrão de integração é um retrato da relação entre os times.",
+      "veredito": "correta",
+      "fonte": "Learning Domain-Driven Design, Vlad Khononov, 1ª ed. (2021), cap. 4 (padrões agrupados pela relação entre os times: Cooperation, Customer–Supplier, Separate Ways)"
+    },
+    {
+      "fala": 79,
+      "afirmacao": "Dentro dele, palavra com dois sentidos é bug, como o plan do agendamento no TrainingHub, e se corrige renomeando com o especialista de domínio.",
+      "veredito": "correta",
+      "fonte": "Repositório maxime-poulain/TrainingHub (commit 10b78f70): docs/strategic-design/bounded-contexts.md, docs/strategic-design/ubiquitous-language.md, docs/adr/0174-clarify-the-language-of-scheduling.md (ADR 0174, item 6, aprovado pelo especialista de domínio)"
+    },
+    {
+      "fala": 84,
+      "afirmacao": "faça com o repositório do Pebacast, em github.com/lucas-jdev/pebacast: compare o que a palavra episódio quer dizer em src/podcast/curriculo.py e em votos/src/votos.js, desenhe os dois contextos e diga quem traduz entre eles.",
+      "veredito": "correta",
+      "fonte": "Repositório público lucas-jdev/pebacast: os dois arquivos existem e abrem sem login (raw.githubusercontent.com respondeu 200). Em curriculo.py, Episodio é um item do currículo, com título, pré-requisitos e referências; em votos.js, episódio é só um identificador validado por regex. Dá para fazer sem trabalhar na área."
+    },
+    {
+      "fala": 88,
+      "afirmacao": "As fontes do episódio foram Learning Domain-Driven Design, de Vlad Khononov, capítulos um a quatro, e Domain-Driven Design Reference, de Eric Evans. O próximo episódio da saga Software é sobre agregados, a fronteira da consistência dentro do domínio.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/software.yaml (referências do sw-007; sw-008 'Agregados: a fronteira da consistência dentro do domínio')"
+    }
+  ]
+}
