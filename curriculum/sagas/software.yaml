@@ -37,6 +37,18 @@ referencias_base:
     autores: [Martin Fowler]
     ano: 2009
     tipo: artigo
+  - id: vernon-ead-1
+    titulo: "Effective Aggregate Design, Part I: Modeling a Single Aggregate"
+    autores: [Vaughn Vernon]
+    ano: 2011
+    url: https://www.dddcommunity.org/wp-content/uploads/files/pdf_articles/Vernon_2011_1.pdf
+    tipo: artigo
+  - id: vernon-ead-2
+    titulo: "Effective Aggregate Design, Part II: Making Aggregates Work Together"
+    autores: [Vaughn Vernon]
+    ano: 2011
+    url: https://www.dddcommunity.org/wp-content/uploads/files/pdf_articles/Vernon_2011_2.pdf
+    tipo: artigo
 
 episodios:
   - id: sw-001
@@ -241,29 +253,91 @@ episodios:
     pre_requisitos: [sw-007]
     referencias:
       - fonte: khononov-ddd
-        capitulos: [5, 6]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        capitulos: [6]
+        secoes: ["Domain Model", "Building Blocks"]
+      - fonte: evans-ddd-reference
+        secoes: ["Entities", "Value Objects", "Aggregates"]
+      - fonte: vernon-ead-1
+        secoes: ["First Attempt: Large-Cluster Aggregate",
+                 "Rule: Model True Invariants In Consistency Boundaries",
+                 "Rule: Design Small Aggregates", "Don't Trust Every Use Case"]
+      - fonte: vernon-ead-2
+        secoes: ["Rule: Reference Other Aggregates By Identity",
+                 "Rule: Use Eventual Consistency Outside the Boundary", "Ask Whose Job It Is",
+                 "Reasons To Break the Rules"]
+    # Conferido em 2026-12-21 no sumário da 1ª edição na O'Reilly, nos das edições alemã (dpunkt,
+    # 2022) e japonesa (O'Reilly Japan, 2024) e na prévia do cap. 6 (abertura e "History"). O
+    # corpo do cap. 6 só por resumos (endpointdev.com, web-developpeur.com e a wiki Synchronium,
+    # esta usada só junto com as outras) e pela entrevista do autor ao Tech Lead Journal (ep. 76),
+    # e não no livro. O cap. 5 é transaction script e active record, sem agregados: saiu. Lidos na
+    # fonte, por ferramenta de leitura: DDD Reference de Evans (2015), Entities, Value Objects e
+    # Aggregates, e Vernon, Effective Aggregate Design, partes I e II (2011). Objetivo 1: objeto de
+    # valor se identifica pelos valores e é imutável; entidade tem identidade explícita e muda ao
+    # longo da vida; o agregado é uma entidade, hierarquia de entidades e objetos de valor, e a raiz
+    # é a única porta para os comandos ("Building Blocks"; Evans, Aggregates). Objetivo 2: só a
+    # lógica do próprio agregado muda seu estado; ele é a fronteira transacional, um agregado por
+    # transação; outros agregados só pela identidade; fora da fronteira, consistência eventual.
+    # Evans: síncrono dentro, assíncrono entre agregados. Base do desafio. Objetivo 3: Vernon, parte
+    # I, o Product do exemplo de Scrum, com invariantes falsas, conflitos de concorrência otimista e
+    # carga que não escala; regras "Model True Invariants In Consistency Boundaries" e "Design Small
+    # Aggregates"; parte II, "Reference Other Aggregates By Identity" e "Use Eventual Consistency
+    # Outside the Boundary", com "Ask Whose Job It Is" e as quatro razões para quebrar as regras.
+    # Khononov também pede agregados pequenos, pela concorrência. As quatro regras com esses nomes
+    # são de Vernon: não atribuí-las a Khononov nem dizer que ele cita Vernon (não conferido). Os
+    # subtítulos dentro de "Building Blocks" e o que diz "Managing Complexity" não foram conferidos.
+    # Agregado não é tabela (Vernon guarda objetos de valor serializados junto da raiz) nem
+    # microsserviço (sw-010): Evans diz que a fronteira rege transação e distribuição, não que vira
+    # serviço. Não explicar nível de isolamento (si-006) nem saga, retry ou compensação (si-009);
+    # evento de domínio só de passagem (sw-009).
+    referencias_verificadas: true
     desafio: >-
       Escolha uma regra de negócio que precisa ser sempre verdadeira no seu
-      sistema e diga qual agregado a protege. Se nenhum proteger, proponha um.
+      sistema e diga qual agregado a protege. Se nenhum proteger, proponha um,
+      e diga o que fica fora dele, consistente só depois.
 
   - id: sw-009
     titulo: "Event-driven: broker, mediator e o código que reage"
     objetivos:
-      - Comparar as topologias broker e mediator
-      - Organizar o código em torno de eventos em vez de chamadas
-      - Reconhecer o custo de depurar um fluxo que ninguém orquestra
+      - Comparar as topologias broker e mediator pelo controle do fluxo, pelo tratamento de erro e pela escala
+      - Desenhar um fluxo como processadores que reagem a eventos, em vez de requisições orquestradas
+      - Reconhecer o custo de um fluxo que ninguém orquestra, do tratamento de erro à depuração
     pre_requisitos: [sw-006]
     referencias:
       - fonte: fosa
         capitulos: [14]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        secoes: ["Topology", "Broker Topology", "Mediator Topology", "Error Handling",
+                 "Choosing Between Request-Based and Event-Based"]
+    # Conferido em 2026-12-21 no sumário da 1ª edição na O'Reilly, no da tradução japonesa (O'Reilly
+    # Japan, 2022) e no da amostra oficial da Alta Books (2024), e na prévia do cap. 14 (abertura e
+    # início do modelo por requisição); o resto do cap. 14 só por duas notas de leitura
+    # independentes (zhangjunhd no GitHub e romerogabriel.github.io) e um destaque que cita a
+    # Tabela 14-1, e não no livro. Seções: Topology, Broker Topology, Mediator Topology,
+    # Asynchronous Capabilities, Error Handling, Preventing Data Loss, Broadcast Capabilities,
+    # Request-Reply, Choosing Between Request-Based and Event-Based, Hybrid Event-Driven
+    # Architectures e Architecture Characteristics Ratings. Tabelas 14-1 e 14-2: o broker ganha em
+    # desacoplamento, escala, responsividade, desempenho e tolerância a falhas e perde em controle
+    # do fluxo, tratamento de erro, recuperação, reinício e consistência dos dados; o mediator é o
+    # inverso, mais acoplado e com fluxos complexos difíceis de modelar. Base do objetivo 1. A
+    # abertura opõe o orquestrador de requisições aos processadores de evento desacoplados; no
+    # broker, um evento iniciador dispara um processador, que anuncia o que fez num evento de
+    # processamento mesmo sem ouvinte, o que deixa o sistema extensível. Base do objetivo 2. No
+    # broker ninguém sabe quando a transação de negócio terminou nem a reinicia; a Tabela 14-3 põe
+    # "difícil de testar e depurar" e menos controle e certeza do fluxo no custo do modelo por
+    # eventos (em geral, não só do broker); o padrão workflow event (delegar, isolar, reparar) está
+    # em Error Handling. Base do objetivo 3 e do desafio, com a escolha entre requisição e evento.
+    # O livro fala de processadores e canais, não de como organizar classes. Não afirmar as estrelas
+    # da tabela, garantias de entrega e idempotência (si-008), detalhes de Preventing Data Loss além
+    # de uma frase, custo de broker gerenciado (Infraestrutura), que o mediator é a orquestração de
+    # sagas (si-009), que o livro rotula broker e mediator como coreografia e orquestração, nem que
+    # no mediator os eventos são comandos (uma só nota). "Events Versus Messages", "Derived Events",
+    # "Swarm of Gnats" e "Mediated Event-Driven Architecture" são do cap. 15 da 2ª edição (2025):
+    # citar só a 1ª.
+    referencias_verificadas: true
     desafio: >-
       Escolha um fluxo de um sistema que você mantém e redesenhe-o como
-      eventos. Diga qual topologia usaria e o que ficaria mais difícil de
-      acompanhar.
+      eventos. Diga se usaria broker ou mediator e o que ficaria mais difícil
+      de acompanhar quando algo falha. Se o fluxo devesse continuar como
+      requisição, diga por quê.
 
   - id: sw-010
     titulo: "Microsserviços: fronteiras, granularidade e quando não usar"

@@ -39,6 +39,13 @@ referencias_base:
     ano: 2026 (atualizado em 16/11/2026)
     url: https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html
     tipo: norma
+  - id: allspaw-blameless
+    titulo: "Blameless PostMortems and a Just Culture"
+    autores: [John Allspaw]
+    edicao: Etsy Code as Craft (blog), 22 de maio de 2012
+    ano: 2012
+    url: https://www.etsy.com/codeascraft/blameless-postmortems
+    tipo: artigo
 
 episodios:
   - id: in-001
@@ -223,13 +230,39 @@ episodios:
     pre_requisitos: [in-003]
     referencias:
       - fonte: sre
-        capitulos: [13, 14]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        capitulos: [14]
+        secoes: ["The Anatomy of an Unmanaged Incident", "Elements of Incident Management Process",
+                 "A Managed Incident", "When to Declare an Incident", "In Summary"]
+      - fonte: sre-workbook
+        capitulos: [9]
+        secoes: ["Incident Management at Google", "Case Studies", "Putting Best Practices into Practice"]
+    # Conferido em 2026-12-21 no livro e no Workbook, ambos publicados gratuitamente pelo Google em
+    # sre.google (CC BY-NC-ND 4.0). O cap. 13 ("Emergency Response") saiu: são três estudos de caso
+    # (teste, mudança, processo) e lições de histórico de falhas; não trata de papéis, sinais nem
+    # critérios, e só remete ao cap. 14. SRE cap. 14 (de Andrew Stribblehill): "Recursive
+    # Separation of Responsibilities" (Incident Command, Operational Work, Communication e
+    # Planning; o comandante acumula todo papel que não delegou; só o time de Ops mexe no sistema
+    # durante o incidente) e Workbook cap. 9, "Main Roles in Incident Response" (IC, Communications
+    # Lead e Ops Lead; CL e OL se reportam ao IC; quem declara costuma virar IC; os "3Cs":
+    # coordenar, comunicar, controlar), base do objetivo 1. "The Anatomy of an Unmanaged Incident"
+    # (foco só no problema técnico, comunicação ruim, freelancing) e o caso 2 do Workbook (IC sem
+    # estrutura formal, investigações sem coordenação), base do objetivo 2. "When to Declare an
+    # Incident" (basta uma: precisa de um segundo time? o cliente vê a falha? segue sem solução
+    # após uma hora de análise concentrada?; melhor declarar cedo e fechar logo) e "Establish
+    # criteria for an incident" e o caso 1 do Workbook, base do objetivo 3. O apêndice C (documento
+    # de estado) mostra o IC com três papéis. Não afirmar que o Google inventou o ICS (o livro diz
+    # que se baseia nele; o Google o adaptou como IMAG); não dar ano ao ICS (as fontes divergem:
+    # dizer só que foi criado por bombeiros na Califórnia para incêndios florestais); que Mary,
+    # Sabrina, Malcolm e a "The Firm" são um caso real (é fictício); nomes de pessoas dos casos do
+    # Workbook; que os três critérios são norma do Google (o autor os dá como diretrizes do time
+    # dele); que o Workbook lista Planning entre os papéis principais; números de MTTR (nenhuma das
+    # fontes dá). Ferramenta de comunicação: dizer "um canal combinado antes", não IRC. Alertas
+    # ficam no in-003; postmortem e análise de causa raiz ficam no in-008.
+    referencias_verificadas: true
     desafio: >-
-      Relembre o último problema sério em produção do seu time e diga quem
-      comandou, quem operou e quem comunicou. Se foi a mesma pessoa, proponha
-      a divisão.
+      Relembre o último problema sério em produção do seu time: alguém
+      declarou incidente, e quando? Diga quem comandou, quem operou e quem
+      comunicou. Se foi a mesma pessoa, proponha a divisão.
 
   - id: in-008
     titulo: "Postmortem sem culpados"
@@ -241,11 +274,54 @@ episodios:
     referencias:
       - fonte: sre
         capitulos: [15]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        secoes: ["Google's Postmortem Philosophy", "Collaborate and Share Knowledge",
+                 "Introducing a Postmortem Culture", "Conclusion and Ongoing Improvements",
+                 "Apêndice D: Example Postmortem"]
+      - fonte: sre-workbook
+        capitulos: [10]
+        secoes: ["Case Study", "Bad Postmortem", "Good Postmortem", "Organizational Incentives",
+                 "Tools and Templates"]
+      - fonte: allspaw-blameless
+    # Conferido em 2026-12-21 no livro e no Workbook, ambos publicados gratuitamente pelo Google em
+    # sre.google (CC BY-NC-ND 4.0) e lidos na íntegra: SRE cap. 15 (de John Lunney e Sue Lueder),
+    # apêndice D e Workbook cap. 10. O post de Allspaw (citado no cap. 15 como [All12]) foi lido
+    # por ferramenta de leitura, numa cópia de 2026-10-26: o acesso direto caiu num captcha.
+    # "Google's Postmortem Philosophy" (gatilhos combinados antes do incidente: queda ou piora
+    # visível acima de um limiar, perda de dados, intervenção do plantão, resolução acima de um
+    # limiar, falha do monitoramento; qualquer interessado pode pedir um; investigar as razões
+    # sistêmicas de alguém ter tido informação incompleta ou errada, porque pessoas não se
+    # "consertam", sistemas e processos sim), o modelo do apêndice D e "Why Is This Postmortem
+    # Better?" do Workbook (o quê, não quem; lacunas no projeto do sistema; contexto, glossário,
+    # números, publicação rápida), base do objetivo 1. Sem culpa no cap. 15 (causas sem acusar
+    # pessoa ou time; presume boa intenção com a informação que havia; culpa faz esconder
+    # problemas) e no Workbook ("Counterproductive finger pointing", "Animated language", "Model
+    # and Enforce Blameless Behavior"); "Missing ownership" liga dono declarado a accountability e
+    # ação; Allspaw: Just Culture equilibra segurança e responsabilização, e quem errou não sai
+    # "off the hook": responde com o relato detalhado e ajudando a empresa a ficar mais segura;
+    # base do objetivo 2. "Key action item characteristics missing" (ações preventivas, não só de
+    # mitigação; prioridades distintas; resultado verificável, não "melhorar"; ticket para
+    # acompanhar), "Missing ownership" (um dono do postmortem; ação sem dono tende a não sair), a
+    # regra de Ben Treynor Sloss (queda que afeta usuário gera ao menos um bug P0 ou P1), "Reward
+    # action item closeout", "Lacking time", "Repeating incidents", "Postmortem follow-up", a
+    # revisão do cap. 15 ("No Postmortem Left Unreviewed"; correções com prioridade adequada) e a
+    # nota 165 do apêndice D (ação por impulso costuma sair cara demais), base do objetivo 3.
+    # "Uma página" e "trocar nomes por papéis" são regras do exercício, não dos livros: os exemplos
+    # do Google nomeiam donos e quem agiu na linha do tempo; sem culpa não é anonimato. Os livros
+    # não falam em prazo da ação, e sim em dono, prioridade e ticket. Não afirmar que os livros
+    # rejeitam "causa raiz" (falam em "root cause(s)", separam causa de gatilho, o apêndice D sugere
+    # os 5 porquês) nem que todo incidente tem uma causa só; que sem culpa é sem responsabilização;
+    # que Google ou Etsy inventaram o postmortem sem culpa (o cap. 15 diz que veio da saúde e da
+    # aviação); que o incidente do apêndice D é real (o Shakespeare é serviço de exemplo do livro;
+    # o do diskerase, no Workbook, é real, com nomes trocados e números omitidos); quantidade de
+    # postmortems (o Workbook só diz milhares guardados desde 2009) ou queda medida de incidentes;
+    # nomes de pessoas dos exemplos; regras de Just Culture além das do post de Allspaw. Papéis de
+    # comando e quando declarar incidente ficam no in-007.
+    referencias_verificadas: true
     desafio: >-
-      Pegue um incidente recente e escreva o postmortem em uma página, sem
-      citar nomes. Verifique se cada ação tem dono e prazo.
+      Pegue um incidente recente e escreva o postmortem em uma página:
+      impacto, causas e gatilho, linha do tempo resumida e ações. Troque nomes
+      por papéis e não culpe ninguém. Confira se cada ação tem dono,
+      prioridade, um resultado verificável e um ticket para acompanhar.
 
   - id: in-009
     titulo: "Release engineering: deploy como processo, não como evento"

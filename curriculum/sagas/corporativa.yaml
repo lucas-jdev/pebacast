@@ -35,7 +35,8 @@ referencias_base:
   - id: team-topologies
     titulo: "Team Topologies: Organizing Business and Technology Teams for Fast Flow"
     autores: [Matthew Skelton, Manuel Pais]
-    edicao: 1ª edição (2019)
+    edicao: 1ª edição, IT Revolution (2019), ISBN 978-1-942788-81-2
+    url: https://teamtopologies.com/books
     tipo: livro
   - id: greefhorst-proper
     titulo: "Architecture Principles: The Cornerstones of Enterprise Architecture"
@@ -67,6 +68,24 @@ referencias_base:
     edicao: MIT CISR Research Briefing, vol. XII, nº 9 (setembro de 2012)
     url: https://dspace.mit.edu/handle/1721.1/174788
     tipo: artigo
+  - id: conway-1968
+    titulo: "How Do Committees Invent?"
+    autores: [Melvin E. Conway]
+    edicao: Datamation, abril de 1968 (reproduzido pelo autor)
+    url: https://www.melconway.com/Home/Committees_Paper.html
+    tipo: artigo
+  - id: radar-inverse-conway
+    titulo: "Inverse Conway Maneuver (Technology Radar)"
+    autores: [Thoughtworks]
+    edicao: Trial em julho de 2014 e janeiro de 2015
+    url: https://www.thoughtworks.com/radar/techniques/inverse-conway-maneuver
+    tipo: site
+  - id: app-rat-playbook
+    titulo: "The Application Rationalization Playbook: An Agency Guide to Portfolio Management"
+    autores: [Federal CIO Council, Cloud & Infrastructure Community of Practice]
+    edicao: versão 1.1 (sem data no documento; posterior ao piloto do DOJ em 2019)
+    url: https://www.cio.gov/assets/files/Application-Rationalization-Playbook.pdf
+    tipo: site
 
 episodios:
   - id: co-001
@@ -257,12 +276,45 @@ episodios:
       - Reconhecer o custo de nunca aposentar nada
     pre_requisitos: [co-003]
     referencias:
+      - fonte: app-rat-playbook
+        secoes: ["1.3", "2.1", "2.2", "2.3", "3.1", "3.3", "4.2", "5.2", "6.1", "Apêndice 1"]
+      - fonte: togaf
+        secoes: ["ADM 7.3.1.1", "ADM 7.3.1.2", "ADM 7.3.1.3", "ADM 7.3.2"]
       - fonte: elevator
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        capitulos: [12]
+    # Conferido em 2026-12-21 no Application Rationalization Playbook do Federal CIO Council
+    # (versão 1.1, PDF público em cio.gov, sem data; lido por extração de texto, figuras não
+    # vistas), no TOGAF 10, ADM cap. 7 (fase C, público em pubs.opengroup.org) e no Hohpe, cap. 12
+    # "If You Never Kill Anything, You Will Live Among Zombies": sumário e prévia da O'Reilly e o
+    # artigo de 2015 do autor que deu origem ao capítulo (enterpriseintegrationpatterns.com); o
+    # resto do capítulo no livro não foi lido. Objetivo 1: Playbook 1.3 (o questionário colhe, no
+    # mínimo, valor de negócio, adequação técnica e custo total), 2.1 a 2.3 (questionário aos
+    # donos, validação contra os inventários existentes, inventário oficial que recebe cada
+    # aplicação nova: não é exercício único) e apêndice 1 (fontes como CMDB, licenças e planos de
+    # continuidade); TOGAF 7.3.1.2 e 7.3.2 (o portfólio é um catálogo no repositório) e 7.3.1.3
+    # (ligar cada aplicação aos serviços de negócio que ela sustenta). Objetivo 2 e desafio:
+    # Playbook 1.3 (valor: efetividade, criticidade para a missão, uso, complexidade, usabilidade;
+    # técnica: requisitos, versões, dependências, escalabilidade, segurança), 5.2 (cada órgão
+    # define os pesos, não há modelo único) e 6.1 (Reward, Refresh, Review e Remove nos eixos valor
+    # de negócio x adequação técnica). O TIME (Tolerate, Invest, Migrate, Eliminate) é da Gartner,
+    # mas a pesquisa é paga e não foi lida: eixos e quadrantes conferidos só em secundárias
+    # (LeanIX, Northwestern, Internet2). "Manter" do desafio é o Tolerate. Objetivo 3: Hohpe 12
+    # (sistemas meio vivos que consomem a equipe; o legado ainda cumpre função importante e costuma
+    # gerar receita; run versus change; obsolescência planejada) e Playbook 3.1 (legado fora do
+    # horizonte de suporte eleva custo e risco de vulnerabilidade) e 3.3 (compras redundantes). Não
+    # afirmar: que o TIME é do TOGAF ou do Playbook (o Playbook não o cita); ano ou autor do TIME
+    # (as secundárias divergem entre 2009 e 2010); outros nomes de quadrante (nada de "Retain" ou
+    # "Retire"); percentuais de mercado (aplicações redundantes, orçamento de run): o artigo de 2015
+    # fala em "mais da metade" sem fonte; que os 6 Rs de migração para nuvem são o TIME; que
+    # "migrar" é necessariamente ir para a nuvem; que o Hohpe manda eliminar toda duplicação; que o
+    # TOGAF fala em aposentar aplicações (fala em remover duplicação). Ordem da migração,
+    # arquiteturas de transição e roadmap ficam no co-009; strangler fig, no sl-008.
+    referencias_verificadas: true
     desafio: >-
-      Liste cinco aplicações da sua empresa e classifique cada uma em manter,
-      investir, migrar ou aposentar. Justifique a que você aposentaria.
+      Liste cinco aplicações da sua empresa e dê a cada uma uma nota de valor
+      de negócio e outra de saúde técnica. Com elas, classifique cada
+      aplicação em manter, investir, migrar ou aposentar e diga quanto custa
+      manter viva a que você aposentaria.
 
   - id: co-007
     titulo: "Lei de Conway: a arquitetura copia o organograma"
@@ -273,12 +325,45 @@ episodios:
     pre_requisitos: [co-001]
     referencias:
       - fonte: team-topologies
-        capitulos: [2, 3]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        capitulos: [1, 2, 3]
+        secoes: ["The Revival of Conway's Law", "Cognitive Load and Bottlenecks",
+                 "Understanding and Using Conway's Law", "The Reverse Conway Maneuver",
+                 "Software Architectures that Encourage Team-Scoped Flow",
+                 "Organization Design Requires Technical Expertise",
+                 "Restrict Unnecessary Communication", "Beware: Naive Uses of Conway's Law",
+                 "Use Small, Long-Lived Teams as the Standard",
+                 "Good Boundaries Minimize Cognitive Load"]
+      - fonte: conway-1968
+      - fonte: radar-inverse-conway
+    # Conferido em 2026-12-21 no trecho oficial da editora (IT Revolution, PDF), com o sumário
+    # paginado e os caps. 1 a 3 inteiros da 1ª edição (2019); as notas finais não foram lidas. Há 2ª
+    # edição (set. 2025), não conferida: citar só a 1ª. Conway (1968) lido no original, em
+    # melconway.com. Cap. 1, "The Revival of Conway's Law" (p. 9), e cap. 2, "Understanding and
+    # Using Conway's Law" (p. 15): a lei fala da estrutura de comunicação real, que o livro
+    # distingue do organograma (cap. 1, "The Problem with Org Charts"); "organograma" no título é
+    # simplificação, e o roteiro deve dizer comunicação. "The Reverse Conway Maneuver" (p. 18):
+    # mudar os times antes do software para chegar à arquitetura desejada (exemplo do DBA único
+    # que gera um banco monolítico), base do objetivo 1. O nome "lei de Conway" é de Fred Brooks,
+    # em The Mythical Man-Month (melconway.com e bliki do Fowler). "Software Architectures that
+    # Encourage Team-Scoped Flow", "Organization Design Requires Technical Expertise", "Restrict
+    # Unnecessary Communication" e "Beware: Naive Uses of Conway's Law" (pp. 21-29), base do
+    # objetivo 2 e do desafio. Cap. 3, "Good Boundaries Minimize Cognitive Load" (p. 39): limitar
+    # o tamanho do sistema e o número de domínios à carga cognitiva do time, medir perguntando ao
+    # time (não por linhas de código), e as heurísticas de domínios por time, que o livro chama de
+    # só recomendações, base do objetivo 3. Não afirmar que Conway provou a lei (a HBR recusou o
+    # artigo por falta de prova; a evidência veio depois, como MacCormack, Baldwin e Rusnak, 2012);
+    # não dar um único inventor da manobra inversa (o livro cita James Lewis por volta de 2015;
+    # Fowler atribui a LeRoy e Simons, 2010, não conferido na fonte); não dizer que Sweller definiu
+    # os três tipos de carga em 1988 (vieram nos anos 1990, e levar a teoria para times é adaptação
+    # do livro); não tratar 5 a 9 pessoas nem o número de Dunbar como lei (o livro os dá como
+    # heurística, e Lindenfors et al., 2021, contestam o 150). Tipos de time e modos de interação,
+    # inclusive "Many Different Component Teams" (p. 28), ficam no co-008; bounded contexts, no
+    # sw-007.
+    referencias_verificadas: true
     desafio: >-
       Desenhe os times da sua área e os sistemas que cada um mantém. Aponte
-      onde o sistema copia uma divisão de times que não faz mais sentido.
+      onde o sistema copia uma divisão de times que não faz mais sentido e
+      diga qual time mantém mais domínios do que consegue.
 
   - id: co-008
     titulo: "Topologias de times e modos de interação"

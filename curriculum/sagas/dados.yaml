@@ -59,6 +59,37 @@ referencias_base:
     autores: [Ralph Kimball, Margy Ross]
     edicao: 3ª edição (2013)
     tipo: livro
+  - id: lakehouse-cidr
+    titulo: "Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics"
+    autores: [Michael Armbrust, Ali Ghodsi, Reynold Xin, Matei Zaharia]
+    edicao: CIDR 2021 (11th Conference on Innovative Data Systems Research)
+    ano: 2021
+    url: https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf
+    tipo: artigo
+  - id: kimball-tecnicas
+    titulo: Kimball Dimensional Modeling Techniques
+    autores: [Kimball Group]
+    edicao: setembro de 2013; extraído do cap. 2 da 3ª edição de The Data Warehouse Toolkit
+    url: https://www.kimballgroup.com/wp-content/uploads/2013/08/2013.09-Kimball-Dimensional-Modeling-Techniques11.pdf
+    tipo: artigo
+  - id: kimball-declarar-grao
+    titulo: Declaring the Grain
+    autores: [Ralph Kimball]
+    edicao: Kimball Group (março de 2003)
+    url: https://www.kimballgroup.com/2003/03/declaring-the-grain/
+    tipo: artigo
+  - id: kimball-manter-grao
+    titulo: Keep to the Grain in Dimensional Modeling
+    autores: [Ralph Kimball]
+    edicao: Kimball Group (julho de 2007)
+    url: https://www.kimballgroup.com/2007/07/keep-to-the-grain-in-dimensional-modeling/
+    tipo: artigo
+  - id: ross-10-regras
+    titulo: The 10 Essential Rules of Dimensional Modeling
+    autores: [Margy Ross]
+    edicao: Kimball Group (maio de 2009)
+    url: https://www.kimballgroup.com/2009/05/the-10-essential-rules-of-dimensional-modeling/
+    tipo: artigo
 
 episodios:
   - id: da-001
@@ -276,12 +307,48 @@ episodios:
     pre_requisitos: [da-004]
     referencias:
       - fonte: fde
-        capitulos: [6]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        capitulos: [3, 6]
+        secoes: ["cap. 3: Examples and Types of Data Architecture",
+                 "cap. 6: Data Engineering Storage Abstractions",
+                 "cap. 6: Separation of Compute from Storage",
+                 "cap. 6: Data Storage Lifecycle and Data Retention", "cap. 6: Data Catalog"]
+      - fonte: lakehouse-cidr
+        secoes: ["1 Introduction", "2 Motivation: Data Warehousing Challenges",
+                 "3 The Lakehouse Architecture"]
+    # Conferido em 2026-12-21 pelo sumário da O'Reilly e por notas de leitura independentes
+    # (blog.codefarm.me, mutto.fyi e resumos de Shamslux e de kantarcise no GitHub), e não no
+    # livro; o artigo do lakehouse (CIDR 2021, CC BY 3.0) foi lido na íntegra. Objetivo 1: FDE cap.
+    # 3, "Examples and Types of Data Architecture" (Data Warehouse; Data Lake; Convergence,
+    # Next-Generation Data Lakes, and the Data Platform), e cap. 6, "Data Engineering Storage
+    # Abstractions" (warehouse, lake, lakehouse, data platforms). O warehouse do livro parte da
+    # definição de Inmon (orientado a assunto, integrado, não volátil, variante no tempo); o
+    # lakehouse leva ao object storage controles e estruturas de warehouse, como transações ACID. A
+    # definição primária do lakehouse é Armbrust et al., seção 3: armazenamento barato e de acesso
+    # direto, em formato aberto, com recursos de SGBD analítico (ACID, versionamento, auditoria,
+    # índices, cache, otimização). Objetivo 2: cap. 3, Data Warehouse (o warehouse em nuvem separa
+    # computação de armazenamento usando object storage) e cap. 6, "Separation of Compute from
+    # Storage": computação efêmera que só roda quando precisa e escala com economia, object storage
+    # durável e o arranjo híbrido por desempenho; "Data Storage Lifecycle and Data Retention": dado
+    # quente, morno e frio em camadas de custo diferentes. Armbrust, seção 1: a 1ª geração acoplava
+    # computação e armazenamento num appliance local e obrigava a pagar pelo pico; seção 2: o modelo
+    # de duas camadas (lake mais warehouse) paga o armazenamento em dobro e o ETL contínuo. O livro
+    # trata custo de forma qualitativa. Objetivo 3: cap. 3, Data Lake: o lake de 1ª geração virou
+    # "data swamp" por falta de governança; cap. 6, "Data Catalog" e retenção. Armbrust, seção 1: o
+    # lake empurrou qualidade e governança para depois; a seção 2 cita Stonebraker (BLOG@CACM,
+    # 2014). Lake "só de escrita" e a dificuldade de apagar dados (GDPR) só aparecem numa das notas:
+    # não atribuir ao livro. "Sem dono" é a ponte da expert com o da-002, e não palavra do livro.
+    # Não afirmar: preços, percentuais ou o benchmark TPC-DS do artigo; que lakehouse é produto da
+    # Databricks (é padrão; Delta Lake, Iceberg e Hudi são exemplos de camada de metadados); que o
+    # artigo é neutro (os autores são da Databricks e preveem o declínio do warehouse, o que é
+    # aposta e não fato); que o data lake morreu ou que o livro diz isso; "dark data" ou "WORN" como
+    # termos do livro; zero-copy cloning como seção do livro (só uma nota cita). Fatos, dimensões e
+    # esquema estrela ficam para o da-008; servir dados e reverse ETL, para o da-012; FinOps, para o
+    # in-005.
+    referencias_verificadas: true
     desafio: >-
       Descreva onde a sua empresa guarda o dado analítico e classifique a
-      solução. Aponte um conjunto de dados que ninguém sabe se ainda é usado.
+      solução: warehouse, lake, lakehouse ou uma combinação. Aponte um
+      conjunto de dados que ninguém sabe se ainda é usado.
 
   - id: da-008
     titulo: "Modelagem dimensional: fatos, dimensões e o esquema estrela"
@@ -292,12 +359,49 @@ episodios:
     pre_requisitos: [da-007]
     referencias:
       - fonte: kimball
-        capitulos: [1, 3]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        capitulos: [1, 2, 3]
+        secoes: ["1: Dimensional Modeling Introduction", "2: Fundamental Concepts",
+                 "2: Basic Fact Table Techniques", "3: Four-Step Dimensional Design Process",
+                 "3: Retail Case Study"]
+      - fonte: kimball-tecnicas
+        secoes: ["Four-Step Dimensional Design Process", "Grain", "Facts for Measurements",
+                 "Additive, Semi-Additive, and Non-Additive Facts", "Allocated Facts"]
+      - fonte: kimball-declarar-grao
+      - fonte: kimball-manter-grao
+      - fonte: ross-10-regras
+        secoes: ["Rule #4"]
+    # Conferido em 2026-12-21. Cap. 1 lido inteiro no trecho oficial da Wiley
+    # (catalogimages.wiley.com, pp. 1-35); sumário com páginas no trecho de leitura da 3ª ed.
+    # (e-bookshelf), que bate com as páginas da Wiley e de uma livraria. Cap. 2 lido no PDF oficial
+    # do Kimball Group, "drawn from" a 3ª ed., que segue os títulos de seção do cap. 2. Cap. 3 só
+    # pelos títulos: o corpo não foi lido. Objetivo 1: cap. 1, "Fact Tables for Measurements" e
+    # "Dimension Tables for Descriptive Context" (pp. 10-15) e "Facts and Dimensions Joined in a
+    # Star Schema" (p. 16); fato aditivo, semiaditivo (saldo, não soma no tempo) e não aditivo
+    # (preço unitário, razão): cap. 1, p. 11, e cap. 2, p. 42. Objetivo 2: cap. 2, "Four-Step
+    # Dimensional Design Process" e "Grain" (pp. 38-39); cap. 3, "Step 2: Declare the Grain" (pp.
+    # 71 e 74, só título); a ordem é processo de negócio, grão, dimensões e fatos. Grão atômico:
+    # cap. 2, p. 39; cap. 1, p. 17 e "Myth 1" (p. 30). Objetivo 3: cap. 1, p. 11 (todas as linhas
+    # de uma tabela de fatos no mesmo grão, para não contar em dobro); cap. 2, p. 39 (cada grão vira
+    # uma tabela física, grãos não se misturam); Kimball 2007 (combo e itens na mesma tabela: soma
+    # em dobro, quase impossível de corrigir); Ross 2009, regra 4 (resultado inflado, usuário
+    # confuso). Fatos de cabeçalho e de item: rateá-los no item ou criar outra tabela (cap. 2,
+    # "Allocated Facts", p. 60); não dizer que a tabela separada é a única saída. Desafio: Kimball
+    # 2003 declara o grão numa frase em termos de negócio, e não como lista de dimensões ou chave
+    # primária; a tabela de fatos nasce do evento de medição, não do relatório (cap. 2, p. 41;
+    # Kimball 2007). Não afirmar: que Kimball inventou fato e dimensão (cap. 1, p. 15: vêm de um
+    # projeto da General Mills com a Dartmouth nos anos 1960); que o esquema estrela é sempre melhor
+    # que o snowflake (Kimball recomenda evitar o snowflake por usabilidade, com exceções como
+    # outriggers); Kimball e Inmon como guerra (o cap. 1 descreve o CIF e um híbrido; a crítica ao
+    # CIF puro é opinião dos autores, e o Kimball Group diz que as boas práticas dimensionais servem
+    # às duas arquiteturas); números de desempenho ou tamanho (trilhões de linhas, 90% do espaço).
+    # SCD fica para outro episódio. Na 2ª ed. (2002) o varejo é o cap. 2: conferir a edição. O
+    # artigo de 2003 começa os quatro passos pelas fontes de dados; usar a ordem da 3ª ed.
+    referencias_verificadas: true
     desafio: >-
-      Pegue um relatório que você usa e modele-o como esquema estrela. Declare
-      a granularidade em uma frase.
+      Pegue um relatório que você usa e descubra qual processo de negócio gera
+      os números dele. Modele esse processo como esquema estrela e declare a
+      granularidade em uma frase, em termos de negócio. Diga se o relatório
+      mistura números de granularidades diferentes.
 
   - id: da-009
     titulo: "Dados mestres: um cliente, muitas versões"
