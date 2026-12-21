@@ -24,7 +24,14 @@ referencias_base:
     titulo: Learning Domain-Driven Design
     autores: [Vlad Khononov]
     edicao: 1ª edição (2021)
+    url: https://www.oreilly.com/library/view/learning-domain-driven-design/9781098100124/
     tipo: livro
+  - id: evans-ddd-referencia
+    titulo: "Domain-Driven Design Reference: Definitions and Pattern Summaries"
+    autores: [Eric Evans]
+    ano: 2015
+    url: https://www.domainlanguage.com/ddd/reference/
+    tipo: artigo
   - id: fowler-divida
     titulo: Technical Debt Quadrant
     autores: [Martin Fowler]
@@ -186,13 +193,49 @@ episodios:
     pre_requisitos: [sw-005]
     referencias:
       - fonte: khononov-ddd
-        capitulos: [1, 3, 4]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        capitulos: [1, 2, 3, 4, 11]
+        secoes: ["What Is a Ubiquitous Language?", "Language of the Business", "Consistency",
+                 "Changes in Domains"]
+      - fonte: evans-ddd-referencia
+        secoes: ["Context Mapping for Strategic Design"]
+    # Conferido em 2026-12-20 pelo sumário da 1ª edição na O'Reilly, pelas prévias dos caps. 1,
+    # 3, 4, 11 e 14, das "Closing Words" (Tabela E-1) e do apêndice B (respostas dos caps. 1 a 3),
+    # por notas de leitura independentes (dois leitores no Goodreads, candost.blog e slides de um
+    # grupo de leitura no Speaker Deck) e pela DDD Reference do Evans (2015, gratuita), e não no
+    # livro. Cap. 1, "Types of Subdomains" e "Comparing Subdomains": central, de suporte e
+    # genérico por vantagem competitiva, complexidade e volatilidade, e a estratégia (central
+    # feito em casa; genérico comprado ou adotado; de suporte feito em casa ou terceirizado), base
+    # do objetivo 1. Só o central dá vantagem, e ele precisa evoluir porque o concorrente alcança.
+    # Cap. 2, "What Is a Ubiquitous Language?", "Language of the Business" e "Consistency" (sem
+    # jargão técnico, um sentido por termo), e cap. 3, "What Is a Bounded Context?", "Ubiquitous
+    # Language Refined" e "Scope of a Bounded Context", base do objetivo 2: a linguagem só vale
+    # dentro do contexto (no livro, "lead" muda entre marketing e vendas) e o tamanho não decide
+    # (contexto grande custa consistência; pequeno, integração). "Bounded Contexts Versus
+    # Subdomains": subdomínios se descobrem, contextos se projetam, sem regra de um para um.
+    # "Ownership Boundaries": cada contexto tem um só time; um time pode ter vários. Cap. 4, base
+    # do objetivo 3: cooperação (parceria, núcleo compartilhado), cliente-fornecedor (conformista,
+    # camada anticorrupção, serviço de host aberto), caminhos separados e o mapa de contextos. A
+    # escolha segue a comunicação entre os times, quem dita o modelo e o valor do que se protege:
+    # cooperação pede times próximos; conformista aceita o modelo de quem fornece; a camada
+    # anticorrupção protege subdomínio central ou isola legado e contrato instável; caminhos
+    # separados quando integrar custa mais que duplicar, nunca no central. Esse agrupamento e
+    # esses critérios vêm de notas que concordam entre si e da ordem do sumário, não do texto. A
+    # tradução do desafio é a camada anticorrupção (traduz quem consome) ou o serviço de host
+    # aberto com linguagem publicada (traduz quem fornece); conformista não traduz. Cap. 11,
+    # "Changes in Domains": a classificação muda com o negócio (transições vistas só no sumário).
+    # Não afirmar: que contexto é microsserviço (cap. 14; num blog de 2018 o autor diz que o
+    # contexto é a maior fronteira viável de um serviço; tema do sw-010); que os nomes dos padrões
+    # são do Khononov (são do Evans; parceria entrou na Reference de 2015; o agrupamento em três é
+    # do Khononov); que o Evans define subdomínio de suporte (a Reference só nomeia Core Domain e
+    # Generic Subdomains); que a classificação é fixa. Sem agregados (sw-008), sem mapa de
+    # capacidades (Corporativa), sem protocolos ou mensageria (Soluções; cap. 9 do livro). Dizer
+    # os nomes em inglês uma vez; a tradução da edição brasileira não foi conferida.
+    referencias_verificadas: true
     desafio: >-
       Pegue uma palavra que muda de sentido entre duas áreas da sua empresa,
-      como cliente ou pedido, e desenhe os dois contextos e a tradução entre
-      eles.
+      como cliente ou pedido, e desenhe os dois contextos com o sentido dela
+      em cada um. Depois diga quem traduz: quem consome, com uma camada
+      anticorrupção, ou quem fornece, com um serviço de host aberto.
 
   - id: sw-008
     titulo: "Agregados: a fronteira da consistência dentro do domínio"

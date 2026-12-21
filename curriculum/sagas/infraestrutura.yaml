@@ -33,6 +33,12 @@ referencias_base:
     ano: 2026 (atualizado em 16/11/2026)
     url: https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html
     tipo: norma
+  - id: sre-workbook
+    titulo: The Site Reliability Workbook
+    autores: [Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, Stephen Thorne]
+    edicao: 1ª edição (2018)
+    url: https://sre.google/workbook/table-of-contents/
+    tipo: livro
 
 episodios:
   - id: in-001
@@ -168,18 +174,47 @@ episodios:
   - id: in-006
     titulo: "Toil: o trabalho que não deveria existir"
     objetivos:
-      - Definir toil e diferenciá-lo de trabalho operacional útil
+      - Definir toil e diferenciá-lo de overhead e do trabalho operacional que deixa valor duradouro
       - Medir quanto tempo o time gasta com toil
-      - Priorizar a automação pelo retorno
+      - Priorizar o que automatizar pelo retorno, tempo poupado contra o custo de criar e manter
     pre_requisitos: [in-002]
     referencias:
       - fonte: sre
-        capitulos: [5]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        capitulos: [5, 7]
+        secoes: ["Toil Defined", "Why Less Toil Is Better", "What Qualifies as Engineering?",
+                 "Is Toil Always Bad?", "Time Saving", "Recommendations"]
+      - fonte: sre-workbook
+        capitulos: [6]
+        secoes: ["What Is Toil?", "Measuring Toil", "Toil Taxonomy", "Toil Management Strategies"]
+    # Conferido em 2026-12-20 nos capítulos, abertos em sre.google: livro, caps. 5 e 7; Workbook,
+    # cap. 6. Livro cap. 5: "Toil Defined" (seis traços: manual, repetitivo, automatizável, tático,
+    # sem valor duradouro, cresce O(n) com o serviço; quanto mais traços, mais provável), overhead
+    # e trabalho chato com valor duradouro não são toil, e "What Qualifies as Engineering?"
+    # (engenharia de software, de sistemas, toil, overhead), base do objetivo 1, com "What Is
+    # Toil?" e "Toil Taxonomy" do Workbook (toil é espectro, não sim ou não). Workbook "Measuring
+    # Toil" (identificar com quem faz o trabalho, unidade em minutos ou horas de mão na massa,
+    # contar a troca de contexto, medir antes, durante e depois) e "Identify and Measure Toil",
+    # base do objetivo 2; o cap. 5 só traz a pesquisa trimestral e o piso do plantão ("Calculating
+    # Toil"). Workbook "Measuring Toil" (tempo poupado ao menos proporcional ao de criar e manter a
+    # automação, ganhos indiretos), "Identify and Measure Toil" (ordenar por custo de corrigir e
+    # tempo poupado), "Reject the Toil" e conclusão (ROI e risco), base do objetivo 3, com "Time
+    # Saving" e "Recommendations" do cap. 7. Números do cap. 5 só como Google por volta de 2016,
+    # autodeclarados: média de cerca de 33% de toil, com casos de 0% e 80%; piso de 2/6 e 2/8 pelo
+    # plantão; fontes principais: interrupções, plantão, releases. Não afirmar que todo trabalho
+    # operacional é toil (o Workbook diz que o limite de 50% do Google vale para trabalho
+    # operacional com e sem toil); que os 50% são lei ou valem para qualquer time (é meta do
+    # Google, em média de trimestres; o Workbook diz que pode não servir à sua organização); que
+    # 33% é referência de mercado; que toil é dívida técnica (pagar dívida é engenharia; o Workbook
+    # liga as duas só em "Legacy Systems"); que uma semana representa o mês (o toil vem em picos);
+    # nem tratar de comando de incidente nem de postmortem (in-007 e in-008). Existe 2ª edição do
+    # livro (set. 2026), não lida: citar a 1ª.
+    referencias_verificadas: true
     desafio: >-
-      Anote por uma semana as tarefas manuais e repetitivas que você faz em
-      produção e calcule quantas horas por mês elas custam.
+      Durante uma semana, anote cada tarefa manual e repetitiva que você faz
+      em produção, com o tempo de mão na massa, contando a troca de contexto.
+      Separe as que não deixam o serviço melhor depois de feitas, estime quantas
+      horas por mês elas custam e, para a maior, compare com o tempo de
+      automatizar e manter a automação.
 
   - id: in-007
     titulo: "Incidentes: quem comanda quando tudo pega fogo"

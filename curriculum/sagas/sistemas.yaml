@@ -27,6 +27,48 @@ referencias_base:
     ano: a conferir (Amazon Builders' Library)
     url: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
     tipo: artigo
+  - id: berenson-ansi
+    titulo: A Critique of ANSI SQL Isolation Levels
+    autores: [Hal Berenson, Phil Bernstein, Jim Gray, Jim Melton, Elizabeth O'Neil, Patrick O'Neil]
+    ano: 1995 (Proc. ACM SIGMOD 95; relatório MSR-TR-95-51)
+    url: https://www.microsoft.com/en-us/research/publication/a-critique-of-ansi-sql-isolation-levels/
+    tipo: artigo
+  - id: pg-isolamento
+    titulo: "PostgreSQL Documentation: 13.2. Transaction Isolation"
+    autores: [PostgreSQL Global Development Group]
+    edicao: PostgreSQL 19 (versão atual em 2026-12-20)
+    url: https://www.postgresql.org/docs/current/transaction-iso.html
+    tipo: site
+  - id: mysql-isolamento
+    titulo: "MySQL 8.4 Reference Manual: Transaction Isolation Levels"
+    autores: [Oracle Corporation]
+    edicao: MySQL 8.4 (mesmo padrão nos manuais 9.7 e 26.10)
+    url: https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html
+    tipo: site
+  - id: sqlserver-isolamento
+    titulo: SET TRANSACTION ISOLATION LEVEL (Transact-SQL)
+    autores: [Microsoft]
+    ano: 2026 (atualizada em 2026-09-21)
+    url: https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql
+    tipo: site
+  - id: oracle-concorrencia
+    titulo: "Database Concepts: Data Concurrency and Consistency"
+    autores: [Oracle Corporation]
+    edicao: Oracle AI Database 26
+    url: https://docs.oracle.com/en/database/oracle/oracle-database/23/cncpt/data-concurrency-and-consistency.html
+    tipo: site
+  - id: hermitage
+    titulo: "Hermitage: Testing the \"I\" in ACID"
+    autores: [Martin Kleppmann]
+    ano: 2014
+    url: https://martin.kleppmann.com/2014/11/25/hermitage-testing-the-i-in-acid.html
+    tipo: artigo
+  - id: jepsen-mysql
+    titulo: "Jepsen: MySQL 8.0.34"
+    autores: [Peter Alvaro, Kyle Kingsbury]
+    ano: 2023
+    url: https://jepsen.io/analyses/mysql-8.0.34
+    tipo: artigo
   - id: falacias
     titulo: Fallacies of Distributed Computing Explained
     autores: [Arnon Rotem-Gal-Oz]
@@ -200,11 +242,43 @@ episodios:
     referencias:
       - fonte: ddia
         capitulos: [7]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        secoes: ["The Slippery Concept of a Transaction", "The Meaning of ACID",
+                 "Weak Isolation Levels", "Read Committed", "Snapshot Isolation and Repeatable Read",
+                 "Preventing Lost Updates", "Write Skew and Phantoms", "Serializability"]
+      - fonte: berenson-ansi
+        secoes: ["Table 4", "5. Summary and Conclusions"]
+      - fonte: pg-isolamento
+      - fonte: mysql-isolamento
+      - fonte: sqlserver-isolamento
+      - fonte: oracle-concorrencia
+      - fonte: hermitage
+      - fonte: jepsen-mysql
+    # Conferido em 2026-12-20. DDIA cap. 7 (1ª ed.): sumário e prévia da O'Reilly, que confirmam
+    # as seções, e seis notas de leitura independentes que concordam (entre elas a de Murat
+    # Demirbas), e não no livro. "The Meaning of ACID", base do objetivo 1: termo de 1983 (Härder e
+    # Reuter), atomicidade como poder abortar, isolamento, durabilidade, e o C como propriedade da
+    # aplicação (invariantes), que o livro diz não pertencer de fato ao ACID; ACID virou em boa
+    # parte termo de marketing. "Weak Isolation Levels", base do objetivo 2: read committed impede
+    # leitura e escrita sujas, snapshot isolation impede read skew, lost update tem seção própria,
+    # e os nomes variam (snapshot é "repeatable read" no PostgreSQL e "serializable" no Oracle).
+    # "Write Skew and Phantoms", base do objetivo 3: médicos de plantão, reserva de sala, jogo, nome
+    # de usuário e gasto duplo; as transações leem a mesma premissa e gravam linhas diferentes,
+    # então o snapshot não vê conflito; em geral só serializable resolve. Berenson et al. (1995),
+    # lido no original: as definições ANSI são ambíguas e a Tabela 4 mostra snapshot permitindo
+    # write skew. Desafio, nas docs oficiais em 2026-12-20: read committed é o padrão no PostgreSQL
+    # 19, no SQL Server (RCSI desligado por padrão, ligado no Azure SQL Database) e no Oracle;
+    # repeatable read no InnoDB (MySQL 8.4). Hermitage e Jepsen (2023), lidos no original: o
+    # repeatable read do MySQL não impede lost update nem é snapshot isolation. Na 2ª edição (2026)
+    # o tema virou o cap. 8, que inclui commit em duas fases: não usar essa seção. Não apresentar a
+    # tabela ANSI como exata; não dizer que repeatable read é igual em todo banco; não chamar o RCSI
+    # de snapshot isolation (é snapshot por instrução); não confundir o C do ACID com o C do CAP
+    # (linearizabilidade, si-004); não confundir 2PL com 2PC nem detalhar transações distribuídas
+    # (si-009); não atribuir ao livro frases sobre BASE ou sobre o DB2, que não foram conferidas.
+    referencias_verificadas: true
     desafio: >-
-      Descubra o nível de isolamento padrão do banco que você usa e escreva
-      uma operação do seu sistema que poderia sofrer com ele.
+      Descubra o nível de isolamento padrão do banco que você usa, confira na
+      documentação o que esse nome significa naquele banco e escreva uma
+      operação do seu sistema que poderia sofrer com ele.
 
   - id: si-007
     titulo: "Relógios mentem: tempo em sistemas distribuídos"

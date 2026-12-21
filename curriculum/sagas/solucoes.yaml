@@ -41,6 +41,13 @@ referencias_base:
     edicao: CMU/SEI-2003-TR-016 (agosto de 2003)
     url: https://www.sei.cmu.edu/library/quality-attribute-workshops-qaws-third-edition/
     tipo: artigo
+  - id: views-and-beyond
+    titulo: "Documenting Software Architectures: Views and Beyond"
+    autores: [Paul Clements, Felix Bachmann, Len Bass, David Garlan, James Ivers, Reed Little,
+              Paulo Merson, Robert Nord, Judith Stafford]
+    edicao: 2ª edição (2010)
+    url: https://www.informit.com/articles/article.aspx?p=1641654
+    tipo: livro
 
 episodios:
   - id: sl-001
@@ -186,11 +193,40 @@ episodios:
     referencias:
       - fonte: rozanski
         capitulos: [3, 13]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+      - fonte: views-and-beyond
+        secoes: ["P.3", "P.5"]
+    # Conferido em 2026-12-20. Rozanski: cap. 3 lido inteiro na amostra oficial da editora
+    # (InformIT), com sumário e índice remissivo; cap. 13 não lido, conferido pelo sumário e pelo
+    # índice da mesma amostra (cada propriedade com página) e pelas notas da COMP 529 da McGill.
+    # Views and Beyond: prólogo lido no excerto da InformIT. Cap. 3, "Viewpoints and Views" (pp.
+    # 31-43): visão representa aspectos estruturais da arquitetura e mostra como ela atende
+    # concerns de stakeholders; ponto de vista é o molde (padrões, templates, convenções) de um
+    # tipo de visão, como classe para objeto; catálogo de sete: Context, Functional, Information,
+    # Concurrency, Development, Deployment e Operational, base do objetivo 1. Público, conhecimento
+    # do público e nível de detalhe de cada visão (p. 35), e só entra na visão o que ajuda o
+    # stakeholder, base do objetivo 2. O modelo único sobrecarregado que não engaja nenhum
+    # stakeholder, fica obsoleto e é esquecido (pp. 31-33), e a armadilha da fragmentação (p. 39:
+    # eliminar visões sem concern relevante), base do objetivo 3 e do desafio. Cap. 13, "Creating
+    # the Architectural Description" (pp. 197-216): sete propriedades da descrição eficaz
+    # (correctness, sufficiency, timeliness, conciseness, clarity, currency e precision);
+    # conciseness e clarity ajustam detalhe e forma ao leitor, base do objetivo 2; currency
+    # (manter atualizada), base do objetivo 3. Views and Beyond, seção P.5: quem escreve para a
+    # própria conveniência não é lido (regra 1), documentação desatualizada não é usada (regra 6;
+    # marcar o que venceu) e quem valida é o leitor pretendido (regra 7), base do objetivo 3; a
+    # regra 4 manda marcar seção não aplicável com o motivo, por isso o desafio aceita as duas
+    # saídas. Não afirmar: que visão é um diagrama (a visão reúne modelos); que o livro segue a
+    # ISO/IEC/IEEE 42010:2022 (ele se alinha à 42010 da época, derivada da IEEE 1471; a de 2022
+    # troca sistema por entidade de interesse); que arc42 ou as regras do Views and Beyond são do
+    # Rozanski; que existe número ideal de páginas; que toda descrição precisa das sete visões (o
+    # livro manda escolher pelo tipo de sistema, Tabela 3-2); que a lista de propriedades tem seis
+    # (eram seis na 1ª edição); nem confundir o catálogo com o 4+1 do Kruchten. O livro fala em
+    # descrição de arquitetura, não em "documento de solução", e ela pode ser um conjunto de
+    # artefatos. O C4 fica no sl-004 e a avaliação da arquitetura (cap. 14) no sl-011.
+    referencias_verificadas: true
     desafio: >-
       Escolha um documento de solução do seu time e diga para quem cada seção
-      foi escrita. Corte uma seção que não tem leitor.
+      foi escrita. Corte uma seção que não tem leitor, ou marque-a como não
+      aplicável, com o motivo.
 
   - id: sl-007
     titulo: "Cada sistema fala uma língua: tradutores e modelo canônico"

@@ -49,6 +49,12 @@ referencias_base:
     edicao: EDOCW 2011 (IEEE), pp. 330-339
     url: https://www.erikproper.eu/publications/greefhorst2011principlesformulation.pdf
     tipo: artigo
+  - id: ross-beath-terceirizacao
+    titulo: "Sustainable IT Outsourcing Success: Let Enterprise Architecture Be Your Guide"
+    autores: [Jeanne W. Ross, Cynthia M. Beath]
+    edicao: MIS Quarterly Executive, v. 5, n. 4 (dezembro de 2006)
+    url: https://aisel.aisnet.org/misqe/vol5/iss4/7
+    tipo: artigo
 
 episodios:
   - id: co-001
@@ -187,12 +193,36 @@ episodios:
     pre_requisitos: [co-002]
     referencias:
       - fonte: ea-strategy
-        capitulos: [4]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        capitulos: [1, 4]
+      - fonte: ross-beath-terceirizacao
+        secoes: ["p. 182-183, Figura 1"]
+    # Conferido em 2026-12-20 por material dos autores e fontes secundárias, e não no cap. 4, que
+    # não foi lido (a O'Reilly pede assinatura). Sumário com páginas e prévia do cap. 1 na
+    # ResearchGate (origem da cópia não conferida): cap. 4 "Navigate the Stages of Enterprise
+    # Architecture Maturity", p. 69-90; cap. 5 "Cash In on the Learning", p. 91-116. Cap. 1:
+    # pesquisa com 103 empresas dos EUA e da Europa e os quatro estágios (Business Silos,
+    # Standardized Technology, Optimized Core, Business Modularity); 12% em silos, 48% na
+    # tecnologia padronizada e 34% com os processos centrais digitalizados (25% menos custo de TI,
+    # 80% mais satisfação da alta gestão). Os 6% de modularidade vêm da Figura 1 de Ross & Beath
+    # (2006), lido no original, e de slides de Ross (2008) que citam o livro. Objetivos 1 e 2:
+    # quadro "Learning Requirements" desses slides (capacidade de TI, objetivo de negócio,
+    # prioridade de financiamento, quem define as aplicações, questão de governança), confirmado
+    # por resumos; não há questionário de diagnóstico, e classificar por evidências é adaptação do
+    # episódio. Objetivo 3: Ross & Beath, p. 183 (não se pula estágio porque cada um exige mudança
+    # técnica e organizacional; empresas grandes levaram em média cinco anos por estágio),
+    # entrevista da Ross à FCW (2006) e o princípio "Don't Skip Stages" do cap. 9, p. 195, visto
+    # só em notas de leitura. Benefícios e práticas por estágio são do cap. 5, não lido. Não
+    # afirmar: que os cinco anos estão no livro (atribuir a Ross & Beath); que o livro traz um
+    # quinto estágio ("digital ecosystem" é de 2020); que "application silo", "rationalized data"
+    # (Ross, 2003) ou "rationalized processes" (Ross & Beath) são nomes do livro; que unidades de
+    # negócio podem estar em estágios diferentes; que é escala de processo tipo CMMI; que toda
+    # empresa deve chegar à modularidade (só 6% estavam lá); empresas-exemplo do cap. 4. Modelo de
+    # engajamento e projeto a projeto ficam para o co-011.
+    referencias_verificadas: true
     desafio: >-
       Classifique a sua empresa num dos estágios de maturidade e liste duas
-      evidências. Diga qual seria o próximo passo realista.
+      evidências. Diga qual é o próximo estágio e um passo realista para
+      começar a chegar lá, sem pular nenhum.
 
   - id: co-006
     titulo: "Portfólio de aplicações: manter, migrar ou aposentar"

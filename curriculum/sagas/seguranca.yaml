@@ -38,6 +38,12 @@ referencias_base:
     edicao: sem versão (revisada para 2025/2026)
     url: https://owasp.github.io/DevSecOpsGuideline/
     tipo: site
+  - id: schneier-arvores
+    titulo: "Attack Trees"
+    autores: [Bruce Schneier]
+    ano: 1999
+    url: https://www.schneier.com/academic/archives/1999/12/attack_trees.html
+    tipo: artigo
   - id: nist-800-63b
     titulo: "NIST SP 800-63B: Digital Identity Guidelines, Authentication and Lifecycle Management"
     autores: [NIST]
@@ -216,12 +222,31 @@ episodios:
     referencias:
       - fonte: shostack
         capitulos: [4]
-    # Rascunho de 2026-11-22: título, objetivos e fontes a conferir na curadoria.
-    referencias_verificadas: false
+        secoes: ["Apêndice B: STRIDE Threat Trees"]
+      - fonte: schneier-arvores
+    # Conferido em 2026-12-20 no cap. 4 e no Apêndice B, publicados pelo autor em shostack.org com
+    # a paginação da Wiley, e no artigo do Schneier, aberto em schneier.com. Cap. 4 (pp. 87-100),
+    # lido inteiro: "Creating New Attack Trees" dá seis passos (representação, raiz, subnós,
+    # completude, poda, apresentação) e prescreve raiz com objetivo do atacante e árvores OR, base
+    # do objetivo 1. O caminho mais barato é do Schneier: o nó OR vale o filho mais barato, o AND a
+    # soma dos filhos, e os valores vêm de pesquisa, base do objetivo 2. O Shostack não ensina
+    # custos, só cita um software que os soma por nó. Objetivo 3: o livro trata a árvore como
+    # alternativa ao STRIDE e como jeito de organizar ameaças achadas com ele, usa o STRIDE para
+    # checar a completude, e o Apêndice B traz 15 árvores STRIDE por elemento (B-11, ler de um
+    # armazenamento de dados, p. 459, serve ao desafio). Do Apêndice B só se leram a introdução, a
+    # Tabela B-0 e a B-11. Não dizer que o Shostack criou a técnica nem que o Schneier a inventou
+    # sozinho: o nome vem de Salter et al. (1998), com o Schneier entre os autores, e adapta a
+    # árvore de falha; "popularizou" é seguro, sem datar os antecedentes. Nem que a árvore acha
+    # todos os ataques: o livro diz que é difícil montá-la e que não há como saber quando acabou.
+    # Não atribuir ao Shostack a soma de custos nem uma posição contra custos. Custos do desafio
+    # são estimativas, não dados. Não citar a redação das quatro perguntas a partir deste capítulo.
+    # A 2ª edição sai em janeiro de 2027. Privacidade fica para o se-011.
+    referencias_verificadas: true
     desafio: >-
       Escolha um objetivo de atacante contra um sistema seu, como ler os dados
-      de outro cliente, e desenhe a árvore até três níveis. Marque o galho
-      mais barato.
+      de outro cliente, e desenhe a árvore até três níveis. Estime de forma
+      grosseira o custo de cada folha para o atacante e marque o galho mais
+      barato.
 
   - id: se-007
     titulo: "Autenticação: senha, MFA e passkeys"

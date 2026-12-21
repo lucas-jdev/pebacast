@@ -30,6 +30,18 @@ referencias_base:
     ano: 2018
     url: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm
     tipo: lei
+  - id: anpd-anonimizacao
+    titulo: "Estudo Preliminar: Anonimização e Pseudonimização para a proteção de dados pessoais"
+    autores: [ANPD]
+    edicao: versão 1.0 (dezembro de 2023)
+    url: https://www.gov.br/anpd/pt-br/assuntos/regulacao/agenda-regulatoria-1/cp-estudo-preliminar_anonimizacao_e_pseudon.pdf/@@display-file/file
+    tipo: artigo
+  - id: anpd-seguranca-atpp
+    titulo: "Guia Orientativo sobre Segurança da Informação para Agentes de Tratamento de Pequeno Porte"
+    autores: [ANPD]
+    edicao: versão 1.0 (outubro de 2021)
+    url: https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte
+    tipo: artigo
   - id: kimball
     titulo: "The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling"
     autores: [Ralph Kimball, Margy Ross]
@@ -174,14 +186,46 @@ episodios:
   - id: da-006
     titulo: "Privacidade desde a modelagem: a LGPD na arquitetura"
     objetivos:
-      - Aplicar os princípios da LGPD, como finalidade, necessidade e minimização
-      - Identificar dados pessoais e sensíveis num modelo de dados
+      - Aplicar os princípios da LGPD, como finalidade e necessidade (tratar só o mínimo necessário)
+      - Identificar dados pessoais, sensíveis e anonimizados num modelo de dados
       - Projetar a privacidade desde a concepção, e não como remendo
     pre_requisitos: [da-002]
     referencias:
       - fonte: lgpd
-        artigos: [5, 6, 46]
-    referencias_verificadas: false
+        artigos: [5, 6, 11, 12, 13, 15, 16, 18, 46, 49]
+      - fonte: anpd-anonimizacao
+        secoes: ["2.2", "3.1.1", "3.1.3", "3.3"]
+      - fonte: anpd-seguranca-atpp
+        secoes: ["2.3", "3.2.2"]
+    # Conferido em 2026-12-20 no texto compilado da LGPD no planalto.gov.br (sem nota de alteração
+    # nos arts. 5º, I a IV e XI, 6º, 12, 13 § 4º, 15, 16, 46 e 49; a Lei 15.352/2026 só mudou o
+    # nome da ANPD para Agência Nacional de Proteção de Dados), no Estudo Preliminar de
+    # anonimização e pseudonimização da ANPD (v1.0, dez. 2023; o guia final não saiu, a ação segue
+    # "em andamento" na agenda regulatória), no Guia de segurança para agentes de pequeno porte
+    # (v1.0, out. 2021) e no Glossário da ANPD. Objetivo 1: art. 6º traz dez princípios; a lei não
+    # usa "minimização": o inciso III (necessidade) limita o tratamento ao mínimo necessário, com
+    # dados pertinentes, proporcionais e não excessivos; inciso I (finalidade) e tratamento
+    # posterior incompatível vedado; Guia ATPP §§ 44-45 (coletar só o necessário; não guardar dado
+    # "porque um dia pode ser útil"). Objetivo 2: art. 5º, I (identificada ou identificável), II
+    # (lista do dado sensível), III e XI (anonimizado e anonimização) e art. 12 (deixa de ser dado
+    # pessoal, salvo se revertido por meios próprios ou reversível com esforços razoáveis; § 1º
+    # custo, tempo e tecnologia; § 2º perfil comportamental); art. 13 § 4º (pseudonimização);
+    # Estudo §§ 14-15 (identificadores diretos e indiretos), 19-25 e 79 (o dado pseudonimizado
+    # continua pessoal). Objetivo 3: art. 46 § 2º (medidas de segurança desde a fase de concepção
+    # do produto ou serviço até a execução) e art. 49 (sistemas estruturados para atender
+    # segurança, boas práticas, governança e os princípios). Desafio: arts. 6º, I e III, 15, I e
+    # II, 16 (eliminação ao fim do tratamento; o inciso IV só conserva anonimizado e para uso
+    # exclusivo do controlador) e 18, IV. A lei não usa "privacy by design" nem "privacidade desde
+    # a concepção": o § 2º do art. 46 fala de medidas de segurança; nos documentos lidos, o termo
+    # aparece entre aspas no Estudo, § 78. Não afirmar: que a LGPD exige anonimizar tudo (Estudo
+    # § 40: não é medida impositiva); que dado pseudonimizado ou cifrado (o Guia ATPP § 46 dá a
+    # criptografia como exemplo de pseudonimização) é anonimizado; que anonimizado é dado
+    # pessoal; prazo de retenção (a lei não fixa); que CPF, dado financeiro ou senha são sensíveis
+    # (fora do art. 5º, II); que o rol é taxativo como ponto pacífico (o art. 11 § 1º estende o
+    # regime ao tratamento que revele dado sensível e possa causar dano); multas, valores ou
+    # casos; regras do GDPR ou os 7 princípios de Cavoukian como se fossem da LGPD; conselho
+    # jurídico. Ética e reuso ficam para da-011; ataques de reidentificação, para se-011.
+    referencias_verificadas: true
     desafio: >-
       Pegue uma tabela com dados pessoais de um sistema que você mantém e
       marque, coluna por coluna, para que ela serve. Aponte uma coluna que
