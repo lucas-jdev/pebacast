@@ -1,0 +1,263 @@
+{
+  "episodio": "co-005",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Opa, que bom te encontrar por aqui! Bem-vindo ao Pebacast, o podcast pra quem estuda arquitetura de software. Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o tema é como descobrir em que ponto da estrada está a arquitetura de uma empresa, e por que não dá pra pegar atalho."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o quinto episódio da saga Corporativa. Até aqui a gente subiu e desceu o elevador do arquiteto, entendeu o modelo operacional, desenhou o mapa de capacidades e escreveu princípios que alguém usa de verdade. E quem volta pra conversa é o Otávio, arquiteto corporativo com vinte e cinco anos de carreira, que já foi gerente de TI de uma seguradora e coordenou a arquitetura de um órgão público na digitalização de serviços. Otávio, bem-vindo de volta."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Obrigado, Davi. Olá, você que está ouvindo. Hoje a gente vai falar de uma cidade que cresce em etapas: primeiro cada bairro cava o seu poço, depois vem a rede de água, e só bem depois alguém pensa em metrô."
+    },
+    {
+      "persona": "davi",
+      "texto": "Gostei da imagem. E eu trouxe uma notícia que conversa direto com isso. No fim de novembro, a Agência Gov publicou uma reportagem sobre o ColaboraGov, do Ministério da Gestão e da Inovação em Serviços Públicos. Desde dois mil e vinte e três, o ministério junta atividades administrativas que cada órgão fazia sozinho: gestão de pessoas, orçamento, finanças, compras, logística, tecnologia e planejamento.",
+      "estilo": "animado"
+    },
+    {
+      "persona": "otavio",
+      "texto": "E hoje esse modelo atende quantos órgãos?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Treze ministérios, segundo a reportagem. E tem a parte de tecnologia: a estrutura compartilhada dá suporte a cerca de quatrocentos e cinquenta sistemas e soluções digitais e oferece setecentos e setenta e um serviços de TI. Tem até uma plataforma, o SplitGov, que automatiza a divisão das despesas entre ministérios que dividem prédios e contratos. Um processo que levava até sessenta dias passou a levar minutos, com critérios padronizados."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o número que mais chama atenção: a secretaria de serviços compartilhados estima uma economia de duzentos e cinquenta e oito milhões de reais por ano. E a matéria faz questão de dizer que isso não vem de demitir ninguém, e sim de reduzir estrutura administrativa duplicada."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Repare num detalhe antes de qualquer coisa: esses números são estimativas do próprio ministério, numa reportagem publicada pelo próprio governo. Não quer dizer que estejam errados, mas vale guardar a origem. Dito isso, a história é ótima pra nossa conversa, porque mostra uma organização saindo de um jeito de trabalhar em que cada um tinha o seu, e indo para outro em que se compartilha e se padroniza o que é comum."
+    },
+    {
+      "persona": "davi",
+      "texto": "Pois é, e quando eu li isso a minha primeira reação foi: por que não fazer tudo de uma vez? Compra uma plataforma única, um ERP gigante, coloca todo mundo nele no mesmo dia e pronto. Padroniza tudo, integra tudo, acabou a duplicação. No time de logística onde eu trabalho, a gente vive falando que o problema é ter três sistemas fazendo a mesma coisa.",
+      "estilo": "empolgado"
+    },
+    {
+      "persona": "otavio",
+      "texto": "É uma proposta de boa-fé, e é das que mais se ouve em reunião de diretoria. Antes de responder, deixa eu te devolver uma pergunta. No tempo em que cada ministério tinha o seu sistema de compras, quem decidia o que comprar de tecnologia?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Cada ministério, imagino. O gestor de cada lugar."
+    },
+    {
+      "persona": "otavio",
+      "texto": "E o que esse gestor queria do investimento?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Resolver o problema dele, no prazo dele. Faz sentido, ele responde pelo resultado da área dele."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Agora imagine que amanhã de manhã você tira dele essa decisão e entrega para uma estrutura central, que vai impor um processo único e um cadastro único. Ele nunca precisou seguir um padrão técnico comum, nunca precisou negociar com os outros. O que você acha que acontece?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Resistência. Peraí, deixa eu ver se eu entendi. Você está dizendo que o problema não é a tecnologia, é que a organização ainda não aprendeu a trabalhar desse jeito?",
+      "estilo": "pensativo"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Exatamente. E isso tem nome. A pesquisadora Jeanne Ross, do Centro de Pesquisa em Sistemas de Informação da Escola Sloan, do MIT, estudou empresas durante anos e propôs que a arquitetura corporativa amadurece em estágios. Ela publicou isso em relatórios de pesquisa do MIT e também no livro Enterprise Architecture as Strategy, de dois mil e seis, escrito com Peter Weill e David Robertson."
+    },
+    {
+      "persona": "davi",
+      "texto": "E são quantos estágios?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Quatro. O primeiro é o dos silos de negócio. Cada área compra ou constrói aplicações para resolver as suas necessidades locais. É o bairro que cavou o próprio poço: funciona, e funciona rápido, mas cada um tem o seu. Aqui o investimento em TI vai para aplicações locais, e o valor que se busca é otimizar aquela área específica."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso é muito a empresa onde eu trabalho há uns anos. Cada time tinha seu banco de dados, sua linguagem preferida, seu servidor. Era rápido pra começar e um inferno pra integrar.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Pois é, e não é pecado. Para começar, é natural. O segundo estágio é o da tecnologia padronizada. A empresa passa a compartilhar infraestrutura e a limitar as escolhas técnicas: menos tipos de banco de dados, menos plataformas diferentes, padrões que todo mundo segue. O investimento sai das aplicações de cada área e vai para infraestrutura compartilhada. Na cidade, é a rede de água: cada casa continua com a sua cozinha, mas a água vem do mesmo encanamento."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então nesse estágio ainda não se mexe no processo de negócio. Só na base técnica."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Isso. O terceiro estágio, o núcleo otimizado, é que mexe no negócio. A empresa padroniza dados ou processos corporativos, justamente aqueles que estão no coração do modelo operacional. O investimento vai para sistemas corporativos e dados compartilhados. É quando a prefeitura decide que existe um único cadastro de imóveis, e todo mundo, do fiscal ao arquiteto, consulta o mesmo."
+    },
+    {
+      "persona": "davi",
+      "texto": "E esse é o estágio em que aquele modelo operacional do segundo episódio vira sistema de verdade, né?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Bem lembrado. A arquitetura, em geral, reflete o quanto de integração e de padronização o modelo operacional exige. E num briefing de dois mil e doze, Jeanne Ross e Anne Quaadgras ligam o terceiro estágio a implementar o modelo operacional que a empresa quer ter. É ali que a escolha estratégica sai do papel."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o quarto estágio?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "O quarto é a modularidade de negócio. Em cima de um núcleo já padronizado, a empresa monta módulos de processo que se encaixam e podem ser trocados, quase como peças de montar. O valor que se busca deixa de ser só eficiência e passa a ser agilidade estratégica: lançar um produto novo reaproveitando o que já existe. Na cidade, seria o bairro planejado em quadras padrão, em que você muda o uso de um prédio sem precisar abrir a rua."
+    },
+    {
+      "persona": "davi",
+      "texto": "Bonito. Mas então a meta de toda empresa é chegar no quarto estágio?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Não necessariamente, e essa é uma armadilha comum. O estudo de dois mil e três fala em avançar pelos estágios em muitos casos, mas não em todos. Na minha opinião, uma holding com negócios muito diferentes entre si, por exemplo, pode ter bons motivos para não padronizar processos que não têm nada em comum. E o briefing de dois mil e doze avisa que mais maturidade, sozinha, não garante mais valor. O estágio certo é o que serve à estratégia, não o mais alto."
+    },
+    {
+      "persona": "davi",
+      "texto": "E dá pra ter uma ideia de quantas empresas estão em cada estágio?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Existe um número famoso, mas precisa ser contado com cuidado. Numa pesquisa do MIT de dois mil e quatro, com cento e três empresas, doze por cento estavam nos silos, quarenta e oito por cento na tecnologia padronizada, trinta e quatro por cento no núcleo otimizado e só seis por cento na modularidade. Eu uso esse número com cautela: é uma amostra específica, de uma época específica. Serve para mostrar que o quarto estágio era raro, não para você comparar a sua empresa com uma média."
+    },
+    {
+      "persona": "davi",
+      "texto": "Justo. E o custo? Imagino que quanto mais madura, mais barata fica a TI."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Eu não faria essa promessa. Na minha experiência, maturidade não é corte de custo infinito: cada estágio pede investimento novo, e quem vende só economia costuma se frustrar. Venda como capacidade de fazer coisas que antes a empresa não conseguia."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, agora vamos pro prático, que é o que o ouvinte quer. Como eu descubro em que estágio a minha empresa está?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Olhe para duas coisas: para onde vai o dinheiro de TI e como a gestão decide. A pergunta do dinheiro é: o investimento vai para aplicações de uma área, para infraestrutura compartilhada, para sistemas e dados corporativos ou para módulos reutilizáveis? A pergunta da gestão é: quem decide, com base em qual argumento, e com que governança? No estudo de dois mil e três, a Ross descreve cada estágio justamente por esse tipo de coisa: a capacidade de TI que a empresa tem, o argumento usado para justificar o investimento, quem controla a decisão e como funciona a governança."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então, se toda compra de sistema é justificada pelo retorno de uma área só..."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Na minha leitura, é um sinal forte de silos. Se a conversa é sobre reduzir custo de TI com padrões, você provavelmente está na tecnologia padronizada. Se a discussão é sobre um processo de ponta a ponta e um dado que a empresa inteira usa, já é cara de núcleo otimizado. Repare que nenhum desses sinais é sobre a ferramenta. Dá pra ter um ERP caríssimo e continuar em silos, se cada área configurou o seu do jeito que quis."
+    },
+    {
+      "persona": "davi",
+      "texto": "Essa doeu. Já vi isso acontecer.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "otavio",
+      "texto": "E tem mais uma coisa: a resposta raramente é uma só. A própria Ross reconhece, no estudo de dois mil e três, que empresas complexas costumam ter várias arquiteturas, em estágios diferentes. A área financeira pode estar num estágio e a operação em outro. Por isso, no desafio de hoje, você pode escolher a empresa inteira ou só a unidade em que trabalha."
+    },
+    {
+      "persona": "davi",
+      "texto": "E isso muda o que o arquiteto faz primeiro?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Muda tudo. Uma das lições desse estudo é identificar o estágio que define a competência atual antes de planejar o próximo passo. É o urbanista que mede a cidade real antes de desenhar a cidade ideal."
+    },
+    {
+      "persona": "davi",
+      "texto": "Voltando ao ColaboraGov, então. Em que estágio você colocaria?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Com cuidado, porque a reportagem não fala em estágios, e governo não é empresa. Mas dá pra ler os sinais. Juntar orçamento, compras e tecnologia de treze ministérios numa estrutura só, com serviços de TI comuns, é o movimento de compartilhar o que era duplicado. Uma plataforma como o SplitGov, com critérios padronizados para dividir despesas, já é padronizar um processo. Eu diria que é uma organização consolidando o que é comum. Para cravar o estágio, eu precisaria saber como as decisões de investimento em tecnologia são tomadas lá dentro, e isso a notícia não conta."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. Agora me deixa insistir na minha ideia do começo. Se a meta é o núcleo otimizado, por que não pular direto pra ele? Compra o ERP, força todo mundo, resolve em um projeto só.",
+      "estilo": "provocando"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Porque cada estágio ensina algo que o seguinte usa. No estudo de dois mil e três, a Ross conta que empresas que tentaram pular estágios tiveram benefícios muito atrasados ou precisaram voltar atrás. E ela relata o caso de uma empresa que tentou sair dos silos direto para um sistema integrado, padronizando dados de uma vez, e falhou duas vezes."
+    },
+    {
+      "persona": "davi",
+      "texto": "Falhou duas vezes. Dói só de ouvir."
+    },
+    {
+      "persona": "otavio",
+      "texto": "E o motivo não era a ferramenta. No briefing chamado Maturity Matters, de dois mil e quatro, as práticas de gestão aparecem como cumulativas: você não troca as práticas de um estágio pelas do seguinte, você soma. Agora pense comigo: se a organização nunca aprendeu a aceitar um padrão técnico, ela vai aceitar um processo único, decidido lá em cima?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Provavelmente não. Cada área vai achar um jeito de contornar."
+    },
+    {
+      "persona": "otavio",
+      "texto": "E aí aparece a planilha paralela, a integração por fora, o sistema que ninguém aprovou mas todo mundo usa. É a cidade que inaugura o metrô sem ter calçada até a estação: o investimento existe, mas ninguém consegue usar. A lição do estudo é direta: não pule estágios e não passe correndo por eles."
+    },
+    {
+      "persona": "davi",
+      "texto": "Mas então é uma escada lenta, sem atalho nenhum?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Sem atalho, mas com escolha. Eu não vou te dar um prazo para cada estágio, porque isso varia muito e eu não tenho um número seguro. E o próximo passo realista às vezes é se firmar onde você está. Uma empresa que padronizou a infraestrutura pela metade ganha mais terminando essa padronização do que correndo atrás de um processo único."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu colocar os trade-offs na mesa, então. Ficar nos silos dá autonomia e velocidade para cada área, mas paga em duplicação e em dados que não conversam. Padronizar a tecnologia reduz variedade e custo de manter, mas tira liberdade das áreas. Otimizar o núcleo dá eficiência e um dado em que todo mundo confia, mas exige que a empresa aceite um processo único. E a modularidade dá agilidade para lançar coisas novas, mas pede um núcleo que já funcione e mais investimento."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Perfeito. E eu acrescento um trade-off escondido: o tempo de aprendizado da organização. Toda vez que você acelera a tecnologia além do que as pessoas aprenderam, a conta volta como retrabalho. Por isso a minha pergunta de sempre vale aqui também: isso serve a qual capacidade do negócio? Se ninguém consegue responder, o padrão não vai pegar."
+    },
+    {
+      "persona": "davi",
+      "texto": "E onde fica o arquiteto em tudo isso? Porque parece que é mais assunto de diretoria do que de arquitetura."
+    },
+    {
+      "persona": "otavio",
+      "texto": "O arquiteto fica no meio, como sempre, subindo e descendo o elevador. Ele precisa ler o estágio de verdade, mostrar para a diretoria o que aquele estágio permite e o que ainda não permite, e propor o próximo passo do tamanho certo. O arquiteto que só desenha o estado ideal, sem olhar o estágio, entrega o mapa da cidade do futuro para quem ainda está cavando poço."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi tudo. São quatro estágios: silos de negócio, tecnologia padronizada, núcleo otimizado e modularidade de negócio. O que muda de um para o outro é para onde vai o investimento em TI, de aplicações locais para infraestrutura compartilhada, depois para sistemas e dados corporativos, depois para módulos reutilizáveis. Para descobrir o estágio, eu olho o dinheiro e a gestão: quem decide e com qual argumento. Uma empresa grande pode ter partes em estágios diferentes. E pular estágio costuma atrasar os benefícios ou fazer a empresa voltar atrás, porque cada estágio ensina práticas que o próximo precisa. Ah, e o estágio mais alto não é a meta de todo mundo."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Resumo de aluno nota dez. Só não esqueça que os números da pesquisa são de uma amostra específica, e que a reportagem de hoje é um caso para ler sinais, não um laudo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Anotado. Agora o desafio. Classifique a sua empresa, ou a unidade em que você trabalha, num dos quatro estágios de maturidade e liste duas evidências: uma de onde vai o investimento em TI e outra de uma prática de gestão. Diga qual seria o próximo passo realista, que pode ser se firmar no estágio atual. E se você ainda não trabalha na área, abra o Plano Diretor de Tecnologia da Informação e Comunicação do Ministério das Comunicações para dois mil e vinte e cinco a dois mil e vinte e sete, que está publicado no site gov.br, e faça o mesmo exercício com esse órgão."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Uma dica: procure onde está a maior parte do investimento planejado e quem aprova. Isso costuma dizer mais do que qualquer organograma."
+    },
+    {
+      "persona": "davi",
+      "texto": "Otávio, muito obrigado. Eu entrei querendo comprar um ERP gigante e saio querendo medir a cidade antes. Valeu demais, em nome de todo o Pebacast."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Eu que agradeço, Davi. E você que ouviu até aqui: maturidade não se compra, se constrói, um estágio de cada vez."
+    },
+    {
+      "persona": "davi",
+      "texto": "O próximo episódio da saga Corporativa é sobre o portfólio de aplicações, ou seja, como decidir o que manter, o que migrar e o que aposentar. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Até a próxima!"
+    }
+  ],
+  "desafio": "Classifique a sua empresa, ou a unidade em que você trabalha, num dos quatro estágios de maturidade e liste duas evidências: uma de onde vai o investimento em TI e outra de uma prática de gestão. Diga qual seria o próximo passo realista, que pode ser se firmar no estágio atual.",
+  "desafio_iniciante": "Abra o Plano Diretor de Tecnologia da Informação e Comunicação 2025-2027 do Ministério das Comunicações, publicado em gov.br, e classifique o órgão num dos quatro estágios, com uma evidência de onde vai o investimento em TI e outra de uma prática de gestão.",
+  "fontes": [
+    "Enterprise Architecture as Strategy: Creating a Foundation for Business Execution, Jeanne W. Ross, Peter Weill e David C. Robertson, caps. 4 e 5",
+    "Creating a Strategic IT Architecture Competency: Learning in Stages, Jeanne W. Ross, MIT Sloan CISR Working Paper 335, 2003",
+    "Enterprise Architecture: Driving Business Benefits from IT, Jeanne W. Ross e Peter Weill, MIT Sloan CISR Working Paper 359, 2006",
+    "Enterprise Architecture Is Not Just for Architects, Jeanne W. Ross e Anne Quaadgras, MIT CISR Research Briefing, 2012"
+  ]
+}

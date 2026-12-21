@@ -1,0 +1,255 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "fc149e6117b92bdfecae6b67cf496062b509bc88185e42f837732aef6bddcf34",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Até aqui a gente subiu e desceu o elevador do arquiteto, entendeu o modelo operacional, desenhou o mapa de capacidades e escreveu princípios que alguém usa de verdade",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/corporativa.yaml, co-001 a co-004"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "o Otávio, arquiteto corporativo com vinte e cinco anos de carreira, que já foi gerente de TI de uma seguradora e coordenou a arquitetura de um órgão público na digitalização de serviços",
+      "veredito": "correta",
+      "fonte": "curriculum/personas/otavio.yaml"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "No fim de novembro, a Agência Gov publicou uma reportagem sobre o ColaboraGov, do Ministério da Gestão e da Inovação em Serviços Públicos",
+      "veredito": "correta",
+      "fonte": "https://agenciagov.ebc.com.br/noticias/202611/a-engrenagem-que-faz-o-estado-funcionar-mgi-integra-servicos-administrativos-de-13-ministerios-e-amplia-capacidade-de-entrega-do-governo (publicada em 24/11/2026)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "Desde dois mil e vinte e três, o ministério junta atividades administrativas que cada órgão fazia sozinho: gestão de pessoas, orçamento, finanças, compras, logística, tecnologia e planejamento.",
+      "veredito": "correta",
+      "fonte": "https://agenciagov.ebc.com.br/noticias/202611/a-engrenagem-que-faz-o-estado-funcionar-mgi-integra-servicos-administrativos-de-13-ministerios-e-amplia-capacidade-de-entrega-do-governo: 'Desde 2023' e 'gestão de pessoas, orçamento, finanças, contratações, logística, tecnologia e planejamento'; Decreto nº 11.837/2023"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "Treze ministérios, segundo a reportagem.",
+      "veredito": "correta",
+      "fonte": "https://agenciagov.ebc.com.br/noticias/202611/a-engrenagem-que-faz-o-estado-funcionar-mgi-integra-servicos-administrativos-de-13-ministerios-e-amplia-capacidade-de-entrega-do-governo: 'atende 13 ministérios e 198 unidades públicas'"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "a estrutura compartilhada dá suporte a cerca de quatrocentos e cinquenta sistemas e soluções digitais e oferece setecentos e setenta e um serviços de TI",
+      "veredito": "correta",
+      "fonte": "https://agenciagov.ebc.com.br/noticias/202611/a-engrenagem-que-faz-o-estado-funcionar-mgi-integra-servicos-administrativos-de-13-ministerios-e-amplia-capacidade-de-entrega-do-governo: 'sustenta aproximadamente 450 sistemas e soluções digitais' e 'disponibiliza 771 serviços de tecnologia da informação'"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "Tem até uma plataforma, o SplitGov, que automatiza a divisão das despesas entre ministérios que dividem prédios e contratos. Um processo que levava até sessenta dias passou a levar minutos, com critérios padronizados.",
+      "veredito": "correta",
+      "fonte": "https://agenciagov.ebc.com.br/noticias/202611/a-engrenagem-que-faz-o-estado-funcionar-mgi-integra-servicos-administrativos-de-13-ministerios-e-amplia-capacidade-de-entrega-do-governo: rateio de despesas entre ministérios que compartilham prédios, contratos e serviços; 'podia levar até 60 dias', agora 'em minutos', 'critérios padronizados'"
+    },
+    {
+      "fala": 6,
+      "afirmacao": "a secretaria de serviços compartilhados estima uma economia de duzentos e cinquenta e oito milhões de reais por ano",
+      "veredito": "correta",
+      "fonte": "https://agenciagov.ebc.com.br/noticias/202611/a-engrenagem-que-faz-o-estado-funcionar-mgi-integra-servicos-administrativos-de-13-ministerios-e-amplia-capacidade-de-entrega-do-governo: 'economia anual estimada em R$ 258,2 milhões', segundo cálculo da Secretaria de Serviços Compartilhados (SSC/MGI)"
+    },
+    {
+      "fala": 6,
+      "afirmacao": "a matéria faz questão de dizer que isso não vem de demitir ninguém, e sim de reduzir estrutura administrativa duplicada",
+      "veredito": "correta",
+      "fonte": "https://agenciagov.ebc.com.br/noticias/202611/a-engrenagem-que-faz-o-estado-funcionar-mgi-integra-servicos-administrativos-de-13-ministerios-e-amplia-capacidade-de-entrega-do-governo: 'O resultado não pressupõe a dispensa de servidores' e 'redução da necessidade de estruturas administrativas duplicadas'"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "esses números são estimativas do próprio ministério, numa reportagem publicada pelo próprio governo",
+      "veredito": "correta",
+      "fonte": "https://agenciagov.ebc.com.br/noticias/202611/a-engrenagem-que-faz-o-estado-funcionar-mgi-integra-servicos-administrativos-de-13-ministerios-e-amplia-capacidade-de-entrega-do-governo: dados do MGI/SSC publicados pela Agência Gov (EBC)"
+    },
+    {
+      "fala": 15,
+      "afirmacao": "A pesquisadora Jeanne Ross, do Centro de Pesquisa em Sistemas de Informação da Escola Sloan, do MIT, estudou empresas durante anos e propôs que a arquitetura corporativa amadurece em estágios.",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003): quatro estágios a partir de 40 estudos de caso; afiliação MIT Sloan CISR"
+    },
+    {
+      "fala": 15,
+      "afirmacao": "Ela publicou isso em relatórios de pesquisa do MIT e também no livro Enterprise Architecture as Strategy, de dois mil e seis, escrito com Peter Weill e David Robertson.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/corporativa.yaml, referencias_base ea-strategy (Ross, Weill e Robertson, 2006), cisr-wp335, cisr-wp359"
+    },
+    {
+      "fala": 17,
+      "afirmacao": "Quatro. O primeiro é o dos silos de negócio. Cada área compra ou constrói aplicações para resolver as suas necessidades locais.",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003): 'IT develops or buys an application to address a specified business need'; nome 'Business Silos' no livro, cap. 4"
+    },
+    {
+      "fala": 17,
+      "afirmacao": "Aqui o investimento em TI vai para aplicações locais, e o valor que se busca é otimizar aquela área específica.",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003): 'firms thus allocate their IT resources primarily to application development' e 'The strategic goal of the application silo stage is local optimization'"
+    },
+    {
+      "fala": 19,
+      "afirmacao": "O segundo estágio é o da tecnologia padronizada. A empresa passa a compartilhar infraestrutura e a limitar as escolhas técnicas",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003): 'established technology standards to limit technology choice and reduce the number of platforms'"
+    },
+    {
+      "fala": 19,
+      "afirmacao": "O investimento sai das aplicações de cada área e vai para infraestrutura compartilhada.",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003): 'These firms have shifted resources from application development [...] into a shared infrastructure' (Figura 1)"
+    },
+    {
+      "fala": 20,
+      "afirmacao": "Então nesse estágio ainda não se mexe no processo de negócio. Só na base técnica.",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003): 'Technology standardization, however, does not overcome the application silo problem of application-specific data'; padronização de dados e processos só no estágio seguinte"
+    },
+    {
+      "fala": 21,
+      "afirmacao": "O terceiro estágio, o núcleo otimizado, é que mexe no negócio. A empresa padroniza dados ou processos corporativos, justamente aqueles que estão no coração do modelo operacional. O investimento vai para sistemas corporativos e dados compartilhados.",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003): 'expands to include standardization of data and processes', recursos vão para gestão de dados e sistemas como ERP; livro, cap. 4 (Optimized Core: padronização de dados e processos conforme o modelo operacional)"
+    },
+    {
+      "fala": 23,
+      "afirmacao": "A arquitetura, em geral, reflete o quanto de integração e de padronização o modelo operacional exige.",
+      "veredito": "correta",
+      "fonte": "Enterprise Architecture as Strategy, definição de arquitetura corporativa como lógica organizadora que reflete os requisitos de integração e padronização do modelo operacional; resumo do CISR WP 359"
+    },
+    {
+      "fala": 23,
+      "afirmacao": "num briefing de dois mil e doze, Jeanne Ross e Anne Quaadgras ligam o terceiro estágio a implementar o modelo operacional que a empresa quer ter",
+      "veredito": "correta",
+      "fonte": "Ross e Quaadgras, Enterprise Architecture Is Not Just for Architects, MIT CISR Research Briefing (2012), https://cisr.mit.edu/publication/2012_0901_ArchitectureLearning_RossQuaadgras: 'Stage 3 companies are building platforms of digitized processes, which implement the companies’ target operating model'"
+    },
+    {
+      "fala": 25,
+      "afirmacao": "O quarto é a modularidade de negócio. Em cima de um núcleo já padronizado, a empresa monta módulos de processo que se encaixam e podem ser trocados",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003): módulos reutilizáveis que estendem o núcleo 'wired' no estágio anterior; Ross e Beath, MISQE 5(4), 2006: 'Plug and play IT-enabled business process components'"
+    },
+    {
+      "fala": 25,
+      "afirmacao": "O valor que se busca deixa de ser só eficiência e passa a ser agilidade estratégica",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003): 'The modular architecture, on the other hand, enables strategic agility through customized or reusable modules'"
+    },
+    {
+      "fala": 27,
+      "afirmacao": "A pesquisa deixa espaço para exceções. Uma holding com negócios muito diferentes entre si pode escolher ficar no primeiro estágio, porque não ganha nada padronizando o que não tem em comum.",
+      "veredito": "imprecisa",
+      "correcao": "Não consegui confirmar em nenhuma das referências do episódio que a pesquisa cite a holding diversificada como exceção que fica no primeiro estágio, e o livro defende que mesmo empresas com modelo de diversificação ganham com infraestrutura compartilhada (estágio 2). Atribua à pesquisa só o que o estudo de 2003 diz ('in many, though not all cases, the firm will want to start working its way to the next architecture level'), algo como: 'A pesquisa diz que, em muitos casos, mas não em todos, a empresa vai querer avançar.' O exemplo da holding pode ficar como opinião do Otávio e, se ficar, sem dizer que ela não ganha nada: uma holding muito diversificada talvez não precise padronizar dados e processos, mas ainda pode ganhar compartilhando infraestrutura.",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003), seção Lessons; Enterprise Architecture as Strategy, caps. 2 e 4 (modelo de diversificação)"
+    },
+    {
+      "fala": 27,
+      "afirmacao": "E o briefing de dois mil e doze avisa que mais maturidade, sozinha, não garante mais valor.",
+      "veredito": "correta",
+      "fonte": "Ross e Quaadgras, Enterprise Architecture Is Not Just for Architects, MIT CISR Research Briefing (2012), https://cisr.mit.edu/publication/2012_0901_ArchitectureLearning_RossQuaadgras: 'it is possible to become more architecturally mature without getting more value from IT'"
+    },
+    {
+      "fala": 29,
+      "afirmacao": "Numa pesquisa do MIT de dois mil e quatro, com cento e três empresas, doze por cento estavam nos silos, quarenta e oito por cento na tecnologia padronizada, trinta e quatro por cento no núcleo otimizado e só seis por cento na modularidade.",
+      "veredito": "correta",
+      "fonte": "Ross e Beath, Sustainable IT Outsourcing Success: Let Enterprise Architecture Be Your Guide, MISQ Executive 5(4), 2006, Figura 1 (12%, 48%, 34%, 6%; levantamento com cerca de 100 empresas); Ross e Beath, JEA (levantamento de 2004); Enterprise Architecture as Strategy, cap. 4"
+    },
+    {
+      "fala": 29,
+      "afirmacao": "Só que eram empresas pré-selecionadas, então a amostra não representa o mercado.",
+      "veredito": "imprecisa",
+      "correcao": "Não consegui confirmar como as empresas do levantamento de 2004 foram escolhidas. A ressalva de amostra não representativa e enviesada para empresas mais avançadas aparece no estudo de 2003, mas para os 40 estudos de caso ('I did not attempt to secure a representative sample [...] leading-edge firms'; 8 em silos, 22 em tecnologia padronizada, 10 em dados racionalizados), não para o levantamento de 103 empresas. Tire a afirmação sobre a seleção e diga, como cautela do Otávio, que o número descreve as empresas pesquisadas e não uma média do mercado. Outra opção é atribuir a ressalva ao estudo de 2003, deixando claro que ela vale para os casos daquele estudo.",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003), nota 10"
+    },
+    {
+      "fala": 31,
+      "afirmacao": "Nos dados dessa mesma linha de pesquisa, o gasto com TI volta a subir no quarto estágio, numa amostra pequena, de só cinco empresas.",
+      "veredito": "imprecisa",
+      "correcao": "Não consegui confirmar nas fontes acessíveis que o gasto com TI volte a subir no quarto estágio, nem o tamanho de cinco empresas. Seis por cento de 103 dariam cerca de seis empresas, e não cinco. Se o roteirista não tiver a figura do Maturity Matters ou do livro à mão para conferir, tire o número e a direção do gasto e deixe como cautela do Otávio, algo como: 'Na pesquisa, pouquíssimas empresas estavam no quarto estágio, então não dá para tirar conclusão sobre custo ali. Não venda maturidade como corte de custo infinito.' Nesse caso, ajuste também a fala 50 ('pelos dados que você trouxe, não é necessariamente mais barata').",
+      "fonte": "Ross e Beath, MISQ Executive 5(4), 2006, Figura 1 (6% no estágio 4); CISR WP 359 (Maturity Matters, 2004), sem acesso ao texto completo"
+    },
+    {
+      "fala": 33,
+      "afirmacao": "No estudo de dois mil e três, a Ross descreve cada estágio justamente por esse tipo de coisa: a capacidade de TI que a empresa tem, o argumento usado para justificar o investimento, quem controla a decisão e como funciona a governança.",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003), Figura 2: linhas IT Capability, Business Case for IT, Locus of Control e Key Governance Issues"
+    },
+    {
+      "fala": 35,
+      "afirmacao": "Dá pra ter um ERP caríssimo e continuar em silos, se cada área configurou o seu do jeito que quis.",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003), nota 13 (padronização depende de como as instâncias são implantadas) e seção sobre pular estágios instalando ERP"
+    },
+    {
+      "fala": 37,
+      "afirmacao": "A própria Ross reconhece, no estudo de dois mil e três, que empresas complexas costumam ter várias arquiteturas, em estágios diferentes.",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003), terceira lição: 'recognize that complex organizations have multiple architectures, which may be at different stages'"
+    },
+    {
+      "fala": 39,
+      "afirmacao": "Uma das lições desse estudo é identificar o estágio que define a competência atual antes de planejar o próximo passo.",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003), seção Lessons: 'identifying the stage that best defines the firm’s architectural competency [...] Then [...] start working its way to the next architecture level'"
+    },
+    {
+      "fala": 41,
+      "afirmacao": "a reportagem não fala em estágios",
+      "veredito": "correta",
+      "fonte": "https://agenciagov.ebc.com.br/noticias/202611/a-engrenagem-que-faz-o-estado-funcionar-mgi-integra-servicos-administrativos-de-13-ministerios-e-amplia-capacidade-de-entrega-do-governo"
+    },
+    {
+      "fala": 43,
+      "afirmacao": "No estudo de dois mil e três, a Ross conta que empresas que tentaram pular estágios tiveram benefícios muito atrasados ou precisaram voltar atrás.",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003): 'Firms that attempt to skip stages consistently find that either the benefits are severely delayed or they must backpedal'"
+    },
+    {
+      "fala": 43,
+      "afirmacao": "E ela relata o caso de uma empresa que tentou sair dos silos direto para um sistema integrado, padronizando dados de uma vez, e falhou duas vezes.",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003): 'his firm had attempted to leapfrog from an application silo architecture to a rationalized data architecture by installing an ERP system. They failed—twice.'"
+    },
+    {
+      "fala": 45,
+      "afirmacao": "No briefing chamado Maturity Matters, de dois mil e quatro, as práticas de gestão aparecem como cumulativas: você não troca as práticas de um estágio pelas do seguinte, você soma.",
+      "veredito": "correta",
+      "fonte": "Ross, Maturity Matters: How Firms Generate Value from Enterprise Architecture, MIT CISR Research Briefing vol. IV, nº 2B (julho de 2004), reunido no CISR WP 359; Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003), Figura 3: 'governance mechanisms accumulate as firms advance through the four stages'"
+    },
+    {
+      "fala": 47,
+      "afirmacao": "A lição do estudo é direta: não pule estágios e não passe correndo por eles.",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003), segunda lição: 'don’t skip or rush through stages'"
+    },
+    {
+      "fala": 49,
+      "afirmacao": "Uma empresa que padronizou a infraestrutura pela metade ganha mais terminando essa padronização do que correndo atrás de um processo único.",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003), segunda lição: 'Firms benefit more from making improvements in their existing stage than from transformational efforts'"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "O que muda de um para o outro é para onde vai o investimento em TI, de aplicações locais para infraestrutura compartilhada, depois para sistemas e dados corporativos, depois para módulos reutilizáveis.",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003), Figura 1; Ross e Beath, MISQ Executive 5(4), 2006, Figura 4"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "E pular estágio costuma atrasar os benefícios ou fazer a empresa voltar atrás, porque cada estágio ensina práticas que o próximo precisa.",
+      "veredito": "correta",
+      "fonte": "Ross, Creating a Strategic IT Architecture Competency: Learning in Stages, CISR WP 335 (2003): 'benefits are severely delayed or they must backpedal to acquire the missing organizational competencies'"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "abra o Plano Diretor de Tecnologia da Informação e Comunicação do Ministério das Comunicações para dois mil e vinte e cinco a dois mil e vinte e sete, que está publicado no site gov.br, e faça o mesmo exercício com esse órgão",
+      "veredito": "correta",
+      "fonte": "https://www.gov.br/mcom/pt-br/acesso-a-informacao/governanca/governanca-de-tic-1/PDTIC_2025_2027.pdf: documento aberto, com Plano Orçamentário (seção IX) e governança pelo CGSP. Dá para fazer sem trabalhar na área"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "O próximo episódio da saga Corporativa é sobre o portfólio de aplicações, ou seja, como decidir o que manter, o que migrar e o que aposentar.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/corporativa.yaml, co-006: 'Portfólio de aplicações: manter, migrar ou aposentar'"
+    }
+  ]
+}
