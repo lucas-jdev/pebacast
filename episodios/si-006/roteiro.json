@@ -1,0 +1,328 @@
+{
+  "episodio": "si-006",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Olha só quem apertou o play! Bem-vindo ao Pebacast. Antes de tudo, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o tema é o que o banco de dados promete quando várias transações mexem nos mesmos dados ao mesmo tempo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o sexto episódio da saga Sistemas. No episódio anterior, a gente falou de timeouts, retentativas e circuit breakers, de como sobreviver quando a outra ponta não responde. E lá no segundo episódio, sobre replicação, a gente viu cópias que discordam. Hoje o problema fica dentro de um banco só. Quem está comigo é o Rafael, engenheiro de sistemas distribuídos com catorze anos de carreira. Ele passou por uma empresa de pagamentos e já ficou uma madrugada inteira caçando uma transação que foi processada duas vezes. Rafael, bem-vindo de volta!"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Obrigado, Davi. Oi, você que está ouvindo. Hoje é sobre aquele tipo de bug que só aparece com dois usuários clicando no mesmo segundo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então eu trouxe um caso fresquinho. É uma issue no GitHub, a de número dois mil quatrocentos e noventa e oito, do repositório pgcolumnar, da organização commandprompt. O pgcolumnar é uma extensão do PostgreSQL que guarda as tabelas por coluna, pensada para análise. A issue foi aberta no dia quinze de dezembro de dois mil e vinte e seis."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o teste que ela descreve é quase uma piada pronta: uma tabela com duas linhas marcadas como de plantão, e o PR de correção descreve isso como médicos de plantão. Duas sessões abrem uma transação no nível serializável. Cada uma conta quantos estão de plantão. Depois, uma apaga a linha um e a outra apaga a linha dois. Na tabela normal do PostgreSQL, uma das duas é recusada com erro de serialização. Na tabela do pgcolumnar, as duas confirmam. Resultado: zero médicos de plantão."
+    },
+    {
+      "persona": "rafael",
+      "texto": "O resultado da issue é zero linhas, ou seja, ninguém de plantão. O detalhe que me pegou: com duas updates, o erro aparecia. Bastava uma das escritas ser delete, com as duas linhas no mesmo grupo de linhas, o row group do formato colunar, para o furo aparecer."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, mas eu achei que transação resolvia isso. O banco é ACID, não é? Então é só abrir uma transação, fazer a conta e gravar. Atomicidade, consistência, isolamento, durabilidade. Está tudo no pacote."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Beleza. Então vamos abrir o pacote e ver o que tem dentro de cada letra. Começa pela primeira. O que você acha que atomicidade quer dizer?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Que acontece tudo de uma vez? Que ninguém vê a operação pela metade?",
+      "estilo": "pensativo"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Essa é a confusão comum que o Martin Kleppmann desmonta no capítulo sete do Designing Data-Intensive Applications. Atomicidade não fala de concorrência. Fala de falha. Se a transação faz cinco escritas e o processo morre na terceira, o banco desfaz as três. Ou tudo vale, ou nada vale. O Kleppmann sugere que um nome melhor seria algo como abortabilidade: a capacidade de jogar fora o trabalho pela metade."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah, então quem cuida de ninguém ver pela metade é outra letra."
+    },
+    {
+      "persona": "rafael",
+      "texto": "É o isolamento, que fica para daqui a pouco. Antes, a durabilidade: o que foi confirmado não some, mesmo se a máquina cair. Na prática, gravar em disco ou replicar. E a ressalva de quem já perdeu disco: durabilidade perfeita não existe. É uma redução de risco, não uma garantia absoluta."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a consistência? Essa parece a mais importante."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Essa é a mais traiçoeira. Consistência, no sentido do ACID, é a ideia de que certas regras sobre os dados valem sempre. Os invariantes. Por exemplo: o razão contábil sempre fecha, ou pelo menos um médico fica de plantão. Agora me diz: quem sabe que precisa ter pelo menos um médico de plantão? O banco ou você?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Eu, né? O banco não sabe nada de plantão."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Exato. E é por isso que o Kleppmann argumenta que essa letra é diferente das outras. Atomicidade, isolamento e durabilidade são propriedades do banco. Consistência é propriedade da aplicação. O banco ajuda com algumas regras, como chave estrangeira ou restrição de unicidade, mas o invariante de negócio quem define é você. E você só consegue mantê-lo se o banco der atomicidade e isolamento suficientes. O livro chega a dizer que o C não pertence de verdade ao ACID."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o ACID é um pouco marketing.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Eu diria que é uma sigla que promete menos do que parece. E a letra que mais engana é o isolamento. Na teoria, isolamento quer dizer que cada transação roda como se fosse a única. Na prática, quase nenhum banco te entrega isso por padrão."
+    },
+    {
+      "persona": "davi",
+      "texto": "Como assim por padrão?",
+      "estilo": "surpreso"
+    },
+    {
+      "persona": "rafael",
+      "texto": "O isolamento tem níveis. O padrão do PostgreSQL, segundo a documentação dele, é o read committed. O do MySQL, com o motor InnoDB, é o repeatable read. Nenhum dos dois é o serializável. E cada nível deixa passar um conjunto diferente de anomalias."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas aí eu tenho uma proposta. Se o problema é concorrência, eu coloco tudo no nível mais alto, serializável, e pronto. Ou então eu deixo o padrão mesmo e confio. Afinal, o pessoal usa o padrão há anos e o mundo não acabou."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Antes de escolher, vamos ver o que cada nível deixa passar. Esse é o jeito que o artigo A Critique of ANSI SQL Isolation Levels, de Hal Berenson, Phil Bernstein, Jim Gray e outros três autores, de mil novecentos e noventa e cinco, organiza o assunto. Eles mostraram que as definições do padrão SQL eram ambíguas e montaram uma tabela comparando os níveis pelas anomalias que cada um permite. Inclusive um nível que o padrão nem citava, o snapshot isolation. Começa pelo read committed. O que você acha que ele garante?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Pelo nome, que eu só leio coisa confirmada."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Isso. Duas garantias. A primeira: você não lê o que outra transação escreveu e ainda não confirmou. Isso é a leitura suja, o dirty read. A segunda: você não sobrescreve o que outra transação escreveu e ainda não confirmou, a escrita suja. Parece bastante, né?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Parece. O que fica de fora?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Monta o cenário comigo. Você tem duas contas, cada uma com quinhentos reais. Uma transferência tira cem da segunda e põe na primeira. No meio dela, você roda um relatório que lê o saldo da primeira conta antes da transferência confirmar e o da segunda depois. O relatório soma novecentos reais. Cem reais sumiram do relatório."
+    },
+    {
+      "persona": "davi",
+      "texto": "Mas ninguém leu nada sujo. Cada leitura pegou um valor confirmado."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Exatamente. Só que confirmado em momentos diferentes. O Kleppmann chama isso de read skew, uma leitura não repetível. Numa tela, recarrega e passa. Num backup ou uma consulta analítica longa, é um desastre, porque você grava um retrato que nunca existiu."
+    },
+    {
+      "persona": "davi",
+      "texto": "E aí entra o próximo nível."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Entra o snapshot isolation. Cada transação lê de um retrato consistente do banco, tirado quando ela começa. Mesmo que outras confirmem mudanças no caminho, você segue vendo o retrato. A implementação comum guarda várias versões de cada linha, o tal MVCC. No PostgreSQL, é isso que o nível repeatable read entrega. E a regra de ouro, como o Kleppmann resume, é que leitor não bloqueia escritor e escritor não bloqueia leitor."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Repeatable read no PostgreSQL é snapshot isolation. E no MySQL?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Ótima pergunta, porque o nome é o mesmo e o comportamento não. O próprio Kleppmann comenta que os nomes dos níveis viraram uma bagunça entre os bancos. No InnoDB, a leitura comum dentro do repeatable read também usa um retrato, que a documentação do MySQL chama de consistent read. Mas as diferenças aparecem na escrita. E isso leva à anomalia seguinte, a atualização perdida, o lost update."
+    },
+    {
+      "persona": "davi",
+      "texto": "Essa eu acho que já vi. Dois caras editando o mesmo cadastro, e o último que salva ganha."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Esse é o caso clássico. Ler, modificar, gravar. Duas transações leem o contador com valor dez, cada uma soma um e grava onze. Era para ser doze. No PostgreSQL, em repeatable read, se duas transações tentam atualizar a mesma linha, a segunda é abortada com erro de serialização, e a aplicação precisa repetir. O Kleppmann aponta que o repeatable read do InnoDB não detecta a atualização perdida desse jeito automático."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como eu me protejo no read committed, que é o padrão?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Três caminhos clássicos, e vale conferir como o seu banco implementa cada um. O primeiro: faça a conta dentro do próprio update, tipo valor igual a valor mais um, que o banco executa de forma atômica. O segundo: trave as linhas que você leu, com select for update. O terceiro: compare e troque, gravando só se o valor ainda for o que você leu. Na minha experiência, o primeiro resolve a maioria dos contadores e saldos."
+    },
+    {
+      "persona": "davi",
+      "texto": "Beleza, então com snapshot e um for update aqui e ali eu estou tranquilo.",
+      "estilo": "confiante"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Agora volta para os médicos. Lembra o que cada transação fez?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Contou quantos estavam de plantão, viu dois, e apagou um médico."
+    },
+    {
+      "persona": "rafael",
+      "texto": "E qual médico cada uma apagou?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Um apagou o médico um e a outra apagou o médico dois. Linhas diferentes."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Aí está. Não houve duas escritas na mesma linha. Então não tem atualização perdida para detectar. Cada transação, sozinha, estava certa: viu dois de plantão, tirou um, sobrou um. As duas juntas quebraram o invariante. Isso é o write skew, a escrita enviesada. E o exemplo dos médicos de plantão é justamente o que o Kleppmann usa no livro, com a Alice e o Bob. A issue do pgcolumnar é esse exemplo virando teste."
+    },
+    {
+      "persona": "davi",
+      "texto": "Nossa. E o snapshot não pega isso?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Não pega. Na tabela do artigo do Berenson, o snapshot isolation evita a leitura suja, a leitura não repetível e a atualização perdida, mas permite o write skew. O padrão do write skew é sempre o mesmo, e vale decorar: você lê, decide com base no que leu e grava em outro lugar. Quando a escrita confirma, a premissa da leitura já não vale mais."
+    },
+    {
+      "persona": "davi",
+      "texto": "Me dá um caso que não seja de hospital."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Reserva de sala. Você consulta se tem reserva no horário, não tem, e insere a sua. Outra pessoa faz o mesmo ao mesmo tempo. Duas reservas para a mesma sala. Ou, no mundo de pagamentos, um limite diário: cada saque consulta o total do dia, vê que cabe e insere uma linha nova. Dois saques simultâneos e o limite estourou. Esse eu já vi em revisão de código, de madrugada, com café frio.",
+      "estilo": "seco"
+    },
+    {
+      "persona": "davi",
+      "texto": "E no caso da reserva não dá nem para dar for update, porque a linha que importa ainda não existe."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Bem lembrado. Isso tem nome: fantasma, o phantom. Uma escrita numa transação muda o resultado de uma busca em outra. Você não consegue travar o que não existe. Uma saída que o Kleppmann descreve é materializar o conflito: criar uma tabela de horários, uma linha por sala e horário, só para ter o que travar. Ele mesmo trata isso como último recurso, porque mistura o controle de concorrência com o modelo de dados."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, então voltamos para a minha proposta. Põe tudo em serializável."
+    },
+    {
+      "persona": "rafael",
+      "texto": "E aí a pergunta vira: serializável de que jeito? O livro descreve três formas de implementar. A primeira é executar uma transação de cada vez, de verdade, numa thread só. Funciona com transações curtas e dados que cabem na memória. A segunda é o two-phase locking, o bloqueio em duas fases: quem lê trava, quem escreve espera, e ninguém passa por cima. É seguro, mas a latência piora bastante quando tem disputa, e aparecem deadlocks. A terceira é o serializable snapshot isolation."
+    },
+    {
+      "persona": "davi",
+      "texto": "E qual é a do PostgreSQL?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "O serializável do PostgreSQL é a terceira. Ele roda em cima do snapshot, de forma otimista, e acompanha quem leu o quê. Se percebe que uma transação leu um dado que outra mudou de um jeito que tornaria o resultado impossível em qualquer ordem em série, aborta uma delas. A documentação do PostgreSQL avisa: quem usa esse nível precisa estar pronto para repetir transações que falham por serialização. O MySQL segue outro caminho: no serializável, o InnoDB transforma as leituras comuns em leituras com bloqueio compartilhado, quando o autocommit está desligado. É mais próximo do bloqueio em duas fases."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o erro de serialização que a tabela normal deu na issue era isso funcionando."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Isso. O PostgreSQL marca as leituras com um tipo especial de bloqueio, que não bloqueia ninguém, só registra que aquilo foi lido. Quando alguém escreve ali, ele anota uma dependência. Duas dependências num certo padrão, e uma transação morre."
+    },
+    {
+      "persona": "davi",
+      "texto": "E por que no pgcolumnar falhou?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Pelo que a issue e o PR de correção descrevem, apagar uma linha numa tabela colunar não escreve na própria linha. Ele marca a linha apagada num registro de exclusões do grupo, o delete vector, que fica numa tabela de catálogo. E a segunda exclusão no mesmo grupo atualiza esse registro no lugar. A marca de leitura da primeira transação ficou na versão antiga do registro, e a dependência nunca foi anotada. A detecção existia, mas olhava para o lugar errado."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então nem o serializável é bala de prata."
+    },
+    {
+      "persona": "rafael",
+      "texto": "O serializável é a garantia certa. Mas é uma garantia implementada por alguém, e cada camada nova, como um formato de armazenamento diferente, precisa honrar o contrato. Aliás, o pessoal do projeto foi rápido: o PR de número dois mil quinhentos e dois corrigiu no mesmo dia. E olha o trade-off da correção: a leitura serializável passou a marcar como lida a tabela colunar inteira, com aquele bloqueio que não bloqueia ninguém, e o próprio PR admite que algumas transações vão falhar com erro de serialização onde a tabela normal não falharia. A saída é repetir."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ou seja, trocaram precisão por segurança. Mais abortos falsos, nenhum plantão vazio."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Isso. E é a mesma troca que você faz quando escolhe o nível. Beleza. E quando o banco estiver sob carga e metade das transações abortar?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Aí eu fico repetindo tudo, e o banco trava de vez. Que nem a tempestade de retentativas do episódio passado.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Então vamos aos trade-offs. Read committed é barato, quase nunca aborta e é o padrão do PostgreSQL. Mas deixa passar leitura não repetível, atualização perdida e write skew. Quem usa precisa saber onde estão os ler, decidir e gravar do sistema, e proteger cada um com update atômico, for update ou restrição no banco."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o snapshot?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "O snapshot resolve relatórios e backups, e no PostgreSQL ainda detecta a atualização perdida. O custo é guardar versões antigas e ter que repetir quando dá conflito. Mas o write skew continua passando. E o serializável fecha o write skew e os fantasmas, mas cobra em abortos, em latência ou nas duas coisas, e obriga a aplicação a ter retentativa bem feita. De preferência idempotente, que é assunto de um episódio futuro."
+    },
+    {
+      "persona": "davi",
+      "texto": "E não dá para usar o serializável só em algumas transações?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Dá, e muita gente faz isso. Mas com um cuidado: a garantia vale para as transações que rodam nesse nível. Se uma das que participam do conflito está em read committed, o buraco reabre. Na minha opinião, para quem está começando, o melhor caminho é outro: deixe o invariante na mão do banco sempre que der. Restrição de unicidade, chave estrangeira, check. Restrição não tem condição de corrida."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso me lembra um cupom de uso único que eu vi validado com um if no código. Todo mês alguém usava duas vezes, e ninguém reproduzia em homologação."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Porque em homologação tem um usuário só. E é por isso que eu desconfio de quem diz que o banco garante consistência de graça. O banco garante o que o nível dele garante, e o resto é com você.",
+      "estilo": "seco"
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu resumir com as minhas palavras. ACID não é um selo mágico. Atomicidade é sobre desfazer quando falha, não sobre concorrência. Durabilidade é não perder o que foi confirmado. Consistência é a regra do meu negócio, e quem garante sou eu, com a ajuda do banco. E o isolamento vem em níveis."
+    },
+    {
+      "persona": "davi",
+      "texto": "Read committed impede ler e escrever o que não foi confirmado, mas deixa passar leitura não repetível, atualização perdida e write skew. Snapshot isolation me dá um retrato consistente, e no PostgreSQL, que chama isso de repeatable read, ainda pega a atualização perdida. Mas o write skew passa. O serializável fecha tudo, só que cobra em abortos ou em bloqueio, e eu preciso repetir a transação."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o write skew eu reconheço pelo formato: leio, decido com base no que li e gravo em outro lugar. Os médicos de plantão, a reserva de sala, o limite diário. E a issue do pgcolumnar mostrou que até a implementação do serializável pode ter furo."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Perfeito. Eu só acrescentaria: descubra qual é o nível do seu banco antes de precisar descobrir às três da manhã."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos ao desafio. Descubra o nível de isolamento padrão do banco que você usa. Depois ache uma operação do seu sistema que lê um dado, decide com base nele e grava. Diga se duas execuções ao mesmo tempo poderiam quebrar uma regra do negócio nesse nível."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se você ainda não trabalha na área: abra o arquivo votos barra src barra votos ponto js no repositório do Pebacast, no GitHub, e veja as funções recadosNoUltimoDia e guardarRecado, que contam os recados de um visitante e depois gravam mais um. Diga se dois envios ao mesmo tempo poderiam passar do limite diário de recados."
+    },
+    {
+      "persona": "davi",
+      "texto": "Rafael, muito obrigado por mais essa conversa. Nunca mais vejo um if antes de um insert do mesmo jeito."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Eu que agradeço, Davi. E para você que ouviu: duas transações certas podem dar um resultado errado. Saiba qual nível protege o seu dado."
+    },
+    {
+      "persona": "davi",
+      "texto": "O próximo episódio da saga Sistemas é sobre relógios que mentem, ou seja, como lidar com o tempo quando cada máquina tem o seu. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Este foi o Pebacast. Até a próxima!"
+    }
+  ],
+  "desafio": "Descubra o nível de isolamento padrão do banco que você usa. Depois ache uma operação do seu sistema que lê um dado, decide com base nele e grava. Diga se duas execuções ao mesmo tempo poderiam quebrar uma regra do negócio nesse nível.",
+  "desafio_iniciante": "Abra votos/src/votos.js no repositório do Pebacast, github.com/lucas-jdev/pebacast, e veja as funções recadosNoUltimoDia e guardarRecado, que contam os recados de um visitante e depois gravam mais um. Diga se dois envios ao mesmo tempo poderiam passar do limite diário de recados.",
+  "fontes": [
+    "Designing Data-Intensive Applications, Martin Kleppmann, cap. 7",
+    "A Critique of ANSI SQL Isolation Levels, Berenson, Bernstein, Gray, Melton, O'Neil e O'Neil, 1995",
+    "PostgreSQL Documentation: Transaction Isolation, PostgreSQL Global Development Group",
+    "MySQL 8.4 Reference Manual: Transaction Isolation Levels, Oracle"
+  ]
+}

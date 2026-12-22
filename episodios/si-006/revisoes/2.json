@@ -1,0 +1,361 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "2fc1454893ee3735b5db8fae2f7d54e4bd75b78a31df15088ef281dc1f09624e",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Este é o sexto episódio da saga Sistemas. No episódio anterior, a gente falou de timeouts, retentativas e circuit breakers",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/sistemas.yaml (si-005)"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "lá no segundo episódio, sobre replicação, a gente viu cópias que discordam",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/sistemas.yaml (si-002)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "É uma issue no GitHub, a de número dois mil quatrocentos e noventa e oito, do repositório pgcolumnar, da organização commandprompt.",
+      "veredito": "correta",
+      "fonte": "https://github.com/commandprompt/pgcolumnar/issues/2498"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "O pgcolumnar é uma extensão do PostgreSQL que guarda as tabelas por coluna, pensada para análise.",
+      "veredito": "correta",
+      "fonte": "README de commandprompt/pgcolumnar (\"Analytic column storage for PostgreSQL\")"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "A issue foi aberta no dia quinze de dezembro de dois mil e vinte e seis.",
+      "veredito": "correta",
+      "fonte": "https://github.com/commandprompt/pgcolumnar/issues/2498"
+    },
+    {
+      "fala": 4,
+      "afirmacao": "uma tabela com duas linhas marcadas como de plantão, e o PR de correção descreve isso como médicos de plantão.",
+      "veredito": "correta",
+      "fonte": "https://github.com/commandprompt/pgcolumnar/issues/2498 (tabela ws (id int, oncall bool)); https://github.com/commandprompt/pgcolumnar/pull/2502 (\"on-call doctors\")"
+    },
+    {
+      "fala": 4,
+      "afirmacao": "Duas sessões abrem uma transação no nível serializável. Cada uma conta quantos estão de plantão. Depois, uma apaga a linha um e a outra apaga a linha dois.",
+      "veredito": "correta",
+      "fonte": "https://github.com/commandprompt/pgcolumnar/issues/2498"
+    },
+    {
+      "fala": 4,
+      "afirmacao": "Na tabela normal do PostgreSQL, uma das duas é recusada com erro de serialização. Na tabela do pgcolumnar, as duas confirmam. Resultado: zero médicos de plantão.",
+      "veredito": "correta",
+      "fonte": "https://github.com/commandprompt/pgcolumnar/issues/2498 (heap: B falha com 40001, sobra uma linha; pgcolumnar: as duas confirmam, zero linhas)"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "O resultado da issue é zero linhas, ou seja, ninguém de plantão.",
+      "veredito": "correta",
+      "fonte": "https://github.com/commandprompt/pgcolumnar/issues/2498"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "com duas updates, o erro aparecia. Bastava uma das escritas ser delete, com as duas linhas no mesmo grupo de linhas, o row group do formato colunar, para o furo aparecer.",
+      "veredito": "correta",
+      "fonte": "https://github.com/commandprompt/pgcolumnar/issues/2498 (UPDATE/UPDATE detectado; UPDATE/DELETE e DELETE/DELETE no mesmo row group escapam; row groups diferentes detectados)"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "Atomicidade não fala de concorrência. Fala de falha. Se a transação faz cinco escritas e o processo morre na terceira, o banco desfaz as três.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7, \"The Meaning of ACID\""
+    },
+    {
+      "fala": 9,
+      "afirmacao": "O Kleppmann sugere que um nome melhor seria algo como abortabilidade",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7 (\"perhaps abortability would have been a better term\")"
+    },
+    {
+      "fala": 11,
+      "afirmacao": "durabilidade perfeita não existe. É uma redução de risco, não uma garantia absoluta.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7 (\"perfect durability does not exist\")"
+    },
+    {
+      "fala": 13,
+      "afirmacao": "Consistência, no sentido do ACID, é a ideia de que certas regras sobre os dados valem sempre. Os invariantes.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7"
+    },
+    {
+      "fala": 15,
+      "afirmacao": "Atomicidade, isolamento e durabilidade são propriedades do banco. Consistência é propriedade da aplicação.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7"
+    },
+    {
+      "fala": 15,
+      "afirmacao": "O livro chega a dizer que o C não pertence de verdade ao ACID.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7 (\"the letter C doesn't really belong in ACID\")"
+    },
+    {
+      "fala": 17,
+      "afirmacao": "Na teoria, isolamento quer dizer que cada transação roda como se fosse a única. Na prática, quase nenhum banco te entrega isso por padrão.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7; https://www.postgresql.org/docs/current/transaction-iso.html; https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html"
+    },
+    {
+      "fala": 19,
+      "afirmacao": "O padrão do PostgreSQL, segundo a documentação dele, é o read committed. O do MySQL, com o motor InnoDB, é o repeatable read.",
+      "veredito": "correta",
+      "fonte": "https://www.postgresql.org/docs/current/transaction-iso.html; https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html"
+    },
+    {
+      "fala": 21,
+      "afirmacao": "o artigo A Critique of ANSI SQL Isolation Levels, de Hal Berenson, Phil Bernstein, Jim Gray e outros três autores, de mil novecentos e noventa e cinco",
+      "veredito": "correta",
+      "fonte": "referencias_base berenson-1995 (seis autores, 1995)"
+    },
+    {
+      "fala": 21,
+      "afirmacao": "Eles mostraram que as definições do padrão SQL eram ambíguas e montaram uma tabela comparando os níveis pelas anomalias que cada um permite. Inclusive um nível que o padrão nem citava, o snapshot isolation.",
+      "veredito": "correta",
+      "fonte": "Berenson et al., A Critique of ANSI SQL Isolation Levels (1995), Table 4"
+    },
+    {
+      "fala": 23,
+      "afirmacao": "A primeira: você não lê o que outra transação escreveu e ainda não confirmou. Isso é a leitura suja, o dirty read. A segunda: você não sobrescreve o que outra transação escreveu e ainda não confirmou, a escrita suja.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7, \"Read Committed\""
+    },
+    {
+      "fala": 25,
+      "afirmacao": "Uma transferência tira cem da segunda e põe na primeira. No meio dela, você roda um relatório que lê o saldo da primeira conta antes da transferência confirmar e o da segunda depois. O relatório soma novecentos reais.",
+      "veredito": "correta",
+      "fonte": "Aritmética: primeira lida antes (500) + segunda lida depois (400) = 900; Designing Data-Intensive Applications, Kleppmann, cap. 7, \"Snapshot Isolation and Repeatable Read\""
+    },
+    {
+      "fala": 27,
+      "afirmacao": "O Kleppmann chama isso de read skew, uma leitura não repetível.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7 (\"nonrepeatable read or read skew\")"
+    },
+    {
+      "fala": 27,
+      "afirmacao": "Num backup ou uma consulta analítica longa, é um desastre",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7"
+    },
+    {
+      "fala": 29,
+      "afirmacao": "Cada transação lê de um retrato consistente do banco, tirado quando ela começa.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7"
+    },
+    {
+      "fala": 29,
+      "afirmacao": "A implementação comum guarda várias versões de cada linha, o tal MVCC. No PostgreSQL, é isso que o nível repeatable read entrega.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7; https://www.postgresql.org/docs/current/transaction-iso.html"
+    },
+    {
+      "fala": 29,
+      "afirmacao": "como o Kleppmann resume, é que leitor não bloqueia escritor e escritor não bloqueia leitor",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7 (\"readers never block writers, and writers never block readers\")"
+    },
+    {
+      "fala": 31,
+      "afirmacao": "O próprio Kleppmann comenta que os nomes dos níveis viraram uma bagunça entre os bancos.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7 (\"Repeatable read and naming confusion\")"
+    },
+    {
+      "fala": 31,
+      "afirmacao": "No InnoDB, a leitura comum dentro do repeatable read também usa um retrato, que a documentação do MySQL chama de consistent read.",
+      "veredito": "correta",
+      "fonte": "https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html"
+    },
+    {
+      "fala": 33,
+      "afirmacao": "Duas transações leem o contador com valor dez, cada uma soma um e grava onze. Era para ser doze.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7, \"Preventing Lost Updates\""
+    },
+    {
+      "fala": 33,
+      "afirmacao": "No PostgreSQL, em repeatable read, se duas transações tentam atualizar a mesma linha, a segunda é abortada com erro de serialização, e a aplicação precisa repetir.",
+      "veredito": "correta",
+      "fonte": "https://www.postgresql.org/docs/current/transaction-iso.html (\"could not serialize access due to concurrent update\")"
+    },
+    {
+      "fala": 33,
+      "afirmacao": "O Kleppmann aponta que o repeatable read do InnoDB não detecta a atualização perdida desse jeito automático.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7"
+    },
+    {
+      "fala": 35,
+      "afirmacao": "Três caminhos clássicos, e vale conferir como o seu banco implementa cada um. O primeiro: faça a conta dentro do próprio update, tipo valor igual a valor mais um, que o banco executa de forma atômica. O segundo: trave as linhas que você leu, com select for update. O terceiro: compare e troque, gravando só se o valor ainda for o que você leu.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7 (atomic write operations, explicit locking, compare-and-set)"
+    },
+    {
+      "fala": 41,
+      "afirmacao": "Não houve duas escritas na mesma linha. Então não tem atualização perdida para detectar. Cada transação, sozinha, estava certa [...] As duas juntas quebraram o invariante. Isso é o write skew",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7, \"Write Skew and Phantoms\""
+    },
+    {
+      "fala": 41,
+      "afirmacao": "E o exemplo dos médicos de plantão é justamente o que o Kleppmann usa no livro, com a Alice e o Bob.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7, \"Write Skew and Phantoms\""
+    },
+    {
+      "fala": 41,
+      "afirmacao": "A issue do pgcolumnar é esse exemplo virando teste.",
+      "veredito": "correta",
+      "fonte": "https://github.com/commandprompt/pgcolumnar/issues/2498; https://github.com/commandprompt/pgcolumnar/pull/2502"
+    },
+    {
+      "fala": 43,
+      "afirmacao": "Na tabela do artigo do Berenson, o snapshot isolation evita a leitura suja, a leitura não repetível e a atualização perdida, mas permite o write skew.",
+      "veredito": "correta",
+      "fonte": "Berenson et al., A Critique of ANSI SQL Isolation Levels (1995), Table 4 (Snapshot: P0, P1, P2, P4, A5A não possíveis; A5B possível)"
+    },
+    {
+      "fala": 43,
+      "afirmacao": "você lê, decide com base no que leu e grava em outro lugar.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7"
+    },
+    {
+      "fala": 45,
+      "afirmacao": "Reserva de sala. Você consulta se tem reserva no horário, não tem, e insere a sua. Outra pessoa faz o mesmo ao mesmo tempo. Duas reservas para a mesma sala.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7"
+    },
+    {
+      "fala": 45,
+      "afirmacao": "um limite diário: cada saque consulta o total do dia, vê que cabe e insere uma linha nova. Dois saques simultâneos e o limite estourou.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7 (padrão ler-decidir-gravar com INSERT, mesmo formato da reserva de sala)"
+    },
+    {
+      "fala": 47,
+      "afirmacao": "Isso tem nome: fantasma, o phantom. Uma escrita numa transação muda o resultado de uma busca em outra.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7"
+    },
+    {
+      "fala": 47,
+      "afirmacao": "Uma saída que o Kleppmann descreve é materializar o conflito [...] Ele mesmo trata isso como último recurso, porque mistura o controle de concorrência com o modelo de dados.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7, \"Materializing conflicts\""
+    },
+    {
+      "fala": 49,
+      "afirmacao": "O livro descreve três formas de implementar. A primeira é executar uma transação de cada vez, de verdade, numa thread só. Funciona com transações curtas e dados que cabem na memória.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7, \"Actual Serial Execution\""
+    },
+    {
+      "fala": 49,
+      "afirmacao": "A segunda é o two-phase locking, o bloqueio em duas fases: quem lê trava, quem escreve espera, e ninguém passa por cima. É seguro, mas a latência piora bastante quando tem disputa, e aparecem deadlocks. A terceira é o serializable snapshot isolation.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7, \"Two-Phase Locking\" e \"Serializable Snapshot Isolation\""
+    },
+    {
+      "fala": 51,
+      "afirmacao": "O serializável do PostgreSQL é a terceira. Ele roda em cima do snapshot, de forma otimista, e acompanha quem leu o quê.",
+      "veredito": "correta",
+      "fonte": "https://www.postgresql.org/docs/current/transaction-iso.html; Designing Data-Intensive Applications, Kleppmann, cap. 7"
+    },
+    {
+      "fala": 51,
+      "afirmacao": "A documentação do PostgreSQL avisa: quem usa esse nível precisa estar pronto para repetir transações que falham por serialização.",
+      "veredito": "correta",
+      "fonte": "https://www.postgresql.org/docs/current/transaction-iso.html"
+    },
+    {
+      "fala": 51,
+      "afirmacao": "no serializável, o InnoDB transforma as leituras comuns em leituras com bloqueio compartilhado, quando o autocommit está desligado. É mais próximo do bloqueio em duas fases.",
+      "veredito": "correta",
+      "fonte": "https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html (SELECT convertido em SELECT ... FOR SHARE com autocommit desligado)"
+    },
+    {
+      "fala": 53,
+      "afirmacao": "O PostgreSQL marca as leituras com um tipo especial de bloqueio, que não bloqueia ninguém, só registra que aquilo foi lido. Quando alguém escreve ali, ele anota uma dependência. Duas dependências num certo padrão, e uma transação morre.",
+      "veredito": "correta",
+      "fonte": "https://www.postgresql.org/docs/current/transaction-iso.html (SIReadLock; estrutura perigosa de dependências rw)"
+    },
+    {
+      "fala": 55,
+      "afirmacao": "apagar uma linha numa tabela colunar não escreve na própria linha. Ele marca a linha apagada num registro de exclusões do grupo, o delete vector, que fica numa tabela de catálogo. E a segunda exclusão no mesmo grupo atualiza esse registro no lugar.",
+      "veredito": "correta",
+      "fonte": "https://github.com/commandprompt/pgcolumnar/pull/2502"
+    },
+    {
+      "fala": 55,
+      "afirmacao": "A marca de leitura da primeira transação ficou na versão antiga do registro, e a dependência nunca foi anotada.",
+      "veredito": "correta",
+      "fonte": "https://github.com/commandprompt/pgcolumnar/issues/2498 (hipótese do autor); https://github.com/commandprompt/pgcolumnar/pull/2502 (causa confirmada)"
+    },
+    {
+      "fala": 57,
+      "afirmacao": "o PR de número dois mil quinhentos e dois corrigiu no mesmo dia",
+      "veredito": "correta",
+      "fonte": "https://github.com/commandprompt/pgcolumnar/pull/2502 (aberto e mesclado em 15/12/2026)"
+    },
+    {
+      "fala": 57,
+      "afirmacao": "a leitura serializável passou a travar a tabela colunar inteira",
+      "veredito": "imprecisa",
+      "correcao": "O PR diz que a leitura passou a pegar um predicate lock na tabela inteira, que é a marca de leitura da fala 53: não bloqueia ninguém, só registra a leitura. \"Travar a tabela inteira\" leva quem ouve a entender que a tabela fica bloqueada para outras transações. Dizer, por exemplo: \"a leitura serializável passou a marcar como lida a tabela colunar inteira, com aquele mesmo bloqueio que não bloqueia ninguém\".",
+      "fonte": "https://github.com/commandprompt/pgcolumnar/pull/2502 (\"a serializable read takes a predicate lock on the whole columnar table\"); https://www.postgresql.org/docs/current/transaction-iso.html (predicate locks/SIReadLock não bloqueiam)"
+    },
+    {
+      "fala": 57,
+      "afirmacao": "o próprio PR admite que algumas transações vão falhar com erro de serialização onde a tabela normal não falharia. A saída é repetir.",
+      "veredito": "correta",
+      "fonte": "https://github.com/commandprompt/pgcolumnar/pull/2502 (falso 40001 onde o heap não falharia; repetir resolve)"
+    },
+    {
+      "fala": 61,
+      "afirmacao": "Read committed é barato, quase nunca aborta e é o padrão do PostgreSQL. Mas deixa passar leitura não repetível, atualização perdida e write skew.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7; https://www.postgresql.org/docs/current/transaction-iso.html; Berenson et al., A Critique of ANSI SQL Isolation Levels (1995), Table 4"
+    },
+    {
+      "fala": 63,
+      "afirmacao": "O snapshot resolve relatórios e backups, e no PostgreSQL ainda detecta a atualização perdida. O custo é guardar versões antigas e ter que repetir quando dá conflito. Mas o write skew continua passando.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7; https://www.postgresql.org/docs/current/transaction-iso.html"
+    },
+    {
+      "fala": 63,
+      "afirmacao": "E o serializável fecha o write skew e os fantasmas, mas cobra em abortos, em latência ou nas duas coisas, e obriga a aplicação a ter retentativa bem feita. De preferência idempotente, que é assunto de um episódio futuro.",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Kleppmann, cap. 7; https://www.postgresql.org/docs/current/transaction-iso.html; curriculum/sagas/sistemas.yaml (si-008, idempotência)"
+    },
+    {
+      "fala": 65,
+      "afirmacao": "a garantia vale para as transações que rodam nesse nível. Se uma das que participam do conflito está em read committed, o buraco reabre.",
+      "veredito": "correta",
+      "fonte": "https://www.postgresql.org/docs/current/transaction-iso.html"
+    },
+    {
+      "fala": 73,
+      "afirmacao": "abra o arquivo votos barra src barra votos ponto js no repositório do Pebacast, no GitHub, e veja as funções recadosNoUltimoDia e guardarRecado, que contam os recados de um visitante e depois gravam mais um. Diga se dois envios ao mesmo tempo poderiam passar do limite diário de recados.",
+      "veredito": "correta",
+      "fonte": "votos/src/votos.js:70 e :79 (SELECT COUNT(*) e INSERT separados; RECADO.porDia = 5) e votos/src/index.js:38; repositório público github.com/lucas-jdev/pebacast, sem exigir emprego ou sistema privado"
+    },
+    {
+      "fala": 76,
+      "afirmacao": "O próximo episódio da saga Sistemas é sobre relógios que mentem",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/sistemas.yaml (si-007)"
+    }
+  ]
+}
