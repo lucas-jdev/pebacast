@@ -1,0 +1,323 @@
+{
+  "episodio": "sl-006",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Salve, salve, quem chegou agora! Bem-vindo ao Pebacast. Antes de tudo, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o tema é o documento que descreve uma solução: o que precisa estar nele para que alguém, de fato, leia."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o sexto episódio da saga Soluções. No anterior, a gente transformou requisito vago em cenário de qualidade que dá para medir. Só que cenário, diagrama e decisão precisam morar em algum lugar, e alguém precisa ler. E quem volta para essa conversa é a Beatriz, arquiteta de soluções com doze anos de carreira, que hoje desenha iniciativas inteiras, da conversa com a diretoria ao diagrama de integração. Beatriz, bem-vinda!"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Obrigada, Davi! Oi, você que está ouvindo. Hoje a gente vai falar daquele documento que todo mundo escreve e quase ninguém abre."
+    },
+    {
+      "persona": "davi",
+      "texto": "Pois é, e o caso de hoje vem do Technology Radar da Thoughtworks, o volume trinta e cinco, publicado no dia quatro de novembro. Eles colocaram no anel Cautela, que é o recado de prossiga com cautela, uma técnica que chamaram de proliferação de documentação gerada por IA."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Proliferação. A palavra já diz bastante. O que eles descrevem?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Times usando agentes de IA e ferramentas de desenvolvimento guiado por especificação para gerar montanhas de documentação em Markdown. O texto sai polido, com cara de profissional, em segundos. E aí o time confunde isso com qualidade e com progresso."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E alguém confere esse texto?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Esse é o ponto. O Radar lembra que código passa por integração contínua, por teste, e documentação quase nunca passa por checagem automática nenhuma. Com o tempo, o repositório se enche de especificações verbosas, sem manutenção e contraditórias, que ninguém tem tempo de limpar. Eles chamam isso de grande bola de lama de documentação."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Que imagem boa. E tem mais alguma consequência?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Tem. Os próprios agentes de IA que leem o repositório tropeçam nisso. Registros de decisão de arquitetura desatualizados e especificações que se contradizem ocupam o contexto dessas ferramentas, dão informação pouco confiável e acabam gerando código pior. A recomendação deles é tratar o Markdown como artefato de primeira classe e gastar esforço humano, de propósito, podando e consolidando esses arquivos."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Repara numa coisa, Davi. O problema ali não é falta de documento. É documento demais, que ninguém lê, e que por isso ninguém corrige. Que problema a gente tá resolvendo mesmo quando escreve um documento de arquitetura?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Olha, eu vou ser sincero, eu tenho uma solução na cabeça. E acho que ela resolve justamente isso."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Manda."
+    },
+    {
+      "persona": "davi",
+      "texto": "Um documentão único. Um modelo completo, com todas as seções possíveis, todos os diagramas, todas as decisões. Uma fonte única da verdade. E, para não desatualizar, a própria IA regenera tudo a cada commit. Nunca mais documento velho."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Tá. Antes de eu dizer qualquer coisa, me responde: esse documentão é para quem?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Para todo mundo, ué. Essa é a graça."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Todo mundo quem? Fala os nomes."
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. O diretor que aprova o investimento. O dev que acabou de entrar no time. O pessoal de operação que fica de plantão. A segurança. Talvez a auditoria."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Ótimo. Agora pensa: o diretor quer saber a mesma coisa que o plantonista às três da manhã?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Não, né. O diretor quer saber quanto custa, com quem o sistema conversa e qual o risco. O plantonista quer saber onde roda, como reinicia e para onde olhar quando cai."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E o dev novo?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Quer saber como o código está organizado, onde fica cada módulo e como eu subo aquilo na minha máquina."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Então são três perguntas bem diferentes. Num documento só, cada um precisa atravessar páginas e páginas escritas para outra pessoa até achar o pedaço dele. O que você acha que acontece na segunda vez que ele precisa de alguma coisa?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ele desiste e vai perguntar no chat para alguém."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Exatamente. Eu vivi isso numa consultoria, num projeto para uma rede de hospitais. A gente entregou um documento de arquitetura enorme, caprichado, com tudo. Uns meses depois, fui conversar com o time de infraestrutura do hospital e ninguém sabia onde ele estava. Eles tinham feito uma planilha própria com os servidores e as integrações, porque era o que respondia a pergunta deles. O nosso documento não tinha leitor."
+    },
+    {
+      "persona": "davi",
+      "texto": "Doeu. Mas então o que a gente faz? Escreve um documento por pessoa?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Quase isso, mas com método. Aqui eu gosto muito de um livro, o Software Systems Architecture, do Nick Rozanski e do Eoin Woods. No capítulo três, eles partem de uma constatação: um modelo único não dá conta de descrever um sistema complexo. Então a descrição da arquitetura se divide em visões."
+    },
+    {
+      "persona": "davi",
+      "texto": "Visão no sentido de quê, exatamente?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Uma visão é uma representação de um ou mais aspectos estruturais da arquitetura, que mostra como ela trata as preocupações de um ou mais stakeholders. A palavra chave é preocupação. A visão existe porque alguém tem uma pergunta sobre o sistema."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o ponto de vista? Eu sempre confundo os dois."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "O ponto de vista é o molde. É um conjunto de padrões, modelos e convenções para construir um tipo de visão. Ele diz quais stakeholders aquele tipo de visão atende, que preocupações ela cobre e como montar. Os autores usam uma analogia que todo dev entende: o ponto de vista está para a visão assim como a classe está para o objeto."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah, isso ajudou muito. O ponto de vista de implantação é a classe, e a visão de implantação do meu sistema de rastreio de entregas é a instância."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Isso. E o livro traz um catálogo com sete pontos de vista: contexto, funcional, informação, concorrência, desenvolvimento, implantação e operacional. Em inglês: Context, Functional, Information, Concurrency, Development, Deployment e Operational."
+    },
+    {
+      "persona": "davi",
+      "texto": "Sete visões? Então meu documentão virou sete documentões."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Calma, que aí mora outro detalhe. O próprio catálogo não é para ser aplicado inteiro em todo sistema. Nem todo ponto de vista faz sentido para todo sistema. Um sistema simples, sem muita concorrência, talvez nem precise de uma visão de concorrência. Você escolhe as visões pelas preocupações que existem de verdade."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Primeiro eu descubro quem lê e o que essa pessoa precisa saber. Depois eu escolho as visões que respondem essas perguntas. E cada visão segue um molde, o ponto de vista, para eu não inventar o formato do zero."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Perfeito. E repara que a ordem é a mesma de tudo que a gente vem conversando nesta saga: começa pelas pessoas e pelo problema, não pela ferramenta nem pelo modelo de documento."
+    },
+    {
+      "persona": "davi",
+      "texto": "E dentro de cada visão, como eu decido o que entra? Porque o risco é cada visão virar um documentão também."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Boa pergunta. Rozanski e Woods dizem que cada visão tem um público, e que você precisa pensar no que esse público já sabe, em quais são as preocupações dele e em qual nível de detalhe ele precisa. A visão de contexto para a diretoria não leva o nome de cada tabela do banco. A visão de desenvolvimento para o dev novo não precisa do contrato com o fornecedor."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. É tipo log: se eu logo tudo em nível debug em produção, ninguém acha o erro no meio do barulho."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Gostei da comparação. E tem uma segunda obra que conversa muito com isso, o Documenting Software Architectures: Views and Beyond, do Paul Clements, do Len Bass, do David Garlan e de outros autores. Eles propõem sete regras para uma boa documentação, e a primeira é escrever do ponto de vista do leitor. Eles dizem que documentação escrita para a conveniência de quem escreve não vai ser lida."
+    },
+    {
+      "persona": "davi",
+      "texto": "Opa. Isso é muito o caso do Radar. Gerar com IA é conveniente para quem escreve. Em segundos, está pronto."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Exatamente. O texto ficou barato de escrever e caro de ler. E quem paga a conta é o leitor, que precisa separar o que importa do que é volume."
+    },
+    {
+      "persona": "davi",
+      "texto": "E esse nome, Views and Beyond, visões e além. Além do quê?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "A abordagem deles, que eles mesmos dizem não ser bem um método, é esta: documentar a arquitetura é documentar as visões relevantes e depois acrescentar a informação que vale para mais de uma visão. Esse é o além. Por exemplo, como as visões se relacionam entre si, ou por que a arquitetura ficou desse jeito."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então a descrição é um conjunto: visões escolhidas pelo leitor mais uma camada que costura tudo."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Isso. E o Rozanski fala em descrição de arquitetura, não em documento, justamente porque ela pode ser um conjunto de produtos: um texto, alguns diagramas, uma página na wiki. O formato importa menos do que cada parte ter um leitor."
+    },
+    {
+      "persona": "davi",
+      "texto": "Me tira uma dúvida. No quarto episódio da saga, a gente falou do diagrama de contexto. Ele é a visão de contexto?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Na minha leitura, ele pode compor uma visão de contexto, mas a visão vai além do diagrama. Ela também explica as responsabilidades do sistema, quem são os atores externos, que acordos existem com cada um. O diagrama é uma peça. Nenhuma das duas obras diz que um é igual ao outro, então guarda isso como opinião minha."
+    },
+    {
+      "persona": "davi",
+      "texto": "Anotado. E quais são as armadilhas desse jeito de trabalhar? Porque nada é de graça."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "O livro tem uma seção só para isso. Uma armadilha é a inconsistência: a visão de implantação diz que tem três servidores, a operacional fala de dois, e o leitor não sabe em qual acreditar. Outra é escolher o conjunto errado de visões. E a terceira é a fragmentação: visões demais, cada uma pequenininha, e o custo de manter todas alinhadas explode."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como evita a fragmentação?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "A recomendação é eliminar as visões que não tratam nenhuma preocupação significativa. Se ninguém tem uma pergunta que aquela visão responde, ela sai. É a mesma lógica do Radar: podar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Agora quero voltar no meu documentão. Por que, no fim das contas, um documento de arquitetura deixa de ser lido? Já deu para sentir, mas quero a lista completa."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Vou juntar as duas obras. No capítulo três, Rozanski e Woods dão o exemplo do modelo único: como ele tenta servir a todos, não engaja nenhum stakeholder, fica obsoleto e é esquecido. É exatamente a história do meu projeto no hospital."
+    },
+    {
+      "persona": "davi",
+      "texto": "Primeiro motivo: ninguém se reconhece como leitor."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Isso. Segundo motivo: tamanho. No capítulo treze, eles listam propriedades de uma descrição de arquitetura eficaz. Uma delas é a concisão: entra o que é arquiteturalmente significativo, e não todo detalhe que você conhece. Outra é a clareza, que é pensar no leitor pretendido."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o terceiro?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Tempo. Ali também aparecem a atualidade, que é o documento refletir o sistema de hoje, e a pontualidade, que é a descrição estar pronta quando as decisões precisam dela, e não meses depois. O Views and Beyond diz algo parecido na sexta regra: manter a documentação atual, mas não atual demais. Documento desatualizado não é usado, porque ninguém confia nele."
+    },
+    {
+      "persona": "davi",
+      "texto": "Atual, mas não atual demais. Como assim? Isso derruba minha ideia de regenerar a cada commit?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Na minha leitura, derruba em parte. Se você reescreve o documento a cada ideia que ainda está mudando, o leitor nunca sabe o que é decisão e o que é rascunho. É melhor combinar os momentos em que o documento é atualizado, como uma entrega, e deixar claro o que está decidido."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a IA regenerando tudo ainda teria o problema da repetição, né? O Radar falou de especificações contraditórias."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Isso, e aqui entra a segunda regra do Views and Beyond: evitar repetição desnecessária. Quando a mesma informação está em cinco lugares, um dia ela vai estar certa em quatro e errada em um. E o leitor que caiu justamente nesse um perde a confiança no resto."
+    },
+    {
+      "persona": "davi",
+      "texto": "Quarto motivo, então: contradição. Ninguém lê o que não dá para confiar."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E tem mais quatro regras na lista deles: evitar ambiguidade explicando a notação, usar uma organização padrão, registrar a justificativa das decisões e revisar se o documento serve ao propósito. Essas duas últimas vão ganhar episódio próprio, então hoje eu só deixo o nome."
+    },
+    {
+      "persona": "davi",
+      "texto": "Beleza. Agora, sendo justo com a minha ideia: o documentão tem alguma vantagem?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Tem, e é bom dizer. Um lugar só é fácil de achar, e o custo de manter coerência entre partes é menor. Para um sistema pequeno, com um time de três pessoas e um leitor só, às vezes uma página bem escrita resolve tudo. O problema é quando o sistema cresce e o público fica variado."
+    },
+    {
+      "persona": "davi",
+      "texto": "E dividir em visões custa o quê?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Custa disciplina. Cada visão a mais é mais uma coisa para manter coerente com as outras. Você ganha foco para cada leitor e uma separação de preocupações, que facilita a comunicação com cada grupo de stakeholders. Em troca, assume o trabalho de costurar as visões e de cortar as que perderam leitor."
+    },
+    {
+      "persona": "davi",
+      "texto": "E gerar com IA? Jogo fora?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Não precisa. Gerar o rascunho é barato e pode ajudar. O que não dá é publicar sem curadoria. O trabalho humano passa a ser outro: decidir para quem é cada parte, cortar o que não tem leitor e garantir que não se contradiz. É o esforço de poda que o Radar recomenda."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu resumir com as minhas palavras. Eu cheguei querendo um documentão único, regenerado a cada commit. Saí entendendo que documento de arquitetura não é um arquivo, é uma descrição organizada em visões. Cada visão nasce de um ponto de vista, que é o molde, e existe porque um público tem preocupações concretas. O que entra em cada visão depende de quem lê, do que essa pessoa já sabe e do nível de detalhe que ela precisa. E o documento deixa de ser lido quando não tem leitor claro, quando é grande demais, quando está velho ou quando se contradiz."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Resumo impecável. Eu só acrescento uma frase: toda seção precisa responder uma pergunta de alguém. Se você não sabe de quem é a pergunta, desconfia da seção."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos para o desafio. Pegue um documento de arquitetura ou de solução do seu time, ou o README ou a wiki do sistema, e anote, em cada seção, para quem ela foi escrita e que pergunta responde. Marque uma seção sem leitor e proponha cortá-la. E se você ainda não trabalha na área, abra o README do repositório do Pebacast, em github ponto com, barra lucas jdev, barra pebacast, faça a mesma anotação em cada seção e escolha uma que você cortaria ou mudaria para outro documento."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E uma dica: quando não souber para quem a seção foi escrita, pergunte quem sentiria falta dela se sumisse amanhã. Se a resposta for ninguém, você achou a seção."
+    },
+    {
+      "persona": "davi",
+      "texto": "Boa demais. Beatriz, muito obrigado por mais essa conversa."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Eu que agradeço, Davi. Até a próxima, pessoal!"
+    },
+    {
+      "persona": "davi",
+      "texto": "E o próximo episódio da saga Soluções é sobre sistemas que falam línguas diferentes: tradutores entre eles e o tal do modelo canônico. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Este foi o Pebacast. Até a próxima!"
+    }
+  ],
+  "desafio": "Pegue um documento de arquitetura ou de solução do seu time, ou o README ou a wiki do sistema, e anote, em cada seção, para quem ela foi escrita e que pergunta responde. Marque uma seção sem leitor e proponha cortá-la.",
+  "desafio_iniciante": "Abra o README do repositório do Pebacast, github.com/lucas-jdev/pebacast, e anote, em cada seção, para quem ela foi escrita e que pergunta responde. Escolha uma seção que você cortaria ou levaria para outro documento, como o docs/c4-negocio.md, e explique por quê.",
+  "fontes": [
+    "Software Systems Architecture: Working with Stakeholders Using Viewpoints and Perspectives, Nick Rozanski e Eoin Woods, 2ª edição, caps. 3 e 13",
+    "Documenting Software Architectures: Views and Beyond, Clements, Bachmann, Bass, Garlan, Ivers, Little, Merson, Nord e Stafford, 2ª edição, seções P.2.5 e P.5"
+  ]
+}

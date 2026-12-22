@@ -1,0 +1,180 @@
+{
+  "aprovado": true,
+  "roteiro_sha256": "898a5dcc3d20bfebb1e78ab8a555c6a87f21360b32daadcc7896fe0efa259571",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Este é o sexto episódio da saga Soluções. No anterior, a gente transformou requisito vago em cenário de qualidade que dá para medir.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/solucoes.yaml: sl-006 é o sexto da saga; sl-005 é \"Cenários de qualidade\", com o objetivo de transformar requisito vago em cenário mensurável. Persona: curriculum/personas/beatriz.yaml (arquiteta de soluções com doze anos de carreira)."
+    },
+    {
+      "fala": 3,
+      "afirmacao": "o caso de hoje vem do Technology Radar da Thoughtworks, o volume trinta e cinco, publicado no dia quatro de novembro. Eles colocaram no anel Cautela, que é o recado de prossiga com cautela, uma técnica que chamaram de proliferação de documentação gerada por IA.",
+      "veredito": "correta",
+      "fonte": "https://www.thoughtworks.com/pt-br/radar/techniques/ai-driven-documentation-sprawl (conferida em 2026-12-22): anel \"Cautela\", com \"Prossiga com cautela\"; volume 35; publicada em 04/11/2026."
+    },
+    {
+      "fala": 5,
+      "afirmacao": "Times usando agentes de IA e ferramentas de desenvolvimento guiado por especificação para gerar montanhas de documentação em Markdown. O texto sai polido, com cara de profissional, em segundos. E aí o time confunde isso com qualidade e com progresso.",
+      "veredito": "correta",
+      "fonte": "Página do Radar: agentes de IA e ferramentas de desenvolvimento baseadas em especificações (Spec-kit, BMAD); \"documentações polidas e de aparência profissional em segundos\"; \"uma ilusão de qualidade de software e rápido progresso\"."
+    },
+    {
+      "fala": 7,
+      "afirmacao": "O Radar lembra que código passa por integração contínua, por teste, e documentação quase nunca passa por checagem automática nenhuma. Com o tempo, o repositório se enche de especificações verbosas, sem manutenção e contraditórias, que ninguém tem tempo de limpar. Eles chamam isso de grande bola de lama de documentação.",
+      "veredito": "correta",
+      "fonte": "Página do Radar: a documentação \"raramente passa por portas de qualidade automatizadas ou testes de CI\"; \"especificações verbosas, sem manutenção e contraditórias que as pessoas desenvolvedoras não têm tempo para limpar\"; \"grande bola de lama de documentação\"."
+    },
+    {
+      "fala": 9,
+      "afirmacao": "Registros de decisão de arquitetura desatualizados e especificações que se contradizem ocupam o contexto dessas ferramentas, dão informação pouco confiável e acabam gerando código pior. A recomendação deles é tratar o Markdown como artefato de primeira classe e gastar esforço humano, de propósito, podando e consolidando esses arquivos.",
+      "veredito": "correta",
+      "fonte": "Página do Radar: \"registros de decisões arquitetônicas desatualizados\", \"consomem um contexto valioso e fornecem informações não confiáveis\", \"geração de código ruim\", \"tratar o Markdown como um artefato de primeira classe\", \"esforço humano deliberado para podar, refinar e consolidar\"."
+    },
+    {
+      "fala": 26,
+      "afirmacao": "o Software Systems Architecture, do Nick Rozanski e do Eoin Woods. No capítulo três, eles partem de uma constatação: um modelo único não dá conta de descrever um sistema complexo. Então a descrição da arquitetura se divide em visões.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, 2ª ed., cap. 3 (amostra oficial da Pearson, conferida na curadoria em curriculum/sagas/solucoes.yaml); conhecimento consolidado."
+    },
+    {
+      "fala": 28,
+      "afirmacao": "Uma visão é uma representação de um ou mais aspectos estruturais da arquitetura, que mostra como ela trata as preocupações de um ou mais stakeholders.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, cap. 3, definição de view: \"a representation of one or more structural aspects of an architecture that illustrates how the architecture addresses one or more concerns held by one or more of its stakeholders\"."
+    },
+    {
+      "fala": 30,
+      "afirmacao": "É um conjunto de padrões, modelos e convenções para construir um tipo de visão. Ele diz quais stakeholders aquele tipo de visão atende, que preocupações ela cobre e como montar. Os autores usam uma analogia que todo dev entende: o ponto de vista está para a visão assim como a classe está para o objeto.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, cap. 3, definição de viewpoint (\"a collection of patterns, templates, and conventions for constructing one type of view\", com stakeholders, preocupações e diretrizes) e a analogia classe/objeto, conferida na curadoria."
+    },
+    {
+      "fala": 32,
+      "afirmacao": "E o livro traz um catálogo com sete pontos de vista: contexto, funcional, informação, concorrência, desenvolvimento, implantação e operacional. Em inglês: Context, Functional, Information, Concurrency, Development, Deployment e Operational.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, 2ª ed., cap. 3, \"Our Viewpoint Catalog\", e Parte III (caps. 16 a 22)."
+    },
+    {
+      "fala": 34,
+      "afirmacao": "O próprio catálogo não é para ser aplicado inteiro em todo sistema. Nem todo ponto de vista faz sentido para todo sistema. Um sistema simples, sem muita concorrência, talvez nem precise de uma visão de concorrência.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, cap. 3, \"Our Viewpoint Catalog\" (nem todos os pontos de vista se aplicam a todo sistema), conferido na curadoria."
+    },
+    {
+      "fala": 38,
+      "afirmacao": "Rozanski e Woods dizem que cada visão tem um público, e que você precisa pensar no que esse público já sabe, em quais são as preocupações dele e em qual nível de detalhe ele precisa.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, cap. 3, \"Architectural Views\" (público, conhecimento do público, preocupações e nível de detalhe), conferido na curadoria."
+    },
+    {
+      "fala": 40,
+      "afirmacao": "o Documenting Software Architectures: Views and Beyond, do Paul Clements, do Len Bass, do David Garlan e de outros autores. Eles propõem sete regras para uma boa documentação, e a primeira é escrever do ponto de vista do leitor. Eles dizem que documentação escrita para a conveniência de quem escreve não vai ser lida.",
+      "veredito": "correta",
+      "fonte": "Clements et al., 2ª ed., P.5 \"Seven Rules for Sound Documentation\", regra 1 \"Write Documentation from the Reader's Point of View\": \"Documents written for the reader will be read; documents written for the convenience of the writer will not.\" (informit.com/articles/article.aspx?p=1641654&seqNum=5)"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "A abordagem deles, que eles mesmos dizem não ser bem um método, é esta: documentar a arquitetura é documentar as visões relevantes e depois acrescentar a informação que vale para mais de uma visão.",
+      "veredito": "correta",
+      "fonte": "Clements et al., 2ª ed., P.2.5 The Views and Beyond \"Method\": \"Views and Beyond is not actually a method\"; visões como princípio de organização e informação que vai além das visões (informit.com/articles/article.aspx?p=1641654&seqNum=2). A formulação 'visões relevantes + documentação que vale para mais de uma visão' é a dos mesmos autores em CMU/SEI-2001-TN-010 (sei.cmu.edu/documents/1972/2001_004_001_13811.pdf) e no cap. 9 de Software Architecture in Practice, que resume a abordagem."
+    },
+    {
+      "fala": 44,
+      "afirmacao": "Esse é o além. Por exemplo, como as visões se relacionam entre si, ou por que a arquitetura ficou desse jeito.",
+      "veredito": "correta",
+      "fonte": "Clements et al., 2ª ed., P.2.5 e P.2.6: a informação além das visões inclui a relação entre visões e a justificativa (rationale)."
+    },
+    {
+      "fala": 46,
+      "afirmacao": "o Rozanski fala em descrição de arquitetura, não em documento, justamente porque ela pode ser um conjunto de produtos: um texto, alguns diagramas, uma página na wiki.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods: a descrição de arquitetura (AD) é \"a set of products\"; o índice cita apresentação em wiki (curriculum/sagas/solucoes.yaml, nota de curadoria)."
+    },
+    {
+      "fala": 48,
+      "afirmacao": "Nenhuma das duas obras diz que um é igual ao outro, então guarda isso como opinião minha.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/solucoes.yaml: nenhuma fonte liga o diagrama de contexto do C4 ao Context viewpoint; o roteiro marca a ligação como opinião da expert, como pede a curadoria."
+    },
+    {
+      "fala": 50,
+      "afirmacao": "O livro tem uma seção só para isso. Uma armadilha é a inconsistência: [...] Outra é escolher o conjunto errado de visões. E a terceira é a fragmentação: visões demais, cada uma pequenininha, e o custo de manter todas alinhadas explode.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, cap. 3, \"Viewpoint Pitfalls\": Inconsistency, Selection of the Wrong Set of Views e Fragmentation."
+    },
+    {
+      "fala": 52,
+      "afirmacao": "A recomendação é eliminar as visões que não tratam nenhuma preocupação significativa.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, cap. 3, \"Fragmentation\" (eliminar visões sem preocupação significativa), conferido na curadoria."
+    },
+    {
+      "fala": 54,
+      "afirmacao": "No capítulo três, Rozanski e Woods dão o exemplo do modelo único: como ele tenta servir a todos, não engaja nenhum stakeholder, fica obsoleto e é esquecido.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, cap. 3 (exemplo do modelo único), conferido na curadoria em curriculum/sagas/solucoes.yaml."
+    },
+    {
+      "fala": 56,
+      "afirmacao": "No capítulo treze, eles listam propriedades de uma descrição de arquitetura eficaz. Uma delas é a concisão: entra o que é arquiteturalmente significativo, e não todo detalhe que você conhece. Outra é a clareza, que é pensar no leitor pretendido.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, cap. 13, \"Properties of an Effective Architectural Description\": Conciseness e Clarity (sumário, índice e duas notas independentes, conforme a curadoria)."
+    },
+    {
+      "fala": 58,
+      "afirmacao": "Ali também aparecem a atualidade, que é o documento refletir o sistema de hoje, e a pontualidade, que é a descrição estar pronta quando as decisões precisam dela, e não meses depois.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, cap. 13, Currency e Timeliness, conferido na curadoria."
+    },
+    {
+      "fala": 58,
+      "afirmacao": "O Views and Beyond diz algo parecido na sexta regra: manter a documentação atual, mas não atual demais. Documento desatualizado não é usado, porque ninguém confia nele.",
+      "veredito": "correta",
+      "fonte": "Clements et al., P.5, regra 6 \"Keep Documentation Current but Not Too Current\": \"Documentation that is incomplete or out of date does not reflect truth [...] and is not used\"; a mesma regra fala em marcar as seções desatualizadas \"so that readers can still have confidence in the remainder\" (informit.com/articles/article.aspx?p=1641654&seqNum=5)."
+    },
+    {
+      "fala": 60,
+      "afirmacao": "Na minha leitura, derruba em parte. Se você reescreve o documento a cada ideia que ainda está mudando, o leitor nunca sabe o que é decisão e o que é rascunho. É melhor combinar os momentos em que o documento é atualizado",
+      "veredito": "correta",
+      "fonte": "Marcado como leitura da expert e coerente com a regra 6 do Views and Beyond: nem toda decisão deve ser registrada e distribuída no instante em que é tomada; o documento segue controle de versão e estratégia de liberação."
+    },
+    {
+      "fala": 62,
+      "afirmacao": "aqui entra a segunda regra do Views and Beyond: evitar repetição desnecessária.",
+      "veredito": "correta",
+      "fonte": "Clements et al., P.5, regra 2 \"Avoid Unnecessary Repetition\": cada tipo de informação registrado em um lugar só; informação repetida tende a divergir e o leitor não sabe se a diferença é proposital (informit.com/articles/article.aspx?p=1641654&seqNum=5)."
+    },
+    {
+      "fala": 64,
+      "afirmacao": "E tem mais quatro regras na lista deles: evitar ambiguidade explicando a notação, usar uma organização padrão, registrar a justificativa das decisões e revisar se o documento serve ao propósito.",
+      "veredito": "correta",
+      "fonte": "Clements et al., P.5: regras 3 (Avoid Ambiguity; 3a Explain Your Notation), 4 (Use a Standard Organization), 5 (Record Rationale) e 7 (Review Documentation for Fitness of Purpose)."
+    },
+    {
+      "fala": 68,
+      "afirmacao": "Você ganha foco para cada leitor e uma separação de preocupações, que facilita a comunicação com cada grupo de stakeholders.",
+      "veredito": "correta",
+      "fonte": "Rozanski e Woods, cap. 3, \"The Benefits of Using Viewpoints and Views\" (separação de preocupações, comunicação com grupos de stakeholders)."
+    },
+    {
+      "fala": 70,
+      "afirmacao": "O trabalho humano passa a ser outro: decidir para quem é cada parte, cortar o que não tem leitor e garantir que não se contradiz. É o esforço de poda que o Radar recomenda.",
+      "veredito": "correta",
+      "fonte": "Página do Radar: esforço humano deliberado para podar, refinar e consolidar."
+    },
+    {
+      "fala": 73,
+      "afirmacao": "E se você ainda não trabalha na área, abra o README do repositório do Pebacast, em github ponto com, barra lucas jdev, barra pebacast, faça a mesma anotação em cada seção e escolha uma que você cortaria ou mudaria para outro documento.",
+      "veredito": "correta",
+      "fonte": "Repositório github.com/lucas-jdev/pebacast é público (API do GitHub, conferido em 2026-12-22: visibility public); README.md tem seções (Status, Como funciona, Estrutura, Desenvolvimento, Curadoria, Feedback, Licença); docs/c4-negocio.md, citado no desafio_iniciante, existe no repositório publicado. Dá para fazer sem trabalhar na área, só com material aberto."
+    },
+    {
+      "fala": 77,
+      "afirmacao": "o próximo episódio da saga Soluções é sobre sistemas que falam línguas diferentes: tradutores entre eles e o tal do modelo canônico.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/solucoes.yaml: sl-007, \"Cada sistema fala uma língua: tradutores e modelo canônico\"."
+    }
+  ]
+}
