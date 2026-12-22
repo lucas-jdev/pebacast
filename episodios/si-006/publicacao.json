@@ -1,0 +1,12 @@
+{
+  "guid": "pebacast-si-006",
+  "url_audio": "https://github.com/lucas-jdev/pebacast/releases/download/episodio-si-006/pebacast-si-006.mp3",
+  "tamanho_bytes": 9105452,
+  "duracao_segundos": 1138,
+  "publicado_em": "2026-12-22T22:19:00+00:00",
+  "tts": {
+    "provedor": "gemini-3.8-flash-tts",
+    "fallback": false
+  },
+  "vinheta": true
+}
