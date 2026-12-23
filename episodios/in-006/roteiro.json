@@ -1,0 +1,421 @@
+{
+  "episodio": "in-006",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Bom te ver de novo por aqui! Bem-vindo ao Pebacast, o podcast pra quem quer entender arquitetura de verdade. Antes de tudo, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o assunto é aquele trabalho repetitivo que come a semana do time e não deixa nada para trás: o toil."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o sexto episódio da saga Infraestrutura. A gente já falou de infraestrutura como código, de quanta confiabilidade é suficiente, de monitoramento, de backup que não é recuperação e, no último, abriu a fatura da nuvem. E quem segue comigo é o Jorge, que começou a carreira montando rack num datacenter de universidade e hoje lidera o time de plataforma de um marketplace. Jorge, bem-vindo de volta!"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Obrigado, Davi. Oi, você que está ouvindo, hoje a gente vai falar do trabalho que você faz toda semana e que não deveria existir."
+    },
+    {
+      "persona": "davi",
+      "texto": "E eu trouxe um caso real e fresquinho. É uma issue no GitHub, aberta no dia vinte e dois de dezembro, no repositório desktop do projeto OpenShell. O título, em inglês, pede para ligar o automerge nos pull requests de pin bump."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Explica o que é pin bump pra quem nunca ouviu."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá. O projeto tem um núcleo, e o repositório desktop precisa acompanhar as releases desse núcleo. Quando sai uma versão nova, um workflow abre sozinho um pull request no desktop, atualizando a versão do núcleo que ele usa. Esse é o pin bump."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Até aí, tudo automático. Onde está o problema?"
+    },
+    {
+      "persona": "davi",
+      "texto": "O workflow abre o pull request, mas não liga o automerge. Então o mantenedor aprova, o pipeline fica verde, e mesmo assim alguém precisa voltar lá depois só para apertar o botão de merge. A issue descreve essa ação separada como toil recorrente da rotina de release."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E o que eles propõem?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ligar o automerge quando o workflow abrir o pull request, mas mantendo tudo que protege o branch: integração contínua obrigatória, aprovação do mantenedor e as regras de proteção. E, se não der para ligar o automerge, o workflow tem que avisar o motivo com o link, em vez de fingir que vai mergear sozinho."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Repara numa coisa nessa issue, Davi. Eles não tiraram o humano. A aprovação continua com o mantenedor. O que eles tiraram foi o clique depois da aprovação."
+    },
+    {
+      "persona": "davi",
+      "texto": "É, eles até listam as alternativas. Manter o merge manual, que preserva o toil, ou mergear direto pelo workflow, sem esperar nada, que pularia as verificações. E escolheram o meio."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Guarda essa separação, que ela é o episódio inteiro. Tem um pedaço de trabalho que exige julgamento e um pedaço que é só repetição."
+    },
+    {
+      "persona": "davi",
+      "texto": "Guardada. Mas, olhando de fora, parece tão pequeno. É um clique."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Um clique por release. E quantos outros cliques desse tipo existem no seu time? Ninguém abre issue para um clique, e é por isso que eles se acumulam."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, então deixa eu já jogar a minha proposta, que eu acho que é o óbvio. Lá na empresa de logística a gente tem um monte disso. Reiniciar fila travada, liberar acesso, rodar script de correção de pedido. A minha ideia é simples: meta de toil zero. Toda tarefa manual vira script, e de preferência a gente coloca um agente de IA para fazer o resto. Automatiza tudo e pronto."
+    },
+    {
+      "persona": "jorge",
+      "texto": "É uma proposta honesta, e muito time sonha com ela. Então me responde umas perguntas. Quantas vezes por mês acontece a fila travada?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Não sei direito. Umas várias."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Várias. E o acesso que você libera, quantas vezes?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Também não sei. Ninguém anota isso."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Então você quer automatizar tudo sem saber o que custa mais. Segunda pergunta: o script de correção de pedido. Quando ele falhar às três da manhã, quem acorda?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Provavelmente eu, que escrevi."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Quanto isso custa às três da manhã? E terceira: a fila trava por quê?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Um consumidor que morre quando chega mensagem malformada."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Então o script de reiniciar a fila é um remédio para um sintoma. Você vai automatizar o reinício para sempre, ou vai consertar o consumidor e fazer a tarefa deixar de existir?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Você está dizendo que automatizar nem sempre é a resposta? Eu achava que automatizar era o próprio jeito de acabar com o toil."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Automatizar é um dos jeitos. Mas, antes de chegar lá, a gente precisa saber o que é toil, porque nem todo trabalho chato é toil."
+    },
+    {
+      "persona": "davi",
+      "texto": "Como assim? Pra mim toil é tudo que é chato."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Esse é o erro mais comum. O livro Site Reliability Engineering, do Google, organizado pela Betsy Beyer, pelo Chris Jones, pela Jennifer Petoff e pelo Niall Richard Murphy, tem um capítulo só sobre isso, o quinto, chamado Eliminating Toil. E ele avisa logo que toil não é simplesmente o trabalho que você não gosta de fazer."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o que é?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "É o trabalho ligado a manter um serviço de produção funcionando que tende a ter um conjunto de características. É manual. É repetitivo. Dá para automatizar. É tático, ou seja, reage a alguma coisa em vez de seguir uma estratégia. Não deixa valor duradouro. E cresce junto com o serviço: dobrou o serviço, dobrou o trabalho."
+    },
+    {
+      "persona": "davi",
+      "texto": "Vamos testar no caso da issue. O clique de merge é manual?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "É."
+    },
+    {
+      "persona": "davi",
+      "texto": "Repetitivo? Sim, toda release. Automatizável? Sim, é literalmente um botão. Valor duradouro? Depois do clique, o sistema não ficou melhor em nada. E cresce com o serviço, porque mais releases, mais cliques. Bateu tudo."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Bateu tudo. Agora faz o mesmo com a aprovação do mantenedor."
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. A aprovação é manual e é repetitiva. Mas automatizar ela seria perigoso, porque alguém precisa olhar se a versão nova quebra alguma coisa. Exige julgamento."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Pois é. E é por isso que a issue deixa a aprovação com o humano. O livro diferencia toil do que ele chama de trabalho de engenharia: aquele que é novo, exige julgamento humano e produz uma melhoria permanente no serviço. Escrever o workflow que liga o automerge é engenharia. O clique que ele elimina é toil."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a reunião de planejamento? Essa é chata, é repetitiva e toda semana tem."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Essa o livro chama de overhead. É o trabalho administrativo que não está ligado diretamente a operar o serviço de produção: reunião, contratação, papelada de recursos humanos, treinamento. Pode ser chato, mas não é toil, e o tratamento é outro. Você não escreve um script para substituir a conversa sobre prioridade do trimestre."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então são três baldes. Toil, que é operar repetindo. Overhead, que é administrativo. E engenharia, que deixa alguma coisa melhor para sempre."
+    },
+    {
+      "persona": "jorge",
+      "texto": "É um bom resumo de bolso. O livro detalha um pouco mais, mas a pergunta prática é essa: depois que eu fiz, o sistema ficou melhor ou só ficou igual?"
+    },
+    {
+      "persona": "davi",
+      "texto": "E se ficar igual, é toil."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Na maioria das vezes, sim. E repara que essas características são tendências, não um teste de cartório. O workbook do Google, The Site Reliability Workbook, da Betsy Beyer, do Niall Richard Murphy, do David K. Rensin, do Kent Kawahara e do Stephen Thorne, no sexto capítulo, trata o toil como algo que aparece em graus. Uma tarefa pode ser mais ou menos toil."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá. E por que toil faz tão mal assim? Um pouco de tarefa repetitiva até relaxa."
+    },
+    {
+      "persona": "jorge",
+      "texto": "O livro concorda com você. Um pouco de toil não é o fim do mundo, e tem gente que até gosta de uma tarefa previsível de vez em quando. O problema é a dose. Em grande quantidade, o livro aponta que ele trava a carreira, porque você para de fazer projeto, derruba o moral do time e atrasa o progresso, porque o tempo que vai para o toil não vai para a engenharia que resolveria o problema de vez.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "E tem um limite?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "O Google tem uma meta declarada no livro: manter o trabalho operacional, ou seja, o toil, abaixo de cinquenta por cento do tempo de cada engenheiro de SRE. A outra metade, pelo menos, vai para projeto de engenharia."
+    },
+    {
+      "persona": "davi",
+      "texto": "Cinquenta por cento parece muito. Metade do tempo fazendo toil?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "É um teto, não uma meta. Na minha leitura, se o toil passa disso, o time vira operação manual e não sobra tempo para construir a saída. Agora, me diz uma coisa: no seu time, quanto do tempo vai para toil?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Eu chutaria uns trinta por cento."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Chutaria. E é aí que entra o segundo assunto do dia: medir. Você não prioriza o que não mede."
+    },
+    {
+      "persona": "davi",
+      "texto": "Mas como mede? Ninguém vai cronometrar cada clique."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Não precisa ser perfeito. O workbook tem uma seção inteira sobre medir toil, e a ideia central é escolher uma unidade, como tempo gasto ou número de vezes que a tarefa aconteceu, e acompanhar isso ao longo do tempo. Na minha experiência, tem time que tira isso do sistema de tickets e tem time que faz um levantamento com o próprio time. O importante é ter um número antes de mexer, para depois saber se mexer adiantou."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tipo uma linha de base."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Exatamente. E aqui vai uma dica da minha experiência: quando você anotar o tempo, conte também o tempo para voltar ao que você fazia antes. A tarefa de cinco minutos que te arranca do meio de um código complicado custa muito mais que cinco minutos."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah, isso é real. Eu levo uns quinze minutos para voltar a entender onde eu estava."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Então a tarefa de cinco minutos é de vinte. E outra coisa: preste atenção se a semana teve plantão. Semana de plantão concentra interrupção. Se você mede só a semana de plantão, superestima. Se mede só a semana tranquila, subestima."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o que mais aparece quando a gente mede? Qual é o toil clássico?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "O workbook tem uma taxonomia de toil, uma lista de tipos comuns. Tem os processos de negócio, que no meu dia a dia são coisas como liberar acesso. Tem as interrupções de produção, que no meu caso costumam ser o disco que enche e alguém precisa limpar. Tem migrações, planejamento de capacidade e custo, e investigação em arquitetura opaca, aquela que você só entende entrando na máquina. E tem um tipo que é exatamente o caso de hoje: o toil que sobra na release mesmo quando a ferramenta faz quase tudo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Release shepherding, né? O pastor de release."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Isso. No workbook, a ferramenta de deploy já conduz a release, e o toil é o que ainda sobra para o humano: pedido de release, rollback, patch de emergência, mudança manual de configuração. A issue do OpenShell é desse tipo: o workflow abre o pull request sozinho, e sobra um passo manual no fim."
+    },
+    {
+      "persona": "davi",
+      "texto": "Beleza, medi. Tenho uma lista. E agora? Automatizo o mais caro?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Agora vem a conta que a sua proposta de toil zero pulou. Para cada tarefa, você tem dois lados. De um lado, o tempo que ela come por mês. Do outro, quanto custa eliminar ou automatizar e, isso todo mundo esquece, quanto custa manter a solução depois."
+    },
+    {
+      "persona": "davi",
+      "texto": "Manter o script?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Atualizar quando a API muda, entender por que ele quebrou, explicar para a pessoa nova o que ele faz. Automação é código, e código tem manutenção. Vamos inventar números só para ver a conta. Uma tarefa leva dez minutos, mais quinze para voltar ao foco. São vinte e cinco minutos. Acontece vinte vezes por mês."
+    },
+    {
+      "persona": "davi",
+      "texto": "Vinte vezes vinte e cinco, quinhentos minutos. Dá umas oito horas e pouco por mês."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Isso. Agora, automatizar custa dois dias de trabalho, digamos dezesseis horas, e depois uma hora por mês de manutenção. Quanto você economiza por mês?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Oito horas e pouco menos uma de manutenção. Umas sete horas por mês. Então as dezesseis horas se pagam em pouco mais de dois meses."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Ótimo negócio. Agora pega uma tarefa que acontece uma vez por trimestre e leva uma hora. Automatizar custa as mesmas dezesseis horas e uma hora de manutenção por mês."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí. A manutenção sozinha já dá três horas por trimestre, mais que a própria tarefa. Essa nunca se paga."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Nunca. E essa é a tarefa que a meta de toil zero teria automatizado com o mesmo entusiasmo da outra. É por isso que eu desconfio de meta de zero. O número que importa é o retorno."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o agente de IA? Ele não muda essa conta? Escrever o script fica barato."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Ele pode baixar o custo de escrever. Mas repara que a conta tem três parcelas, e ele mexe só numa. A manutenção continua. E alguém ainda precisa entender o que foi automatizado quando der errado às três da manhã. Se o agente faz a tarefa e ninguém sabe o que ele fez, você trocou toil por risco."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, e o meu consumidor que morre com mensagem malformada? Ali eu não ia automatizar, ia consertar."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Esse é o melhor caso. Eliminar é melhor que automatizar, porque a tarefa deixa de existir e não sobra nada para manter. O workbook chama isso de tirar o toil do sistema pela engenharia. E tem uma estratégia que eu acho a mais subestimada de todas, que o workbook chama de rejeitar o toil."
+    },
+    {
+      "persona": "davi",
+      "texto": "Rejeitar? Tipo, não fazer?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Tipo perguntar se a tarefa precisa mesmo ser feita. Tem relatório que alguém gera toda segunda e ninguém lê há um ano. Tem alerta que acorda alguém e não pede ação nenhuma. Antes de automatizar, pergunte se dá para simplesmente parar."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como eu sei se o alerta pode parar?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Aí volta o segundo episódio da saga, sobre quanta confiabilidade é suficiente. Se o alerta não ameaça o seu objetivo de nível de serviço, o SLO, talvez ninguém precise acordar para ele. O workbook lista usar SLOs para reduzir toil como uma das estratégias. O SLO te dá um critério para dizer não."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então a ordem é: primeiro pergunto se dá para parar de fazer. Depois, se dá para consertar a causa. E só depois automatizo."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Essa é a ordem que eu uso. E, na automação, vale o que a issue do OpenShell faz muito bem. A proposta começa pequena, com um único clique, e pesa o risco: descarta mergear direto pelo workflow porque isso pularia as verificações. Automatizar sem portão é trocar toil por incidente."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se a automação falha, ela avisa."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Essa é a parte de que eu mais gosto. Se o automerge não puder ser ligado, a proposta pede que o workflow diga o motivo e mande o link. Automação que falha calada é pior que tarefa manual, porque a tarefa manual pelo menos alguém sabe que não fez."
+    },
+    {
+      "persona": "davi",
+      "texto": "Me conta uma história de datacenter sobre isso, vai."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Lá na universidade, a gente tinha um servidor de arquivos que enchia toda sexta à tarde. Alguém entrava, apagava arquivo temporário, e vida que segue. Um colega cansou e fez um script que rodava sozinho e apagava tudo que tinha mais de sete dias numa pasta. Funcionou por meses.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "E aí?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "E aí um pesquisador começou a usar aquela pasta para guardar resultado de simulação. Ninguém avisou ninguém. Num domingo o script fez o trabalho dele direitinho. O problema de verdade era que a pasta temporária não tinha dono nem regra escrita. O script só automatizou a ausência de regra."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ai. Então a automação herdou o problema."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Herdou e escondeu. O toil de sexta, pelo menos, passava por um humano que olhava o que estava apagando. A automação precisa de um dono e de uma regra, que a tarefa manual escondia na cabeça de alguém."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu tentar resumir, então. Toil é o trabalho de operar produção que é manual, repetitivo, automatizável, tático, sem valor duradouro e que cresce junto com o serviço. Não é qualquer trabalho chato: reunião e papelada são overhead, e o que exige julgamento e deixa o sistema melhor é engenharia."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Até aqui, perfeito."
+    },
+    {
+      "persona": "davi",
+      "texto": "Segundo, eu preciso medir. Escolho uma unidade, conto o tempo de voltar ao foco, anoto se teve plantão e tenho uma linha de base antes de mexer. Senão é chute, como os meus trinta por cento."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E terceiro?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Terceiro, eu priorizo pelo retorno. De um lado, o tempo que a tarefa come por mês. Do outro, o custo de eliminar ou automatizar, mais a manutenção da solução. A tarefa frequente se paga rápido. A tarefa de uma vez por trimestre pode nunca se pagar. E, antes de automatizar, pergunto se dá para parar de fazer ou consertar a causa. Meta de toil zero parece bonita, mas automatiza o que não vale a pena."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E a automação que você fizer?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Começa pequena, mantém os portões, avisa quando falha e tem dono."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Eu não falaria melhor. O que eu acrescentaria é só isto: toil é a fatura que chega em horas em vez de chegar em dinheiro. E, igual à fatura da nuvem do episódio passado, se ninguém abre, ela só cresce."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos ao desafio do episódio. Durante uma semana, anote cada tarefa manual e repetitiva que você faz em produção e quanto tempo ela tomou, contando o tempo para voltar ao que fazia antes. Projete as horas por mês, dizendo se a semana teve plantão, e, para a tarefa mais cara, compare com o tempo de eliminá-la ou automatizá-la e de manter a solução. E se você ainda não trabalha na área, faça o mesmo com o repositório aberto do Pebacast: leia o ADR nove, sobre os prints automáticos nos pull requests, liste os passos manuais que ele eliminou e compare com a manutenção que o próprio ADR assume."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E não se assuste se a tarefa mais cara não for a mais chata. Essa costuma ser a primeira descoberta."
+    },
+    {
+      "persona": "davi",
+      "texto": "Jorge, muito obrigado por mais essa conversa. Hoje eu vou começar a anotar o que eu faço."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Anote, Davi. E pra você que ouviu até aqui: que o seu toil caiba numa planilha pequena. Obrigado."
+    },
+    {
+      "persona": "davi",
+      "texto": "Esse foi o Pebacast. O próximo episódio da saga Infraestrutura é sobre incidentes, e quem comanda quando tudo pega fogo. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Valeu por ouvir!"
+    }
+  ],
+  "desafio": "Durante uma semana, anote cada tarefa manual e repetitiva que você faz em produção e quanto tempo ela tomou, contando o tempo para voltar ao que fazia antes. Projete as horas por mês, dizendo se a semana teve plantão, e, para a tarefa mais cara, compare com o tempo de eliminá-la ou automatizá-la e de manter a solução.",
+  "desafio_iniciante": "No repositório do Pebacast, github.com/lucas-jdev/pebacast, leia o ADR 0009 em docs/adr, que automatizou os prints de antes e depois nos pull requests: liste os passos manuais que ele eliminou, estime quantos minutos cada um tomaria por pull request e compare com a manutenção que o próprio ADR assume nas consequências negativas.",
+  "fontes": [
+    "Site Reliability Engineering: How Google Runs Production Systems, Betsy Beyer, Chris Jones, Jennifer Petoff e Niall Richard Murphy, cap. 5",
+    "The Site Reliability Workbook: Practical Ways to Implement SRE, Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara e Stephen Thorne, cap. 6: What Is Toil?, Measuring Toil, Toil Taxonomy, Toil Management Strategies"
+  ]
+}

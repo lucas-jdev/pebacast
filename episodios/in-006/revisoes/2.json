@@ -1,0 +1,242 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "a943488587b4a3817c45c110884cea8e612f5d186d5d75eba851a767894a1327",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Este é o sexto episódio da saga Infraestrutura. A gente já falou de infraestrutura como código, de quanta confiabilidade é suficiente, de monitoramento, de backup que não é recuperação e, no último, abriu a fatura da nuvem.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/infraestrutura.yaml: in-001 a in-005 (IaC, SLOs, monitoramento, backup, FinOps); in-006 é o sexto"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "É uma issue no GitHub, aberta no dia vinte e dois de dezembro, no repositório desktop do projeto OpenShell. O título, em inglês, pede para ligar o automerge nos pull requests de pin bump.",
+      "veredito": "nao_verificavel",
+      "fonte": "noticia.json confere; a URL https://github.com/ai-openshell/desktop/issues/169 não pôde ser aberta nesta sessão (API do GitHub sem acesso ao repositório e WebFetch bloqueado), e a busca na web não achou a issue, então o fato não foi conferido na fonte original. Em noticia.json: título 'ci: enable automerge for OpenShell pin bump PRs', data 2026-12-22, tipo noticia."
+    },
+    {
+      "fala": 5,
+      "afirmacao": "Quando sai uma versão nova, um workflow abre sozinho um pull request no desktop, atualizando a versão do núcleo que ele usa.",
+      "veredito": "nao_verificavel",
+      "fonte": "noticia.json confere; a URL https://github.com/ai-openshell/desktop/issues/169 não pôde ser aberta nesta sessão (API do GitHub sem acesso ao repositório e WebFetch bloqueado), e a busca na web não achou a issue, então o fato não foi conferido na fonte original."
+    },
+    {
+      "fala": 7,
+      "afirmacao": "O workflow abre o pull request, mas não liga o automerge. Então o mantenedor aprova, o pipeline fica verde, e mesmo assim alguém precisa voltar lá depois só para apertar o botão de merge.",
+      "veredito": "nao_verificavel",
+      "fonte": "noticia.json confere; a URL https://github.com/ai-openshell/desktop/issues/169 não pôde ser aberta nesta sessão (API do GitHub sem acesso ao repositório e WebFetch bloqueado), e a busca na web não achou a issue, então o fato não foi conferido na fonte original."
+    },
+    {
+      "fala": 7,
+      "afirmacao": "A issue descreve essa ação separada como toil recorrente da rotina de release.",
+      "veredito": "nao_verificavel",
+      "fonte": "noticia.json confere; a URL https://github.com/ai-openshell/desktop/issues/169 não pôde ser aberta nesta sessão (API do GitHub sem acesso ao repositório e WebFetch bloqueado), e a busca na web não achou a issue, então o fato não foi conferido na fonte original. A justificativa de noticia.json diz o mesmo."
+    },
+    {
+      "fala": 9,
+      "afirmacao": "Ligar o automerge quando o workflow abrir o pull request, mas mantendo tudo que protege o branch: integração contínua obrigatória, aprovação do mantenedor e as regras de proteção.",
+      "veredito": "nao_verificavel",
+      "fonte": "noticia.json confere; a URL https://github.com/ai-openshell/desktop/issues/169 não pôde ser aberta nesta sessão (API do GitHub sem acesso ao repositório e WebFetch bloqueado), e a busca na web não achou a issue, então o fato não foi conferido na fonte original."
+    },
+    {
+      "fala": 9,
+      "afirmacao": "E, se não der para ligar o automerge, o workflow tem que avisar o motivo com o link, em vez de fingir que vai mergear sozinho.",
+      "veredito": "nao_verificavel",
+      "fonte": "noticia.json confere; a URL https://github.com/ai-openshell/desktop/issues/169 não pôde ser aberta nesta sessão (API do GitHub sem acesso ao repositório e WebFetch bloqueado), e a busca na web não achou a issue, então o fato não foi conferido na fonte original. noticia.json não menciona esse aviso, então ele não foi conferido em nenhuma fonte."
+    },
+    {
+      "fala": 11,
+      "afirmacao": "eles até listam as alternativas. Manter o merge manual, que preserva o toil, ou mergear direto pelo workflow, sem esperar nada, que pularia as verificações.",
+      "veredito": "nao_verificavel",
+      "fonte": "noticia.json confere; a URL https://github.com/ai-openshell/desktop/issues/169 não pôde ser aberta nesta sessão (API do GitHub sem acesso ao repositório e WebFetch bloqueado), e a busca na web não achou a issue, então o fato não foi conferido na fonte original."
+    },
+    {
+      "fala": 28,
+      "afirmacao": "O livro Site Reliability Engineering, do Google, organizado pela Betsy Beyer, pelo Chris Jones, pela Jennifer Petoff e pelo Niall Richard Murphy, tem um capítulo só sobre isso, o quinto, chamado Eliminating Toil.",
+      "veredito": "correta",
+      "fonte": "Beyer et al., Site Reliability Engineering (2016), cap. 5 'Eliminating Toil', de Vivek Rau, https://sre.google/sre-book/eliminating-toil/; referencias_base 'sre' (os quatro são organizadores)"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "ele avisa logo que toil não é simplesmente o trabalho que você não gosta de fazer.",
+      "veredito": "correta",
+      "fonte": "Beyer et al., Site Reliability Engineering (2016), cap. 5 'Eliminating Toil', de Vivek Rau, https://sre.google/sre-book/eliminating-toil/ ('Toil is not just \"work I don't like to do.\"')"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "É o trabalho ligado a manter um serviço de produção funcionando que tende a ter um conjunto de características. É manual. É repetitivo. Dá para automatizar. É tático, ou seja, reage a alguma coisa em vez de seguir uma estratégia. Não deixa valor duradouro. E cresce junto com o serviço: dobrou o serviço, dobrou o trabalho.",
+      "veredito": "correta",
+      "fonte": "Beyer et al., Site Reliability Engineering (2016), cap. 5 'Eliminating Toil', de Vivek Rau, https://sre.google/sre-book/eliminating-toil/ ('Toil Defined': manual, repetitive, automatable, tactical/interrupt-driven, no enduring value, O(n) with service growth)"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "O livro diferencia toil do que ele chama de trabalho de engenharia: aquele que é novo, exige julgamento humano e produz uma melhoria permanente no serviço.",
+      "veredito": "correta",
+      "fonte": "Beyer et al., Site Reliability Engineering (2016), cap. 5 'Eliminating Toil', de Vivek Rau, https://sre.google/sre-book/eliminating-toil/ ('What Qualifies as Engineering?': 'Engineering work is novel and intrinsically requires human judgment. It produces a permanent improvement in your service')"
+    },
+    {
+      "fala": 38,
+      "afirmacao": "Essa o livro chama de overhead. É o trabalho administrativo que não está ligado diretamente a operar o serviço de produção: reunião, contratação, papelada de recursos humanos, treinamento.",
+      "veredito": "correta",
+      "fonte": "Beyer et al., Site Reliability Engineering (2016), cap. 5 'Eliminating Toil', de Vivek Rau, https://sre.google/sre-book/eliminating-toil/ (overhead: hiring, HR paperwork, team/company meetings, snippets, peer reviews, training courses)"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "O livro detalha um pouco mais, mas a pergunta prática é essa: depois que eu fiz, o sistema ficou melhor ou só ficou igual?",
+      "veredito": "correta",
+      "fonte": "Beyer et al., Site Reliability Engineering (2016), cap. 5 'Eliminating Toil', de Vivek Rau, https://sre.google/sre-book/eliminating-toil/ (quatro categorias: software engineering, systems engineering, toil, overhead; 'If your service remains in the same state after you have finished a task, the task was probably toil')"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "O workbook do Google, The Site Reliability Workbook, da Betsy Beyer, do Niall Richard Murphy, do David K. Rensin, do Kent Kawahara e do Stephen Thorne, no sexto capítulo, trata o toil como algo que aparece em graus. Uma tarefa pode ser mais ou menos toil.",
+      "veredito": "correta",
+      "fonte": "Beyer et al., The Site Reliability Workbook (2018), cap. 6 'Eliminating Toil', https://sre.google/workbook/eliminating-toil/ ('Toil tends to fall on a spectrum'; 'think of toil as a spectrum rather than a binary classification'); referencias_base 'sre-workbook'"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "Um pouco de toil não é o fim do mundo, e tem gente que até gosta de uma tarefa previsível de vez em quando. O problema é a dose. Em grande quantidade, o livro aponta que ele trava a carreira, porque você para de fazer projeto, derruba o moral do time e atrasa o progresso",
+      "veredito": "correta",
+      "fonte": "Beyer et al., Site Reliability Engineering (2016), cap. 5 'Eliminating Toil', de Vivek Rau, https://sre.google/sre-book/eliminating-toil/ ('Is Toil Always Bad?': tarefas previsíveis podem acalmar; 'Toil becomes toxic when experienced in large quantities'; career stagnation, low morale, slows progress)"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "O Google tem uma meta declarada no livro: manter o trabalho operacional, ou seja, o toil, abaixo de cinquenta por cento do tempo de cada engenheiro de SRE. A outra metade, pelo menos, vai para projeto de engenharia.",
+      "veredito": "correta",
+      "fonte": "Beyer et al., Site Reliability Engineering (2016), cap. 5 'Eliminating Toil', de Vivek Rau, https://sre.google/sre-book/eliminating-toil/ ('advertised goal of keeping operational work (i.e., toil) below 50% of each SRE's time'; pelo menos 50% em engenharia)"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "É um teto, não uma meta.",
+      "veredito": "correta",
+      "fonte": "Beyer et al., Site Reliability Engineering (2016), cap. 5 'Eliminating Toil', de Vivek Rau, https://sre.google/sre-book/eliminating-toil/ (a meta é ficar abaixo de 50%, então 50% é limite superior; a média relatada nas pesquisas internas é de cerca de 33%)"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "O workbook tem uma seção inteira sobre medir toil, e a ideia central é escolher uma unidade, como tempo gasto ou número de vezes que a tarefa aconteceu, e acompanhar isso ao longo do tempo.",
+      "veredito": "correta",
+      "fonte": "Beyer et al., The Site Reliability Workbook (2018), cap. 6 'Eliminating Toil', https://sre.google/workbook/eliminating-toil/ ('Measuring Toil': minutos e horas, ou unidades como ticket concluído e patch aplicado; 'Track these measurements continuously before, during, and after toil reduction efforts')"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "quando você anotar o tempo, conte também o tempo para voltar ao que você fazia antes. A tarefa de cinco minutos que te arranca do meio de um código complicado custa muito mais que cinco minutos.",
+      "veredito": "correta",
+      "fonte": "Beyer et al., The Site Reliability Workbook (2018), cap. 6 'Eliminating Toil', https://sre.google/workbook/eliminating-toil/ ('Be sure to account for the cost of context switching'); dita como dica da persona"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "Semana de plantão concentra interrupção. Se você mede só a semana de plantão, superestima. Se mede só a semana tranquila, subestima.",
+      "veredito": "correta",
+      "fonte": "Beyer et al., Site Reliability Engineering (2016), cap. 5 'Eliminating Toil', de Vivek Rau, https://sre.google/sre-book/eliminating-toil/ ('Calculating Toil': o plantão é fonte principal de toil e dá o piso da conta); raciocínio consolidado de amostragem"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "O workbook tem uma taxonomia de toil, uma lista de tipos comuns. Tem os processos de negócio, [...] Tem as interrupções de produção, [...] Tem migrações, planejamento de capacidade e custo, e investigação em arquitetura opaca, aquela que você só entende entrando na máquina.",
+      "veredito": "correta",
+      "fonte": "Beyer et al., The Site Reliability Workbook (2018), cap. 6 'Eliminating Toil', https://sre.google/workbook/eliminating-toil/ ('Toil Taxonomy': Business Processes, Production Interrupts, Release Shepherding, Migrations, Cost Engineering and Capacity Planning, Troubleshooting for Opaque Architectures; esta última cita entrar em sistemas individuais e escrever consultas de log ad hoc)"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "E tem um tipo que é exatamente o caso de hoje: acompanhar release na mão.",
+      "veredito": "imprecisa",
+      "correcao": "O workbook não descreve release shepherding como acompanhar a release na mão: ele parte de que a ferramenta de deploy já leva a release sozinha e chama de toil o que sobra para o humano, como pedidos de release, rollbacks, patches de emergência e mudanças manuais de configuração. Dizer, por exemplo: 'E tem um tipo que é exatamente o caso de hoje: o toil que sobra na release mesmo quando a ferramenta faz quase tudo.'",
+      "fonte": "Beyer et al., The Site Reliability Workbook (2018), cap. 6 'Eliminating Toil', https://sre.google/workbook/eliminating-toil/ ('Release Shepherding': 'In many organizations, deployment tools automatically shepherd releases from development to production'; o toil citado são pedidos de release, rollbacks, patches de emergência e mudanças manuais de configuração)"
+    },
+    {
+      "fala": 59,
+      "afirmacao": "Release shepherding, né? O pastor de release.",
+      "veredito": "correta",
+      "fonte": "Beyer et al., The Site Reliability Workbook (2018), cap. 6 'Eliminating Toil', https://sre.google/workbook/eliminating-toil/ ('Toil Taxonomy': Release Shepherding)"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "Acompanhar uma release, apertando o botão de cada etapa.",
+      "veredito": "imprecisa",
+      "correcao": "Trocar a definição por algo como: 'No workbook, é o toil que a release ainda gera mesmo com a ferramenta de deploy automatizando o caminho: pedido de release, rollback, patch de emergência, mudança manual de configuração.' O caso do OpenShell continua servindo de exemplo justamente por isso: o workflow abre o PR sozinho e sobra um passo manual.",
+      "fonte": "Beyer et al., The Site Reliability Workbook (2018), cap. 6 'Eliminating Toil', https://sre.google/workbook/eliminating-toil/ ('Release Shepherding': as ferramentas de deploy costumam conduzir a release sozinhas; o toil é o resto manual)"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "A issue do OpenShell é um exemplo de livro: o mantenedor que é responsável pela release estava pastoreando o pull request até o fim.",
+      "veredito": "nao_verificavel",
+      "fonte": "noticia.json confere; a URL https://github.com/ai-openshell/desktop/issues/169 não pôde ser aberta nesta sessão (API do GitHub sem acesso ao repositório e WebFetch bloqueado), e a busca na web não achou a issue, então o fato não foi conferido na fonte original."
+    },
+    {
+      "fala": 62,
+      "afirmacao": "De um lado, o tempo que ela come por mês. Do outro, quanto custa eliminar ou automatizar e, isso todo mundo esquece, quanto custa manter a solução depois.",
+      "veredito": "correta",
+      "fonte": "Beyer et al., The Site Reliability Workbook (2018), cap. 6 'Eliminating Toil', https://sre.google/workbook/eliminating-toil/ ('Measuring Toil': a economia deve ser proporcional ao tempo de 'first developing and then maintaining an automated solution')"
+    },
+    {
+      "fala": 65,
+      "afirmacao": "Vinte vezes vinte e cinco, quinhentos minutos. Dá umas oito horas e pouco por mês.",
+      "veredito": "correta",
+      "fonte": "aritmética: 20 x 25 min = 500 min = 8 h 20 min"
+    },
+    {
+      "fala": 67,
+      "afirmacao": "Oito horas e pouco menos uma de manutenção. Umas sete horas por mês. Então as dezesseis horas se pagam em pouco mais de dois meses.",
+      "veredito": "correta",
+      "fonte": "aritmética: 8,33 h - 1 h = 7,33 h/mês; 16 h / 7,33 h = 2,2 meses"
+    },
+    {
+      "fala": 69,
+      "afirmacao": "A manutenção sozinha já dá três horas por trimestre, mais que a própria tarefa. Essa nunca se paga.",
+      "veredito": "correta",
+      "fonte": "aritmética: 1 h/mês x 3 = 3 h/trimestre contra 1 h/trimestre economizada; a economia mensal é negativa"
+    },
+    {
+      "fala": 74,
+      "afirmacao": "O workbook chama isso de tirar o toil do sistema pela engenharia. E tem uma estratégia que eu acho a mais subestimada de todas, que o workbook chama de rejeitar o toil.",
+      "veredito": "correta",
+      "fonte": "Beyer et al., The Site Reliability Workbook (2018), cap. 6 'Eliminating Toil', https://sre.google/workbook/eliminating-toil/ ('Toil Management Strategies': 'Engineer Toil Out of the System', 'The optimal strategy for handling toil is to eliminate it at the source'; 'Reject the Toil')"
+    },
+    {
+      "fala": 78,
+      "afirmacao": "Aí volta o segundo episódio da saga, sobre quanta confiabilidade é suficiente.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/infraestrutura.yaml: in-002 'SLOs: quanta confiabilidade é suficiente'"
+    },
+    {
+      "fala": 78,
+      "afirmacao": "O workbook lista usar SLOs para reduzir toil como uma das estratégias.",
+      "veredito": "correta",
+      "fonte": "Beyer et al., The Site Reliability Workbook (2018), cap. 6 'Eliminating Toil', https://sre.google/workbook/eliminating-toil/ ('Use SLOs to Reduce Toil')"
+    },
+    {
+      "fala": 80,
+      "afirmacao": "A proposta começa pequena, com um único clique, e pesa o risco: descarta mergear direto pelo workflow porque isso pularia as verificações.",
+      "veredito": "nao_verificavel",
+      "fonte": "noticia.json confere; a URL https://github.com/ai-openshell/desktop/issues/169 não pôde ser aberta nesta sessão (API do GitHub sem acesso ao repositório e WebFetch bloqueado), e a busca na web não achou a issue, então o fato não foi conferido na fonte original."
+    },
+    {
+      "fala": 82,
+      "afirmacao": "Se o automerge não puder ser ligado, a proposta pede que o workflow diga o motivo e mande o link.",
+      "veredito": "nao_verificavel",
+      "fonte": "noticia.json confere; a URL https://github.com/ai-openshell/desktop/issues/169 não pôde ser aberta nesta sessão (API do GitHub sem acesso ao repositório e WebFetch bloqueado), e a busca na web não achou a issue, então o fato não foi conferido na fonte original. noticia.json não menciona esse aviso."
+    },
+    {
+      "fala": 89,
+      "afirmacao": "Toil é o trabalho de operar produção que é manual, repetitivo, automatizável, tático, sem valor duradouro e que cresce junto com o serviço. Não é qualquer trabalho chato: reunião e papelada são overhead, e o que exige julgamento e deixa o sistema melhor é engenharia.",
+      "veredito": "correta",
+      "fonte": "Beyer et al., Site Reliability Engineering (2016), cap. 5 'Eliminating Toil', de Vivek Rau, https://sre.google/sre-book/eliminating-toil/"
+    },
+    {
+      "fala": 96,
+      "afirmacao": "E, igual à fatura da nuvem do episódio passado, se ninguém abre, ela só cresce.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/infraestrutura.yaml: in-005 'FinOps: a fatura também é arquitetura'"
+    },
+    {
+      "fala": 97,
+      "afirmacao": "faça o mesmo com o repositório aberto do Pebacast: leia o ADR nove, sobre os prints automáticos nos pull requests, liste os passos manuais que ele eliminou e compare com a manutenção que o próprio ADR assume.",
+      "veredito": "correta",
+      "fonte": "github.com/lucas-jdev/pebacast é público (API do GitHub: visibility public) e tem docs/adr/0009-prints-automaticos-nos-prs.md: o Contexto lista os passos manuais (rodar scripts/prints.sh no main e no branch, recortar, commitar no branch prints, montar a tabela) e as Consequências negativas listam os custos assumidos (Comentar só testável depois do merge, branch prints crescendo, páginas fora da captura, falsos 'alterada'). Dá para fazer sem trabalhar na área."
+    },
+    {
+      "fala": 101,
+      "afirmacao": "O próximo episódio da saga Infraestrutura é sobre incidentes, e quem comanda quando tudo pega fogo.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/infraestrutura.yaml: in-007 'Incidentes: quem comanda quando tudo pega fogo'"
+    }
+  ]
+}
