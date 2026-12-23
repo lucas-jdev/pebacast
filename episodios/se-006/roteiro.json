@@ -1,0 +1,369 @@
+{
+  "episodio": "se-006",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Ei, você que chegou pro último papo antes do Natal, bem-vindo ao Pebacast, o podcast pra quem quer entender arquitetura de verdade! Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje a gente vai desenhar árvores de ataque, que é um jeito de pensar a partir do objetivo de quem ataca."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o sexto episódio da saga Segurança. No episódio passado, a gente falou de segurança dentro do ciclo de desenvolvimento, do commit até o merge. E lá no segundo episódio a gente aprendeu o STRIDE, que hoje volta com outro papel. Quem conversa comigo de novo é a Yasmin. Ela começou em competições de CTF na faculdade e hoje lidera segurança de aplicações num banco digital."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Oi, Davi! Oi, você que está ouvindo. Hoje é o assunto que mais combina comigo: sentar do lado de quem ataca e perguntar o que ele quer de verdade."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos pro caso real. Ele veio do GitHub Advisory Database, o banco de alertas de segurança do GitHub. Em dezembro, entraram lá três alertas críticos contra uma biblioteca de autenticação chamada Convex Auth, que cuida de login em aplicações feitas na plataforma Convex."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Três alertas na mesma biblioteca no mesmo mês. Já gostei. O que cada um dizia?"
+    },
+    {
+      "persona": "davi",
+      "texto": "O primeiro: dava pra tentar códigos de verificação, desses que chegam por e-mail ou por SMS, até acertar. E isso valia pro login com código, pra verificação de e-mail e pra troca de senha. O segundo: a biblioteca tinha um limite de tentativas de senha, mas ele não cobria todos os caminhos do código que conferem a senha. Então quem soubesse o e-mail da vítima podia continuar chutando senhas. E o terceiro: em aplicações com login por telefone, alguém sem conta nenhuma conseguia entrar na conta de outra pessoa."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E o que os três têm em comum?"
+    },
+    {
+      "persona": "davi",
+      "texto": "O efeito. Nos três, o resultado é tomar a conta de outro usuário e fazer tudo o que ele pode fazer. Os três foram corrigidos em versões novas, e em dois deles o próprio time disse que não sabia de ninguém explorando as falhas."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Guarda essa palavra: efeito. Três falhas diferentes, um mesmo resultado. Esse resultado é a raiz da árvore de hoje.",
+      "estilo": "séria"
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas antes de chegar na árvore, deixa eu fazer o papel de dev prático. Olhando pra isso, a minha reação é: beleza, coloca um limite de tentativas forte no endpoint de login, bloqueia o IP depois de cinco erros, atualiza a biblioteca e pronto. Problema resolvido. Não é isso que todo mundo faz?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Beleza. Agora finge que eu sou o atacante.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Me diz uma coisa: o seu limite está no endpoint de login. Quantos lugares do seu sistema conferem uma senha ou um código?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. O login. A troca de senha. A verificação de e-mail, talvez. E se tiver login por telefone, mais um."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Então, pra mim, que quero entrar na conta da sua usuária, o endpoint de login é só uma porta. Se você trancou essa e deixou as outras do jeito que estavam, eu nem vou bater nela. O segundo alerta é exatamente isso: o limite existia, só não estava em todo caminho que conferia senha."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Eu estava defendendo o endpoint. E você estava atacando o objetivo."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso. E aqui vai a segunda pergunta: você disse bloquear o IP. Quanto custa pra mim trocar de IP?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Pouco, né? Eu imagino que dá pra espalhar as tentativas."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Não vou entrar em como, mas é barato. Então a sua defesa aumentou um pouco o custo de um galho e deixou os outros intactos. E a terceira pergunta: a senha é o único jeito de entrar na conta de alguém?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Não. Tem o código por SMS, tem a sessão de quem já está logado, tem o suporte que reseta a conta..."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Pronto. Você acabou de começar uma árvore de ataque sem saber."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, então me explica direito. O que é uma árvore de ataque?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "A ideia ficou famosa com um artigo do Bruce Schneier, chamado Attack Trees, publicado em mil novecentos e noventa e nove na Dr. Dobb's Journal. A árvore tem na raiz o objetivo de quem ataca. Abaixo da raiz, os jeitos diferentes de chegar nesse objetivo. E cada jeito vira um nó, que você vai quebrando em passos menores até chegar nas folhas, que são ações concretas."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o exemplo dele era sobre software?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Não, e eu acho isso ótimo. O exemplo dele é um cofre. A raiz é abrir o cofre. Embaixo dela, abrir a fechadura sem a combinação, descobrir a combinação, cortar o cofre, ou se aproveitar de um cofre mal instalado. E descobrir a combinação se quebra em mais coisas, como achar a combinação anotada em algum lugar ou conseguir a combinação de quem sabe."
+    },
+    {
+      "persona": "davi",
+      "texto": "Mas peraí. Se é a raiz que importa, por que não começa pela lista de vulnerabilidades?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Porque a lista de vulnerabilidades olha pro seu sistema. A raiz olha pro que alguém quer do seu sistema. Quem ataca não acorda querendo explorar uma falha num endpoint de verificação. Acorda querendo ler as mensagens de alguém, ou movimentar o dinheiro de alguém. A falha é só o caminho mais barato que ele achou naquele dia."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá. E esses nós de baixo, eles funcionam todos igual?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Não, e essa é a parte que mais gente erra. Tem dois tipos. O nó OU quer dizer que qualquer um dos filhos basta. Pra abrir o cofre, eu posso abrir a fechadura OU cortar o cofre OU descobrir a combinação. Um só já resolve."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o outro é o nó E."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "O nó E quer dizer que eu preciso de todos os filhos juntos. No próprio exemplo do Schneier, escutar a combinação precisa de duas coisas: estar ouvindo a conversa E fazer a pessoa dizer a combinação. Uma sem a outra não serve."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu tentar com a notícia, então. A raiz é tomar a conta de outro usuário. Embaixo, um nó OU com três filhos: adivinhar o código de verificação, adivinhar a senha por um caminho sem limite, ou abusar do login por telefone."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Muito bom. Agora desce um nível no galho da senha. Do que eu preciso pra adivinhar a senha da vítima?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Saber o e-mail dela. E a aplicação usar senha. E o caminho sem limite existir."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso é um nó E. O próprio alerta lista essas precondições: a aplicação precisa usar login por senha, e quem ataca precisa saber o e-mail ou o identificador da conta. Se uma delas falta, o galho morre. E o alerta ainda diz que quem mais corre risco são as contas com senha fraca ou repetida."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah, então o nó E é uma boa notícia pra quem defende, né? Basta quebrar um filho."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Exatamente. Num nó E, você corta um filho e o galho inteiro cai. Num nó OU, você precisa cortar todos os filhos, senão o atacante passa pelo que sobrou. É por isso que o seu limite de tentativas no login, sozinho, não fecha nada. Ele cortou um filho de um nó OU.",
+      "estilo": "séria"
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, isso mudou a minha cabeça. Mas como é que eu desenho isso? Precisa de ferramenta?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "O Adam Shostack, no livro Threat Modeling: Designing for Security, no capítulo quatro, mostra que dá pra representar a árvore como desenho ou como um esboço em texto, com recuo. Na minha opinião, o esboço em texto é ótimo pra começar, porque cabe num documento, revisa em pull request e ninguém perde tempo alinhando caixinha."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como ele sugere construir uma árvore nova?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "O caminho que ele descreve é mais ou menos este: você decide a representação, cria o nó raiz, cria os nós filhos, pensa se a árvore está completa, poda o que não faz sentido e confere se a apresentação ficou clara."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como eu sei que está completa? Esse é o meu medo. Eu desenho três galhos e o atacante usa o quarto."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Aí entra o STRIDE, que vocês viram no segundo episódio. Lembra das seis letras?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Lembro. Spoofing, que é se passar por outro. Tampering, que é adulterar. Repudiation, que é negar que fez. Information disclosure, que é vazar informação. Denial of service, que é derrubar. E elevation of privilege, que é ganhar poder que não devia."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Perfeito. Agora usa as seis como perguntas pra cada nó. Pra raiz tomar a conta de outro usuário, a pergunta da primeira letra é: como eu me passo por essa pessoa? Daí saem os galhos da senha, do código e do telefone. Mas aí você continua. Tampering: dá pra adulterar alguma coisa que faz o sistema achar que eu sou ela? Por exemplo, mudar o telefone cadastrado."
+    },
+    {
+      "persona": "davi",
+      "texto": "Opa. O terceiro alerta tinha uma variante assim, né? Dava pra colocar qualquer número de telefone na própria conta como verificado, sem ter acesso a ele."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso. Esse galho aparece quando você faz a pergunta do T. Continua. Information disclosure: tem algum lugar que vaza um código, um token ou um link de troca de senha? Um log, um e-mail encaminhado, uma URL com o token dentro?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso daria outro galho. Pegar o link de troca de senha em vez de adivinhar."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E elevation of privilege: eu tenho uma conta comum e consigo virar a outra pessoa, ou virar administrador e trocar a senha dela?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o STRIDE serve pra duas coisas: gerar galho e conferir se faltou galho."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso. E o Shostack leva essa ideia longe. No apêndice B do livro ele traz árvores de ameaça prontas, organizadas pelas letras do STRIDE. A minha opinião é que, se você está começando, vale abrir essas árvores e comparar com a sua antes de inventar tudo do zero. Elas funcionam como uma lista de conferência."
+    },
+    {
+      "persona": "davi",
+      "texto": "E nem toda letra vai virar galho, né? Denial of service, por exemplo, não me dá a conta de ninguém."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Exato, e isso faz parte do trabalho. Você pergunta, e se a resposta for que não leva à raiz, você poda. O que não pode é nem perguntar. A pergunta que você não fez é o galho que o atacante usa."
+    },
+    {
+      "persona": "davi",
+      "texto": "Beleza, a árvore está ficando grande. Mas aí vem o problema prático: eu não tenho tempo nem dinheiro pra cortar tudo. Por onde eu começo?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Agora vem a parte que eu mais gosto. O Schneier propõe atribuir valores às folhas. Pode ser se é possível ou impossível, se precisa de equipamento especial, ou quanto custa pro atacante. Vamos usar custo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Custo em dinheiro?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "No exemplo do cofre, ele usa dinheiro. Mas pode ser tempo, esforço, conhecimento, o que fizer sentido pra você. O importante é a regra de propagação. Num nó OU, o custo do nó é o do filho mais barato, porque o atacante escolhe o mais barato. Num nó E, o custo é a soma dos filhos, porque ele precisa fazer todos."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi com números. Vou inventar números, tá? Galho da senha: saber o e-mail custa um, porque muito e-mail é fácil de achar. Achar o caminho sem limite de tentativas custa, sei lá, cinco. Chutar até acertar uma senha fraca custa três. É nó E, então soma: nove."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Ótimo. E os outros galhos?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Galho do código: se a aplicação estiver vulnerável, digamos que custa seis. Galho do telefone: depende da aplicação ter login por SMS, digamos sete. E um galho novo que o STRIDE me deu, pegar o link de troca de senha num log exposto: se o log estiver aberto, custa dois."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E a raiz?"
+    },
+    {
+      "persona": "davi",
+      "texto": "A raiz é nó OU. Então fica com o filho mais barato. Dois. O log.",
+      "estilo": "surpreso, mais devagar"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Viu o que aconteceu? Você começou o episódio querendo blindar o endpoint de login. E o caminho mais barato da sua árvore nem passa por ele."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso é meio assustador."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "É o motivo de existir a árvore. E repara num detalhe: se você corrigir o log, a raiz não vai pra infinito. Ela vai pro próximo mais barato, que é o código, com seis. A defesa num nó OU sobe o custo da raiz só até o próximo galho mais barato."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então a pergunta certa não é se eu estou seguro, é quanto custa pra me atacar e por onde."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso. E dá pra fazer a pergunta ao contrário: qual é o atacante que me preocupa? Se o atacante que eu espero tem pouco dinheiro e pouco tempo, eu olho os galhos abaixo desse limite. O Schneier fala dessa ideia de comparar os custos com o que cada tipo de atacante está disposto a gastar. Na minha opinião, é aí que a árvore vira ferramenta de priorização, e não só desenho bonito."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas e os números? Eu inventei tudo. Isso não é chute?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "É estimativa, e tudo bem. O que importa é a ordem relativa, não o valor exato. Ninguém sabe se um ataque custa seis ou sete. Mas você sabe que pegar um link num log aberto é muito mais barato do que achar um caminho sem limite de tentativas."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. E onde mais o custo ajuda?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Pra escolher a defesa. Olha o nó E do galho da senha. Ele soma saber o e-mail, achar o caminho sem limite e chutar a senha. Esconder o e-mail é difícil. Mas exigir um segundo fator, ou bloquear senhas conhecidas por vazamentos, sobe muito o custo do chute. Como é nó E, subir um filho sobe o galho inteiro."
+    },
+    {
+      "persona": "davi",
+      "texto": "E no nó OU eu preciso subir todos."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso. E olha o caso da notícia. O alerta não detalha o que a correção mudou, só manda atualizar a biblioteca. Mas, pela descrição da falha, a minha leitura é que o conserto de verdade não pode ser um limite a mais num endpoint. Tem que valer em todo caminho que confere senha. Em linguagem de árvore: cortar o mesmo tipo de galho em todos os lugares onde ele aparece."
+    },
+    {
+      "persona": "davi",
+      "texto": "Agora me fala dos defeitos. Toda técnica tem. Árvore de ataque não é perfeita, né?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Não é, e o próprio Shostack é sincero sobre isso no capítulo quatro. A minha leitura é que árvores são ótimas pra pensar sobre um objetivo específico e pra comunicar, mas criar uma árvore nova do zero, boa e completa, é difícil. Ela tende a crescer demais, e quem desenha costuma ver só os ataques que já conhece."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então tem risco de eu me sentir seguro só porque desenhei a árvore."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Esse é o maior risco. A árvore é tão boa quanto a imaginação de quem desenhou. Por isso eu gosto de combinar com o STRIDE e com as árvores prontas do apêndice: uma corrige a cegueira da outra."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu tentar listar os trade-offs, então. Do lado do meu jeito ingênuo, de reforçar o endpoint: ganho velocidade, é concreto, dá pra fazer hoje. Perco porque eu defendo a porta que eu conheço e deixo as outras."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso. E do lado da árvore?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ganho a visão do objetivo, enxergo vários caminhos de uma vez, sei qual é o mais barato e consigo priorizar. Perco tempo pra montar, a árvore cresce, os custos são estimativa e ela só mostra o que alguém conseguiu imaginar."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Eu acrescentaria um ganho que pouca gente cita: a árvore é um ótimo artefato pra conversa. É muito mais fácil decidir com isso na mesa do que com uma lista de cem vulnerabilidades."
+    },
+    {
+      "persona": "davi",
+      "texto": "E quando a árvore não vale a pena?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Quando o objetivo é vago demais. Uma raiz tipo atacar o sistema vira uma floresta sem fim. A raiz boa é um resultado concreto que machuca alguém: ler os dados de outro cliente, movimentar dinheiro de outra pessoa, publicar no nome de alguém. Por trás de cada raiz dessas, tem gente de verdade que sai prejudicada.",
+      "estilo": "séria"
+    },
+    {
+      "persona": "davi",
+      "texto": "Então deixa eu resumir com as minhas palavras. Primeiro: comece pelo objetivo de quem ataca, não pela lista de falhas. Esse objetivo é a raiz. Segundo: abaixo dela, separe nós OU, em que qualquer filho basta, de nós E, em que todos os filhos são necessários. Terceiro: use as seis letras do STRIDE como perguntas pra gerar galhos e pra conferir se faltou algum. Quarto: dê um custo aproximado a cada folha e propague. No OU, fica o filho mais barato. No E, soma. A raiz mostra o ataque mais barato. E quinto: defender um filho de um nó OU só leva o atacante pro próximo galho, então a correção boa fecha o mesmo galho em todo lugar, como na notícia do Convex Auth."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Resumo impecável. Só acrescento que os números não precisam estar certos, só precisam estar na ordem certa."
+    },
+    {
+      "persona": "davi",
+      "texto": "Fechado. Então vamos pro desafio. Escolha um objetivo de atacante contra um sistema seu, como ler os dados de outro cliente, e coloque na raiz. Desenhe dois níveis abaixo dele, diga se cada nó é OU ou E e use o STRIDE pra ver se faltou galho. Dê um custo aproximado a cada folha, propague, com o OU ficando com o filho mais barato e o E somando os filhos, e marque o caminho mais barato. Se você ainda não trabalha na área, abra a pasta votos do repositório do Pebacast, no GitHub, que é o Worker que recebe os votos do site, coloque na raiz inflar o placar de um episódio com votos falsos e faça o mesmo exercício."
+    },
+    {
+      "persona": "davi",
+      "texto": "Yasmin, muito obrigado. Eu vou procurar todo caminho que confere senha no meu sistema antes do Natal.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Eu que agradeço, Davi. E você que ouviu até aqui: quem ataca não escolhe a porta que você trancou, escolhe a mais barata."
+    },
+    {
+      "persona": "davi",
+      "texto": "O próximo episódio da saga Segurança é sobre autenticação: senha, autenticação de múltiplos fatores e passkeys. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Esse foi o Pebacast. Obrigado por ouvir, e até a próxima!"
+    }
+  ],
+  "desafio": "Escolha um objetivo de atacante contra um sistema seu, como ler os dados de outro cliente, e ponha-o na raiz. Desenhe dois níveis abaixo dele, diga se cada nó é OU ou E e use o STRIDE para ver se faltou galho. Dê um custo aproximado a cada folha, propague (OU fica com o filho mais barato, E soma os filhos) e marque o caminho mais barato.",
+  "desafio_iniciante": "Abra a pasta votos do repositório do Pebacast, em github.com/lucas-jdev/pebacast, que é o Worker na Cloudflare que recebe os votos do site, ponha na raiz inflar o placar de um episódio com votos falsos, desenhe dois níveis com nós OU e E, confira os galhos com o STRIDE, dê um custo a cada folha e marque o caminho mais barato.",
+  "fontes": [
+    "Threat Modeling: Designing for Security, Adam Shostack, cap. 4, seções Creating New Attack Trees, Representing a Tree e Perspective on Attack Trees, e apêndice B, STRIDE Threat Trees",
+    "Attack Trees, Bruce Schneier, Dr. Dobb's Journal, dezembro de 1999"
+  ]
+}

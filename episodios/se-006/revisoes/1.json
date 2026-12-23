@@ -1,0 +1,195 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "1d0333e82f5a1ce00232f12a6adcaf9ba00a7f222bff0d6d0cde00502e30ae4f",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Este é o sexto episódio da saga Segurança. No episódio passado, a gente falou de segurança dentro do ciclo de desenvolvimento, do commit até o merge. E lá no segundo episódio a gente aprendeu o STRIDE",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/seguranca.yaml: se-005 'Segurança no ciclo de desenvolvimento', se-002 'STRIDE na prática'"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "Em dezembro, entraram lá três alertas críticos contra uma biblioteca de autenticação chamada Convex Auth",
+      "veredito": "correta",
+      "fonte": "GHSA-hmvv-g278-4x95 (adicionado ao GitHub Advisory Database em 12/12/2026), GHSA-8294-qrgq-r2pw e GHSA-v5f6-vr9p-5pr6 (14/12/2026), todos Critical, CVSS 9.3"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "que muita aplicação usa pra cuidar de login",
+      "veredito": "imprecisa",
+      "correcao": "Os alertas não dizem quantas aplicações usam a biblioteca. Trocar por algo descritivo: 'uma biblioteca de autenticação para aplicações feitas no Convex'.",
+      "fonte": "https://github.com/advisories/GHSA-8294-qrgq-r2pw; os três advisories não trazem dado de adoção"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "O primeiro: dava pra tentar códigos de verificação, desses que chegam por e-mail ou por SMS, até acertar. E isso valia pro login com código, pra verificação de e-mail e pra troca de senha.",
+      "veredito": "correta",
+      "fonte": "https://github.com/advisories/GHSA-hmvv-g278-4x95 (OTP sign-in, opção verify e opção reset do provedor Password)"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "O segundo: a biblioteca tinha um limite de tentativas de senha, mas ele não cobria todos os caminhos do código que conferem a senha. Então quem soubesse o e-mail da vítima podia continuar chutando senhas.",
+      "veredito": "correta",
+      "fonte": "https://github.com/advisories/GHSA-8294-qrgq-r2pw"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "E o terceiro: em aplicações com login por telefone, alguém sem conta nenhuma conseguia entrar na conta de outra pessoa.",
+      "veredito": "correta",
+      "fonte": "https://github.com/advisories/GHSA-v5f6-vr9p-5pr6 (atacante não autenticado, provedor type: \"phone\")"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "Nos três, o resultado é tomar a conta de outro usuário e fazer tudo o que ele pode fazer. Os três foram corrigidos em versões novas",
+      "veredito": "correta",
+      "fonte": "Os três advisories: account takeover; corrigidos em @convex-dev/auth 0.0.98 (GHSA-hmvv) e 0.0.99 (GHSA-8294 e GHSA-v5f6)"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "e o próprio time disse que não sabia de ninguém explorando as falhas",
+      "veredito": "imprecisa",
+      "correcao": "Só dois dos três alertas (GHSA-hmvv-g278-4x95 e GHSA-8294-qrgq-r2pw) dizem que o time não sabe de exploração; o do login por telefone (GHSA-v5f6-vr9p-5pr6) não diz nada sobre isso. Dizer: 'em dois deles, o time disse que não sabia de ninguém explorando a falha'.",
+      "fonte": "https://github.com/advisories/GHSA-v5f6-vr9p-5pr6"
+    },
+    {
+      "fala": 13,
+      "afirmacao": "O segundo alerta é exatamente isso: o limite existia, só não estava em todo caminho que conferia senha.",
+      "veredito": "correta",
+      "fonte": "https://github.com/advisories/GHSA-8294-qrgq-r2pw ('do not apply the failed sign-in rate limit to every code path that checks a password')"
+    },
+    {
+      "fala": 21,
+      "afirmacao": "A ideia ficou famosa com um artigo do Bruce Schneier, chamado Attack Trees, publicado em mil novecentos e noventa e nove na Dr. Dobb's Journal.",
+      "veredito": "correta",
+      "fonte": "Schneier, Attack Trees, Dr. Dobb's Journal, dezembro de 1999 (referencias_base: schneier-arvores). A fala não diz que ele inventou a técnica."
+    },
+    {
+      "fala": 21,
+      "afirmacao": "A árvore tem na raiz o objetivo de quem ataca. Abaixo da raiz, os jeitos diferentes de chegar nesse objetivo. [...] até chegar nas folhas, que são ações concretas.",
+      "veredito": "correta",
+      "fonte": "Schneier, Attack Trees (1999)"
+    },
+    {
+      "fala": 23,
+      "afirmacao": "O exemplo dele é um cofre. A raiz é abrir o cofre. Embaixo dela, abrir a fechadura sem a combinação, descobrir a combinação, cortar o cofre, ou se aproveitar de um cofre mal instalado. E descobrir a combinação se quebra em mais coisas, como achar a combinação anotada em algum lugar ou conseguir a combinação de quem sabe.",
+      "veredito": "correta",
+      "fonte": "Schneier, Attack Trees (1999): Open Safe -> Pick Lock, Learn Combo, Cut Open Safe, Install Improperly; Learn Combo -> Find Written Combo, Get Combo From Target"
+    },
+    {
+      "fala": 27,
+      "afirmacao": "O nó OU quer dizer que qualquer um dos filhos basta.",
+      "veredito": "correta",
+      "fonte": "Schneier, Attack Trees (1999); Shostack, Threat Modeling, cap. 4"
+    },
+    {
+      "fala": 29,
+      "afirmacao": "O nó E quer dizer que eu preciso de todos os filhos juntos. No próprio exemplo do Schneier, escutar a combinação precisa de duas coisas: estar ouvindo a conversa E fazer a pessoa dizer a combinação.",
+      "veredito": "correta",
+      "fonte": "Schneier, Attack Trees (1999): Eavesdrop = Listen to Conversation AND Get Target to State Combo"
+    },
+    {
+      "fala": 33,
+      "afirmacao": "O próprio alerta lista essas precondições: a aplicação precisa usar login por senha, e quem ataca precisa saber o e-mail ou o identificador da conta. [...] E o alerta ainda diz que quem mais corre risco são as contas com senha fraca ou repetida.",
+      "veredito": "correta",
+      "fonte": "https://github.com/advisories/GHSA-8294-qrgq-r2pw (Preconditions; 'Most at risk: accounts with weak or reused passwords')"
+    },
+    {
+      "fala": 35,
+      "afirmacao": "Num nó E, você corta um filho e o galho inteiro cai. Num nó OU, você precisa cortar todos os filhos, senão o atacante passa pelo que sobrou.",
+      "veredito": "correta",
+      "fonte": "Semântica de nós AND/OR em Schneier, Attack Trees (1999)"
+    },
+    {
+      "fala": 37,
+      "afirmacao": "O Adam Shostack, no livro Threat Modeling: Designing for Security, no capítulo quatro, mostra que dá pra representar a árvore como desenho ou como um esboço em texto, com recuo.",
+      "veredito": "correta",
+      "fonte": "Shostack, Threat Modeling, cap. 4, 'Representing a Tree' (graphical e outline)"
+    },
+    {
+      "fala": 39,
+      "afirmacao": "você decide a representação, cria o nó raiz, cria os nós filhos, pensa se a árvore está completa, poda o que não faz sentido e confere se a apresentação ficou clara.",
+      "veredito": "correta",
+      "fonte": "Shostack, Threat Modeling, cap. 4, 'Creating New Attack Trees' (seis passos, de 'Decide on a representation' a 'Check the presentation')"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "Spoofing, que é se passar por outro. Tampering, que é adulterar. Repudiation, que é negar que fez. Information disclosure, que é vazar informação. Denial of service, que é derrubar. E elevation of privilege, que é ganhar poder que não devia.",
+      "veredito": "correta",
+      "fonte": "Shostack, Threat Modeling, cap. 3; conhecimento consolidado sobre STRIDE"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "O terceiro alerta tinha uma variante assim, né? Dava pra colocar qualquer número de telefone na própria conta como verificado, sem ter acesso a ele.",
+      "veredito": "correta",
+      "fonte": "https://github.com/advisories/GHSA-v5f6-vr9p-5pr6 (Variant)"
+    },
+    {
+      "fala": 49,
+      "afirmacao": "No apêndice B do livro ele traz árvores de ameaça prontas, organizadas pelas letras do STRIDE.",
+      "veredito": "correta",
+      "fonte": "Shostack, Threat Modeling, apêndice B, 'STRIDE Threat Trees' (conferido no currículo)"
+    },
+    {
+      "fala": 53,
+      "afirmacao": "O Schneier propõe atribuir valores às folhas. Pode ser se é possível ou impossível, se precisa de equipamento especial, ou quanto custa pro atacante.",
+      "veredito": "correta",
+      "fonte": "Schneier, Attack Trees (1999)"
+    },
+    {
+      "fala": 55,
+      "afirmacao": "No exemplo do cofre, ele usa dinheiro. [...] Num nó OU, o custo do nó é o do filho mais barato, porque o atacante escolhe o mais barato. Num nó E, o custo é a soma dos filhos, porque ele precisa fazer todos.",
+      "veredito": "correta",
+      "fonte": "Schneier, Attack Trees (1999); nota do currículo: OU vale o filho mais barato, E vale a soma"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "saber o e-mail custa um [...] custa, sei lá, cinco. Chutar até acertar uma senha fraca custa três. É nó E, então soma: nove.",
+      "veredito": "correta",
+      "fonte": "Aritmética: 1 + 5 + 3 = 9, regra do nó E de Schneier"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "A raiz é nó OU. Então fica com o filho mais barato. Dois. O log.",
+      "veredito": "correta",
+      "fonte": "Filhos com custo 9, 6, 7 e 2; mínimo = 2"
+    },
+    {
+      "fala": 63,
+      "afirmacao": "se você corrigir o log, a raiz não vai pra infinito. Ela vai pro próximo mais barato, que é o código, com seis.",
+      "veredito": "correta",
+      "fonte": "Filhos restantes 9, 6 e 7; mínimo = 6"
+    },
+    {
+      "fala": 65,
+      "afirmacao": "O Schneier fala dessa ideia de comparar os custos com o que cada tipo de atacante está disposto a gastar.",
+      "veredito": "correta",
+      "fonte": "Schneier, Attack Trees (1999), seção sobre perfis de atacante; nota do currículo"
+    },
+    {
+      "fala": 71,
+      "afirmacao": "no caso da notícia, a correção de verdade não foi um limite a mais num endpoint. Foi aplicar o limite em todo caminho que confere senha.",
+      "veredito": "imprecisa",
+      "correcao": "O alerta só diz que a falha era o limite não valer em todo caminho e que a correção é atualizar para a 0.0.99; ele não descreve o que o patch mudou. Dizer como inferência: 'a correção precisava fazer o limite valer em todo caminho que confere senha, porque a falha era justamente ele não valer'.",
+      "fonte": "https://github.com/advisories/GHSA-8294-qrgq-r2pw"
+    },
+    {
+      "fala": 73,
+      "afirmacao": "o próprio Shostack é sincero sobre isso no capítulo quatro. A minha leitura é que árvores são ótimas pra pensar sobre um objetivo específico e pra comunicar, mas criar uma árvore nova do zero, boa e completa, é difícil.",
+      "veredito": "correta",
+      "fonte": "Shostack, Threat Modeling, cap. 4, 'Perspective on Attack Trees'; o restante está marcado como leitura da persona"
+    },
+    {
+      "fala": 84,
+      "afirmacao": "Se você ainda não trabalha na área, abra a pasta votos do repositório do Pebacast, no GitHub, que é o Worker que recebe os votos do site, coloque na raiz inflar o placar de um episódio com votos falsos e faça o mesmo exercício.",
+      "veredito": "correta",
+      "fonte": "Pasta votos/ existe no repositório lucas-jdev/pebacast (wrangler.toml: Worker pebacast-votos na Cloudflare com D1); exercício feito só com leitura de código aberto"
+    },
+    {
+      "fala": 87,
+      "afirmacao": "O próximo episódio da saga Segurança é sobre autenticação: senha, autenticação de múltiplos fatores e passkeys.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/seguranca.yaml: se-007 'Autenticação: senha, MFA e passkeys'"
+    }
+  ]
+}
