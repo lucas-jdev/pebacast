@@ -1,0 +1,339 @@
+{
+  "episodio": "co-006",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Que alegria ter você de volta no fone de ouvido! Bem-vindo ao Pebacast, o podcast pra quem estuda arquitetura de software. Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o assunto é o portfólio de aplicações: como decidir o que a empresa mantém, o que migra e o que aposenta."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o sexto episódio da saga Corporativa. No episódio passado a gente viu os estágios de maturidade da arquitetura de uma empresa, e alguns episódios atrás desenhou o mapa de capacidades de negócio, que vai voltar hoje com força. E quem está comigo de novo é o Otávio, arquiteto corporativo com vinte e cinco anos de carreira, que já foi gerente de TI de uma seguradora e coordenou a arquitetura de um órgão público na digitalização de serviços. Otávio, bem-vindo de volta."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Obrigado, Davi. E um abraço a você que está ouvindo, seja no ônibus, seja lavando a louça."
+    },
+    {
+      "persona": "davi",
+      "texto": "Hoje o caso é hipotético, então vou pedir pra você imaginar comigo. Imagine uma rede de farmácias que cresceu comprando redes regionais. Cada compra trouxe junto os sistemas da empresa comprada. Resultado: umas duzentas aplicações, três programas de fidelidade diferentes, dois sistemas de estoque e um sistema de gestão antigo cujo fornecedor avisou que vai encerrar o suporte."
+    },
+    {
+      "persona": "otavio",
+      "texto": "E imagino que a diretoria chegou com um pedido simples."
+    },
+    {
+      "persona": "davi",
+      "texto": "Simples demais. Cortar o custo de TI. E aí, na reunião, alguém fala: vamos levar tudo pra nuvem de uma vez. Confesso que essa seria a minha proposta também. Lift and shift, tira tudo do data center, desliga as máquinas velhas, para de pagar manutenção de hardware. Parece óbvio, não parece?",
+      "estilo": "empolgado"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Parece. E eu não vou dizer que está errado antes de te fazer umas perguntas. Primeira: quantas dessas duzentas aplicações alguém ainda usa?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Não sei. A gente imagina que todas, senão não estariam lá."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Segunda: dos três programas de fidelidade, qual a empresa quer manter daqui a três anos?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Também não sei. Provavelmente cada diretoria regional defende o seu."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Terceira: quanto custa, por ano, manter o sistema de gestão antigo vivo? Licença, gente, servidor, o contrato de suporte estendido."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Você está dizendo que, se eu migrar tudo sem saber essas respostas, eu levo o problema junto pra nuvem."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Exatamente. Se você migra uma aplicação que ninguém usa, você continua pagando por ela, só que agora em outro endereço, e às vezes num aluguel mais caro. E os três programas de fidelidade continuam sendo três, com três integrações, três bases de clientes e três equipes. A nuvem pode ser um ótimo destino para algumas aplicações. Mas ela não responde à pergunta que vem antes: o que essa empresa precisa ter."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas aí qual é o primeiro passo? Porque eu sinto que você vai falar de planilha.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Vou falar de inventário, que às vezes começa numa planilha mesmo. E aqui eu gosto de pensar como um urbanista. Antes de decidir onde passa o metrô, a prefeitura precisa saber onde as pessoas moram, onde trabalham e quais ruas estão caindo aos pedaços. O inventário de aplicações é esse cadastro da cidade."
+    },
+    {
+      "persona": "davi",
+      "texto": "Mas inventário eu consigo com uma ferramenta de descoberta automática, não? Ela varre a rede e me devolve tudo que está rodando."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Ela te devolve servidores, processos e portas abertas. Isso ajuda, mas não basta. A ferramenta não sabe quem é o dono da aplicação, nem a que processo de negócio ela serve, nem se as lojas reclamam dela todo dia. Um inventário útil para decisão tem informação de negócio, e essa informação está na cabeça das pessoas."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como se tira isso da cabeça das pessoas?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Tem um material que eu recomendo muito, e que é aberto: The Application Rationalization Playbook, publicado pelo Federal CIO Council, o conselho de executivos de tecnologia do governo federal americano, junto com a comunidade de prática de nuvem e infraestrutura. Foi escrito para órgãos de governo, mas, na minha opinião, serve para qualquer organização grande. Depois de definir o escopo, o caminho que ele propõe passa por um questionário enviado aos donos de cada aplicação."
+    },
+    {
+      "persona": "davi",
+      "texto": "Um questionário. Só isso?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Só isso não. O Playbook pede, no mínimo, três coisas sobre cada aplicação: o valor de negócio, a adequação técnica e o custo total. E ele não confia só na resposta do dono. As respostas são conferidas contra os inventários que a organização já tem, e o próprio Playbook dá exemplos de onde procurar, como a base de gerenciamento de configuração, os contratos de licença e os planos de continuidade de negócio."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. O dono diz que a aplicação dele é usada por todo mundo, e a licença mostra que tem doze usuários ativos.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Acontece mais do que você imagina. E tem um detalhe importante do Playbook: o resultado vira o inventário oficial, que passa a receber cada aplicação nova. Não é um exercício que se faz uma vez e se guarda na gaveta. Se for feito uma vez só, daqui a dois anos o mapa já não corresponde à cidade."
+    },
+    {
+      "persona": "davi",
+      "texto": "E onde entra o TOGAF nisso? Porque eu sei que ele aparece toda vez que alguém fala de arquitetura corporativa."
+    },
+    {
+      "persona": "otavio",
+      "texto": "O The TOGAF Standard, do The Open Group, trata disso na fase de arquitetura de aplicações do ciclo de desenvolvimento dele, o ADM. Ali, o portfólio de aplicações aparece como um catálogo, guardado no repositório de arquitetura, e não como um documento solto. E o TOGAF pede uma coisa que eu acho a mais valiosa de todas: ligar cada aplicação aos serviços de negócio que ela sustenta. Mas eu sempre aviso: não é para aplicar o TOGAF como receita, passo a passo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ligar a aplicação ao negócio. É aí que volta o mapa de capacidades, né?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "É aí. Para cada aplicação, eu faço a pergunta de sempre: isso serve a qual capacidade do negócio? Na nossa rede de farmácias, os três programas de fidelidade servem à mesma capacidade, que é gerenciar o relacionamento com o cliente. Quando você coloca as aplicações em cima do mapa de capacidades, a duplicação salta aos olhos. Três aplicações empilhadas na mesma caixinha."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso me lembra uma história sua. Você já contou que viu quatro sistemas de cadastro de clientes numa empresa só."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Vi. Quatro sistemas, cada um defendido por uma diretoria. E cada diretoria tinha um argumento razoável. Um era mais rápido, outro tinha um campo que o outro não tinha, outro já estava integrado com o faturamento. O problema é que, juntos, eles faziam o cliente existir quatro vezes, com quatro endereços diferentes. Ninguém estava errado sozinho. O erro estava no portfólio."
+    },
+    {
+      "persona": "davi",
+      "texto": "Beleza, então eu tenho o inventário. Duzentas linhas na planilha, cada uma com dono, capacidade e custo. E agora? Como eu decido o que fazer com cada uma?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Agora você classifica. E a ideia mais útil aqui é olhar cada aplicação por dois eixos separados. Um é o valor de negócio. O outro é a saúde técnica, que o Playbook chama de adequação técnica."
+    },
+    {
+      "persona": "davi",
+      "texto": "Por que separados? Não dava pra dar uma nota única, tipo de zero a dez?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Porque uma nota única esconde a decisão. Uma aplicação pode ser vital para o negócio e estar tecnicamente podre. Outra pode ser moderna, bem feita, e não servir para quase nada. Se você mistura as duas coisas, elas viram um cinco e meio, e o cinco e meio não te diz o que fazer."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, e o que entra em cada eixo?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "O Playbook dá uma lista de critérios. No valor de negócio, entram coisas como a efetividade, a criticidade para a missão, o uso, a complexidade e a usabilidade. Na parte técnica, entram o atendimento aos requisitos, as versões em uso, as dependências, a escalabilidade e a segurança. E ele diz uma coisa que eu acho muito honesta: cada organização define os próprios pesos. Não existe um modelo único que serve para todo mundo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso me incomoda um pouco, pra ser sincero. Se cada um define o peso, não vira tudo político? A diretoria que grita mais coloca peso alto no critério que favorece o sistema dela."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Vira político, sim, e não tem como fugir disso. A pergunta é se a política acontece às claras ou escondida. Quando os pesos são combinados antes de qualquer aplicação ser avaliada, e escritos, a briga acontece uma vez, sobre os critérios. Quando não existem pesos, a briga acontece em cada aplicação, e quem grita mais ganha toda vez."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Com os dois eixos você tem um quadro de quatro quadrantes. O Playbook dá nome a eles com quatro palavras em inglês: Reward, Refresh, Review e Remove. Eu, por gosto pessoal, prefiro falar com quatro verbos, que são os do desafio de hoje, e não são uma tradução do Playbook: investir, migrar, manter e aposentar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Me explica cada um com a farmácia, porque assim eu fixo melhor."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Vamos lá. Valor alto e saúde boa: investir. É a aplicação que o negócio precisa e que está bem cuidada, então vale colocar dinheiro para ela crescer. Na nossa farmácia, talvez o aplicativo de vendas que as lojas usam todo dia."
+    },
+    {
+      "persona": "davi",
+      "texto": "Esse é fácil. E o valor alto com saúde ruim?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Esse é o mais delicado: migrar ou modernizar. É o sistema de gestão antigo, cujo suporte vai acabar. Ele é vital, as lojas não abrem sem ele, mas tecnicamente está no fim da vida. Não dá para desligar, e não dá para deixar como está."
+    },
+    {
+      "persona": "davi",
+      "texto": "E migrar aqui pode ser ir pra nuvem, finalmente!",
+      "estilo": "animado"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Pode ser, mas não precisa ser. Migrar pode ser trocar por um produto de mercado, reescrever, mudar de plataforma ou absorver a função em outro sistema que a empresa já tem. A nuvem é uma das opções, não a definição da palavra."
+    },
+    {
+      "persona": "davi",
+      "texto": "Anotado. E valor baixo com saúde boa?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Esse eu chamo de manter, no sentido de tolerar. A aplicação funciona, não dá trabalho, mas também não move o negócio. Você não investe nela, só deixa rodando enquanto o custo for baixo, e revisa de tempos em tempos. Talvez o sistema que gera um relatório que só um departamento usa."
+    },
+    {
+      "persona": "davi",
+      "texto": "E por último, valor baixo e saúde ruim."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Aposentar. E aqui eu acho que estão dois dos três programas de fidelidade. Eles servem à mesma capacidade que o terceiro, e manter os três custa caro e confunde o cliente."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, mas isso não é óbvio demais? Se a aplicação tem pouco valor e está ruim, todo mundo concorda em desligar."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Você acha? Me diz, na sua empresa, quando foi a última vez que alguém desligou um sistema?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Nossa. Boa pergunta. Eu acho que nunca vi isso acontecer. A gente sempre sobe coisa nova. Desligar, eu não lembro.",
+      "estilo": "surpreso, mais devagar"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Pois é. E é aí que entra o terceiro ponto de hoje, que é o custo de nunca aposentar nada. O Gregor Hohpe tem um livro, The Software Architect Elevator, e o capítulo doze tem um título que eu adoro: If You Never Kill Anything, You Will Live Among Zombies. Se você nunca mata nada, você vai viver entre zumbis."
+    },
+    {
+      "persona": "davi",
+      "texto": "Zumbis! Gostei. Mas o que é um sistema zumbi?",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "otavio",
+      "texto": "É o sistema que não está nem vivo nem morto. Ninguém investe nele, ninguém tem coragem de desligar, e ele fica ali, meio vivo, consumindo atenção da equipe. Precisa de atualização de segurança, precisa de alguém que lembre como ele funciona, quebra numa sexta-feira à noite."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso me lembra a gente no trabalho. Tem um serviço de rastreio antigo que só três clientes usam, e toda migração de versão do Java vira um drama por causa dele."
+    },
+    {
+      "persona": "otavio",
+      "texto": "É o retrato. E o Hohpe faz uma distinção que ajuda muito a conversar com a diretoria: o orçamento de TI se divide entre manter o que existe rodando, o famoso run, e mudar, construir coisa nova, o change. Cada sistema que nunca é aposentado empurra mais dinheiro para o run. Na minha experiência, a empresa que nunca desliga nada vai sentindo que a TI fica mais lenta a cada ano, sem entender por quê."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então legado é sempre ruim?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Não, e o Hohpe também é cuidadoso com isso. O legado muitas vezes é o sistema que ainda faz o trabalho importante e que paga as contas. Chamar tudo que é velho de lixo é tão errado quanto nunca desligar nada. O que está em jogo é decidir, com critério, e não deixar a decisão acontecer por omissão."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o Playbook fala desse custo também?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Fala. Ele lembra que aplicação legada, fora do horizonte de suporte, tende a aumentar o custo e o risco de vulnerabilidade de segurança. É o caso do nosso sistema de gestão: quando o fornecedor para de corrigir falhas, cada falha nova fica aberta. E o Playbook também aponta as compras redundantes, quando áreas diferentes pagam por soluções que fazem a mesma coisa. Os três programas de fidelidade são exatamente isso."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, e como se evita virar uma cidade de zumbis?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Uma ideia que o Hohpe defende é a obsolescência planejada. Quando você coloca um sistema no ar, você já pensa em como ele vai sair. Em urbanismo seria construir o viaduto sabendo quando e como ele pode ser demolido, em vez de descobrir isso quando ele começa a rachar. E, para mim, um bom roadmap mostra o que deixa de existir, e não só o que entra. Se o seu plano de três anos só tem setinhas de coisa nova, ele está desenhando uma cidade que só cresce."
+    },
+    {
+      "persona": "davi",
+      "texto": "Gostei. Agora deixa eu fazer o papel do chato. Aposentar também custa, né? Não é só apertar um botão."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Custa, e muito. E é por isso que a gente precisa olhar os trade-offs com honestidade. Aposentar uma aplicação exige migrar os dados que importam, guardar o que a lei manda guardar, refazer integrações, treinar as pessoas no sistema que fica e, talvez a parte mais difícil, convencer a diretoria que perde o sistema dela."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então às vezes compensa deixar o zumbi quieto?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Às vezes compensa, sim. Se o custo de manter é baixo e o custo de aposentar é alto, tolerar pode ser a decisão certa por um tempo. O que eu não aceito é a decisão de não decidir. Tolerar precisa ser uma escolha escrita, com motivo e com data para revisar, e não um esquecimento."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o inventário também tem custo, né? Duzentas aplicações, questionário pra cada dono, conferência com licença..."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Tem. Fazer o inventário consome tempo de gente que está ocupada, e as respostas vêm incompletas. Por isso eu começo pequeno. Não precisa ter cinquenta campos por aplicação no primeiro mês. Dono, capacidade que ela serve, custo aproximado e as duas notas já permitem as primeiras decisões. Um inventário perfeito que nunca termina vale menos que um inventário simples que já está ajudando."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a proposta de levar tudo pra nuvem, ela morre?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Ela muda de lugar. Depois do inventário e da classificação, a nuvem vira uma das ferramentas da coluna migrar. Você leva para lá o que faz sentido levar, depois de aposentar o que não precisa mais existir. Aí o corte de custo que a diretoria pediu aparece de verdade, porque você parou de pagar pelo que não usa, em vez de pagar por ele num lugar novo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu tentar resumir com as minhas palavras, então. Primeiro, antes de qualquer migração, a empresa precisa de um inventário que sirva pra decidir. Não é só a lista de servidores que a ferramenta acha. É saber quem é o dono de cada aplicação, a que capacidade do negócio ela serve, quanto custa, e conferir o que os donos dizem contra licenças, contratos e a base de configuração. E esse inventário fica vivo, recebendo cada aplicação nova."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Perfeito até aqui."
+    },
+    {
+      "persona": "davi",
+      "texto": "Segundo, cada aplicação recebe duas notas separadas, uma de valor de negócio e outra de saúde técnica, com pesos que a organização combina antes, às claras. Com as duas notas, ela cai num de quatro destinos: investir, quando vale muito e está saudável; migrar, quando vale muito e está doente; manter sem investir, quando vale pouco mas não dá trabalho; e aposentar, quando vale pouco e está ruim. E migrar não quer dizer obrigatoriamente nuvem."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Isso."
+    },
+    {
+      "persona": "davi",
+      "texto": "E terceiro, nunca aposentar nada também tem preço. A empresa vai acumulando zumbis, o orçamento vai indo pra manter o que existe em vez de construir, o risco de segurança cresce nos sistemas sem suporte e aparecem compras repetidas. Aposentar custa caro, e às vezes tolerar é a escolha certa, mas tem que ser uma escolha, com data pra revisar, e não um esquecimento."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Você resumiu melhor do que eu falei, Davi.",
+      "estilo": "sorrindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "Que nada! Agora o desafio de hoje. Liste cinco aplicações da sua empresa e dê a cada uma uma nota de valor de negócio e outra de saúde técnica. Com elas, classifique cada aplicação em manter, investir, migrar ou aposentar, e diga quanto custa manter viva a que você aposentaria. E se você ainda não trabalha na área, abra o repositório do Pebacast no GitHub, no endereço lucas jdev barra pebacast, e leia o diagrama de contêineres no documento do C4, na pasta docs. Escolha cinco contêineres, como o pipeline de publicação, o site, a API de votos, o watchdog e o Pebamotion, dê as duas notas a cada um e diga qual você aposentaria e o que deixaria de funcionar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Otávio, muito obrigado mais uma vez. Saio daqui com vontade de perguntar no trabalho qual foi o último sistema que a gente desligou."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Obrigado a você, Davi, e a quem ouviu até aqui. Faça essa pergunta mesmo. A resposta diz muito sobre a saúde da sua cidade."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o próximo episódio da saga Corporativa é sobre a Lei de Conway, a ideia de que a arquitetura de um sistema acaba copiando a estrutura de comunicação da organização que o constrói. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Um abraço do Pebacast, e até a próxima!"
+    }
+  ],
+  "desafio": "Liste cinco aplicações da sua empresa e dê a cada uma uma nota de valor de negócio e outra de saúde técnica. Com elas, classifique cada aplicação em manter, investir, migrar ou aposentar e diga quanto custa manter viva a que você aposentaria.",
+  "desafio_iniciante": "Abra o docs/c4-negocio.md no repositório do Pebacast, em github.com/lucas-jdev/pebacast, e escolha cinco contêineres do diagrama, como o Pipeline de publicação, o Site e feed, a API de votos, o Watchdog e o Pebamotion. Dê a cada um uma nota de valor e outra de saúde técnica e diga qual você aposentaria e o que deixaria de funcionar.",
+  "fontes": [
+    "The Application Rationalization Playbook: An Agency Guide to Portfolio Management, Federal CIO Council e Cloud & Infrastructure Community of Practice, seções 1.3, 2.1 a 2.3, 3.1, 3.3, 5.2, 6.1 e Apêndice 1",
+    "The TOGAF Standard, The Open Group, 10ª edição, ADM 7.3.1.1 a 7.3.1.3 e 7.3.2",
+    "The Software Architect Elevator, Gregor Hohpe, cap. 12"
+  ]
+}

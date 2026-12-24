@@ -1,0 +1,231 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "1e374eff90e8de3197ee93d50a2b41bd0bd035c4657c07c1cbb4505a3f09a01e",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Este é o sexto episódio da saga Corporativa. No episódio passado a gente viu os estágios de maturidade da arquitetura de uma empresa, e alguns episódios atrás desenhou o mapa de capacidades de negócio",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/corporativa.yaml: co-003, co-005 e co-006"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "o Otávio, arquiteto corporativo com vinte e cinco anos de carreira, que já foi gerente de TI de uma seguradora e coordenou a arquitetura de um órgão público na digitalização de serviços",
+      "veredito": "correta",
+      "fonte": "curriculum/personas/otavio.yaml"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "Hoje o caso é hipotético, então vou pedir pra você imaginar comigo. Imagine uma rede de farmácias que cresceu comprando redes regionais.",
+      "veredito": "correta",
+      "fonte": "episodios/co-006/noticia.json (tipo hipotetico): o roteiro apresenta o caso como hipotético"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "umas duzentas aplicações, três programas de fidelidade diferentes, dois sistemas de estoque e um sistema de gestão antigo cujo fornecedor avisou que vai encerrar o suporte",
+      "veredito": "correta",
+      "fonte": "episodios/co-006/noticia.json"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "Cortar o custo de TI. E aí, na reunião, alguém fala: vamos levar tudo pra nuvem de uma vez.",
+      "veredito": "correta",
+      "fonte": "episodios/co-006/noticia.json"
+    },
+    {
+      "fala": 12,
+      "afirmacao": "Se você migra uma aplicação que ninguém usa, você continua pagando por ela, só que agora em outro endereço, e às vezes num aluguel mais caro.",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado sobre lift and shift; Playbook, 3.1 e 6.1 (racionalizar antes de migrar)"
+    },
+    {
+      "fala": 16,
+      "afirmacao": "Ela te devolve servidores, processos e portas abertas. [...] A ferramenta não sabe quem é o dono da aplicação, nem a que processo de negócio ela serve",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado sobre ferramentas de descoberta; Playbook, 2.1 a 2.3 (informação de negócio vem dos donos)"
+    },
+    {
+      "fala": 18,
+      "afirmacao": "The Application Rationalization Playbook, publicado pelo Federal CIO Council, o conselho de executivos de tecnologia do governo federal americano, junto com a comunidade de prática de nuvem e infraestrutura. Foi escrito para órgãos de governo",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/corporativa.yaml, referencias_base app-rat-playbook (Federal CIO Council e Cloud & Infrastructure Community of Practice; 'An Agency Guide')"
+    },
+    {
+      "fala": 18,
+      "afirmacao": "O caminho que ele propõe começa com um questionário enviado aos donos de cada aplicação.",
+      "veredito": "imprecisa",
+      "correcao": "O Playbook não começa pelo envio do questionário: o primeiro passo define o escopo e prepara a coleta (1.3 traz o conteúdo mínimo do questionário), e o envio aos donos vem no passo seguinte (2.1). Diga algo como 'depois de definir o escopo, ele propõe um questionário enviado aos donos de cada aplicação', ou só 'o caminho que ele propõe passa por um questionário'.",
+      "fonte": "curriculum/sagas/corporativa.yaml, notas do co-006 (1.3 e 2.1 a 2.3). O PDF em cio.gov não pôde ser aberto nesta sessão (host bloqueado), então a ordem exata dos passos não foi conferida no original"
+    },
+    {
+      "fala": 20,
+      "afirmacao": "O Playbook pede, no mínimo, três coisas sobre cada aplicação: o valor de negócio, a adequação técnica e o custo total.",
+      "veredito": "correta",
+      "fonte": "Playbook, 1.3 (business value, technical fit e total cost of ownership), conferido em curriculum/sagas/corporativa.yaml"
+    },
+    {
+      "fala": 20,
+      "afirmacao": "As respostas são conferidas contra os inventários que a organização já tem, e o próprio Playbook dá exemplos de onde procurar, como a base de gerenciamento de configuração, os contratos de licença e os planos de continuidade de negócio.",
+      "veredito": "correta",
+      "fonte": "Playbook, 2.2 e Apêndice 1 (CMDB, licenças, planos de continuidade), conferido em curriculum/sagas/corporativa.yaml"
+    },
+    {
+      "fala": 22,
+      "afirmacao": "o resultado vira o inventário oficial, que passa a receber cada aplicação nova. Não é um exercício que se faz uma vez e se guarda na gaveta.",
+      "veredito": "correta",
+      "fonte": "Playbook, 2.3, conferido em curriculum/sagas/corporativa.yaml"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "O The TOGAF Standard, do The Open Group, trata disso na fase de arquitetura de aplicações do ciclo de desenvolvimento dele, o ADM. Ali, o portfólio de aplicações aparece como um catálogo, guardado no repositório de arquitetura",
+      "veredito": "correta",
+      "fonte": "TOGAF 10, ADM, fase C (Information Systems Architectures, arquitetura de aplicações), 7.3.1.2 e 7.3.2 (Application Portfolio Catalog no repositório)"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "E o TOGAF pede uma coisa que eu acho a mais valiosa de todas: ligar cada aplicação aos serviços de negócio que ela sustenta.",
+      "veredito": "correta",
+      "fonte": "TOGAF 10, ADM 7.3.1.3, conferido em curriculum/sagas/corporativa.yaml"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "Quando você coloca as aplicações em cima do mapa de capacidades, a duplicação salta aos olhos.",
+      "veredito": "correta",
+      "fonte": "TOGAF 10, ADM 7.3.1.1 (relacionar aplicações a capacidades e remover funcionalidade duplicada); co-003"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "Vi. Quatro sistemas, cada um defendido por uma diretoria.",
+      "veredito": "correta",
+      "fonte": "curriculum/personas/otavio.yaml (histórico da persona)"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "O outro é a saúde técnica, que o Playbook chama de adequação técnica.",
+      "veredito": "correta",
+      "fonte": "Playbook, 1.3 e 6.1 (technical fit)"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "No valor de negócio, entram coisas como a efetividade, a criticidade para a missão, o uso, a complexidade e a usabilidade. Na parte técnica, entram o atendimento aos requisitos, as versões em uso, as dependências, a escalabilidade e a segurança.",
+      "veredito": "correta",
+      "fonte": "Playbook, 1.3, conferido em curriculum/sagas/corporativa.yaml"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "cada organização define os próprios pesos. Não existe um modelo único que serve para todo mundo.",
+      "veredito": "correta",
+      "fonte": "Playbook, 5.2, conferido em curriculum/sagas/corporativa.yaml"
+    },
+    {
+      "fala": 37,
+      "afirmacao": "O Playbook dá nome a eles com quatro palavras em inglês: Reward, Refresh, Review e Remove. Eu costumo traduzir para quatro verbos, que são os do desafio de hoje: investir, manter, migrar e aposentar.",
+      "veredito": "imprecisa",
+      "correcao": "Os nomes do Playbook estão certos, mas os verbos não são uma tradução deles. Ditas lado a lado, as duas listas fazem o ouvinte parear Refresh com manter e Review com migrar. No Playbook, Refresh é o quadrante de valor alto com adequação técnica baixa (o 'migrar' do episódio) e Review é o de valor baixo com adequação alta (o 'manter' do episódio). Além disso, investir, manter, migrar e aposentar vêm de outro modelo, o TIME (Tolerate, Invest, Migrate, Eliminate). Diga, por exemplo: 'O Playbook dá nome a eles com Reward, Refresh, Review e Remove. Eu prefiro quatro verbos mais diretos, que são os do desafio: investir, migrar, manter e aposentar', e mantenha a ordem dos dois quadrantes do meio igual nas duas listas, ou fale de cada quadrante com o nome do Playbook ao lado do verbo.",
+      "fonte": "Playbook, 6.1 (Reward, Refresh, Review e Remove nos eixos valor de negócio x adequação técnica), conferido em curriculum/sagas/corporativa.yaml; nota do currículo: 'Manter do desafio é o Tolerate' do TIME (Gartner), que o Playbook não cita. O mapeamento de cada quadrante foi conferido de memória, porque o PDF em cio.gov não abriu nesta sessão"
+    },
+    {
+      "fala": 39,
+      "afirmacao": "Valor alto e saúde boa: investir. É a aplicação que o negócio precisa e que está bem cuidada, então vale colocar dinheiro para ela crescer.",
+      "veredito": "correta",
+      "fonte": "Playbook, 6.1 (Reward: valor alto e adequação alta); TIME (Invest)"
+    },
+    {
+      "fala": 41,
+      "afirmacao": "Esse é o mais delicado: migrar ou modernizar. [...] Ele é vital, as lojas não abrem sem ele, mas tecnicamente está no fim da vida.",
+      "veredito": "correta",
+      "fonte": "Playbook, 6.1 (valor alto e adequação baixa); TIME (Migrate)"
+    },
+    {
+      "fala": 43,
+      "afirmacao": "Migrar pode ser trocar por um produto de mercado, reescrever, mudar de plataforma ou absorver a função em outro sistema que a empresa já tem. A nuvem é uma das opções, não a definição da palavra.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/corporativa.yaml, co-006: não afirmar que migrar é necessariamente ir para a nuvem; conhecimento consolidado"
+    },
+    {
+      "fala": 45,
+      "afirmacao": "Esse eu chamo de manter, no sentido de tolerar. A aplicação funciona, não dá trabalho, mas também não move o negócio. Você não investe nela, só deixa rodando enquanto o custo for baixo, e revisa de tempos em tempos.",
+      "veredito": "correta",
+      "fonte": "TIME (Tolerate: valor baixo e saúde técnica boa); Playbook, 6.1 (Review); a fala é declarada como escolha da persona"
+    },
+    {
+      "fala": 47,
+      "afirmacao": "Aposentar. E aqui eu acho que estão dois dos três programas de fidelidade.",
+      "veredito": "correta",
+      "fonte": "Playbook, 6.1 (Remove: valor baixo e adequação baixa); a aplicação ao caso hipotético é opinião declarada"
+    },
+    {
+      "fala": 51,
+      "afirmacao": "O Gregor Hohpe tem um livro, The Software Architect Elevator, e o capítulo doze tem um título que eu adoro: If You Never Kill Anything, You Will Live Among Zombies.",
+      "veredito": "correta",
+      "fonte": "The Software Architect Elevator, sumário da O'Reilly, cap. 12, conferido em curriculum/sagas/corporativa.yaml"
+    },
+    {
+      "fala": 53,
+      "afirmacao": "É o sistema que não está nem vivo nem morto. Ninguém investe nele, ninguém tem coragem de desligar, e ele fica ali, meio vivo, consumindo atenção da equipe.",
+      "veredito": "correta",
+      "fonte": "Hohpe, cap. 12 e artigo de 2015 em enterpriseintegrationpatterns.com (sistemas meio vivos que consomem a equipe)"
+    },
+    {
+      "fala": 55,
+      "afirmacao": "o Hohpe faz uma distinção que ajuda muito a conversar com a diretoria: o orçamento de TI se divide entre manter o que existe rodando, o famoso run, e mudar, construir coisa nova, o change. Cada sistema que nunca é aposentado empurra mais dinheiro para o run.",
+      "veredito": "correta",
+      "fonte": "Hohpe, cap. 12 e artigo de 2015 (run versus change; sistemas que não são desligados aumentam o run)"
+    },
+    {
+      "fala": 57,
+      "afirmacao": "O legado muitas vezes é o sistema que ainda faz o trabalho importante e que paga as contas.",
+      "veredito": "correta",
+      "fonte": "Hohpe, cap. 12 (o legado ainda cumpre função importante e costuma gerar receita), conferido em curriculum/sagas/corporativa.yaml"
+    },
+    {
+      "fala": 59,
+      "afirmacao": "Ele lembra que aplicação legada, fora do horizonte de suporte, tende a aumentar o custo e o risco de vulnerabilidade de segurança.",
+      "veredito": "correta",
+      "fonte": "Playbook, 3.1, conferido em curriculum/sagas/corporativa.yaml"
+    },
+    {
+      "fala": 59,
+      "afirmacao": "E o Playbook também aponta as compras redundantes, quando áreas diferentes pagam por soluções que fazem a mesma coisa.",
+      "veredito": "correta",
+      "fonte": "Playbook, 3.3, conferido em curriculum/sagas/corporativa.yaml"
+    },
+    {
+      "fala": 61,
+      "afirmacao": "Uma ideia que o Hohpe defende é a obsolescência planejada. Quando você coloca um sistema no ar, você já pensa em como ele vai sair.",
+      "veredito": "correta",
+      "fonte": "Hohpe, cap. 12 (planned obsolescence), conferido em curriculum/sagas/corporativa.yaml"
+    },
+    {
+      "fala": 63,
+      "afirmacao": "Aposentar uma aplicação exige migrar os dados que importam, guardar o que a lei manda guardar, refazer integrações, treinar as pessoas no sistema que fica",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado sobre descomissionamento de aplicações"
+    },
+    {
+      "fala": 72,
+      "afirmacao": "investir, quando vale muito e está saudável; migrar, quando vale muito e está doente; manter sem investir, quando vale pouco mas não dá trabalho; e aposentar, quando vale pouco e está ruim. E migrar não quer dizer obrigatoriamente nuvem.",
+      "veredito": "correta",
+      "fonte": "Playbook, 6.1; TIME; resumo coerente com as falas 39 a 47"
+    },
+    {
+      "fala": 74,
+      "afirmacao": "o orçamento vai indo pra manter o que existe em vez de construir, o risco de segurança cresce nos sistemas sem suporte e aparecem compras repetidas",
+      "veredito": "correta",
+      "fonte": "Hohpe, cap. 12 (run versus change); Playbook, 3.1 e 3.3"
+    },
+    {
+      "fala": 76,
+      "afirmacao": "abra o repositório do Pebacast no GitHub, no endereço lucas jdev barra pebacast, e leia o diagrama de contêineres no documento do C4, na pasta docs. Escolha cinco contêineres, como o pipeline de publicação, o site, a API de votos, o watchdog e o Pebamotion",
+      "veredito": "correta",
+      "fonte": "github.com/lucas-jdev/pebacast é público (API do GitHub: visibility public); docs/c4-negocio.md existe e traz os contêineres Pipeline de publicação, Site e feed, API de votos, Watchdog e Pebamotion. Não exige emprego, time nem sistema privado"
+    },
+    {
+      "fala": 79,
+      "afirmacao": "o próximo episódio da saga Corporativa é sobre a Lei de Conway, a ideia de que a arquitetura de um sistema acaba copiando o organograma da empresa",
+      "veredito": "imprecisa",
+      "correcao": "O próximo episódio (co-007) é mesmo sobre a Lei de Conway, mas a lei fala da estrutura de comunicação da organização, não do organograma: 'organizações que projetam sistemas produzem projetos que copiam as suas estruturas de comunicação'. Diga 'a ideia de que a arquitetura de um sistema acaba copiando o jeito como as equipes da empresa se comunicam'.",
+      "fonte": "Melvin E. Conway, 'How Do Committees Invent?', Datamation, 1968 (referência conway-1968 do currículo); curriculum/sagas/corporativa.yaml, co-007"
+    }
+  ]
+}
