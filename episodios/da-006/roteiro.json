@@ -1,0 +1,361 @@
+{
+  "episodio": "da-006",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Opa, que bom ter você com a gente, seja bem-vindo ao Pebacast, o podcast pra quem quer entender arquitetura de verdade! Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. E hoje o assunto é privacidade desde a modelagem: como a LGPD entra na arquitetura antes da primeira tabela existir."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o sexto episódio da saga Dados e Informação. A gente já discutiu governança, com a pergunta sobre quem é o dono do dado, e no último falou de data mesh e de dado como produto, onde ficou no ar a frase: dado pessoal não é um dado qualquer. E quem está aqui de novo é a Camila, arquiteta de dados com treze anos de carreira, que começou como administradora de banco de dados numa operadora de telecom e hoje cuida da governança de dados numa healthtech, onde a LGPD faz parte do dia a dia. Camila, bem-vinda!"
+    },
+    {
+      "persona": "camila",
+      "texto": "Oi, Davi! Oi, você que está ouvindo. Hoje quero te convencer de que privacidade é decisão de modelagem, e não carimbo do jurídico no fim do projeto."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então bora pro caso. No dia três de dezembro, a ANPD, a Agência Nacional de Proteção de Dados, publicou no site dela que abriu um processo administrativo sancionador contra a Secretaria de Educação do Paraná. O motivo é a coleta de biometria facial dos estudantes para registrar a frequência escolar."
+    },
+    {
+      "persona": "camila",
+      "texto": "Biometria facial pra fazer chamada. Quantas pessoas?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Cerca de um milhão de crianças e adolescentes, segundo a agência, e mais de cem mil colaboradores. A fiscalização começou em dois mil e vinte e quatro, e antes de abrir o processo a agência já tinha suspendido, como medida preventiva, o registro biométrico em toda a rede pública estadual."
+    },
+    {
+      "persona": "camila",
+      "texto": "E o que a agência apontou?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Tratamento em larga escala de dado sensível que seria desnecessário, desproporcional e excessivo. Falta de base legal adequada para dado sensível. Tratamento contrário ao melhor interesse das crianças e dos adolescentes. E a secretaria não demonstrou que os sistemas atendiam aos requisitos de segurança, de boas práticas e de governança, nem explicou como funciona o controle de acesso às fotos dos alunos que os professores tiraram com os próprios celulares."
+    },
+    {
+      "persona": "camila",
+      "texto": "A das fotos no celular do professor é a que mais me dói. E teve alguma conclusão sobre a finalidade?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Teve. Uma nota técnica da fiscalização concluiu que a finalidade, que é registrar a frequência, poderia ser alcançada por um método menos invasivo à privacidade dos alunos. E é bom dizer: o processo garante o direito de defesa. A secretaria tinha até quinze de dezembro pra se manifestar, e a própria agência diz que o processo não traz aplicação imediata de sanção."
+    },
+    {
+      "persona": "camila",
+      "texto": "Importante, porque ninguém foi condenado. Mas repara: a notícia não fala de vazamento. O centro do que a agência questiona são decisões de projeto. O que coletar, pra quê, de quem, e quem consegue acessar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso me deixou com a pulga atrás da orelha, porque lá na transportadora a gente está desenhando um aplicativo novo de entrega. E a ideia que ganhou a reunião foi reconhecimento facial."
+    },
+    {
+      "persona": "camila",
+      "texto": "Conta."
+    },
+    {
+      "persona": "davi",
+      "texto": "O entregador tira uma foto do rosto do destinatário, e o sistema compara com uma selfie cadastrada. Prova de entrega perfeita. E já que a gente vai mexer no modelo, guarda tudo: nome, CPF, telefone, endereço, data de nascimento, a localização do entregador o dia inteiro e um campo de observação livre. Dado é o novo petróleo, né? Um dia o time de dados vai querer. Aí, antes de subir pra produção, o jurídico revisa, a gente coloca um checkbox de consentimento, criptografa o banco, e a LGPD está resolvida.",
+      "estilo": "empolgado"
+    },
+    {
+      "persona": "camila",
+      "texto": "Você montou o bingo inteiro numa fala só. Tá, mas quem é o dono desse dado? E antes disso: pra que serve a foto do rosto?",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "Pra provar que a encomenda chegou na pessoa certa."
+    },
+    {
+      "persona": "camila",
+      "texto": "A pessoa certa é quem? O destinatário do pedido? E se ele pediu pra deixar com o porteiro? Com a vizinha? Com o filho?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Bom, aí a foto seria do porteiro."
+    },
+    {
+      "persona": "camila",
+      "texto": "E o porteiro tem selfie cadastrada no seu sistema?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Não. Então a comparação não funciona pra ele."
+    },
+    {
+      "persona": "camila",
+      "texto": "Então pra uma parte das entregas a biometria nem cumpre a finalidade que você deu pra ela. E me diz uma coisa: qual é o problema que vocês têm hoje com prova de entrega? Quantas reclamações de não recebi por mês?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Sinceramente, eu não sei o número. Sei que existe, porque o atendimento reclama."
+    },
+    {
+      "persona": "camila",
+      "texto": "Esse é o passo que quase todo time pula: escrever qual é o problema e a finalidade do dado antes de escolher a tecnologia. E a LGPD tem nome pra isso. No artigo sexto, ela lista os princípios que todo tratamento de dado pessoal deve observar. Os três primeiros são os que mais pesam na modelagem."
+    },
+    {
+      "persona": "davi",
+      "texto": "Me dá os três, devagar."
+    },
+    {
+      "persona": "camila",
+      "texto": "O primeiro é a finalidade: tratar o dado para propósitos legítimos, específicos, explícitos e informados ao titular, sem usar depois de forma incompatível com isso. O segundo é a adequação: o tratamento precisa ser compatível com as finalidades informadas, de acordo com o contexto. E o terceiro é a necessidade: limitar o tratamento ao mínimo necessário para realizar essas finalidades, com dados pertinentes, proporcionais e não excessivos."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Desnecessário, desproporcional e excessivo, que estava na notícia, é o terceiro princípio visto pelo avesso."
+    },
+    {
+      "persona": "camila",
+      "texto": "Exatamente, a notícia cita esse inciso. E repara como os três viram perguntas de modelagem. Finalidade: pra que existe essa coluna? Adequação: o uso que eu vou fazer bate com o que eu disse pra pessoa? Necessidade: existe um jeito de cumprir essa finalidade com menos dado, ou com um dado menos arriscado?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas aí tem uma coisa que eu não entendo. A gente vai pedir consentimento. Se a pessoa concordou, eu não posso guardar o que eu quiser?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Confusão comum. O consentimento é uma das hipóteses que autorizam o tratamento, mas os princípios do artigo sexto valem para qualquer tratamento, qualquer que seja a base. Um checkbox não transforma em necessário um dado que não é. E tem mais: com dado sensível, a lei é mais exigente."
+    },
+    {
+      "persona": "davi",
+      "texto": "E quais são os sensíveis? Porque CPF eu imagino que seja."
+    },
+    {
+      "persona": "camila",
+      "texto": "Não é, e esse erro eu corrijo toda semana. O artigo quinto define dado pessoal como informação relacionada a pessoa natural identificada ou identificável. CPF, nome, telefone, endereço, data de nascimento, tudo isso é dado pessoal. Dado pessoal sensível é uma categoria específica, que a lei lista: origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato ou a organização de caráter religioso, filosófico ou político, dado referente à saúde ou à vida sexual, dado genético ou biométrico, quando vinculado a uma pessoa natural. CPF não está nessa lista."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o rosto do meu destinatário, usado pra comparação, é biométrico."
+    },
+    {
+      "persona": "camila",
+      "texto": "É, e por isso entra na categoria sensível. Você ia trocar um problema de atendimento por um tratamento em larga escala de dado sensível de gente que só queria receber um pacote."
+    },
+    {
+      "persona": "davi",
+      "texto": "Visto assim, ficou feio. Mas e os outros campos? O resto é só dado pessoal comum, então tranquilo?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Todo dado pessoal merece cuidado, e o sensível merece mais. E o sensível aparece onde você não espera. Vou te contar um caso. Quando eu montei o primeiro data lake de uma rede de farmácias, a gente copiou a tabela de atendimento inteira, com um campo de observação livre que o balcão preenchia."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o que tinha lá?"
+    },
+    {
+      "persona": "camila",
+      "texto": "De tudo. Avisar a cliente quando chegar a insulina. Paciente com pressão alta, prefere ligar à tarde. No modelo era só um campo de texto, e ninguém tinha classificado aquilo como dado de saúde. E esse campo foi parar numa área do lago que o time de campanhas consultava."
+    },
+    {
+      "persona": "davi",
+      "texto": "E qual foi o estrago?"
+    },
+    {
+      "persona": "camila",
+      "texto": "A gente descobriu numa revisão de acesso, antes de qualquer incidente. Mas foram semanas para achar as cópias: o campo estava em três lugares, cada um com um dono diferente, ou nenhum. Apagar um dado que você espalhou custa muito mais do que não ter coletado."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o meu campo de observação no aplicativo de entrega..."
+    },
+    {
+      "persona": "camila",
+      "texto": "Vai receber tocar a campainha duas vezes, mas também morador com diabetes, avisar antes de chegar. Isso é dado referente à saúde, digitado por um entregador, num campo que ninguém classificou."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, então a solução é simples. A gente faz hash do CPF, e de tudo o que for identificador, e aí os dados ficam anonimizados. Resolve o lago também."
+    },
+    {
+      "persona": "camila",
+      "texto": "Esse é o segundo erro clássico. A ANPD tem um estudo preliminar sobre anonimização e pseudonimização, de dezembro de dois mil e vinte e três, de quando ela ainda se chamava Autoridade. E esse estudo trata o hash como técnica de pseudonimização, e não de anonimização."
+    },
+    {
+      "persona": "davi",
+      "texto": "E qual é a diferença, na prática?"
+    },
+    {
+      "persona": "camila",
+      "texto": "A diferença é se o dado continua sendo pessoal. O artigo doze diz que o dado anonimizado não é considerado dado pessoal, a não ser que a anonimização seja revertida com meios próprios ou possa ser revertida com esforços razoáveis. Já na pseudonimização, a associação com a pessoa continua possível com uma informação adicional que o controlador guarda separada. A própria lei define pseudonimização no artigo treze, para os efeitos daquele artigo, que trata de estudos em saúde pública."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o CPF com hash continua sendo dado pessoal."
+    },
+    {
+      "persona": "camila",
+      "texto": "Continua. Com a tabela de clientes, você calcula o hash de cada CPF e reencontra todo mundo. Pela lei, só o anonimizado deixa de ser dado pessoal. O pseudonimizado continua reversível pelo controlador, então continua sendo dado pessoal. Pseudonimizar é uma boa medida de proteção, mas não tira o dado do alcance da lei."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá. Mas aí eu volto pro meu plano original. A gente modela, e o jurídico revisa antes de subir. Isso não resolve?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Pensa no que o jurídico recebe nesse momento: o fluxo desenhado em volta da foto, o banco criado, a integração com o lago feita. Se ele disser que não pode, você refaz tudo. O mais comum é ele pedir um aviso de privacidade melhor, e o modelo ficar como está."
+    },
+    {
+      "persona": "davi",
+      "texto": "É o remendo."
+    },
+    {
+      "persona": "camila",
+      "texto": "É o remendo. E é contra isso que existe o privacy by design, termo da Ann Cavoukian, que ela resumiu num texto chamado Privacy by Design: The 7 Foundational Principles. Dois dos princípios dela resumem o episódio. Um diz que a privacidade deve ser proativa e preventiva, e não reativa e corretiva. O outro diz que ela deve estar embutida no design, e não ser acoplada depois, como um complemento."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a LGPD fala em privacy by design?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Não com esse nome, e eu faço questão dessa precisão. O artigo quarenta e seis trata das medidas de segurança para proteger os dados pessoais, e o parágrafo segundo diz que essas medidas devem ser observadas desde a fase de concepção do produto ou do serviço até a sua execução. É sobre segurança, não sobre privacidade em geral. O artigo quarenta e nove vai além: os sistemas que tratam dado pessoal devem ser estruturados para atender aos requisitos de segurança, aos padrões de boas práticas e de governança e aos princípios gerais da lei."
+    },
+    {
+      "persona": "davi",
+      "texto": "Os princípios gerais incluem os três de antes."
+    },
+    {
+      "persona": "camila",
+      "texto": "Incluem. E foram o sexto e o quarenta e nove que a notícia citou quando disse que a secretaria não demonstrou atender a esses requisitos. Estruturado é a palavra que todo arquiteto devia ler duas vezes. E o artigo sexto ainda tem o princípio da prevenção: adotar medidas para prevenir danos em virtude do tratamento."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, me convenceu. Mas concretamente, o que eu faço diferente? Eu sou backend, preciso de coisa pra fazer na segunda-feira."
+    },
+    {
+      "persona": "camila",
+      "texto": "Justo. Vamos redesenhar o seu aplicativo. Para provar a entrega, você precisa provar quem recebeu, ou que o pacote chegou?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Acho que é provar que o pacote chegou no endereço certo e foi entregue pra alguém autorizado."
+    },
+    {
+      "persona": "camila",
+      "texto": "Então existem opções bem menos invasivas. O sistema manda um código de quatro dígitos para o telefone do destinatário e o entregador digita esse código. Ou o entregador tira uma foto do pacote na porta, sem rosto nenhum. Ou a pessoa assina na tela, guardada só como imagem. Nenhuma delas exige comparação biométrica."
+    },
+    {
+      "persona": "davi",
+      "texto": "O código eu gosto. A gente já tem o telefone pra avisar da entrega, então nem é dado novo."
+    },
+    {
+      "persona": "camila",
+      "texto": "Isso é necessidade na prática: cumprir a finalidade com um dado que você já precisava ter. E pra que você quer a localização do entregador o dia inteiro?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Pra mostrar pro cliente onde está o pacote. E pra calcular a rota."
+    },
+    {
+      "persona": "camila",
+      "texto": "Então você precisa da localização durante a rota, e não no almoço nem depois do expediente. E o cliente precisa saber que faltam três paradas, não as coordenadas do entregador. E a data de nascimento do destinatário?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso eu não sei por que está lá. Acho que veio do cadastro do e-commerce, e a gente copiou."
+    },
+    {
+      "persona": "camila",
+      "texto": "Esse é o campo que sai do modelo. Ninguém soube dizer a finalidade. E o campo de observação livre?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Eu trocaria por campos estruturados. Pode deixar na portaria, sim ou não. Melhor horário, manhã ou tarde. E se ainda precisar de texto, um campo curto, com um aviso pro entregador não escrever nada sobre a saúde de ninguém."
+    },
+    {
+      "persona": "camila",
+      "texto": "Ótimo. Texto livre é onde o dado sensível se esconde. Última pergunta, que quase ninguém faz: até quando esse dado precisa existir?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Pra sempre não é a resposta certa, imagino."
+    },
+    {
+      "persona": "camila",
+      "texto": "Não. Os artigos quinze e dezesseis tratam disso. O tratamento termina, por exemplo, quando a finalidade é alcançada ou quando o dado deixa de ser necessário ou pertinente a ela. E depois do término, o dado deve ser eliminado. A lei autoriza a conservação em alguns casos, como cumprir obrigação legal ou regulatória, estudo por órgão de pesquisa, transferência a terceiro dentro das regras da lei, ou uso exclusivo do controlador, sem acesso de terceiros e com o dado anonimizado.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "E quanto tempo é isso?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Depende da finalidade e das obrigações de cada negócio, e não vou inventar prazo aqui. Pra modelagem, importa que o prazo seja uma decisão escrita, com dono, e que o modelo tenha uma data de criação confiável e um processo que elimina ou anonimiza no fim. Se o seu modelo não sabe a idade de cada registro, ele não consegue esquecer nada."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o checkbox e a criptografia, eu jogo fora?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Não, mas cada um no seu lugar. Criptografar é uma medida de segurança importante, mas protege o dado que você tem. Não responde se você deveria ter esse dado. E o guia de segurança da ANPD para agentes de tratamento de pequeno porte, de dois mil e vinte e um, vai na mesma linha de coletar só o necessário. Menos dado é menos coisa pra proteger."
+    },
+    {
+      "persona": "davi",
+      "texto": "Vamos aos trade-offs, porque isso tem custo, né?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Tem. Pensar na concepção custa tempo no começo: discutir a finalidade de cada coluna, classificar, documentar, decidir prazo. E você perde a opção do e se um dia precisarmos. A análise que um dia alguém ia querer fazer com a data de nascimento não vai existir."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o que eu ganho?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Menos superfície de risco: o dado que você não coletou não vaza. Menos coisa pra proteger e pra eliminar. E o custo do remendo é bem mais alto: refazer fluxo depois de pronto, caçar cópias no lago, ou, no extremo, ter o registro biométrico suspenso de forma preventiva, como aconteceu no Paraná."
+    },
+    {
+      "persona": "davi",
+      "texto": "E entre as opções de prova de entrega?"
+    },
+    {
+      "persona": "camila",
+      "texto": "A biometria dá mais certeza de quem recebeu, mas exige dado sensível e falha com quem não tem cadastro. O código usa dado que você já tem, mas pode ser repassado. A foto do pacote não identifica ninguém, mas prova menos. A escolha depende de quanto a fraude custa de verdade, por isso o primeiro passo era medir as reclamações."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi, agora pra resumir. Três princípios da LGPD viram perguntas de modelagem: finalidade, pra que existe cada coluna; adequação, se o uso bate com o que eu informei; e necessidade, se dá pra cumprir a finalidade com menos dado ou dado menos arriscado. Dado pessoal é qualquer informação de uma pessoa identificada ou identificável, e o sensível é uma lista da lei, que inclui o biométrico e o de saúde, mas não o CPF. Hash é pseudonimização, e o dado continua pessoal. E privacidade na concepção é fazer essas perguntas antes de criar a tabela, porque depois a revisão vira remendo.",
+      "estilo": "mais devagar"
+    },
+    {
+      "persona": "camila",
+      "texto": "Perfeito. E classificar cada coluna precisa de um dono. Lembra da nossa pergunta favorita?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Quem é o dono desse dado. Então vamos pro desafio. Pegue uma tabela com dados pessoais de um sistema que você mantém e anote, coluna por coluna, se o dado é pessoal, sensível ou nenhum dos dois e para qual finalidade ele é usado. Aponte uma coluna que não é necessária para essa finalidade e diga se ela poderia ser removida, anonimizada ou guardada por menos tempo. E se você ainda não trabalha na área, faça o mesmo com as tabelas de votos e de recados do próprio Pebacast, nas migrações da pasta votos, no repositório aberto do projeto no GitHub."
+    },
+    {
+      "persona": "camila",
+      "texto": "E repara no campo visitante. Lá o código guarda um HMAC do IP, e não o IP. Vale a pena pensar se isso é anonimização ou pseudonimização."
+    },
+    {
+      "persona": "davi",
+      "texto": "Camila, muito obrigado. Eu entrei com uma selfie no modelo e saio com um código de quatro dígitos."
+    },
+    {
+      "persona": "camila",
+      "texto": "Eu que agradeço, Davi. E você que ouviu até aqui: a coluna mais segura é a que você decidiu não criar."
+    },
+    {
+      "persona": "davi",
+      "texto": "O próximo episódio da saga Dados e Informação é sobre armazenamento analítico, e a diferença entre warehouse, lake e lakehouse. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Esse foi o Pebacast. Obrigado por ouvir, e até a próxima!"
+    }
+  ],
+  "desafio": "Pegue uma tabela com dados pessoais de um sistema que você mantém e anote, coluna por coluna, se o dado é pessoal, sensível ou nenhum dos dois e para qual finalidade ele é usado. Aponte uma coluna que não é necessária para essa finalidade e diga se ela poderia ser removida, anonimizada ou guardada por menos tempo.",
+  "desafio_iniciante": "Abra votos/migrations/0001_votos.sql e votos/migrations/0002_recados.sql no repositório do Pebacast, github.com/lucas-jdev/pebacast, e classifique cada coluna das tabelas votos e recados como dado pessoal, sensível ou nenhum dos dois, com a finalidade de cada uma; use votos/src/votos.js para ver como o campo visitante é calculado a partir do IP, aponte uma coluna que poderia ser removida, anonimizada ou guardada por menos tempo e diga se o texto livre do recado pode trazer dado sensível.",
+  "fontes": [
+    "Lei Geral de Proteção de Dados Pessoais, Lei nº 13.709/2018, Brasil, arts. 5º, 6º, 12, 13, 15, 16, 46 e 49",
+    "Privacy by Design: The 7 Foundational Principles, Ann Cavoukian, revisão de janeiro de 2011, princípios 1 e 3",
+    "Estudo Preliminar: Anonimização e Pseudonimização para a proteção de dados pessoais, ANPD, versão 1.0, dezembro de 2023",
+    "Guia Orientativo sobre Segurança da Informação para Agentes de Tratamento de Pequeno Porte, ANPD, versão 1.0, outubro de 2021"
+  ]
+}
