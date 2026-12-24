@@ -55,7 +55,7 @@
     },
     {
       "persona": "davi",
-      "texto": "O entregador tira uma foto do rosto do destinatário, e o sistema compara com uma selfie cadastrada. Prova de entrega perfeita. E já que a gente vai mexer no modelo, guarda tudo: nome, CPF, telefone, endereço, data de nascimento, a localização do entregador o dia inteiro e um campo de observação livre. Dado é o novo petróleo, né? Um dia o time de dados vai querer. Aí, antes de subir pra produção, o jurídico revisa, a gente coloca um checkbox de consentimento, criptografa o banco, e a LGPD está resolvida.",
+      "texto": "O entregador tira uma foto do rosto do destinatário, e o sistema compara com uma selfie cadastrada. Prova de entrega perfeita. E já que a gente vai mexer no modelo, guarda tudo: nome, CPF, telefone, endereço, data de nascimento, a localização do entregador o dia inteiro e um campo de observação livre. Um dia o time de dados vai querer. Aí, antes de subir pra produção, o jurídico revisa, a gente coloca um checkbox de consentimento, criptografa o banco, e a LGPD está resolvida.",
       "estilo": "empolgado"
     },
     {
@@ -113,7 +113,7 @@
     },
     {
       "persona": "davi",
-      "texto": "Tá, mas aí tem uma coisa que eu não entendo. A gente vai pedir consentimento. Se a pessoa concordou, eu não posso guardar o que eu quiser?"
+      "texto": "Tá, mas a gente vai pedir consentimento. Se a pessoa concordou, eu não posso guardar o que eu quiser?"
     },
     {
       "persona": "camila",
@@ -137,7 +137,7 @@
     },
     {
       "persona": "davi",
-      "texto": "Visto assim, ficou feio. Mas e os outros campos? O resto é só dado pessoal comum, então tranquilo?"
+      "texto": "Visto assim, ficou feio. E o resto é dado pessoal comum, então tranquilo?"
     },
     {
       "persona": "camila",
@@ -173,7 +173,7 @@
     },
     {
       "persona": "camila",
-      "texto": "Esse é o segundo erro clássico. A ANPD tem um estudo preliminar sobre anonimização e pseudonimização, de dezembro de dois mil e vinte e três, de quando ela ainda se chamava Autoridade. E esse estudo trata o hash como técnica de pseudonimização, e não de anonimização."
+      "texto": "No caso do CPF, esse é o segundo erro clássico. A ANPD tem um estudo preliminar sobre anonimização e pseudonimização, de dezembro de dois mil e vinte e três, de quando ela ainda se chamava Autoridade. E esse estudo lista a função hash entre as técnicas de pseudonimização."
     },
     {
       "persona": "davi",
@@ -193,7 +193,7 @@
     },
     {
       "persona": "davi",
-      "texto": "Tá. Mas aí eu volto pro meu plano original. A gente modela, e o jurídico revisa antes de subir. Isso não resolve?"
+      "texto": "Tá. E o meu plano de o jurídico revisar antes de subir, não resolve?"
     },
     {
       "persona": "camila",
@@ -245,7 +245,7 @@
     },
     {
       "persona": "camila",
-      "texto": "Isso é necessidade na prática: cumprir a finalidade com um dado que você já precisava ter. E pra que você quer a localização do entregador o dia inteiro?"
+      "texto": "Isso é necessidade na prática. E pra que você quer a localização do entregador o dia inteiro?"
     },
     {
       "persona": "davi",
@@ -277,8 +277,7 @@
     },
     {
       "persona": "camila",
-      "texto": "Não. Os artigos quinze e dezesseis tratam disso. O tratamento termina, por exemplo, quando a finalidade é alcançada ou quando o dado deixa de ser necessário ou pertinente a ela. E depois do término, o dado deve ser eliminado. A lei autoriza a conservação em alguns casos, como cumprir obrigação legal ou regulatória, estudo por órgão de pesquisa, transferência a terceiro dentro das regras da lei, ou uso exclusivo do controlador, sem acesso de terceiros e com o dado anonimizado.",
-      "estilo": "rindo"
+      "texto": "Não. Os artigos quinze e dezesseis tratam disso. O tratamento termina, por exemplo, quando a finalidade é alcançada ou quando o dado deixa de ser necessário ou pertinente a ela. E depois do término, o dado deve ser eliminado. A lei autoriza a conservação em alguns casos, como cumprir obrigação legal ou regulatória, estudo por órgão de pesquisa, transferência a terceiro dentro das regras da lei, ou uso exclusivo do controlador, sem acesso de terceiros e com o dado anonimizado."
     },
     {
       "persona": "davi",
@@ -322,7 +321,7 @@
     },
     {
       "persona": "davi",
-      "texto": "Peraí, deixa eu ver se eu entendi, agora pra resumir. Três princípios da LGPD viram perguntas de modelagem: finalidade, pra que existe cada coluna; adequação, se o uso bate com o que eu informei; e necessidade, se dá pra cumprir a finalidade com menos dado ou dado menos arriscado. Dado pessoal é qualquer informação de uma pessoa identificada ou identificável, e o sensível é uma lista da lei, que inclui o biométrico e o de saúde, mas não o CPF. Hash é pseudonimização, e o dado continua pessoal. E privacidade na concepção é fazer essas perguntas antes de criar a tabela, porque depois a revisão vira remendo.",
+      "texto": "Peraí, deixa eu ver se eu entendi, agora pra resumir. Três princípios da LGPD viram perguntas de modelagem: finalidade, pra que existe cada coluna; adequação, se o uso bate com o que eu informei; e necessidade, se dá pra cumprir a finalidade com menos dado ou dado menos arriscado. Dado pessoal é qualquer informação de uma pessoa identificada ou identificável, e o sensível é uma lista da lei, que inclui o biométrico e o de saúde, mas não o CPF. O hash do CPF é pseudonimização, e o dado continua pessoal. E privacidade na concepção é fazer essas perguntas antes de criar a tabela, porque depois a revisão vira remendo.",
       "estilo": "mais devagar"
     },
     {

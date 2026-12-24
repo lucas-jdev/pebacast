@@ -1,216 +1,246 @@
 {
-  "aprovado": false,
-  "roteiro_sha256": "60d10544c09265fb696c5cb8b9d9d142f06db4ebf9733cf0f029073a085ad46e",
+  "aprovado": true,
+  "roteiro_sha256": "92ce38e758397649ecab1b59702d97683b7bee557e51f5e6d5c443494bc31559",
   "afirmacoes": [
     {
       "fala": 1,
-      "afirmacao": "Este é o sexto episódio da saga Dados e Informação. A gente já discutiu governança, com a pergunta sobre quem é o dono do dado, e no último falou de data mesh e de dado como produto, onde ficou no ar a frase: dado pessoal não é um dado qualquer",
+      "afirmacao": "Este é o sexto episódio da saga Dados e Informação. A gente já discutiu governança, com a pergunta sobre quem é o dono do dado, e no último falou de data mesh e de dado como produto, onde ficou no ar a frase: dado pessoal não é um dado qualquer.",
       "veredito": "correta",
-      "fonte": "curriculum/sagas/dados.yaml (da-002, da-005, da-006) e episodios/da-005/roteiro.json"
+      "fonte": "curriculum/sagas/dados.yaml (da-002, da-005, da-006); episodios/da-005/roteiro.json, fala 68 ('Dado pessoal não é um dado qualquer.')"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "Camila, arquiteta de dados com treze anos de carreira, que começou como administradora de banco de dados numa operadora de telecom e hoje cuida da governança de dados numa healthtech, onde a LGPD faz parte do dia a dia.",
+      "veredito": "correta",
+      "fonte": "curriculum/personas/camila.yaml, historico"
     },
     {
       "fala": 3,
       "afirmacao": "No dia três de dezembro, a ANPD, a Agência Nacional de Proteção de Dados, publicou no site dela que abriu um processo administrativo sancionador contra a Secretaria de Educação do Paraná. O motivo é a coleta de biometria facial dos estudantes para registrar a frequência escolar.",
       "veredito": "correta",
-      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json)"
+      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json), lida nesta revisão (publicada em 03/12/2026; PAS contra a SEED/PR pela coleta de biometria facial para registrar a frequência escolar)"
     },
     {
       "fala": 5,
-      "afirmacao": "Cerca de um milhão de crianças e adolescentes, segundo a agência, e mais de cem mil colaboradores. A fiscalização começou em dois mil e vinte e quatro",
+      "afirmacao": "Cerca de um milhão de crianças e adolescentes, segundo a agência, e mais de cem mil colaboradores.",
       "veredito": "correta",
-      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json)"
+      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json), lida nesta revisão ('aproximadamente um milhão de crianças e adolescentes'; 'mais 100 mil colaboradores', sem o 'de'); Nota Técnica nº 4/2026 da ANPD, versão pública, § 5.19: 'aproximadamente (01) um milhão de estudantes [...] e mais de 100 mil colaboradores'"
     },
     {
       "fala": 5,
-      "afirmacao": "antes de abrir o processo a agência já tinha suspendido, como medida preventiva, o cadastro biométrico em todas as escolas estaduais.",
-      "veredito": "imprecisa",
-      "correcao": "A notícia diz que, em 06/08, a ANPD determinou como medida preventiva a suspensão do registro biométrico (o uso da biometria para registrar a frequência) em todas as unidades da rede pública estadual. Dizer 'suspendeu o registro biométrico' ou 'suspendeu o uso da biometria', e não 'o cadastro'.",
-      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json)"
+      "afirmacao": "A fiscalização começou em dois mil e vinte e quatro, e antes de abrir o processo a agência já tinha suspendido, como medida preventiva, o registro biométrico em toda a rede pública estadual.",
+      "veredito": "correta",
+      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json), lida nesta revisão ('fiscalização instaurada ainda em 2024'; suspensão do registro biométrico 'em todas as unidades da rede pública de ensino do estado, em 06 de agosto, como medida preventiva')"
     },
     {
       "fala": 7,
       "afirmacao": "Tratamento em larga escala de dado sensível que seria desnecessário, desproporcional e excessivo. Falta de base legal adequada para dado sensível. Tratamento contrário ao melhor interesse das crianças e dos adolescentes.",
       "veredito": "correta",
-      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json) (arts. 6º, III, 11 e 14 citados no auto)"
+      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json), lida nesta revisão (auto de infração: arts. 6º, III, 14 e 11)"
     },
     {
       "fala": 7,
       "afirmacao": "a secretaria não demonstrou que os sistemas atendiam aos requisitos de segurança, de boas práticas e de governança, nem explicou como funciona o controle de acesso às fotos dos alunos que os professores tiraram com os próprios celulares.",
       "veredito": "correta",
-      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json)"
+      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json), lida nesta revisão (arts. 6º e 49; 'Não foi comprovado, por exemplo, como funcionam os controles de acesso às fotos dos alunos capturadas pelos professores com seus próprios celulares')"
     },
     {
       "fala": 9,
       "afirmacao": "Uma nota técnica da fiscalização concluiu que a finalidade, que é registrar a frequência, poderia ser alcançada por um método menos invasivo à privacidade dos alunos.",
       "veredito": "correta",
-      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json) (Nota Técnica nº 4/2026)"
+      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json), lida nesta revisão (Superintendência de Fiscalização, Nota Técnica nº 4/2026, na fiscalização anterior ao sancionador)"
     },
     {
       "fala": 9,
-      "afirmacao": "A secretaria tinha até quinze de dezembro pra se manifestar, e a própria agência diz que o processo não traz aplicação imediata de sanção.",
+      "afirmacao": "o processo garante o direito de defesa. A secretaria tinha até quinze de dezembro pra se manifestar, e a própria agência diz que o processo não traz aplicação imediata de sanção.",
       "veredito": "correta",
-      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json)"
+      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json), lida nesta revisão ('tem até o próximo dia 15/12 para apresentar defesa'; 'assegura o exercício do contraditório e da ampla defesa, não havendo aplicação imediata de sanção')"
     },
     {
       "fala": 10,
-      "afirmacao": "Tudo o que a agência questiona são decisões de projeto. O que coletar, pra quê, de quem, e quem consegue acessar.",
-      "veredito": "imprecisa",
-      "correcao": "A notícia também aponta respostas parciais às solicitações da ANPD e documentos insuficientes, o que não é decisão de projeto. Dizer 'quase tudo' ou 'o centro do que a agência questiona são decisões de projeto'.",
-      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json)"
+      "afirmacao": "a notícia não fala de vazamento.",
+      "veredito": "correta",
+      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json), lida nesta revisão (nenhuma menção a vazamento ou incidente de segurança)"
     },
     {
       "fala": 22,
-      "afirmacao": "No artigo sexto, ela lista os princípios que todo tratamento de dado pessoal deve observar.",
+      "afirmacao": "No artigo sexto, ela lista os princípios que todo tratamento de dado pessoal deve observar. Os três primeiros são os que mais pesam na modelagem.",
       "veredito": "correta",
-      "fonte": "LGPD, Lei 13.709/2018, texto consolidado, art. 6º, caput"
+      "fonte": "LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, art. 6º, caput e incisos I a III (a ordem confere; o 'mais pesam' é opinião da persona)"
     },
     {
       "fala": 24,
       "afirmacao": "O primeiro é a finalidade: tratar o dado para propósitos legítimos, específicos, explícitos e informados ao titular, sem usar depois de forma incompatível com isso. O segundo é a adequação: o tratamento precisa ser compatível com as finalidades informadas, de acordo com o contexto. E o terceiro é a necessidade: limitar o tratamento ao mínimo necessário para realizar essas finalidades, com dados pertinentes, proporcionais e não excessivos.",
       "veredito": "correta",
-      "fonte": "LGPD, Lei 13.709/2018, texto consolidado, art. 6º, I, II e III"
+      "fonte": "LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, art. 6º, I, II e III"
+    },
+    {
+      "fala": 25,
+      "afirmacao": "Desnecessário, desproporcional e excessivo, que estava na notícia, é o terceiro princípio visto pelo avesso.",
+      "veredito": "correta",
+      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json), lida nesta revisão (art. 6º, III citado junto dessa expressão); LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, art. 6º, III"
     },
     {
       "fala": 26,
       "afirmacao": "Exatamente, a notícia cita esse inciso.",
       "veredito": "correta",
-      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json) (art. 6º, III)"
+      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json), lida nesta revisão ('(art. 6º, III da LGPD)')"
     },
     {
       "fala": 28,
-      "afirmacao": "O consentimento é uma das hipóteses que autorizam o tratamento, mas os princípios do artigo sexto valem para qualquer tratamento, qualquer que seja a base. [...] com dado sensível, a lei é mais exigente.",
+      "afirmacao": "O consentimento é uma das hipóteses que autorizam o tratamento, mas os princípios do artigo sexto valem para qualquer tratamento, qualquer que seja a base. Um checkbox não transforma em necessário um dado que não é. E tem mais: com dado sensível, a lei é mais exigente.",
       "veredito": "correta",
-      "fonte": "LGPD, Lei 13.709/2018, texto consolidado, arts. 6º, 7º, I e 11"
+      "fonte": "LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, arts. 6º, caput ('As atividades de tratamento de dados pessoais deverão observar a boa-fé e os seguintes princípios'), 7º, I e 11"
     },
     {
       "fala": 30,
       "afirmacao": "O artigo quinto define dado pessoal como informação relacionada a pessoa natural identificada ou identificável.",
       "veredito": "correta",
-      "fonte": "LGPD, Lei 13.709/2018, texto consolidado, art. 5º, I"
+      "fonte": "LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, art. 5º, I"
     },
     {
       "fala": 30,
-      "afirmacao": "Dado pessoal sensível é uma categoria específica, que a lei lista: origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato, dado referente à saúde ou à vida sexual, dado genético ou biométrico, quando vinculado a uma pessoa natural. CPF não está nessa lista.",
-      "veredito": "imprecisa",
-      "correcao": "A enumeração, apresentada como a lista da lei, omite um item do art. 5º, II: 'filiação a sindicato ou a organização de caráter religioso, filosófico ou político'. Incluir o item ou dizer 'a lei lista, entre outros'. CPF de fato não está na lista.",
-      "fonte": "LGPD, Lei 13.709/2018, texto consolidado, art. 5º, II"
+      "afirmacao": "Dado pessoal sensível é uma categoria específica, que a lei lista: origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato ou a organização de caráter religioso, filosófico ou político, dado referente à saúde ou à vida sexual, dado genético ou biométrico, quando vinculado a uma pessoa natural. CPF não está nessa lista.",
+      "veredito": "correta",
+      "fonte": "LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, art. 5º, II (lista reproduzida sem omissão; CPF ausente; o roteiro não afirma se a lista é taxativa)"
     },
     {
       "fala": 32,
       "afirmacao": "É, e por isso entra na categoria sensível.",
       "veredito": "correta",
-      "fonte": "LGPD, Lei 13.709/2018, texto consolidado, art. 5º, II (dado biométrico)"
+      "fonte": "LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, art. 5º, II (dado biométrico vinculado a pessoa natural)"
     },
     {
       "fala": 40,
       "afirmacao": "morador com diabetes, avisar antes de chegar. Isso é dado referente à saúde",
       "veredito": "correta",
-      "fonte": "LGPD, Lei 13.709/2018, texto consolidado, art. 5º, II"
+      "fonte": "LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, art. 5º, II"
     },
     {
       "fala": 42,
-      "afirmacao": "A ANPD tem um estudo preliminar sobre anonimização e pseudonimização, de dezembro de dois mil e vinte e três, de quando ela ainda se chamava Autoridade. E esse estudo trata o hash como técnica de pseudonimização, e não de anonimização.",
+      "afirmacao": "No caso do CPF, esse é o segundo erro clássico. A ANPD tem um estudo preliminar sobre anonimização e pseudonimização, de dezembro de dois mil e vinte e três, de quando ela ainda se chamava Autoridade. E esse estudo lista a função hash entre as técnicas de pseudonimização.",
       "veredito": "correta",
-      "fonte": "Referência anpd-anonimizacao (versão 1.0, dez/2023); Mayer Brown, 05/02/2024 (função hash entre as técnicas de pseudonimização do estudo); Lei 15.352/2026 (ANPD vira Agência)"
+      "fonte": "Estudo Preliminar ANPD, Anonimização e Pseudonimização, versão 1.0, dez/2023 (PDF da referência anpd-anonimizacao, lido nesta revisão): capa ('Autoridade Nacional de Proteção de Dados', 'Versão 1.0 Dezembro/2023'); Apêndice II, seção 'Técnicas para pseudonimizar dados textuais estruturados', item 'Técnica de Função Hash'. Mudança de nome para Agência: Lei 15.352/2026, conforme curadoria e notícia da ANPD. A correção pedida na revisão anterior (tirar o 'e não de anonimização') foi feita."
     },
     {
       "fala": 44,
       "afirmacao": "O artigo doze diz que o dado anonimizado não é considerado dado pessoal, a não ser que a anonimização seja revertida com meios próprios ou possa ser revertida com esforços razoáveis.",
       "veredito": "correta",
-      "fonte": "LGPD, Lei 13.709/2018, texto consolidado, art. 12"
+      "fonte": "LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, art. 12, caput"
     },
     {
       "fala": 44,
       "afirmacao": "Já na pseudonimização, a associação com a pessoa continua possível com uma informação adicional que o controlador guarda separada. A própria lei define pseudonimização no artigo treze, para os efeitos daquele artigo, que trata de estudos em saúde pública.",
       "veredito": "correta",
-      "fonte": "LGPD, Lei 13.709/2018, texto consolidado, art. 13, caput e § 4º"
+      "fonte": "LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, art. 13, caput e § 4º"
     },
     {
       "fala": 46,
       "afirmacao": "Com a tabela de clientes, você calcula o hash de cada CPF e reencontra todo mundo.",
       "veredito": "correta",
-      "fonte": "Conhecimento consolidado: hash determinístico de identificador conhecido é reversível por comparação"
+      "fonte": "Estudo Preliminar ANPD, Anonimização e Pseudonimização, versão 1.0, dez/2023 (PDF da referência anpd-anonimizacao, lido nesta revisão), Apêndice II, Técnica de Função Hash: sujeita a ataques de força bruta e de dicionário, aplicáveis 'quando se conhece os candidatos aos dados em claro'"
     },
     {
       "fala": 46,
-      "afirmacao": "O estudo da ANPD é claro nesse ponto: dado pseudonimizado continua sendo dado pessoal.",
-      "veredito": "imprecisa",
-      "correcao": "Não consegui confirmar que o estudo afirma isso de forma explícita: as fontes consultadas só trazem a conclusão como implícita. Tirar a atribuição e apoiar na lei: 'Pela lei, só o anonimizado deixa de ser dado pessoal (art. 12); o pseudonimizado continua reversível pelo controlador, então continua sendo dado pessoal'.",
-      "fonte": "LGPD, arts. 12 e 13, § 4º; Mayer Brown (05/02/2024) e Mattos Filho (07/02/2024) sobre o estudo, sem citação literal; o PDF do estudo no gov.br não abriu (permissão de acesso não respondida)"
+      "afirmacao": "Pela lei, só o anonimizado deixa de ser dado pessoal. O pseudonimizado continua reversível pelo controlador, então continua sendo dado pessoal.",
+      "veredito": "correta",
+      "fonte": "LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, arts. 5º, I, 12 e 13, § 4º; Estudo Preliminar ANPD, Anonimização e Pseudonimização, versão 1.0, dez/2023 (PDF da referência anpd-anonimizacao, lido nesta revisão), §§ 19-25 e 79, conforme curadoria"
     },
     {
       "fala": 50,
-      "afirmacao": "o termo privacy by design, da Ann Cavoukian, num texto chamado Privacy by Design: The 7 Foundational Principles.",
+      "afirmacao": "é contra isso que existe o privacy by design, termo da Ann Cavoukian, que ela resumiu num texto chamado Privacy by Design: The 7 Foundational Principles.",
       "veredito": "correta",
-      "fonte": "Referência cavoukian-pbd"
+      "fonte": "Referência cavoukian-pbd (2009, revisada em 2011); nota de curadoria de da-006 em curriculum/sagas/dados.yaml (citar Cavoukian como origem do termo)"
     },
     {
       "fala": 50,
       "afirmacao": "Um diz que a privacidade deve ser proativa e preventiva, e não reativa e corretiva. O outro diz que ela deve estar embutida no design, e não ser acoplada depois, como um complemento.",
       "veredito": "correta",
-      "fonte": "Cavoukian, princípios 1 (Proactive not Reactive; Preventative not Remedial) e 3 (Privacy Embedded into Design; not bolted on as an add-on, after the fact)"
+      "fonte": "Cavoukian, 7 Foundational Principles: 1. 'Proactive not Reactive; Preventative not Remedial'; 3. 'Privacy Embedded into Design' ('not bolted on as an add-on, after the fact')"
     },
     {
       "fala": 52,
       "afirmacao": "Não com esse nome, e eu faço questão dessa precisão. O artigo quarenta e seis trata das medidas de segurança para proteger os dados pessoais, e o parágrafo segundo diz que essas medidas devem ser observadas desde a fase de concepção do produto ou do serviço até a sua execução. É sobre segurança, não sobre privacidade em geral.",
       "veredito": "correta",
-      "fonte": "LGPD, Lei 13.709/2018, texto consolidado, art. 46, caput e § 2º"
+      "fonte": "LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, art. 46, caput e § 2º (a lei não usa 'privacy by design')"
     },
     {
       "fala": 52,
       "afirmacao": "O artigo quarenta e nove vai além: os sistemas que tratam dado pessoal devem ser estruturados para atender aos requisitos de segurança, aos padrões de boas práticas e de governança e aos princípios gerais da lei.",
       "veredito": "correta",
-      "fonte": "LGPD, Lei 13.709/2018, texto consolidado, art. 49"
+      "fonte": "LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, art. 49"
+    },
+    {
+      "fala": 53,
+      "afirmacao": "Os princípios gerais incluem os três de antes.",
+      "veredito": "correta",
+      "fonte": "LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, art. 6º, I a III (princípios gerais a que o art. 49 remete)"
     },
     {
       "fala": 54,
       "afirmacao": "E foram o sexto e o quarenta e nove que a notícia citou quando disse que a secretaria não demonstrou atender a esses requisitos.",
       "veredito": "correta",
-      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json)"
+      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json), lida nesta revisão ('(arts. 6º e 49)')"
     },
     {
       "fala": 54,
       "afirmacao": "o artigo sexto ainda tem o princípio da prevenção: adotar medidas para prevenir danos em virtude do tratamento.",
       "veredito": "correta",
-      "fonte": "LGPD, Lei 13.709/2018, texto consolidado, art. 6º, VIII"
+      "fonte": "LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, art. 6º, VIII"
     },
     {
       "fala": 58,
-      "afirmacao": "Ou a pessoa assina na tela. Nenhuma delas é biométrica.",
-      "veredito": "imprecisa",
-      "correcao": "A assinatura manuscrita capturada na tela pode virar dado biométrico (biometria comportamental) se o sistema guardar a dinâmica do traço, como pressão e velocidade, para verificar a pessoa. Dizer 'nenhuma delas exige comparação biométrica' ou 'a assinatura, guardada só como imagem, sem verificação automática'.",
-      "fonte": "Conhecimento consolidado: assinatura dinâmica é modalidade biométrica (ISO/IEC 19794-7)"
+      "afirmacao": "Ou a pessoa assina na tela, guardada só como imagem. Nenhuma delas exige comparação biométrica.",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado: código por SMS, foto do pacote e assinatura guardada só como imagem, sem verificação automática, não fazem comparação biométrica"
     },
     {
       "fala": 68,
       "afirmacao": "Os artigos quinze e dezesseis tratam disso. O tratamento termina, por exemplo, quando a finalidade é alcançada ou quando o dado deixa de ser necessário ou pertinente a ela. E depois do término, o dado deve ser eliminado. A lei autoriza a conservação em alguns casos, como cumprir obrigação legal ou regulatória, estudo por órgão de pesquisa, transferência a terceiro dentro das regras da lei, ou uso exclusivo do controlador, sem acesso de terceiros e com o dado anonimizado.",
       "veredito": "correta",
-      "fonte": "LGPD, Lei 13.709/2018, texto consolidado, arts. 15, I e 16, I a IV"
+      "fonte": "LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, arts. 15, I e 16, caput e I a IV"
+    },
+    {
+      "fala": 72,
+      "afirmacao": "Criptografar é uma medida de segurança importante, mas protege o dado que você tem. Não responde se você deveria ter esse dado.",
+      "veredito": "correta",
+      "fonte": "LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, arts. 6º, III e 46 (necessidade e segurança são obrigações distintas)"
     },
     {
       "fala": 72,
       "afirmacao": "o guia de segurança da ANPD para agentes de tratamento de pequeno porte, de dois mil e vinte e um, vai na mesma linha de coletar só o necessário.",
       "veredito": "correta",
-      "fonte": "Guia Orientativo ANPD ATPP, versão 1.0, out/2021, seção 3.2.2, §44 ('coletar e processar apenas os dados pessoais que são realmente necessários'), cópia em tce.pb.gov.br"
+      "fonte": "Guia Orientativo ANPD sobre Segurança da Informação para ATPP, versão 1.0, outubro/2021 (PDF lido nesta revisão), §§ 44-45: 'devem coletar e processar apenas os dados pessoais que são realmente necessários'"
     },
     {
       "fala": 76,
-      "afirmacao": "ou, no extremo, ter o cadastro suspenso de forma preventiva, como aconteceu no Paraná.",
-      "veredito": "imprecisa",
-      "correcao": "O que a ANPD suspendeu preventivamente foi o registro biométrico na rede estadual, não um cadastro. Dizer 'ter o tratamento suspenso de forma preventiva' ou 'ter o registro biométrico suspenso'.",
-      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json)"
+      "afirmacao": "ou, no extremo, ter o registro biométrico suspenso de forma preventiva, como aconteceu no Paraná.",
+      "veredito": "correta",
+      "fonte": "Notícia da ANPD de 03/12/2026 (URL de noticia.json), lida nesta revisão"
+    },
+    {
+      "fala": 79,
+      "afirmacao": "Dado pessoal é qualquer informação de uma pessoa identificada ou identificável, e o sensível é uma lista da lei, que inclui o biométrico e o de saúde, mas não o CPF.",
+      "veredito": "correta",
+      "fonte": "LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, art. 5º, I e II"
+    },
+    {
+      "fala": 79,
+      "afirmacao": "O hash do CPF é pseudonimização, e o dado continua pessoal.",
+      "veredito": "correta",
+      "fonte": "Estudo Preliminar ANPD, Anonimização e Pseudonimização, versão 1.0, dez/2023 (PDF da referência anpd-anonimizacao, lido nesta revisão), Apêndice II (hash entre as técnicas de pseudonimização, sujeito a força bruta e dicionário); LGPD, Lei 13.709/2018, texto compilado do planalto.gov.br lido nesta revisão, arts. 12 e 13, § 4º. A correção pedida na revisão anterior (restringir ao hash do CPF) foi feita."
     },
     {
       "fala": 81,
       "afirmacao": "E se você ainda não trabalha na área, faça o mesmo com as tabelas de votos e de recados do próprio Pebacast, nas migrações da pasta votos, no repositório aberto do projeto no GitHub.",
       "veredito": "correta",
-      "fonte": "github.com/lucas-jdev/pebacast é público; votos/migrations/0001_votos.sql, 0002_recados.sql e votos/src/votos.js existem no main (gh api)"
+      "fonte": "gh api repos/lucas-jdev/pebacast: visibility public; votos/migrations/0001_votos.sql, votos/migrations/0002_recados.sql e votos/src/votos.js existem no main. O desafio_iniciante só usa material aberto e não exige emprego, time ou sistema privado"
     },
     {
       "fala": 82,
-      "afirmacao": "Lá o código guarda um HMAC do IP, e não o IP.",
+      "afirmacao": "Lá o código guarda um HMAC do IP, e não o IP. Vale a pena pensar se isso é anonimização ou pseudonimização.",
       "veredito": "correta",
-      "fonte": "votos/src/votos.js, identificarVisitante (HMAC-SHA-256 do IP com sal)"
+      "fonte": "votos/src/votos.js, identificarVisitante (HMAC-SHA-256 do IP com sal, truncado em 16 bytes); a segunda frase é pergunta, não afirmação"
     },
     {
       "fala": 85,
