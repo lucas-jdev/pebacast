@@ -1,0 +1,329 @@
+{
+  "episodio": "sl-007",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Oi, oi, você que ainda está no clima das festas e mesmo assim deu o play! Bem-vindo ao Pebacast. Primeiro, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o tema é o que fazer quando cada sistema fala uma língua diferente: tradutores de mensagem e o famoso modelo canônico."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o sétimo episódio da saga Soluções. No anterior, a gente falou do documento de solução e de escrever pensando em quem vai ler. E lá no terceiro, vimos os quatro estilos de integração entre sistemas. Hoje a gente desce um nível: os sistemas já se conectam, mas não se entendem. E para essa conversa volta a Beatriz, arquiteta de soluções com doze anos de carreira, que começou como analista de negócios num hospital e hoje desenha iniciativas inteiras, da conversa com a diretoria ao diagrama de integração. Beatriz, bem-vinda!"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Obrigada, Davi! Oi, você que está ouvindo. Esse tema é a minha casa, porque boa parte do meu trabalho é justamente traduzir."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos ao caso. Ele vem do GitHub, de um projeto aberto chamado Architecture Knowledge Graph, uma base de conhecimento de arquitetura em que cada conceito, padrão e decisão é um arquivo ligado aos outros. No dia vinte e quatro de dezembro, véspera de Natal, entrou no projeto um pull request com o título Decision: canonical model or direct mappings. Ou seja, modelo canônico ou mapeamentos diretos."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Bom título. E qual é a pergunta que essa decisão tenta responder?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Está escrita lá assim: em que formato os sistemas trocam dados, e quem decide como esse formato é. E eles listam quatro caminhos. Traduzir direto de um sistema para o outro. Usar um formato publicado pela origem dos dados. Combinar um modelo compartilhado. Ou adotar um padrão da indústria."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E o que eles decidiram?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Essa é a parte curiosa. A decisão fica pendente e é tomada por assunto, não uma vez só para a organização inteira. O exemplo deles: pedidos podem ter um modelo compartilhado, enquanto a lista de funcionários é publicada pela própria origem. E a descrição do pull request ainda faz uma conta: com quatro sistemas, um modelo compartilhado pede oito traduções em vez de doze."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Tem mais um detalhe que eu achei honesto da parte deles."
+    },
+    {
+      "persona": "davi",
+      "texto": "Qual?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "O próprio projeto avisa que tudo ali é rascunho, escrito com ajuda de IA, e que nenhum arquiteto humano revisou. E a decisão registra, como pergunta em aberto, que os especialistas discordam sobre o modelo compartilhado. Então a gente vai usar esse caso como ponto de partida para a conversa, e não como autoridade."
+    },
+    {
+      "persona": "davi",
+      "texto": "Combinado. Mas olha, vou ser sincero: eu li isso e achei que eles complicaram. Eu já tenho a solução."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Ah, eu sabia. Manda."
+    },
+    {
+      "persona": "davi",
+      "texto": "Na empresa de logística onde eu trabalho, a gente recebe pedido de três marketplaces, manda para duas transportadoras e ainda conversa com o estoque, com o financeiro e com o rastreamento. Cada um com o seu formato. A minha proposta: um modelo canônico da empresa inteira. Uma entidade Cliente, uma Pedido, uma Entrega, definidas uma vez só. Todo sistema fala esse modelo, e acabou a bagunça para sempre.",
+      "estilo": "empolgado"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Tá. Antes de eu responder, deixa eu te fazer umas perguntas. Que problema a gente tá resolvendo mesmo?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Que cada integração nova vira um projeto. Toda vez alguém escreve um código de conversão do zero."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Ótimo, esse é um problema real. Então vamos começar pela conversão, antes do modelo. Me descreve uma integração dessas: um pedido saindo do marketplace e chegando na transportadora. O que muda no caminho?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. O marketplace manda JSON numa chamada HTTP. Uma das transportadoras ainda recebe arquivo XML. A data vem num formato de um lado e em outro do outro. O peso sai em gramas e a transportadora quer quilos. E o marketplace manda um pedido com vários itens, mas a transportadora pensa em volumes: cada caixa é uma remessa."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Repara que você acabou de listar coisas de naturezas diferentes. No Enterprise Integration Patterns, do Gregor Hohpe e do Bobby Woolf, o padrão para isso se chama Message Translator, o tradutor de mensagens. É um filtro que fica entre as aplicações e converte a mensagem de um formato para o outro. O próprio livro compara com o padrão Adapter, dos padrões de projeto clássicos, só que no mundo da mensageria."
+    },
+    {
+      "persona": "davi",
+      "texto": "Até aí, é o meu código de conversão com nome bonito."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Com nome bonito e com camadas. O livro separa a tradução em quatro níveis. Transporte, que é como a mensagem viaja: chamada HTTP, fila, arquivo. Representação dos dados: JSON, XML, texto separado por vírgula, a codificação dos caracteres. Tipos de dados: data, número, unidade, gramas ou quilos. E estruturas de dados, que é onde mora o significado: um pedido com itens contra várias remessas por volume."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. A diferença entre JSON e XML é uma camada, e a diferença entre pedido e remessa é outra, bem mais funda."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Isso. E o livro mostra que dá para encadear tradutores, um para cada nível. Um troca o transporte, outro converte a representação, outro cuida da estrutura. A vantagem, para mim, é que no dia em que a transportadora aposentar o arquivo XML e passar a aceitar JSON, você troca uma peça e não reescreve tudo."
+    },
+    {
+      "persona": "davi",
+      "texto": "E qual camada costuma doer mais?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Na minha experiência, a de estrutura, porque ela não é técnica, é de negócio. Converter gramas em quilos é uma conta. Decidir como um pedido com cinco itens vira três volumes exige alguém que conheça a expedição. No hospital onde eu comecei, a gente integrava o sistema do laboratório com o prontuário. O formato era o de menos. O difícil era que, para o laboratório, o que importava era a amostra, e um tubo de sangue podia atender três exames. Para o prontuário, cada exame era uma linha. A tradução precisava saber disso, e quem sabia era a enfermagem, não a TI."
+    },
+    {
+      "persona": "davi",
+      "texto": "E onde fica esse tradutor? No meu código ou no código deles?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Essa é a pergunta do desafio de hoje, então guarda. São três lugares possíveis. No emissor, que já manda no formato do outro. No receptor, que aceita o formato de quem manda e converte na entrada. Ou num tradutor no meio, separado dos dois. Cada lugar decide quem precisa conhecer o formato de quem."
+    },
+    {
+      "persona": "davi",
+      "texto": "Se fica no emissor, o marketplace precisa conhecer a minha transportadora."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Exato, e você não manda no marketplace. Se fica no meio, nenhum dos dois precisa saber do outro, mas surge uma peça nova que alguém tem que manter. Não tem lugar de graça."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, e quando chegam vários formatos do mesmo tipo de coisa? Três marketplaces, três jeitos de mandar pedido."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Aí o livro tem outro padrão, o Normalizer. As mensagens entram, um roteador olha cada uma, reconhece em que formato ela está e manda para o tradutor certo. Na saída, todas estão no mesmo formato. É um tradutor por marketplace e um formato comum do lado de dentro."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então isso é o meu modelo canônico! Viu? Eu estava certo."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Calma, a gente chega nele. Agora sim, vamos fazer o mesmo tipo de conta que o pull request fez com quatro sistemas, só que com seis, que é o exemplo do livro. Imagina seis sistemas, e cada um troca mensagens com todos os outros, nos dois sentidos. Quantos tradutores diretos você precisa?",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "Cada um fala com cinco. Seis vezes cinco, trinta."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Trinta. Agora coloca um modelo canônico no meio. Cada sistema precisa de dois tradutores: um para entrar no modelo e outro para sair dele. Doze. Esse é o argumento do padrão Canonical Data Model, que também está no Enterprise Integration Patterns: um formato que não pertence a nenhuma aplicação, e cada sistema só aprende a falar com ele. É um nível de indireção a mais."
+    },
+    {
+      "persona": "davi",
+      "texto": "Trinta contra doze. Ganhei."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Com seis sistemas que conversam todos com todos, sim. E com dois?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Com dois, direto são dois tradutores, um para cada sentido. Com o modelo, cada um precisa de dois. Quatro. Opa."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E com três?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Direto, três vezes dois, seis. Com o modelo, três vezes dois, seis também. Empata."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Pois é. A ligação direta cresce com o quadrado do número de sistemas, e o modelo cresce em linha reta. Tem gente que diz que cresce de forma exponencial, mas não: é quadrática, o que já é ruim o bastante. Só que tem uma premissa escondida nessa conta. Qual é?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Que todo mundo fala com todo mundo?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Exatamente. A decisão do pull request diz isso com todas as letras: o modelo compartilhado se paga a partir de uns quatro sistemas que enviam e recebem, e abaixo disso dá mais trabalho. Se você tem uma origem só, um cadastro de produtos, por exemplo, e vários sistemas que só leem, não existe trinta para virar doze. Aí faz mais sentido o formato publicado pela origem, que é outra opção da lista deles."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas mesmo assim. Doze tradutores apontando para um modelo da empresa toda ainda me parece melhor do que um monte de conversões soltas."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Então vamos para a pergunta que importa. Quando os doze tradutores apontam para o mesmo modelo, você reduziu ou aumentou o acoplamento?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Reduziu, ué. O estoque não precisa mais conhecer o marketplace."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Entre os pares, reduziu. Mas agora todos conhecem o modelo. O que acontece quando o rastreamento precisa de um campo novo na entrega, digamos, a janela de horário em que o cliente pode receber?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ele adiciona no modelo."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E quem precisa concordar?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Todo mundo que usa o modelo. Os outros cinco.",
+      "estilo": "mais devagar, percebendo"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Pois é. Você trocou um acoplamento espalhado por um acoplamento concentrado. Todo mundo depende da mesma peça, e mudar essa peça vira negociação. Esse é o lado em que o modelo canônico aumenta o acoplamento, em vez de reduzir."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se eu fizer o modelo bem completo desde o começo, para ninguém precisar mudar?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Aí eu lembro do Stefan Tilkov, num texto de dois mil e quinze chamado Thoughts on a canonical data model. Ele é bem crítico ao modelo único para todo mundo. Ele descreve o modelo exigindo o acordo de todos os times e juntando campo opcional atrás de campo opcional, porque cada time quer o seu. E a minha leitura, pela experiência, é que o modelo completo acaba virando um modelo em que quase tudo é opcional, e aí ninguém sabe quais campos vêm preenchidos."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso eu já vi. Uma classe Cliente com oitenta atributos, e metade sempre nula."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E tem uma pergunta de negócio por baixo disso. O que é cliente para o financeiro?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Quem paga. Razão social, prazo de pagamento, limite de crédito."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E para o rastreamento?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Quem recebe a caixa. Endereço, telefone, horário em que tem alguém em casa. Às vezes nem é a mesma pessoa que pagou."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Então são duas coisas diferentes com o mesmo nome, e isso não é erro de ninguém, faz parte do trabalho de cada área. O Martin Fowler escreveu sobre isso em dois mil e três, num texto curto chamado Multiple Canonical Models. Ele prefere vários modelos canônicos a um modelo único da empresa, que fica difícil de entender. E o Gregor Hohpe, no mesmo ano, num texto sobre arquitetura em estrela, com o título Hub and Spoke, or Zen and the Art of Message Broker Maintenance, aponta que um formato comum que sirva igualmente bem a todos raramente dá certo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o pull request vai na mesma linha. Modelo por assunto: pedido tem o seu, e a lista de funcionários fica com o formato da origem."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "É o meio-termo que eles escolheram, e eu gosto dele. Na minha opinião, o modelo bom é pequeno, cobre um assunto, só leva o que realmente é trocado, e nasce de duas ou três integrações que já existem, e não de uma folha em branco."
+    },
+    {
+      "persona": "davi",
+      "texto": "Beleza. Digamos que eu faça um modelo de pedido, pequeno. Pronto, resolvido?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Resolvido no dia em que ele nasce. E daqui a dois anos? Quem é o dono dele?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. O time que criou?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E se o time for desfeito, ou a pessoa sair da empresa? Isso é o que eu mais vejo dar errado. Para mim, o modelo canônico não é um arquivo, é um produto. Precisa de dono, de versão e de uma regra para mudar: o que conta como mudança compatível, por quanto tempo a versão antiga continua aceita, quem aprova. A decisão do pull request põe isso nas consequências: cada formato tem um dono, uma descrição e uma regra de mudança."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se ninguém cuidar?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Ele para no tempo. Os sistemas precisam de um campo que não existe, e cada um começa a esconder informação num campo de observação, ou a criar uma integração direta por fora. Num projeto de varejo que eu acompanhei, o modelo de produto ficou um ano sem dono. Quando a gente foi olhar, metade das integrações novas nem usava o modelo, e a outra metade mandava o tamanho da roupa dentro do campo de descrição."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso é real demais.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E tem um custo que aparece em toda mensagem: ela é traduzida duas vezes, do emissor para o modelo e do modelo para o destino. Cada tradução é um lugar onde informação pode se perder, e são dois lugares para olhar quando o dado chega errado."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como é que eu descubro se o meu modelo está ficando doente?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Eu olho dois sinais simples. Primeiro: conte os campos que vêm preenchidos em menos da metade das mensagens. Se forem muitos, o modelo está juntando o desejo de todo mundo. Segundo: pergunte para duas áreas o que uma palavra central significa. Se cliente quer dizer uma coisa para o financeiro e outra para a entrega, talvez você precise de dois modelos, e não de um modelo maior."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu resumir com as minhas palavras, para ver se ficou. Primeiro: antes de qualquer modelo existe tradução, e ela tem camadas, transporte, representação, tipo e estrutura. A de estrutura é a que dói, porque é negócio. Segundo: o tradutor pode morar no emissor, no receptor ou no meio, e esse lugar decide quem conhece quem. Terceiro: o modelo canônico troca trinta tradutores por doze quando muitos sistemas falam entre si, mas com dois ele custa mais e com três empata. Quarto: ele reduz o acoplamento entre os pares e cria um acoplamento de todos com o modelo. E quinto: modelo canônico é produto. Sem dono, versão e regra de mudança, ele morre devagar. E o meu modelo da empresa inteira vira vários modelos pequenos, por assunto."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Perfeito. Eu só acrescento uma coisa: antes de desenhar o modelo, pergunte quem envia, quem recebe e quem decide o que cada palavra quer dizer."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos para o desafio. Escolha uma integração de um sistema que você mantém e descreva a tradução que acontece entre os dois lados. Diga onde ela mora hoje, no emissor, no receptor ou num tradutor no meio, e onde deveria morar. E se você ainda não trabalha na área, abra o arquivo gemini ponto py, na pasta src, podcast, tts, do repositório do Pebacast, em github ponto com, barra lucas jdev, barra pebacast. Descreva a tradução que a função montar requisição faz entre as falas do roteiro e o pedido ao serviço de voz, diga onde ela mora e se deveria morar em outro lugar."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E uma dica: separe o que é conta, como unidade e data, do que é significado. A parte do significado é a que merece um nome e um dono."
+    },
+    {
+      "persona": "davi",
+      "texto": "Boa demais. Beatriz, muito obrigado por mais essa conversa."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Eu que agradeço, Davi. Até a próxima, pessoal!"
+    },
+    {
+      "persona": "davi",
+      "texto": "E o próximo episódio da saga Soluções é sobre como trocar um sistema antigo sem big bang, com o padrão strangler fig. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Este foi o Pebacast. Até a próxima!"
+    }
+  ],
+  "desafio": "Escolha uma integração de um sistema que você mantém e descreva a tradução que acontece entre os dois lados. Diga onde ela mora hoje (no emissor, no receptor ou num tradutor no meio) e onde deveria morar.",
+  "desafio_iniciante": "Abra src/podcast/tts/gemini.py no repositório do Pebacast, github.com/lucas-jdev/pebacast, e descreva a tradução que a função montar_requisicao faz entre as falas do roteiro e o pedido ao serviço de voz. Diga onde essa tradução mora e se deveria morar em outro lugar.",
+  "fontes": [
+    "Enterprise Integration Patterns: Designing, Building, and Deploying Messaging Solutions, Gregor Hohpe e Bobby Woolf, 1ª edição, caps. 3 e 8 (Message Translator, Normalizer, Canonical Data Model)",
+    "Hub and Spoke [or] Zen and the Art of Message Broker Maintenance, Gregor Hohpe, 2003",
+    "Multiple Canonical Models, Martin Fowler, 2003",
+    "Thoughts on a canonical data model, Stefan Tilkov, 2015"
+  ]
+}

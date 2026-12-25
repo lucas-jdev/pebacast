@@ -1,0 +1,180 @@
+{
+  "aprovado": true,
+  "roteiro_sha256": "9aa4e233586a065e1c8b136652e410ce3d8885151d48f844794c894619536a54",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Este é o sétimo episódio da saga Soluções. No anterior, a gente falou do documento de solução e de escrever pensando em quem vai ler. E lá no terceiro, vimos os quatro estilos de integração entre sistemas.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/solucoes.yaml: sl-003 ('Integração entre sistemas: os quatro estilos') e sl-006 ('O documento de solução')"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "Ele vem do GitHub, de um projeto aberto chamado Architecture Knowledge Graph, uma base de conhecimento de arquitetura em que cada conceito, padrão e decisão é um arquivo ligado aos outros.",
+      "veredito": "correta",
+      "fonte": "README do repositório ('each piece of knowledge is one Markdown file with a fixed ID, structured metadata and typed links')"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "No dia vinte e quatro de dezembro, véspera de Natal, entrou no projeto um pull request com o título Decision: canonical model or direct mappings.",
+      "veredito": "correta",
+      "fonte": "Commit de merge 6b3913d ('Merge pull request #112 [...] Decision: canonical model or direct mappings'), 24/12/2026"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "em que formato os sistemas trocam dados, e quem decide como esse formato é. E eles listam quatro caminhos. Traduzir direto de um sistema para o outro. Usar um formato publicado pela origem dos dados. Combinar um modelo compartilhado. Ou adotar um padrão da indústria.",
+      "veredito": "correta",
+      "fonte": "Select Canonical Model or Direct Mappings.md no repositório ArchKnowledge/architecture-knowledge-graph (origin/main, entrou pelo merge do PR #112 em 24/12/2026), seções Problem e Options"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "A decisão fica pendente e é tomada por assunto, não uma vez só para a organização inteira. O exemplo deles: pedidos podem ter um modelo compartilhado, enquanto a lista de funcionários é publicada pela própria origem.",
+      "veredito": "correta",
+      "fonte": "Select Canonical Model or Direct Mappings.md no repositório ArchKnowledge/architecture-knowledge-graph (origin/main, entrou pelo merge do PR #112 em 24/12/2026), seção Decision ('Pending — per subject, not once for the whole organisation. Orders can have a shared model, while the staff list is published by its source.')"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "a descrição do pull request ainda faz uma conta: com quatro sistemas, um modelo compartilhado pede oito traduções em vez de doze.",
+      "veredito": "correta",
+      "fonte": "Descrição do PR #112 ('with four a shared model needs 8 instead of 12')"
+    },
+    {
+      "fala": 10,
+      "afirmacao": "O próprio projeto avisa que tudo ali é rascunho, escrito com ajuda de IA, e que nenhum arquiteto humano revisou. E a decisão registra, como pergunta em aberto, que os especialistas discordam sobre o modelo compartilhado.",
+      "veredito": "correta",
+      "fonte": "README ('everything is a draft. The knowledge was written with AI assistance. No human architect has reviewed or approved it'); Select Canonical Model or Direct Mappings.md no repositório ArchKnowledge/architecture-knowledge-graph (origin/main, entrou pelo merge do PR #112 em 24/12/2026), Open Questions ('Experts disagree about shared models')"
+    },
+    {
+      "fala": 18,
+      "afirmacao": "No Enterprise Integration Patterns, do Gregor Hohpe e do Bobby Woolf, o padrão para isso se chama Message Translator, o tradutor de mensagens. É um filtro que fica entre as aplicações e converte a mensagem de um formato para o outro. O próprio livro compara com o padrão Adapter",
+      "veredito": "correta",
+      "fonte": "Enterprise Integration Patterns (Hohpe e Woolf, 2003), caps. 3 e 8; notas de conferência de sl-007 em curriculum/sagas/solucoes.yaml (Message Translator: filtro entre aplicações, o Adapter do GoF em mensageria)"
+    },
+    {
+      "fala": 20,
+      "afirmacao": "O livro separa a tradução em quatro níveis. Transporte, que é como a mensagem viaja: chamada HTTP, fila, arquivo. Representação dos dados: JSON, XML, texto separado por vírgula, a codificação dos caracteres. Tipos de dados: data, número, unidade, gramas ou quilos. E estruturas de dados",
+      "veredito": "correta",
+      "fonte": "Enterprise Integration Patterns (Hohpe e Woolf, 2003), caps. 3 e 8; notas de conferência de sl-007 em curriculum/sagas/solucoes.yaml, Message Translator, 'Levels of Transformation'"
+    },
+    {
+      "fala": 22,
+      "afirmacao": "o livro mostra que dá para encadear tradutores, um para cada nível.",
+      "veredito": "correta",
+      "fonte": "Enterprise Integration Patterns (Hohpe e Woolf, 2003), caps. 3 e 8; notas de conferência de sl-007 em curriculum/sagas/solucoes.yaml, 'Chaining Transformations'"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "São três lugares possíveis. No emissor, que já manda no formato do outro. No receptor, que aceita o formato de quem manda e converte na entrada. Ou num tradutor no meio, separado dos dois.",
+      "veredito": "correta",
+      "fonte": "Enterprise Integration Patterns (Hohpe e Woolf, 2003), caps. 3 e 8; notas de conferência de sl-007 em curriculum/sagas/solucoes.yaml (cap. 3, onde a tradução mora: no próprio sistema, no endpoint ou num tradutor no meio)"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "Aí o livro tem outro padrão, o Normalizer. As mensagens entram, um roteador olha cada uma, reconhece em que formato ela está e manda para o tradutor certo. Na saída, todas estão no mesmo formato.",
+      "veredito": "correta",
+      "fonte": "Enterprise Integration Patterns (Hohpe e Woolf, 2003), caps. 3 e 8; notas de conferência de sl-007 em curriculum/sagas/solucoes.yaml, Normalizer (Message Router que encaminha cada tipo de mensagem ao Message Translator certo)"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "vamos fazer o mesmo tipo de conta que o pull request fez com quatro sistemas, só que com seis, que é o exemplo do livro.",
+      "veredito": "correta",
+      "fonte": "Descrição do PR #112 (quatro sistemas, 8 contra 12); Enterprise Integration Patterns (Hohpe e Woolf, 2003), caps. 3 e 8; notas de conferência de sl-007 em curriculum/sagas/solucoes.yaml, Canonical Data Model (exemplo de seis sistemas)"
+    },
+    {
+      "fala": 33,
+      "afirmacao": "Cada um fala com cinco. Seis vezes cinco, trinta.",
+      "veredito": "correta",
+      "fonte": "Aritmética: n(n-1) = 6 x 5 = 30; EIP, Canonical Data Model"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "Cada sistema precisa de dois tradutores: um para entrar no modelo e outro para sair dele. Doze. Esse é o argumento do padrão Canonical Data Model, que também está no Enterprise Integration Patterns: um formato que não pertence a nenhuma aplicação, e cada sistema só aprende a falar com ele. É um nível de indireção a mais.",
+      "veredito": "correta",
+      "fonte": "Enterprise Integration Patterns (Hohpe e Woolf, 2003), caps. 3 e 8; notas de conferência de sl-007 em curriculum/sagas/solucoes.yaml, Canonical Data Model (formato independente de qualquer aplicação; nível adicional de indireção; 30 contra 12)"
+    },
+    {
+      "fala": 37,
+      "afirmacao": "Com dois, direto são dois tradutores, um para cada sentido. Com o modelo, cada um precisa de dois. Quatro.",
+      "veredito": "correta",
+      "fonte": "Aritmética: 2 x 1 = 2 contra 2 x 2 = 4; notas do currículo"
+    },
+    {
+      "fala": 39,
+      "afirmacao": "Direto, três vezes dois, seis. Com o modelo, três vezes dois, seis também. Empata.",
+      "veredito": "correta",
+      "fonte": "Aritmética: 3 x 2 = 6 contra 3 x 2 = 6; descrição do PR #112 ('with three systems it makes no difference')"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "A ligação direta cresce com o quadrado do número de sistemas, e o modelo cresce em linha reta. Tem gente que diz que cresce de forma exponencial, mas não: é quadrática",
+      "veredito": "correta",
+      "fonte": "Aritmética: n(n-1) contra 2n; notas do currículo ('Não dizer que as traduções crescem de forma exponencial')"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "A decisão do pull request diz isso com todas as letras: o modelo compartilhado se paga a partir de uns quatro sistemas que enviam e recebem, e abaixo disso dá mais trabalho.",
+      "veredito": "correta",
+      "fonte": "Select Canonical Model or Direct Mappings.md no repositório ArchKnowledge/architecture-knowledge-graph (origin/main, entrou pelo merge do PR #112 em 24/12/2026), Trade-offs ('It pays off from about four systems that all send and receive. Below that, it adds work.')"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "Aí faz mais sentido o formato publicado pela origem, que é outra opção da lista deles.",
+      "veredito": "correta",
+      "fonte": "Select Canonical Model or Direct Mappings.md no repositório ArchKnowledge/architecture-knowledge-graph (origin/main, entrou pelo merge do PR #112 em 24/12/2026), Options (Published Source Format) e Trade-offs ('needs the least agreement')"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "Você trocou um acoplamento espalhado por um acoplamento concentrado. Todo mundo depende da mesma peça, e mudar essa peça vira negociação.",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado; Select Canonical Model or Direct Mappings.md no repositório ArchKnowledge/architecture-knowledge-graph (origin/main, entrou pelo merge do PR #112 em 24/12/2026), Trade-offs ('saves translations, but costs agreement'); Tilkov (2015), acordo de todos os times, segundo as notas do currículo"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "Stefan Tilkov, num texto de dois mil e quinze chamado Thoughts on a canonical data model. Ele é bem crítico ao modelo único para todo mundo. Ele descreve o modelo exigindo o acordo de todos os times e juntando campo opcional atrás de campo opcional",
+      "veredito": "correta",
+      "fonte": "Referência tilkov-cdm em curriculum/sagas/solucoes.yaml (2015); notas de sl-007 ('o modelo único exigindo acordo de todos os times e acumulando campos opcionais'); Open Questions da decisão ('Tilkov (2015) advises against it'). O texto original não abriu nesta sessão (www.innoq.com fora da rede)"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "O Martin Fowler escreveu sobre isso em dois mil e três, num texto curto chamado Multiple Canonical Models. Ele prefere vários modelos canônicos a um modelo único da empresa, que fica difícil de entender.",
+      "veredito": "correta",
+      "fonte": "Referência fowler-multiple-canonical (bliki, 2003); notas de sl-007 em curriculum/sagas/solucoes.yaml. martinfowler.com fora da rede nesta sessão"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "o Gregor Hohpe, no mesmo ano, num texto sobre arquitetura em estrela, com o título Hub and Spoke, or Zen and the Art of Message Broker Maintenance, aponta que um formato comum que sirva igualmente bem a todos raramente dá certo.",
+      "veredito": "correta",
+      "fonte": "Referência hohpe-hub-spoke (2003); notas de sl-007 ('um formato comum que sirva igualmente a todos raramente dá certo'). O site do EIP ficou fora da rede nesta sessão"
+    },
+    {
+      "fala": 59,
+      "afirmacao": "Modelo por assunto: pedido tem o seu, e a lista de funcionários fica com o formato da origem.",
+      "veredito": "correta",
+      "fonte": "Select Canonical Model or Direct Mappings.md no repositório ArchKnowledge/architecture-knowledge-graph (origin/main, entrou pelo merge do PR #112 em 24/12/2026), Decision e Open Questions ('small models per subject')"
+    },
+    {
+      "fala": 64,
+      "afirmacao": "A decisão do pull request põe isso nas consequências: cada formato tem um dono, uma descrição e uma regra de mudança.",
+      "veredito": "correta",
+      "fonte": "Select Canonical Model or Direct Mappings.md no repositório ArchKnowledge/architecture-knowledge-graph (origin/main, entrou pelo merge do PR #112 em 24/12/2026), Consequences ('Each format has an owner, a description and a rule for changes')"
+    },
+    {
+      "fala": 68,
+      "afirmacao": "ela é traduzida duas vezes, do emissor para o modelo e do modelo para o destino.",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado; EIP, Canonical Data Model (dois tradutores por sistema), índice 'double translation'"
+    },
+    {
+      "fala": 73,
+      "afirmacao": "E se você ainda não trabalha na área, abra o arquivo gemini ponto py, na pasta src, podcast, tts, do repositório do Pebacast, em github ponto com, barra lucas jdev, barra pebacast. Descreva a tradução que a função montar requisição faz entre as falas do roteiro e o pedido ao serviço de voz",
+      "veredito": "correta",
+      "fonte": "origin/main de lucas-jdev/pebacast: src/podcast/tts/gemini.py, def montar_requisicao (linha 98), converte as falas em turnos de texto com metadados de falante e estilo e monta o speech_config. Repositório aberto; a tarefa não exige emprego, time nem sistema privado"
+    },
+    {
+      "fala": 77,
+      "afirmacao": "E o próximo episódio da saga Soluções é sobre como trocar um sistema antigo sem big bang, com o padrão strangler fig.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/solucoes.yaml: sl-008, 'Migrar sem big bang: o padrão strangler fig'"
+    }
+  ]
+}
