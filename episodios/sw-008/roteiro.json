@@ -1,0 +1,355 @@
+{
+  "episodio": "sw-008",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Feliz Natal pra você, que separou um pedaço do feriado pra estudar com a gente! Bem-vindo ao Pebacast. Antes de tudo, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o assunto é agregado: onde mora a regra de negócio que nunca pode ser quebrada."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o oitavo episódio da saga Software. No episódio anterior, a gente falou de bounded contexts, a fronteira onde uma linguagem continua consistente. Hoje a gente desce um nível, pra dentro de um contexto, e pergunta: lá dentro, o que precisa estar consistente ao mesmo tempo? Pra isso, está de volta a Helena, arquiteta de software há quinze anos, que já liderou uma migração pra microsserviços que precisou ser parcialmente desfeita."
+    },
+    {
+      "persona": "helena",
+      "texto": "Oi, Davi. Oi, você que está ouvindo, aqui é a Helena. Feliz Natal, e prometo que hoje ninguém vai precisar trancar a casa inteira pra embrulhar um presente.",
+      "estilo": "bem-humorada"
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos pro caso. Em novembro, a VulnCheck publicou um alerta de segurança sobre o Zipline, um projeto aberto pra subir arquivos e encurtar links, que a pessoa instala no próprio servidor. Antes da versão quatro ponto sete, dava pra furar três limites do sistema mandando requisições ao mesmo tempo."
+    },
+    {
+      "persona": "helena",
+      "texto": "Quais três?"
+    },
+    {
+      "persona": "davi",
+      "texto": "O limite de uso de um convite, a cota de armazenamento dos uploads e a cota de links encurtados. Segundo o alerta, requisições sobrepostas de cadastro, de upload ou de criação de link passavam pelas checagens olhando um estado desatualizado. O resultado era conta a mais criada com o mesmo convite e cota definida pelo administrador sendo ultrapassada."
+    },
+    {
+      "persona": "helena",
+      "texto": "E como o alerta classifica o defeito?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Como time of check, time of use. A hora em que você confere é diferente da hora em que você usa. Duas requisições perguntam se ainda cabe, as duas ouvem que sim, e as duas gravam."
+    },
+    {
+      "persona": "helena",
+      "texto": "Repara que o alerta não fala de banco lento nem de servidor fora do ar. Ele fala de regra. Alguém decidiu que um convite vale tantas vezes e que um usuário tem tanto espaço. E faltava um lugar que garantisse essas regras quando duas coisas acontecem ao mesmo tempo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então deixa eu propor o óbvio. Faz um objeto Usuário que tem tudo dentro: a lista de arquivos, a lista de links, os convites que ele criou. Toda operação carrega o usuário inteiro, trava, confere a regra e salva. Uma transação, um lock, e acabou a corrida. Consistência total."
+    },
+    {
+      "persona": "helena",
+      "texto": "Hum. Quantos arquivos um usuário desses tem?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Sei lá. Quem usa pra guardar print de tela deve ter milhares."
+    },
+    {
+      "persona": "helena",
+      "texto": "E pra subir um arquivo novo, você carrega os milhares?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Carrego, pra somar o tamanho e ver se ainda cabe na cota."
+    },
+    {
+      "persona": "helena",
+      "texto": "E se, no mesmo segundo, a mesma pessoa renomeia um arquivo antigo pelo celular?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Aí uma das duas espera o lock. Ou, se for lock otimista, uma das duas falha por conflito de versão."
+    },
+    {
+      "persona": "helena",
+      "texto": "Renomear um arquivo antigo ameaça a cota?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Não. O nome não muda o tamanho."
+    },
+    {
+      "persona": "helena",
+      "texto": "Então você criou um conflito entre duas operações que não tinham nada pra disputar. E quem apaga um link encurtado?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Também trava o usuário inteiro. Peraí, deixa eu ver se eu entendi. Eu resolvi a corrida do upload criando uma fila única pra tudo que o usuário faz. Até pra coisa que não tem regra nenhuma em comum."
+    },
+    {
+      "persona": "helena",
+      "texto": "É isso. E você não é o primeiro. No Effective Aggregate Design, parte um, o Vaughn Vernon conta uma primeira tentativa de modelo exatamente assim, que ele chama de agregado de grupo grande. Num produto de gestão ágil, o Produto carregava dentro dele os itens de backlog, as releases e as sprints. Pessoas diferentes mexendo em coisas diferentes do mesmo produto começavam a ter as gravações rejeitadas por conflito de concorrência. E carregar aquilo tudo ainda pesava."
+    },
+    {
+      "persona": "davi",
+      "texto": "Pelo menos é um erro com pedigree."
+    },
+    {
+      "persona": "helena",
+      "texto": "É um erro muito natural. Eu já vivi isso no banco. A gente tinha um Cliente que carregava contas, cartões e limites, tudo junto. No começo do mês, quando muita gente paga conta ao mesmo tempo, as gravações começavam a falhar por conflito, e o time respondeu aumentando as retentativas. A gente tratou o sintoma por meses antes de admitir que a fronteira estava errada."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas antes de eu desistir da minha ideia: o que é um agregado, exatamente? Eu sempre ouvi quase como sinônimo de entidade grande."
+    },
+    {
+      "persona": "helena",
+      "texto": "Pra chegar no agregado, vale passar por duas peças antes. O Khononov, no capítulo seis do Learning Domain-Driven Design, coloca as duas entre os blocos de construção do modelo de domínio, junto com o próprio agregado. A primeira é a entidade. No Domain-Driven Design Reference, o Eric Evans descreve a entidade como um objeto definido pela identidade, e não pelos atributos. Ela tem continuidade: muda de estado ao longo da vida e continua sendo a mesma."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tipo um arquivo que eu subi. Eu troco o nome dele e ele continua sendo o mesmo arquivo, com a mesma identidade."
+    },
+    {
+      "persona": "helena",
+      "texto": "Isso. A segunda peça é o objeto de valor. Ele não tem identidade, ele descreve alguma coisa. O Evans recomenda tratar o objeto de valor como imutável, e a gente compara pelos atributos. Dez megabytes é igual a dez megabytes, não importa de onde veio."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o tamanho do arquivo é um objeto de valor. E o limite da cota também: dez gigabytes, um número com uma unidade."
+    },
+    {
+      "persona": "helena",
+      "texto": "E repara no ganho, que aqui é opinião minha. Se o limite é um tipo, e não um número solto, a regra de somar e comparar mora nele, e ninguém soma megabyte com gigabyte sem querer. Eu uso objeto de valor sempre que consigo, porque ele tira lógica das entidades e deixa o código falando a língua do negócio."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o agregado?"
+    },
+    {
+      "persona": "helena",
+      "texto": "O Evans descreve o agregado como um grupo de entidades e objetos de valor tratado como uma unidade pra mudança de dados. Uma das entidades é a raiz. Quem está fora só segura referência pra raiz, e qualquer mudança passa por ela. E a responsabilidade de manter as regras do grupo verdadeiras fica com a raiz."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a fronteira? Onde termina o grupo?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Essa é a pergunta do episódio. O Evans diz que a mesma fronteira do agregado deve governar as transações. Dentro dela, as regras de consistência valem na hora, de forma síncrona. Entre agregados, as atualizações são tratadas de forma assíncrona. O Khononov diz parecido: o agregado é uma fronteira transacional, e uma transação deveria mudar um agregado só."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então a fronteira não sai da estrutura. Tipo, o usuário tem arquivos, então arquivo fica dentro do usuário."
+    },
+    {
+      "persona": "helena",
+      "texto": "Não sai. E esse é o erro do seu primeiro desenho. A pergunta não é o que pertence a quem. A pergunta é: qual regra precisa ser verdadeira no instante em que a transação termina? O Vernon chama essa regra de invariante, e uma das regras dele é modelar as invariantes verdadeiras dentro das fronteiras de consistência. O que fica dentro do agregado é o que a regra precisa enxergar junto."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos testar com o Zipline. Convite. A regra é: um convite não pode ser usado mais vezes do que o limite dele."
+    },
+    {
+      "persona": "helena",
+      "texto": "Pra conferir essa regra, você precisa enxergar o quê?"
+    },
+    {
+      "persona": "davi",
+      "texto": "O limite e quantas vezes já usaram. Só isso. Não preciso do usuário que criou o convite, nem dos arquivos de ninguém."
+    },
+    {
+      "persona": "helena",
+      "texto": "Então o agregado é o próprio convite. Raiz Convite, com o código, o limite e o contador de usos. O cadastro pede pro convite consumir um uso, e o convite diz sim ou não. Se duas requisições tentam ao mesmo tempo, as duas carregam a mesma versão do convite, e na hora de gravar só uma passa. A outra recebe conflito e tenta de novo, já vendo o contador atualizado."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a conta nova? Ela nasce na mesma transação?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Aí tem uma tensão. A conta é outro agregado, o Usuário, e o ideal é uma transação mudar um agregado só. Uma saída é o convite registrar que foi consumido, publicar um evento de domínio, e a conta ser criada a partir dele. Outra é aceitar as duas mudanças juntas. Na minha opinião, aqui dá pra aceitar, porque uma conta que acabou de nascer não disputa com ninguém. O Vernon tem uma seção chamada razões pra quebrar as regras, e eu prefiro quebrar sabendo do que fingir que não quebrei."
+    },
+    {
+      "persona": "davi",
+      "texto": "Agora a cota de armazenamento. Essa é mais difícil, porque a regra é sobre a soma de todos os arquivos."
+    },
+    {
+      "persona": "helena",
+      "texto": "É. E é aqui que o seu Usuário gigante parecia inevitável. Pra garantir que a soma não passa da cota, você precisa enxergar todos os arquivos?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Preciso... da soma. Não dos arquivos."
+    },
+    {
+      "persona": "helena",
+      "texto": "Então?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Então eu guardo a soma! Um agregado pequeno, tipo Cota de Armazenamento do usuário, com o limite e o espaço já usado. Antes de aceitar o upload, eu reservo o espaço nele. Se não couber, recusa. E o arquivo vira o seu próprio agregado, que só guarda a identidade do dono.",
+      "estilo": "empolgado, descobrindo"
+    },
+    {
+      "persona": "helena",
+      "texto": "Isso é uma das regras da parte dois do Vernon: referenciar outros agregados pela identidade, e não pelo objeto. O arquivo sabe quem é o dono, mas não carrega o dono dentro dele. E uma regra da parte um é desenhar agregados pequenos. Repara que a sua cota tem dois números e uma regra, e protege exatamente o que precisa proteger."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se o upload falhar depois de reservar o espaço?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Boa pergunta. O que você acha?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Libera a reserva. Ou, se o upload nunca confirmar, alguém limpa depois."
+    },
+    {
+      "persona": "helena",
+      "texto": "E esse alguém pode ser um processo que roda depois, reagindo a um evento de upload cancelado. Isso já é consistência eventual fora da fronteira, que é outra regra da parte dois: dentro do agregado, consistência imediata. Entre agregados, o Vernon propõe publicar eventos de domínio e atualizar os outros agregados de forma assíncrona."
+    },
+    {
+      "persona": "davi",
+      "texto": "Mas por que não colocar a cota e os arquivos na mesma transação, já que está tudo no mesmo banco?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Tá, e qual é o trade-off? Pensa nos links encurtados também. Se a cota de links, a cota de espaço e os convites moram todos no Usuário, um upload e a criação de um link do mesmo dono disputam o mesmo registro. Separados, cada regra tem a sua fila, e só disputa quem disputa a mesma regra."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí. E se o produto pedir uma tela que, numa operação só, apaga um arquivo e libera o espaço? Isso é mudar dois agregados na mesma transação."
+    },
+    {
+      "persona": "helena",
+      "texto": "Na parte um tem uma seção que eu adoro: não confie em todo caso de uso. Quando ele pede pra mudar dois agregados juntos, desconfie, porque pode ser uma invariante que o time não viu, ou um atraso pode ser aceitável. E na parte dois o Vernon sugere perguntar ao especialista de domínio se ele tolera esse atraso. Liberar o espaço meio segundo depois de apagar o arquivo quebra alguma regra de negócio?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Não. No máximo, a pessoa vê o espaço antigo por um instante."
+    },
+    {
+      "persona": "helena",
+      "texto": "E tem uma pergunta do Vernon que ajuda a decidir: de quem é o trabalho? Se é trabalho de quem executa o caso de uso deixar aquele dado consistente, tenta fazer na mesma transação. Se é trabalho de outra pessoa, ou do sistema, deixa ser consistente depois."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então a reserva de espaço no upload é minha: eu estou subindo, eu preciso saber se cabe, na hora. E liberar espaço depois de apagar é trabalho do sistema, pode ser eventual."
+    },
+    {
+      "persona": "helena",
+      "texto": "Boa leitura. E repara que você não decidiu pela tecnologia. Você decidiu pela regra de negócio."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, deixa eu defender o meu Usuário gigante uma última vez. Ele tinha uma vantagem: é fácil de entender. Tudo num lugar só."
+    },
+    {
+      "persona": "helena",
+      "texto": "Tem essa vantagem, sim. Agora me fala do custo. Quantas vezes por dia um usuário ativo mexe em alguma coisa dele?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Várias. Upload, link, renomear, apagar."
+    },
+    {
+      "persona": "helena",
+      "texto": "Cada uma dessas carrega e trava o mesmo objeto. Esse é o primeiro custo de um agregado grande demais: contenção. Operações sem regra em comum brigam pela mesma versão. O segundo é carga: memória e tempo pra trazer tudo do banco, mesmo pra mudar um campo. O terceiro é que a fronteira deixa de dizer alguma coisa. Se tudo está dentro, ninguém sabe mais qual regra o agregado protege."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como eu reconheço que o meu agregado está grande demais, sem esperar o conflito aparecer em produção?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Eu faço três perguntas. Primeira: dá pra apontar a regra que obriga cada pedaço a estar ali dentro? Se o pedaço está ali só porque pertence, é candidato a sair. Segunda: as operações mexem no agregado inteiro ou em pedacinhos independentes? Terceira: a coleção lá dentro cresce sem limite? Arquivos de um usuário, itens de um pedido de atacado, mensagens de um chat. Coleção sem teto dentro de um agregado é um aviso."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o contrário? Existe agregado pequeno demais?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Existe. Se você separa duas coisas presas pela mesma invariante, a regra fica sem dono e volta o problema do Zipline: cada um confere o seu pedaço, e a soma escapa. Pequeno não é o objetivo. O objetivo é a fronteira caber exatamente na regra."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi o paralelo com o episódio passado. Lá, o bounded context era a fronteira da linguagem. Aqui, o agregado é a fronteira da regra."
+    },
+    {
+      "persona": "helena",
+      "texto": "Gostei. E um vive dentro do outro. O agregado mora dentro de um bounded context e fala a linguagem dele."
+    },
+    {
+      "persona": "davi",
+      "texto": "E onde fica o código que mexe em dois agregados, tipo o cadastro com convite?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Fora deles. Pode ser um serviço de aplicação que coordena, ou um serviço de domínio, quando a lógica não pertence a nenhum dos dois. Mas a regra de cada um continua dentro de cada um. Quem coordena não confere invariante por fora, senão você volta a ter o defeito do alerta: conferir num lugar e gravar em outro."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então me dá o placar dos trade-offs."
+    },
+    {
+      "persona": "helena",
+      "texto": "Agregado grande: fácil de enxergar e consistência imediata em tudo, mas contenção, carga e conflitos que não deveriam existir. Agregados pequenos com consistência eventual entre eles: menos disputa e menos carga, mas mais peças, eventos pra publicar e uma janela em que os dados não batem. Aí você precisa combinar essa janela com o negócio e pensar no que fazer quando o processo que vem depois falha. Nenhum dos dois é de graça. Depende de qual regra é invariante de verdade."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu resumir com as minhas palavras. Entidade tem identidade e continua a mesma quando muda, como um arquivo que eu renomeio. Objeto de valor não tem identidade, descreve, é imutável e se compara pelo valor, como um tamanho ou o limite da cota. Agregado é um grupo dessas peças com uma raiz, e quem está fora só fala com a raiz."
+    },
+    {
+      "persona": "helena",
+      "texto": "Até aqui, perfeito."
+    },
+    {
+      "persona": "davi",
+      "texto": "Segundo, a fronteira do agregado é a fronteira de consistência. O que está dentro fica consistente na hora, numa transação. O que está fora fica consistente depois, por eventos. E quem decide a fronteira não é quem pertence a quem, é qual regra precisa ser verdadeira junto. No Zipline, o convite e a cota viram agregados pequenos, cada um com a sua regra, e o arquivo aponta pro dono pela identidade."
+    },
+    {
+      "persona": "helena",
+      "texto": "E o terceiro ponto?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Terceiro, agregado grande demais custa contenção, carga e uma fronteira que não diz mais nada. Pra fugir dele, eu desconfio do caso de uso que pede pra mudar tudo junto, pergunto pro especialista se um atraso é aceitável e pergunto de quem é o trabalho de deixar aquilo consistente."
+    },
+    {
+      "persona": "helena",
+      "texto": "Só acrescento uma coisa. Quando você decidir que uma regra é eventual, escreve isso num ADR. Daqui a um ano, alguém vai ver o espaço liberado meio segundo depois e vai achar que é bug."
+    },
+    {
+      "persona": "davi",
+      "texto": "Agora o desafio. Escolha uma regra de negócio que precisa ser sempre verdadeira no seu sistema e diga qual agregado a protege. Se nenhum proteger, proponha um, e diga o que fica fora dele, consistente só depois."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se você ainda não trabalha na área, faça com o repositório do Pebacast, em github.com/lucas-jdev/pebacast: em votos/src/index.js, o limite de cinco recados por dia é conferido contando os recados antes de gravar o novo. Diga qual agregado protegeria essa regra, ou por que ela pode ser consistente só depois."
+    },
+    {
+      "persona": "helena",
+      "texto": "Uma dica: antes de desenhar, pergunte o que acontece se alguém conseguir mandar seis recados no mesmo dia. Se a resposta for nada grave, talvez a regra nem precise de uma fronteira forte."
+    },
+    {
+      "persona": "davi",
+      "texto": "Helena, muito obrigado. Eu cheguei querendo trancar o usuário inteiro e saio sabendo que cada regra merece a sua própria fechadura."
+    },
+    {
+      "persona": "helena",
+      "texto": "Obrigada você, Davi. E pra quem está ouvindo: antes de aumentar um agregado, pergunte qual regra ele vai proteger a mais."
+    },
+    {
+      "persona": "davi",
+      "texto": "Esse foi o Pebacast. As fontes do episódio foram Learning Domain-Driven Design, de Vlad Khononov, capítulo seis, o Domain-Driven Design Reference, de Eric Evans, e os dois artigos Effective Aggregate Design, de Vaughn Vernon. O próximo episódio da saga Software é sobre arquitetura orientada a eventos, com broker, mediator e o código que reage. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio."
+    }
+  ],
+  "desafio": "Escolha uma regra de negócio que precisa ser sempre verdadeira no seu sistema e diga qual agregado a protege. Se nenhum proteger, proponha um, e diga o que fica fora dele, consistente só depois.",
+  "desafio_iniciante": "No repositório do Pebacast, em github.com/lucas-jdev/pebacast, o limite de cinco recados por dia em votos/src/index.js é conferido contando os recados antes de gravar o novo. Diga qual agregado protegeria essa regra, ou por que ela pode ser consistente só depois.",
+  "fontes": [
+    "Learning Domain-Driven Design, Vlad Khononov, cap. 6",
+    "Domain-Driven Design Reference: Definitions and Pattern Summaries, Eric Evans",
+    "Effective Aggregate Design, Part I: Modeling a Single Aggregate, Vaughn Vernon",
+    "Effective Aggregate Design, Part II: Making Aggregates Work Together, Vaughn Vernon"
+  ]
+}

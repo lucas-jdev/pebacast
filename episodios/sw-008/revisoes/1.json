@@ -1,0 +1,207 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "89c3998fcd232029d1c3861e8ecc099dcde15f86e1c3804fe1c3a4e5563f27fa",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Este é o oitavo episódio da saga Software. No episódio anterior, a gente falou de bounded contexts, a fronteira onde uma linguagem continua consistente.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/software.yaml: sw-008 é o oitavo da saga, e o sw-007 tem o objetivo 'Delimitar um bounded context como a fronteira onde a linguagem ubíqua continua consistente'"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "Em novembro, a VulnCheck publicou um alerta de segurança sobre o Zipline, um projeto aberto pra subir arquivos e encurtar links, que a pessoa instala no próprio servidor.",
+      "veredito": "correta",
+      "fonte": "https://www.vulncheck.com/advisories/zipline-before-4.7.0-race-condition-in-invite-and-quota-limits (publicado em 12/11/2026); o Zipline é um servidor de upload e encurtador de links auto-hospedado e de código aberto"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "Antes da versão quatro ponto sete, dava pra furar três limites do sistema mandando requisições ao mesmo tempo.",
+      "veredito": "correta",
+      "fonte": "Alerta da VulnCheck: 'Zipline before 4.7.0 has a race condition that lets users exceed three kinds of limits with concurrent requests'"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "O limite de uso de um convite, a cota de armazenamento dos uploads e a cota de links encurtados. Segundo o alerta, requisições sobrepostas de cadastro, de upload ou de criação de link passavam pelas checagens olhando um estado desatualizado. O resultado era conta a mais criada com o mesmo convite e cota definida pelo administrador sendo ultrapassada.",
+      "veredito": "correta",
+      "fonte": "Alerta da VulnCheck: invitation usage limits, upload storage quotas e shortened-URL quotas; 'overlapping registration, upload, or URL creation requests pass checks against stale state, which can create extra accounts and exceed administrator-configured quotas'"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "Como time of check, time of use. A hora em que você confere é diferente da hora em que você usa.",
+      "veredito": "correta",
+      "fonte": "Alerta da VulnCheck: CWE-367, Time-of-check Time-of-use (TOCTOU) Race Condition"
+    },
+    {
+      "fala": 8,
+      "afirmacao": "Repara que o alerta não fala de banco lento nem de servidor fora do ar. Ele fala de regra.",
+      "veredito": "correta",
+      "fonte": "Texto do alerta da VulnCheck, que descreve só limites burlados por concorrência"
+    },
+    {
+      "fala": 15,
+      "afirmacao": "Ou, se for lock otimista, uma das duas falha por conflito de versão.",
+      "veredito": "correta",
+      "fonte": "Vernon, Effective Aggregate Design, parte I: com concorrência otimista, o objeto leva um número de versão e a gravação da cópia desatualizada é rejeitada"
+    },
+    {
+      "fala": 20,
+      "afirmacao": "No Effective Aggregate Design, parte um, o Vaughn Vernon conta uma primeira tentativa de modelo exatamente assim, que ele chama de agregado de grupo grande.",
+      "veredito": "correta",
+      "fonte": "Vernon, Effective Aggregate Design, parte I, seção 'First Attempt: Large-Cluster Aggregate' (lido no PDF)"
+    },
+    {
+      "fala": 20,
+      "afirmacao": "Num produto de gestão ágil, o Produto carregava dentro dele os itens de backlog, as releases e as sprints. Pessoas diferentes mexendo em coisas diferentes do mesmo produto começavam a ter as gravações rejeitadas por conflito de concorrência. E carregar aquilo tudo ainda pesava.",
+      "veredito": "correta",
+      "fonte": "Vernon, parte I: ProjectOvation, aplicação de Scrum; Product guarda todos os BacklogItem, Release e Sprint; Bill e Joe e o commit que falha por versão; 'thousands of backlog items would be loaded into memory'"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "O Khononov, no capítulo seis do Learning Domain-Driven Design, coloca as duas entre os blocos de construção do modelo de domínio, junto com o próprio agregado.",
+      "veredito": "correta",
+      "fonte": "Khononov, Learning Domain-Driven Design, cap. 6, 'Domain Model' > 'Building Blocks' (value objects, entities, aggregates, domain services); notas de curadoria do sw-008 no currículo"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "No Domain-Driven Design Reference, o Eric Evans descreve a entidade como um objeto definido pela identidade, e não pelos atributos. Ela tem continuidade: muda de estado ao longo da vida e continua sendo a mesma.",
+      "veredito": "correta",
+      "fonte": "Evans, DDD Reference (2015), Entities: 'Many objects are not fundamentally defined by their attributes, but rather by a thread of continuity and identity'; 'focused on life cycle continuity and identity'. Conferido pelo texto conhecido e pelas notas de curadoria; o PDF não abriu nesta sessão"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "A segunda peça é o objeto de valor. Ele não tem identidade, ele descreve alguma coisa. O Evans recomenda tratar o objeto de valor como imutável, e a gente compara pelos atributos.",
+      "veredito": "correta",
+      "fonte": "Evans, DDD Reference, Value Objects: 'Some objects describe or compute some characteristic of a thing'; 'Treat the value object as immutable'; 'Don't give a value object any identity'"
+    },
+    {
+      "fala": 27,
+      "afirmacao": "E a cota também: um número com uma unidade.",
+      "veredito": "imprecisa",
+      "correcao": "O roteiro chama a cota de objeto de valor aqui (a Helena aceita na fala 28, e o resumo da fala 73 repete 'como um tamanho ou uma cota'), mas nas falas 45 e 75 a mesma 'cota' vira o agregado Cota de Armazenamento, que tem raiz, identidade (a do usuário) e estado que muda (o espaço usado). Algo sem identidade e imutável não pode ser também a raiz de um agregado. Separe os dois: o limite da cota (por exemplo, dez gigabytes) é objeto de valor; a Cota de Armazenamento do usuário, que guarda o limite e o espaço usado, é a entidade raiz do agregado.",
+      "fonte": "Evans, DDD Reference, Value Objects e Aggregates; Khononov, cap. 6, 'Building Blocks' (objeto de valor sem identidade e imutável; agregado é uma entidade)"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "O Evans descreve o agregado como um grupo de entidades e objetos de valor tratado como uma unidade pra mudança de dados. Uma das entidades é a raiz. Quem está fora só segura referência pra raiz, e qualquer mudança passa por ela.",
+      "veredito": "correta",
+      "fonte": "Evans, DDD Reference, Aggregates: 'Cluster the entities and value objects into aggregates and define boundaries around each. Choose one entity to be the root of each aggregate, and allow external objects to hold references to the root only'. A paráfrase 'unidade pra mudança de dados' é fiel à regra de que a fronteira governa as transações"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "E a responsabilidade de manter as regras do grupo verdadeiras fica com a raiz.",
+      "veredito": "correta",
+      "fonte": "Evans, DDD Reference, Aggregates: 'Define properties and invariants for the aggregate as a whole and give enforcement responsibility to the root or some designated framework mechanism'"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "O Evans diz que a mesma fronteira do agregado deve governar as transações. Dentro dela, as regras de consistência valem na hora, de forma síncrona. Entre agregados, as atualizações são tratadas de forma assíncrona.",
+      "veredito": "correta",
+      "fonte": "Evans, DDD Reference, Aggregates: 'Use the same aggregate boundaries to govern transactions and distribution. Within an aggregate boundary, apply consistency rules synchronously. Across boundaries, handle updates asynchronously'"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "O Khononov diz parecido: o agregado é uma fronteira transacional, e uma transação deveria mudar um agregado só.",
+      "veredito": "correta",
+      "fonte": "Khononov, cap. 6, 'Building Blocks' (aggregate as a transactional boundary, one aggregate per transaction); notas de curadoria do sw-008"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "O Vernon chama essa regra de invariante, e uma das regras dele é modelar as invariantes verdadeiras dentro das fronteiras de consistência.",
+      "veredito": "correta",
+      "fonte": "Vernon, parte I, 'Rule: Model True Invariants In Consistency Boundaries': 'An invariant is a business rule that must always be consistent'"
+    },
+    {
+      "fala": 38,
+      "afirmacao": "Se duas requisições tentam ao mesmo tempo, as duas carregam a mesma versão do convite, e na hora de gravar só uma passa. A outra recebe conflito e tenta de novo, já vendo o contador atualizado.",
+      "veredito": "correta",
+      "fonte": "Vernon, parte I: concorrência otimista por número de versão; parte II: a modificação que falha por contenção pode ser repetida numa nova transação"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "A conta é outro agregado, o Usuário, e o ideal é uma transação mudar um agregado só.",
+      "veredito": "correta",
+      "fonte": "Vernon, parte I: 'a properly designed bounded context modifies only one aggregate instance per transaction'; 'it is a rule of thumb and should be the goal in most cases'"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "O Vernon tem uma seção chamada razões pra quebrar as regras",
+      "veredito": "correta",
+      "fonte": "Vernon, parte II, seção 'Reasons To Break the Rules' (lido no PDF)"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "Isso é uma das regras da parte dois do Vernon: referenciar outros agregados pela identidade, e não pelo objeto. O arquivo sabe quem é o dono, mas não carrega o dono dentro dele. E uma regra da parte um é desenhar agregados pequenos.",
+      "veredito": "correta",
+      "fonte": "Vernon, parte II, 'Rule: Reference Other Aggregates By Identity' (BacklogItem guarda ProductId, não Product); parte I, 'Rule: Design Small Aggregates'"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "Isso já é consistência eventual fora da fronteira, que é outra regra da parte dois: dentro do agregado, consistência imediata. Entre agregados, o Vernon propõe publicar eventos de domínio e atualizar os outros agregados de forma assíncrona.",
+      "veredito": "correta",
+      "fonte": "Vernon, parte II, 'Rule: Use Eventual Consistency Outside the Boundary': 'An aggregate command method publishes a domain event that is in time delivered to one or more asynchronous subscribers'"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "E aqui vem a regra que eu mais gosto do artigo: não confie em todo caso de uso. Quando o caso de uso pede pra mudar dois agregados juntos, o Vernon sugere voltar ao especialista de domínio e perguntar se aquilo é mesmo uma invariante, ou se um atraso é aceitável.",
+      "veredito": "imprecisa",
+      "correcao": "'Don't Trust Every Use Case' é uma seção da parte I, não uma das regras do Vernon (as regras são as seções 'Rule: ...'). E a fala junta duas partes: na parte I, o Vernon diz para desconfiar do caso de uso que muda vários agregados numa transação, porque isso pode indicar uma invariante que o time não viu, ou porque o objetivo pode ser atingido com consistência eventual e um atraso aceitável; quem ele manda questionar ali é o próprio time e o analista de negócio. Perguntar aos especialistas de domínio se toleram um atraso está na parte II, em 'Use Eventual Consistency Outside the Boundary'. Sugestão: 'Na parte um tem uma seção que eu adoro, não confie em todo caso de uso: quando ele pede pra mudar dois agregados juntos, desconfie, porque pode ser uma invariante que você não viu, ou um atraso pode ser aceitável. E na parte dois o Vernon sugere perguntar ao especialista de domínio se ele tolera esse atraso.'",
+      "fonte": "Vernon, parte I, 'Don't Trust Every Use Case'; parte II, 'Rule: Use Eventual Consistency Outside the Boundary' ('Ask the domain experts if they could tolerate some time delay')"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "E tem uma pergunta do Vernon que ajuda a decidir: de quem é o trabalho? Se é trabalho de quem executa o caso de uso deixar aquele dado consistente, tenta fazer na mesma transação. Se é trabalho de outra pessoa, ou do sistema, deixa ser consistente depois.",
+      "veredito": "correta",
+      "fonte": "Vernon, parte II, 'Ask Whose Job It Is': 'ask whether it's the job of the user executing the use case to make the data consistent. If it is, try to make it transactionally consistent [...] If it is another user's job, or the job of the system, allow it to be eventually consistent'"
+    },
+    {
+      "fala": 62,
+      "afirmacao": "Esse é o primeiro custo de um agregado grande demais: contenção. Operações sem regra em comum brigam pela mesma versão. O segundo é carga: memória e tempo pra trazer tudo do banco, mesmo pra mudar um campo.",
+      "veredito": "correta",
+      "fonte": "Vernon, parte I: falhas transacionais entre operações que não interferem ('Nothing about planning a new backlog item should logically interfere with scheduling a new release') e 'Rule: Design Small Aggregates' (carga de milhares de objetos, desempenho e escala)"
+    },
+    {
+      "fala": 66,
+      "afirmacao": "Se você separa duas coisas presas pela mesma invariante, a regra fica sem dono e volta o problema do Zipline: cada um confere o seu pedaço, e a soma escapa.",
+      "veredito": "correta",
+      "fonte": "Vernon, parte I, introdução: 'we could strip all aggregates bare, and as a result fail to protect true invariants'; exemplo do pedido de compra com total máximo e itens adicionados em paralelo"
+    },
+    {
+      "fala": 68,
+      "afirmacao": "O agregado mora dentro de um bounded context e fala a linguagem dele.",
+      "veredito": "correta",
+      "fonte": "Vernon, parte I: 'When trying to discover the aggregates in a bounded context'; Khononov, cap. 6 (o modelo de domínio usa a linguagem ubíqua do contexto)"
+    },
+    {
+      "fala": 70,
+      "afirmacao": "Pode ser um serviço de aplicação que coordena, ou um serviço de domínio, quando a lógica não pertence a nenhum dos dois.",
+      "veredito": "correta",
+      "fonte": "Khononov, cap. 6, 'Building Blocks' (domain services para lógica que não pertence a nenhum agregado nem objeto de valor); Vernon, parte II (o serviço de aplicação resolve dependências e despacha para o agregado)"
+    },
+    {
+      "fala": 73,
+      "afirmacao": "Objeto de valor não tem identidade, descreve, é imutável e se compara pelo valor, como um tamanho ou uma cota.",
+      "veredito": "imprecisa",
+      "correcao": "Mesmo problema da fala 27: na fala 75 o próprio Davi diz que 'o convite e a cota viram agregados pequenos'. Troque o exemplo por 'como um tamanho ou o limite da cota' e deixe claro que a Cota de Armazenamento, com o espaço usado, é a raiz de um agregado.",
+      "fonte": "Evans, DDD Reference, Value Objects e Aggregates; Khononov, cap. 6"
+    },
+    {
+      "fala": 75,
+      "afirmacao": "O que está dentro fica consistente na hora, numa transação. O que está fora fica consistente depois, por eventos.",
+      "veredito": "correta",
+      "fonte": "Evans, DDD Reference, Aggregates (síncrono dentro, assíncrono entre agregados); Vernon, parte II, 'Use Eventual Consistency Outside the Boundary'"
+    },
+    {
+      "fala": 80,
+      "afirmacao": "E se você ainda não trabalha na área, faça com o repositório do Pebacast, em github.com/lucas-jdev/pebacast: em votos/src/index.js, o limite de cinco recados por dia é conferido contando os recados antes de gravar o novo.",
+      "veredito": "correta",
+      "fonte": "Repositório público lucas-jdev/pebacast (visibilidade conferida pela API do GitHub), branch main: votos/src/index.js chama recadosNoUltimoDia (SELECT COUNT(*) em votos/src/votos.js), compara com RECADO.porDia = 5 e só depois chama guardarRecado. Dá para fazer só lendo o código aberto, sem emprego nem sistema privado"
+    },
+    {
+      "fala": 84,
+      "afirmacao": "As fontes do episódio foram Learning Domain-Driven Design, de Vlad Khononov, capítulo seis, o Domain-Driven Design Reference, de Eric Evans, e os dois artigos Effective Aggregate Design, de Vaughn Vernon. O próximo episódio da saga Software é sobre arquitetura orientada a eventos, com broker, mediator e o código que reage.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/software.yaml: referências do sw-008 (khononov-ddd cap. 6, evans-ddd-reference, vernon-ead-1, vernon-ead-2) e título do sw-009, 'Event-driven: broker, mediator e o código que reage'"
+    }
+  ]
+}
