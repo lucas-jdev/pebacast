@@ -1,0 +1,279 @@
+{
+  "episodio": "si-007",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Bom dia, boa tarde ou boa noite, porque hoje eu nem confio no relógio que está aí do seu lado! Bem-vindo ao Pebacast. Antes de tudo, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. O tema de hoje é o tempo em sistemas distribuídos, e por que o horário de cada máquina não merece a sua confiança."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o sétimo episódio da saga Sistemas. No episódio anterior, a gente falou de transações e níveis de isolamento, de duas operações certas que juntas dão um resultado errado. Hoje é a vez do relógio. Quem está comigo é o Rafael, engenheiro de sistemas distribuídos com catorze anos de carreira. Ele começou com sensores em máquinas agrícolas, onde a rede caía todo dia, e depois foi para uma empresa de pagamentos. Rafael, bem-vindo de volta!"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Obrigado, Davi. Oi, você que está ouvindo. Hoje a conversa é sobre aquela coisa que todo mundo acha que é simples: perguntar que horas são."
+    },
+    {
+      "persona": "davi",
+      "texto": "Eu trouxe um caso recente. É a issue mil cento e noventa e oito do asynq, aberta no GitHub no dia dezoito de dezembro de dois mil e vinte e seis. O asynq é uma biblioteca em Go para fila de tarefas, que guarda tudo no Redis. Vários servidores puxam tarefas da mesma fila, e quem pega uma tarefa ganha um lease, um prazo, que vai renovando enquanto trabalha."
+    },
+    {
+      "persona": "davi",
+      "texto": "O problema relatado: dois servidores dividindo o mesmo Redis, e o relógio de um deles adiantado. Quando a diferença passa de uns sessenta segundos, o servidor adiantado começa a achar que as tarefas do outro venceram, pega essas tarefas de volta e roda de novo. Enquanto a primeira execução ainda está rodando."
+    },
+    {
+      "persona": "rafael",
+      "texto": "E não é uma vez só, que é a parte que me chamou atenção. O autor montou um teste com tarefas que dormem cento e cinquenta segundos. Com o relógio certo ou quarenta e cinco segundos adiantado, nenhuma tarefa repetiu. Com setenta e cinco ou noventa segundos de diferença, todas as tarefas do teste rodaram três ou quatro vezes cada."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Então o bug é que um dos servidores estava com a hora errada?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Essa é a primeira pergunta que eu faria. Onde exatamente o horário entra na decisão? Segundo o autor, o prazo do lease é calculado com o relógio do servidor que está executando a tarefa. Só que quem decide se o prazo venceu é o recoverer do servidor adiantado, e ele compara esse prazo com o próprio relógio, descontando uma folga de trinta segundos. Então são dois relógios de duas máquinas diferentes, e a decisão depende de eles concordarem."
+    },
+    {
+      "persona": "rafael",
+      "texto": "E tem um segundo mecanismo. A tarefa já foi reivindicada pelo outro servidor, mas o primeiro continua mandando a sua renovação, com o comando ZADD do Redis e a opção XX, que só atualiza um item que já existe. O autor mostra que essa renovação atrasada sobrescreve o prazo mais novo com um mais antigo. O lease anda para trás. E no código já havia um comentário sugerindo a opção GT, de greater than, maior que, justamente para impedir isso."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas vou ser honesto, Rafael. A minha primeira reação é: é só sincronizar os relógios. Coloca NTP em todos os servidores e o problema some. E eu tenho um monte de código que grava o horário do evento e depois compara, ordena, vê quem chegou primeiro."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Beleza. E quando o NTP não conseguir falar com o servidor de horário? Mas antes disso, uma pergunta mais básica. Quando você sincroniza, o que acontece com o relógio da máquina que estava errado?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ele é ajustado para a hora certa, ué."
+    },
+    {
+      "persona": "rafael",
+      "texto": "E se ele estava adiantado, o ajuste faz o quê?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Volta. Ah, entendi aonde você quer chegar. Ele volta no tempo."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Pode voltar. No capítulo oito do Designing Data-Intensive Applications, do Martin Kleppmann, tem uma seção inteira sobre isso: os dois tipos de relógio que uma máquina tem. O primeiro é o relógio de parede, o que o livro chama de time-of-day clock. Ele responde que dia e que hora são. No Java é o System ponto currentTimeMillis, no Python é o time ponto time, e no Linux é o relógio que o manual chama de clock realtime. É esse que o NTP sincroniza. E, quando a diferença é grande, ele pode ser forçado para a hora certa e parecer que pulou para trás."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o segundo?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "O segundo é o relógio monotônico. No Java é o System ponto nanoTime, no Python é o time ponto monotonic, e no Linux é o clock monotonic. A promessa dele é outra: ele só anda para frente. O NTP pode até deixar ele um pouco mais rápido ou mais devagar para corrigir a frequência, mas não faz ele pular. Só que tem um preço. O valor dele, sozinho, não significa nada. A documentação do Java diz que a origem é arbitrária e que só a diferença entre duas leituras na mesma máquina virtual Java faz sentido. A do Python diz parecido: só a diferença entre duas chamadas vale."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o monotônico é para medir quanto tempo passou, e o de parede é para saber que horas são."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Exatamente. A requisição demorou mais de dois segundos? Monotônico. Em que dia o pedido foi feito? Parede. O erro clássico é medir duração com o relógio de parede. O NTP ajusta no meio, e você tem uma requisição que levou menos cinco milissegundos."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, essa eu já vi num log, e na época achei que era bug do framework. Mas então, se eu usar o monotônico em tudo..."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Não dá, e o caso do asynq mostra o porquê. O monotônico de uma máquina não se compara com o de outra, cada um começa de um ponto qualquer. Para decidir se venceu o prazo que outro servidor registrou, o recoverer acaba comparando relógio de parede com relógio de parede. E volta a sua proposta: sincroniza com NTP."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso. E aí?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Aí a pergunta é quão bem sincronizado. O livro traz alguns números. O cristal de quartzo do relógio de uma máquina deriva, anda mais rápido ou mais devagar dependendo até da temperatura. O Kleppmann cita que o Google assume uma deriva de duzentas partes por milhão para os servidores dele. Isso dá até seis milissegundos de deriva num relógio ressincronizado a cada trinta segundos, ou dezessete segundos num relógio ressincronizado uma vez por dia. E o NTP pela internet, no melhor caso, chega a umas dezenas de milissegundos de erro, com picos que podem passar de cem milissegundos quando a rede está congestionada."
+    },
+    {
+      "persona": "davi",
+      "texto": "Dezenas de milissegundos é bem menos que sessenta segundos, né? O caso do asynq precisa de um minuto inteiro de diferença."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Precisa. E por isso a pergunta que eu faço é: quem garante que a diferença nunca vai passar de um minuto? O NTP só funciona se estiver rodando, se conseguir falar com o servidor de horário e se ninguém bloqueou o tráfego dele no firewall. E o pior é que, quando dá errado, nada avisa. O relógio não manda erro. Ele só devolve um número, com toda a confiança do mundo. Uma rede que cai, você percebe. Um relógio adiantado, você só percebe quando um cliente reclama que pagou duas vezes. Já passei uma madrugada caçando uma transação processada duas vezes, e a sensação de procurar algo que nenhum log mostra é exatamente essa."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas e quando eu só uso o horário para ordenar? Tipo, dois usuários editam o mesmo registro, e vence o mais recente. Isso a gente faz direto."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Esse é o segundo objetivo de hoje, e o livro tem um exemplo ótimo, na seção sobre usar timestamp para ordenar eventos. Imagina um banco replicado com vários líderes, que resolve conflito com a estratégia de que a última escrita vence. Um cliente grava x igual a um, num nó cujo relógio marca quarenta e dois segundos e quatro milésimos. Logo depois, outro cliente, que já viu essa escrita, incrementa para x igual a dois, só que num nó cujo relógio marca quarenta e dois segundos e três milésimos."
+    },
+    {
+      "persona": "davi",
+      "texto": "A escrita que veio depois ficou com um horário menor."
+    },
+    {
+      "persona": "rafael",
+      "texto": "E o nó que recebe as duas descarta o x igual a dois. Sem erro, sem aviso. A escrita mais nova simplesmente some. E o detalhe que o livro destaca: a diferença entre os relógios era menor que três milissegundos. Não é um relógio maluco, é um relógio muito bem sincronizado. Basta que dois eventos aconteçam mais perto um do outro do que o erro entre os relógios."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o mais recente vence, na verdade, quer dizer o que tem o maior número, não o que aconteceu depois. E se em vez do horário eu usar um contador? Versão um, versão dois."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Agora você está chegando perto do Leslie Lamport. Em mil novecentos e setenta e oito, ele publicou um artigo chamado Time, Clocks, and the Ordering of Events in a Distributed System. A ideia dos relógios lógicos é justamente ordenar pela causa, e não pelo horário. Se um evento podia ter influenciado o outro, a ordem fica garantida. Mas o próprio artigo tem uma seção chamada Anomalous Behavior, comportamento anômalo, que mostra o limite."
+    },
+    {
+      "persona": "davi",
+      "texto": "Qual é o limite?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "O exemplo dele é mais ou menos assim. Uma pessoa faz uma requisição num computador, depois liga para um colega em outra cidade e pede para ele fazer uma segunda requisição. Para o mundo real, a segunda veio depois da primeira, por causa do telefonema. Mas o telefonema não passou pelo sistema. O sistema não sabe dessa relação de causa e pode ordenar a segunda antes da primeira. O relógio lógico garante a ordem do que é causal dentro do sistema. O que acontece fora dele escapa."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então não tem bala de prata. Relógio físico erra, relógio lógico não enxerga o que está fora."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Não tem. Cada um resolve uma parte, e cada um cobra um preço. Mas ainda falta o pedaço mais traiçoeiro."
+    },
+    {
+      "persona": "davi",
+      "texto": "Beleza, entendi a parte da ordem. Mas no asynq a questão não era só ordenar. Era quem é o dono da tarefa."
+    },
+    {
+      "persona": "rafael",
+      "texto": "E essa é a parte mais traiçoeira, o terceiro objetivo. Vamos supor que você resolveu o relógio. Todos perfeitamente sincronizados. O asynq ainda estaria seguro?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Eu diria que sim. Se o lease é de trinta segundos e o servidor renova antes de vencer, ninguém mais pega a tarefa."
+    },
+    {
+      "persona": "rafael",
+      "texto": "O livro tem um exemplo quase igual, na seção sobre pausas de processo. Um líder que recebe um lease de trinta segundos. No laço principal, ele confere se ainda faltam pelo menos dez segundos para o lease vencer. Se faltam, ele processa a próxima requisição. Se não, ele renova. Parece seguro, certo?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Parece. Tem dez segundos de folga."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Agora imagina que, logo depois de conferir, o processo para por quinze segundos. Ele não sabe que parou. Quando volta, ele continua de onde estava, convencido de que ainda tem dez segundos. Mas o lease já venceu, e outro nó já virou o líder."
+    },
+    {
+      "persona": "davi",
+      "texto": "E por que um processo pararia quinze segundos? Isso não é meio raro?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Mais comum do que parece. O livro lista várias causas. O garbage collector que para todas as threads, o famoso stop the world. Uma máquina virtual suspensa e retomada. O hipervisor dando a vez para outra máquina virtual, o que aparece como steal time. Uma leitura de disco lenta. Memória indo para o swap. Ou alguém mandando o sinal SIGSTOP sem querer."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. O nó acha que ainda é o líder porque, do ponto de vista dele, não passou tempo nenhum."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Exatamente. Ele pode parar entre a checagem e a escrita, e não tem como perceber. Por isso o nó não pode ser o juiz da própria autoridade. E não é teoria. O Kleppmann conta, no livro e no artigo How to do distributed locking, de dois mil e dezesseis, um bug real do HBase com esse formato. O cliente um pega o lock para escrever num arquivo, entra numa pausa longa e o lock vence. O cliente dois pega o lock e escreve. O cliente um volta, ainda achando que tem o lock, e escreve também. O arquivo fica corrompido."
+    },
+    {
+      "persona": "davi",
+      "texto": "E qual é a saída? Porque pelo que você falou, não dá para o cliente se proteger sozinho."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Não dá. A saída é o fencing token. Toda vez que o serviço de lock concede o lock, ele entrega junto um número que sempre cresce. O cliente um recebe o token trinta e três. Entra na pausa. O lock vence, o cliente dois recebe o trinta e quatro e escreve no armazenamento mandando o trinta e quatro junto. Quando o cliente um volta e tenta escrever com o trinta e três, o armazenamento recusa, porque já viu um token maior."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah, então quem confere não é o cliente. É o recurso."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Esse é o ponto central. Quem confere é o armazenamento, não o cliente. O cliente pode estar pausado, pode estar com o relógio errado, pode estar convencido de qualquer coisa. O recurso tem a palavra final. E repara no asynq. O autor testou a primeira correção, colocar o GT no ZADD, para o prazo nunca andar para trás. Com noventa segundos de diferença, caiu para duas execuções por tarefa nos três testes. Ou seja, ainda sobrava uma duplicata rodando junto com a original."
+    },
+    {
+      "persona": "davi",
+      "texto": "Melhorou, mas não resolveu."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Porque o GT só corrige a segunda causa, o lease andando para trás. Segundo o autor, a duplicata que sobrou vem da primeira: os dois servidores continuam discordando sobre quando o prazo vence, porque cada um usa o próprio relógio. A segunda proposta dele ataca justamente isso: usar o comando TIME do Redis dentro dos scripts, para que todo prazo e toda comparação usem um relógio só. Agora, um argumento à parte: mesmo com um relógio só, um servidor ainda pode pausar no meio de uma tarefa, perder o lease sem saber e voltar escrevendo. Para isso, o que a tarefa toca precisa conferir algo como um fencing token, ou a tarefa precisa poder rodar duas vezes sem estrago."
+    },
+    {
+      "persona": "davi",
+      "texto": "E esse rodar duas vezes sem estrago é idempotência, né?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "É, e esse vai ser o assunto da próxima conversa da saga. Hoje basta guardar que um lock baseado em tempo, sozinho, não garante que só um processo age de cada vez."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, vamos colocar os caminhos lado a lado, porque eu quero saber quanto custa cada um."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Primeiro, o relógio monotônico para medir duração. Você ganha uma medida que não pula quando o NTP corrige o relógio, e perde a comparação entre máquinas. Segundo, um relógio só, como o do Redis no caso do asynq ou o do banco de dados. Você tira a diferença entre servidores da conta. Mas passa a depender daquele componente para toda decisão de tempo, e as pausas continuam lá."
+    },
+    {
+      "persona": "davi",
+      "texto": "E os relógios lógicos?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Você ganha a ordem causal sem depender do relógio físico. Perde a noção de tempo real: um contador não diz se uma coisa aconteceu ontem ou há um segundo, e, como o Lamport mostrou, a causa que acontece fora do sistema escapa. E o fencing token é o mais seguro contra pausa, mas cobra de outro lugar: o recurso precisa saber conferir o token, e o serviço de lock precisa gerar números que sempre crescem. Nem todo armazenamento sabe fazer isso."
+    },
+    {
+      "persona": "davi",
+      "texto": "E nenhum desses caminhos promete que o sistema nunca falha."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Nenhum. Eles só escolhem antes o que acontece quando o relógio mentir. Para mim, é isso que separa um projeto de um sistema que funciona até a primeira madrugada ruim."
+    },
+    {
+      "persona": "davi",
+      "texto": "Resumindo com as minhas palavras. O relógio de parede diz que horas são, é sincronizado pelo NTP e pode pular para trás. O monotônico só anda para frente e serve para medir intervalo. O valor dele sozinho não significa nada, e não dá para comparar com o de outra máquina. Ordenar eventos pelo horário de máquinas diferentes é perigoso: com poucos milissegundos de diferença, a escrita mais nova some em silêncio. Relógio lógico ajuda, mas não enxerga o que acontece fora do sistema. E um processo pode parar sem saber e voltar achando que ainda é o dono do lock. Quem protege é o fencing token, conferido pelo próprio recurso."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Resumo perfeito. E eu acrescentaria só uma coisa: no asynq, o bug não era de um relógio errado. Era de um projeto que dependia de dois relógios concordarem."
+    },
+    {
+      "persona": "davi",
+      "texto": "Agora o desafio. Procure no seu sistema uma lógica que compara horários de máquinas diferentes. Pode ser ordem de eventos, um o mais recente vence, o vencimento de um token ou de um lock. E descreva o que aconteceria se o relógio de uma delas estivesse dois segundos adiantado."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se você ainda não trabalha na área, abra os arquivos index ponto js e votos ponto js, na pasta votos barra src do repositório do Pebacast, no GitHub. A função receberRecado pega o horário atual, e a recadosNoUltimoDia conta os recados das últimas vinte e quatro horas comparando com horários gravados antes. Imagine que cada recado foi atendido por uma máquina diferente, uma delas dois segundos adiantada, e descreva o que aconteceria com a contagem."
+    },
+    {
+      "persona": "davi",
+      "texto": "Rafael, muito obrigado por mais essa conversa. Nunca mais vou olhar para um timestamp com a mesma confiança."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Eu que agradeço, Davi. E para você que ouviu: o relógio não avisa quando mente. Decida antes o que acontece quando ele mentir."
+    },
+    {
+      "persona": "davi",
+      "texto": "O próximo episódio da saga Sistemas é sobre exatamente uma vez, ou seja, idempotência e ordenação de mensagens, para a tarefa que roda duas vezes não virar um pagamento duplicado. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Este foi o Pebacast. Até a próxima!"
+    }
+  ],
+  "desafio": "Procure no seu sistema uma lógica que compara horários de máquinas diferentes (ordem de eventos, \"o mais recente vence\", vencimento de token ou de lock) e descreva o que aconteceria se o relógio de uma delas estivesse dois segundos adiantado.",
+  "desafio_iniciante": "Abra votos/src/index.js e votos/src/votos.js no repositório do Pebacast, github.com/lucas-jdev/pebacast. A função receberRecado pega o horário atual e a recadosNoUltimoDia conta os recados das últimas 24 horas comparando com horários gravados antes. Imagine que cada recado foi atendido por uma máquina diferente, uma delas com o relógio dois segundos adiantado, e descreva o que aconteceria com essa contagem.",
+  "fontes": [
+    "Designing Data-Intensive Applications, Martin Kleppmann, cap. 8",
+    "How to do distributed locking, Martin Kleppmann, 2016",
+    "Java SE 21 API: java.lang.System (nanoTime, currentTimeMillis), Oracle",
+    "clock_gettime(2), Linux manual page, Linux man-pages project",
+    "Python documentation: time (monotonic, time), Python Software Foundation",
+    "Time, Clocks, and the Ordering of Events in a Distributed System, Leslie Lamport, 1978"
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "f000b9a2b16cc65e7c482dd6b30f0210048d284a5619fc3d014f029a5d8d6e99",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Este é o sétimo episódio da saga Sistemas. No episódio anterior, a gente falou de transações e níveis de isolamento",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/sistemas.yaml: si-006 'Transações e níveis de isolamento', si-007 é o sétimo"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "É a issue mil cento e noventa e oito do asynq, aberta no GitHub no dia dezoito de dezembro de dois mil e vinte e seis",
+      "veredito": "correta",
+      "fonte": "https://github.com/hibiken/asynq/issues/1198 (aberta em 18/12/2026 por biplabku)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "O asynq é uma biblioteca em Go para fila de tarefas, que guarda tudo no Redis. Vários servidores puxam tarefas da mesma fila, e quem pega uma tarefa ganha um lease, um prazo, que vai renovando enquanto trabalha",
+      "veredito": "correta",
+      "fonte": "https://github.com/hibiken/asynq/issues/1198 (Dequeue define o prazo; o heartbeat chama ExtendLease)"
+    },
+    {
+      "fala": 4,
+      "afirmacao": "dois servidores dividindo o mesmo Redis, e o relógio de um deles adiantado. Quando a diferença passa de uns sessenta segundos, o servidor adiantado começa a achar que as tarefas do outro venceram, pega essas tarefas de volta e roda de novo. Enquanto a primeira execução ainda está rodando",
+      "veredito": "correta",
+      "fonte": "https://github.com/hibiken/asynq/issues/1198 ('its recoverer reclaims tasks still running on the other server'; limiar de lease de 30 s mais folga de 30 s)"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "O autor montou um teste com tarefas que dormem cento e cinquenta segundos. Com o relógio certo ou quarenta e cinco segundos adiantado, nenhuma tarefa repetiu. Com setenta e cinco ou noventa segundos de diferença, todas as tarefas do teste rodaram três ou quatro vezes cada",
+      "veredito": "correta",
+      "fonte": "https://github.com/hibiken/asynq/issues/1198 (0 s: 0/24; 45 s: 0/12; 75 s: 12/12; 90 s: 28/28, de 3 a 4 execuções por tarefa)"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "o prazo do lease é calculado com o relógio do servidor que está executando a tarefa. Só que quem decide se o prazo venceu é o recoverer do servidor adiantado, e ele compara esse prazo com o próprio relógio, descontando uma folga de trinta segundos",
+      "veredito": "correta",
+      "fonte": "https://github.com/hibiken/asynq/issues/1198 (causa 1, dois relógios)"
+    },
+    {
+      "fala": 8,
+      "afirmacao": "o primeiro continua mandando a sua renovação, com o comando ZADD do Redis e a opção XX, que só atualiza um item que já existe. O autor mostra que essa renovação atrasada sobrescreve o prazo mais novo com um mais antigo. O lease anda para trás. E no código já havia um comentário sugerindo a opção GT",
+      "veredito": "correta",
+      "fonte": "https://github.com/hibiken/asynq/issues/1198 (causa 2; TODO sobre GT acima do ZAddXX); documentação do ZADD no Redis (XX e GT)"
+    },
+    {
+      "fala": 14,
+      "afirmacao": "No capítulo oito do Designing Data-Intensive Applications, do Martin Kleppmann, tem uma seção inteira sobre isso: os dois tipos de relógio que uma máquina tem. O primeiro é o relógio de parede, o que o livro chama de time-of-day clock",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8, seção 'Monotonic Versus Time-of-Day Clocks'"
+    },
+    {
+      "fala": 14,
+      "afirmacao": "No Java é o System ponto currentTimeMillis, no Python é o time ponto time, e no Linux é o relógio que o manual chama de clock realtime. É esse que o NTP sincroniza. E, quando a diferença é grande, ele pode ser forçado para a hora certa e parecer que pulou para trás",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8; Javadoc de java.lang.System; man clock_gettime(2); documentação do módulo time do Python"
+    },
+    {
+      "fala": 16,
+      "afirmacao": "No Java é o System ponto nanoTime, no Python é o time ponto monotonic, e no Linux é o clock monotonic. A promessa dele é outra: ele só anda para frente. O NTP pode até deixar ele um pouco mais rápido ou mais devagar para corrigir a frequência, mas não faz ele pular",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8 (o NTP pode ajustar a frequência do monotônico, sem pulos); man clock_gettime(2)"
+    },
+    {
+      "fala": 16,
+      "afirmacao": "A documentação do Java diz que a origem é arbitrária e que só a diferença entre duas leituras na mesma máquina virtual Java faz sentido. A do Python diz parecido: só a diferença entre duas chamadas vale",
+      "veredito": "correta",
+      "fonte": "Javadoc de System.nanoTime, Java SE 21 ('fixed but arbitrary origin time'; diferença só dentro da mesma instância da JVM); docs.python.org, time.monotonic ('only the difference between the results of two calls is valid')"
+    },
+    {
+      "fala": 18,
+      "afirmacao": "O erro clássico é medir duração com o relógio de parede. O NTP ajusta no meio, e você tem uma requisição que levou menos cinco milissegundos",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8 (o relógio de parede não serve para medir tempo decorrido; um ajuste pode deixar a duração negativa). O valor é ilustrativo e não foi atribuído a ninguém"
+    },
+    {
+      "fala": 20,
+      "afirmacao": "O monotônico de uma máquina não se compara com o de outra, cada um começa de um ponto qualquer. Para decidir se venceu o prazo que outro servidor registrou, o recoverer acaba comparando relógio de parede com relógio de parede",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8; https://github.com/hibiken/asynq/issues/1198"
+    },
+    {
+      "fala": 22,
+      "afirmacao": "O cristal de quartzo do relógio de uma máquina deriva, anda mais rápido ou mais devagar dependendo até da temperatura",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8, seção 'Clock Synchronization and Accuracy'"
+    },
+    {
+      "fala": 22,
+      "afirmacao": "O Kleppmann cita que o Google assume uma deriva de duzentas partes por milhão para os servidores dele. Isso dá até seis milissegundos de deriva num relógio ressincronizado a cada trinta segundos, ou dezessete segundos num relógio ressincronizado uma vez por dia",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8, seção 'Clock Synchronization and Accuracy'"
+    },
+    {
+      "fala": 22,
+      "afirmacao": "E o NTP pela internet, no melhor caso, chega a umas dezenas de milissegundos de erro, com picos que podem passar de cem milissegundos quando a rede está congestionada",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8, seção 'Clock readings have a confidence interval'"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "O NTP só funciona se estiver rodando, se conseguir falar com o servidor de horário e se ninguém bloqueou o tráfego dele no firewall. E o pior é que, quando dá errado, nada avisa",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8 (nó isolado do NTP por firewall pode passar despercebido; relógio errado não causa falha visível)"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "Imagina um banco replicado com vários líderes, que resolve conflito com a estratégia de que a última escrita vence. Um cliente grava x igual a um, num nó cujo relógio marca quarenta e dois segundos e quatro milésimos. Logo depois, outro cliente, que já viu essa escrita, incrementa para x igual a dois, só que num nó cujo relógio marca quarenta e dois segundos e três milésimos",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8, seção 'Timestamps for ordering events'"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "E o nó que recebe as duas descarta o x igual a dois. Sem erro, sem aviso. [...] a diferença entre os relógios era menor que três milissegundos",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8, seção 'Timestamps for ordering events'"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "Em mil novecentos e setenta e oito, ele publicou um artigo chamado Time, Clocks, and the Ordering of Events in a Distributed System. A ideia dos relógios lógicos é justamente ordenar pela causa, e não pelo horário. Se um evento podia ter influenciado o outro, a ordem fica garantida",
+      "veredito": "correta",
+      "fonte": "Lamport, 1978 (Communications of the ACM): condição do relógio, se a → b então C(a) < C(b)"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "o próprio artigo tem uma seção chamada Anomalous Behavior",
+      "veredito": "correta",
+      "fonte": "Lamport, 1978, seção 'Anomalous Behavior'"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "Uma pessoa faz uma requisição num computador, depois liga para um colega em outra cidade e pede para ele fazer uma segunda requisição. [...] O sistema não sabe dessa relação de causa e pode ordenar a segunda antes da primeira. O relógio lógico garante a ordem do que é causal dentro do sistema. O que acontece fora dele escapa",
+      "veredito": "correta",
+      "fonte": "Lamport, 1978, seção 'Anomalous Behavior'"
+    },
+    {
+      "fala": 38,
+      "afirmacao": "O livro tem um exemplo quase igual, na seção sobre pausas de processo. Um líder que recebe um lease de trinta segundos. No laço principal, ele confere se ainda faltam pelo menos dez segundos para o lease vencer. Se faltam, ele processa a próxima requisição. Se não, ele renova",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8, seção 'Process Pauses'"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "logo depois de conferir, o processo para por quinze segundos. Ele não sabe que parou. [...] Mas o lease já venceu, e outro nó já virou o líder",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8, seção 'Process Pauses'"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "O garbage collector que para todas as threads, o famoso stop the world. Uma máquina virtual suspensa e retomada. O hipervisor dando a vez para outra máquina virtual, o que aparece como steal time. Uma leitura de disco lenta. Memória indo para o swap. Ou alguém mandando o sinal SIGSTOP sem querer",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8, seção 'Process Pauses'"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "O Kleppmann conta, no livro e no artigo How to do distributed locking, de dois mil e dezesseis, um bug real do HBase com esse formato. O cliente um pega o lock para escrever num arquivo, entra numa pausa longa e o lock vence. O cliente dois pega o lock e escreve. O cliente um volta, ainda achando que tem o lock, e escreve também. O arquivo fica corrompido",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8, seção 'The leader and the lock'; Kleppmann, 'How to do distributed locking' (08/02/2016), seção 'Protecting a resource with a lock'"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "Toda vez que o serviço de lock concede o lock, ele entrega junto um número que sempre cresce. O cliente um recebe o token trinta e três. [...] o cliente dois recebe o trinta e quatro e escreve no armazenamento mandando o trinta e quatro junto. Quando o cliente um volta e tenta escrever com o trinta e três, o armazenamento recusa, porque já viu um token maior",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8, seção 'Fencing tokens'; Kleppmann 2016, seção 'Making the lock safe with fencing'"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "Quem confere é o armazenamento, não o cliente",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8, seção 'Fencing tokens'"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "O autor testou a primeira correção, colocar o GT no ZADD, para o prazo nunca andar para trás. Com noventa segundos de diferença, caiu para duas execuções por tarefa nos três testes. Ou seja, ainda sobrava uma duplicata rodando junto com a original",
+      "veredito": "correta",
+      "fonte": "https://github.com/hibiken/asynq/issues/1198 (proposta 1: de 3–4 para 2 execuções por tarefa em 3 de 3 testes a +90 s; 'a single overlapping duplicate still occurred')"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "Porque o GT protege o prazo, e não a tarefa",
+      "veredito": "imprecisa",
+      "correcao": "Segundo o autor, a duplicata que sobrou vem da primeira causa, que o GT não toca: os dois servidores ainda discordam sobre quando o prazo vence, porque cada um usa o próprio relógio. O GT só corrige a segunda causa, o lease andando para trás. Dizer isso e só depois, como argumento à parte, lembrar que mesmo com um relógio só uma pausa ainda pode gerar duplicata (o que pede fencing token ou idempotência). Do jeito que está, o teste do GT parece provar a necessidade do fencing token, o que a issue não mostra.",
+      "fonte": "https://github.com/hibiken/asynq/issues/1198 (proposta 1: 'A single overlapping duplicate still occurred, because the two clocks still disagree about expiry')"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "A segunda proposta do autor é usar o comando TIME do Redis dentro dos scripts, para que todo prazo e toda comparação usem um relógio só, o do Redis",
+      "veredito": "correta",
+      "fonte": "https://github.com/hibiken/asynq/issues/1198 (proposta 2: TIME do Redis nos scripts Lua, para prazos e para o corte do recoverer)"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "um servidor ainda pode pausar no meio de uma tarefa, perder o lease sem saber e voltar escrevendo. Para isso, o que a tarefa toca precisa conferir algo como um fencing token, ou a tarefa precisa poder rodar duas vezes sem estrago",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8, seções 'Process Pauses' e 'Fencing tokens'; Kleppmann 2016"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "um lock baseado em tempo, sozinho, não garante que só um processo age de cada vez",
+      "veredito": "correta",
+      "fonte": "Kleppmann 2016, seção 'Protecting a resource with a lock'; Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "o fencing token é o mais seguro contra pausa, mas cobra de outro lugar: o recurso precisa saber conferir o token, e o serviço de lock precisa gerar números que sempre crescem",
+      "veredito": "correta",
+      "fonte": "Kleppmann 2016, seção 'Making the lock safe with fencing'"
+    },
+    {
+      "fala": 59,
+      "afirmacao": "O monotônico só anda para frente e mede intervalo, mas o valor dele não vale nada fora daquela máquina",
+      "veredito": "imprecisa",
+      "correcao": "O valor sozinho não vale nada nem dentro da máquina: só a diferença entre duas leituras do mesmo processo (no Java, da mesma JVM) faz sentido, como a fala 16 já disse. Algo como: 'o monotônico só anda para frente e serve para medir intervalo; o valor dele sozinho não significa nada, e não dá para comparar com o de outra máquina'. Do jeito que está, o resumo sugere que dentro da mesma máquina o valor serve para comparar, por exemplo entre duas JVMs, e não serve.",
+      "fonte": "Javadoc de System.nanoTime, Java SE 21 (origem arbitrária; outras instâncias da JVM provavelmente usam outra origem); docs.python.org, time.monotonic; nota do currículo de si-007 (não afirmar que o monotônico é comparável entre JVMs)"
+    },
+    {
+      "fala": 59,
+      "afirmacao": "Ordenar eventos pelo horário de máquinas diferentes é perigoso: com poucos milissegundos de diferença, a escrita mais nova some em silêncio",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications, Martin Kleppmann, 1ª ed., cap. 8, seção 'Timestamps for ordering events'"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "no asynq, o bug não era de um relógio errado. Era de um projeto que dependia de dois relógios concordarem",
+      "veredito": "correta",
+      "fonte": "https://github.com/hibiken/asynq/issues/1198 (causa 1: prazo com o relógio de quem executa, comparado com o relógio do recoverer)"
+    },
+    {
+      "fala": 62,
+      "afirmacao": "abra os arquivos index ponto js e votos ponto js, na pasta votos barra src do repositório do Pebacast, no GitHub. A função receberRecado pega o horário atual, e a recadosNoUltimoDia conta os recados das últimas vinte e quatro horas comparando com horários gravados antes",
+      "veredito": "correta",
+      "fonte": "votos/src/index.js (receberRecado usa new Date().toISOString()) e votos/src/votos.js (recadosNoUltimoDia: agora menos 24 h, comparado com criado_em) no repositório github.com/lucas-jdev/pebacast; dá para fazer só lendo o código aberto, sem trabalhar na área"
+    },
+    {
+      "fala": 65,
+      "afirmacao": "O próximo episódio da saga Sistemas é sobre exatamente uma vez, ou seja, idempotência e ordenação de mensagens",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/sistemas.yaml: si-008 'Exatamente uma vez? Idempotência e ordenação de mensagens'"
+    }
+  ]
+}
