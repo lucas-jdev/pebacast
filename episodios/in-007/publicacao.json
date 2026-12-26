@@ -1,0 +1,12 @@
+{
+  "guid": "pebacast-in-007",
+  "url_audio": "https://github.com/lucas-jdev/pebacast/releases/download/episodio-in-007/pebacast-in-007.mp3",
+  "tamanho_bytes": 8399660,
+  "duracao_segundos": 1050,
+  "publicado_em": "2026-12-26T22:18:03+00:00",
+  "tts": {
+    "provedor": "gemini-3.8-flash-tts",
+    "fallback": false
+  },
+  "vinheta": true
+}
