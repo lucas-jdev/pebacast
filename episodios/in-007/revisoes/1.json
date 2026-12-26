@@ -1,0 +1,199 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "cd144fb3a54ca0f6b99e8085dea4ed34f40754f9921c54f5a85133b88e2658fc",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Este é o sétimo episódio da saga Infraestrutura. Até aqui a gente passou por infraestrutura como código, por quanta confiabilidade é suficiente, por monitoramento, por backup que não é recuperação, pela fatura da nuvem e, no último, pelo toil",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/infraestrutura.yaml (in-001 a in-006)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "É uma issue no GitHub, aberta no dia vinte e seis de dezembro, no repositório do OneUptime, uma plataforma aberta de monitoramento e gestão de incidentes. Ela nasceu de uma auditoria do servidor deles, escrito em Rust",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/20574"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "um incidente fica com dois Incident Commanders",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/20574"
+    },
+    {
+      "fala": 4,
+      "afirmacao": "o próprio guia da ferramenta diz que o papel de Incident Commander é sempre de uma pessoa só",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/20574"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "Eles têm uma coisa chamada episódio, que agrupa vários incidentes. Quando alguém vira comandante do episódio, a ferramenta repassa o papel para cada incidente do grupo. Só que um desses incidentes já tinha o seu comandante, a pessoa que tinha reconhecido o alerta. Resultado: dois comandantes no cabeçalho, no feed e no tópico do canal",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/20574"
+    },
+    {
+      "fala": 6,
+      "afirmacao": "A API e os workflows aceitam uma segunda pessoa num papel que é de uma pessoa só, sem dar um pio. E a issue diz que as versões em Node também têm o problema.",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/20574 (\"The Node versions have this too\")"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "Eles classificaram como P3, uma prioridade menor",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/20574"
+    },
+    {
+      "fala": 15,
+      "afirmacao": "Ah, quem reconheceu o alerta. No caso da issue, é isso que a ferramenta faz.",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/20574 (o comandante anterior do incidente é quem o reconheceu)"
+    },
+    {
+      "fala": 22,
+      "afirmacao": "o livro Site Reliability Engineering, de Betsy Beyer, Chris Jones, Jennifer Petoff e Niall Richard Murphy, no capítulo catorze, sobre gestão de incidentes. O capítulo começa contando um incidente sem gestão, do começo ao fim, e depois conta a versão gerida do mesmo tipo de crise.",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy, 2016), cap. 14 Managing Incidents: Unmanaged Incidents, The Anatomy of an Unmanaged Incident, A Managed Incident"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "O livro aponta três coisas. A primeira é o foco afiado demais no problema técnico.",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy, 2016), cap. 14 Managing Incidents: Sharp Focus on the Technical Problem"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "A segunda é a comunicação ruim. [...] A terceira o livro chama de freelancing.",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy, 2016), cap. 14 Managing Incidents: Poor Communication; Freelancing"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "Alguém de outro time, com a melhor das intenções, muda uma configuração para ajudar, sem avisar quem está operando.",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy, 2016), cap. 14 Managing Incidents: Freelancing (mudanças sem coordenação com os colegas)"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "O livro fala em separação recursiva de responsabilidades. Recursiva porque, se um papel cresce demais, ele se divide de novo. E os papéis principais são o comando do incidente, a operação e a comunicação. O livro também descreve um papel de planejamento, que dá apoio à operação",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy, 2016), cap. 14 Managing Incidents: Recursive Separation of Responsibilities (Incident Command, Operational Work, Communication, Planning: 'supports Ops')"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "Decide prioridades, distribui os papéis e, um detalhe importante, fica com todo papel que ainda não foi entregue a alguém.",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy, 2016), cap. 14 Managing Incidents: 'the commander holds all positions that they have not delegated'"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "só a equipe de operação altera o sistema durante o incidente",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy, 2016), cap. 14 Managing Incidents: 'The operations team should be the only group modifying the system during an incident'"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "a comunicação é a cara pública do incidente. Atualiza quem está de fora em intervalos combinados",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy, 2016), cap. 14 Managing Incidents ('public face of the incident response task force', atualizações periódicas); The Site Reliability Workbook (Beyer, Murphy, Rensin, Kawahara, Thorne, 2018), cap. 9 Incident Response (Communications Lead)"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "O livro insiste numa passagem clara, ao vivo: quem sai diz para quem entra que agora o comando é dele, e quem entra confirma.",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy, 2016), cap. 14 Managing Incidents: Clear, Live Handoff"
+    },
+    {
+      "fala": 49,
+      "afirmacao": "O comandante do episódio chega, e o comandante antigo não foi avisado de que perdeu o posto.",
+      "veredito": "imprecisa",
+      "correcao": "Segundo a issue, ninguém perde o posto: o comandante antigo (quem reconheceu o alerta) continua no papel e o do episódio é somado a ele, e os dois aparecem juntos. Dizer, por exemplo: 'O comandante do episódio chega, o antigo continua lá, e ninguém combinou quem manda: não houve passagem nenhuma.'",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/20574"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "Ela pede que a ferramenta recuse a segunda pessoa com uma frase que diz quem já tem o papel e que ele pode ser repassado.",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/20574"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "Um posto de comando reconhecido, ou seja, um lugar só onde a coordenação acontece, um canal de chat, uma sala, uma chamada. E um documento vivo do estado do incidente, que é responsabilidade do comandante",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy, 2016), cap. 14 Managing Incidents: A Recognized Command Post; Live Incident State Document"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "o The Site Reliability Workbook, de Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara e Stephen Thorne, no capítulo nove, conta que a gestão de incidentes no Google se inspira no Incident Command System, um modelo que nasceu no combate a incêndios florestais.",
+      "veredito": "correta",
+      "fonte": "The Site Reliability Workbook (Beyer, Murphy, Rensin, Kawahara, Thorne, 2018), cap. 9 Incident Response: Incident Management at Google (baseado no ICS, criado por bombeiros para incêndios florestais)"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "o Workbook resume os objetivos em três palavras que começam com C: coordenar, comunicar e manter o controle.",
+      "veredito": "correta",
+      "fonte": "The Site Reliability Workbook (Beyer, Murphy, Rensin, Kawahara, Thorne, 2018), cap. 9 Incident Response: os 3Cs (coordinate, communicate, control)"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "Ele traz estudos de caso, incidentes de verdade, inclusive de fora do Google, como o da PagerDuty",
+      "veredito": "correta",
+      "fonte": "The Site Reliability Workbook (Beyer, Murphy, Rensin, Kawahara, Thorne, 2018), cap. 9 Incident Response: Case Study 4, Incident Response at PagerDuty"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "Declare se você precisa envolver um segundo time para resolver. Declare se a falha é visível para o cliente. E declare se o problema continua sem solução depois de uma hora de análise concentrada.",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy, 2016), cap. 14 Managing Incidents: When to Declare an Incident"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "Repare que os critérios são alternativos. Basta um.",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy, 2016), cap. 14 Managing Incidents: 'If any of the following is true'"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "o livro recomenda declarar cedo. É melhor declarar e descobrir que era pequeno do que precisar montar toda a estrutura às pressas",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy, 2016), cap. 14 Managing Incidents: 'It is better to declare an incident early and then find a simple fix and close out the incident than to have to spin up the incident management framework hours into a burgeoning problem'"
+    },
+    {
+      "fala": 64,
+      "afirmacao": "O livro sugere usar o processo também em incidente pequeno, justamente para praticar.",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy, 2016), cap. 14 Managing Incidents: In Summary, 'Practice: Use the process routinely so it becomes second nature'; a proficiência atrofia sem uso"
+    },
+    {
+      "fala": 68,
+      "afirmacao": "numa conversa que vem logo depois deste episódio na saga, o postmortem sem culpados",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/infraestrutura.yaml (in-008)"
+    },
+    {
+      "fala": 74,
+      "afirmacao": "o acordo estava escrito no guia, e o código não respeitava",
+      "veredito": "correta",
+      "fonte": "https://github.com/OneUptime/oneuptime/issues/20574"
+    },
+    {
+      "fala": 76,
+      "afirmacao": "Priorize: primeiro estancar o sangramento e restaurar o serviço, depois preservar evidência para achar a causa raiz. Confie: dê autonomia total a cada pessoa dentro do papel que ela recebeu. E olhe para dentro: se você perceber que está entrando em pânico, peça mais apoio.",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering (Beyer, Jones, Petoff, Murphy, 2016), cap. 14 Managing Incidents: In Summary (Prioritize, Trust, Introspect)"
+    },
+    {
+      "fala": 86,
+      "afirmacao": "abra o arquivo docs barra fluxo do episódio, no repositório aberto do Pebacast, leia o que acontece quando a cota do Gemini acaba e o episódio fica aguardando",
+      "veredito": "correta",
+      "fonte": "docs/fluxo-do-episodio.md, seção 'Gemini sem cota ou fora do ar' (existe; feito só com material aberto, sem emprego)"
+    },
+    {
+      "fala": 90,
+      "afirmacao": "O próximo episódio da saga Infraestrutura é sobre o postmortem sem culpados",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/infraestrutura.yaml (in-008)"
+    }
+  ]
+}
