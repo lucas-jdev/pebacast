@@ -1,0 +1,390 @@
+{
+  "episodio": "se-007",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Olá, olá, você que está aproveitando o último domingo do ano pra dar o play! Bem-vindo ao Pebacast, o podcast pra quem quer entender arquitetura de verdade. Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o assunto é como o seu sistema sabe que quem está entrando é mesmo quem diz ser: senha, segundo fator e passkeys."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o sétimo episódio da saga Segurança. No episódio passado, a gente desenhou árvores de ataque, partindo do objetivo de quem ataca. E lá no terceiro episódio, sobre zero trust, a gente disse que identidade é o novo perímetro. Hoje é a hora de olhar pra porta desse perímetro. E quem está comigo de novo é a Yasmin, que começou em competições de CTF na faculdade, passou por testes de intrusão numa consultoria e hoje lidera segurança de aplicações num banco digital."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Oi, Davi! Oi, você que está ouvindo. Hoje é dia de falar da fechadura que todo mundo usa e quase ninguém troca."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos ao caso real. Ele saiu na CSO Online no dia vinte e três de dezembro. Uma empresa de segurança de e-mail chamada ZeroBEC encontrou um kit de phishing que ela batizou de Demon Cookies, feito pra roubar contas do Microsoft 365."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Demon Cookies. O nome já entrega metade da história. Como era a isca?",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "No dia onze de dezembro, chegava um e-mail com um suposto contrato de financiamento em PDF e um convite de calendário pra um lembrete de pagamento. O convite estava programado pra disparar um lembrete dois dias depois. Então, quem ignorasse o e-mail, recebia uma segunda chance de clicar."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Esperto. Muita gente confia mais num convite de calendário do que num e-mail. E depois do clique?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Abria uma página imitando o Adobe Sign, que pedia o e-mail da pessoa e mostrava um código de verificação. Só que esse código era gerado e conferido ali no próprio navegador, fora dos sistemas da Microsoft. Por isso, nos registros do Microsoft Entra, não aparecia nenhum pedido de autorização de dispositivo. Depois, a pessoa ia parar numa página falsa de login do Microsoft 365."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E o Demon Cookies é um kit do tipo adversary-in-the-middle. Quer dizer que a página falsa fica no meio, entre a vítima e o serviço de verdade. A reportagem lembra que ataques assim conseguem roubar o cookie de sessão mesmo depois de a pessoa completar a autenticação de múltiplos fatores.",
+      "estilo": "séria"
+    },
+    {
+      "persona": "davi",
+      "texto": "Mesmo com o segundo fator ligado. Isso me incomoda."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E deveria. Um analista ouvido pela reportagem, o Pareekh Jain, recomendou adotar autenticação resistente a phishing, como passkeys e chaves de segurança físicas. Guarda essa expressão, resistente a phishing, porque ela é o centro do episódio."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas deixa eu fazer o papel de dev prático. Se me mandassem blindar o login, eu faria o pacote clássico. Senha com no mínimo oito caracteres, uma maiúscula, um número e um símbolo. Troca obrigatória a cada noventa dias. E um código de seis dígitos por SMS ou num aplicativo autenticador. Pronto, dois fatores. Não é isso que todo mundo faz?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Beleza. Agora finge que eu sou o atacante.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Eu montei uma página igualzinha à sua. Você entra nela achando que é o seu sistema. Digita a senha. Aí eu peço o código de seis dígitos. O que impede você de digitar o código na minha página?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Nada, né? Eu acho que estou no site certo."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E esse código sabe pra qual site ele está sendo digitado?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Não. É só um número. Vale pra quem chegar primeiro com ele no meu servidor."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Pronto. Se eu estou no meio, eu repasso a senha e o código pro seu site de verdade, na hora, e quem fica com a sessão sou eu. Não vou entrar em como se monta isso, mas a ideia é só essa. O seu segundo fator funcionou perfeitamente. Ele só autenticou a pessoa errada."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. O código não é fraco. O problema é que ele pode ser entregue pra qualquer um que peça com uma cara convincente."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Exatamente. E aí vem a segunda pergunta: aquela senha com maiúscula, número e símbolo, trocada a cada noventa dias. Que senha você acha que as pessoas criam com essa regra?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Sinceramente? O nome do cachorro, com a primeira letra maiúscula, o ano e uma exclamação no fim. E no trimestre seguinte, troca o ano.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Na minha experiência de teste de intrusão, é exatamente isso que aparece. A regra parece rigorosa e o resultado é previsível. E a norma de que eu vou falar hoje concorda com o diagnóstico: ela proíbe as duas coisas."
+    },
+    {
+      "persona": "davi",
+      "texto": "Proíbe? Que norma é essa?",
+      "estilo": "surpreso"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "A publicação especial oitocentos sessenta e três B do NIST, o instituto de padrões dos Estados Unidos, na revisão quatro, de julho de dois mil e vinte e cinco. Ela trata de autenticação e da gestão de autenticadores. Os autores são David Temoshok, James Fenton, Yee-Yin Choong, Naomi Lefkovitz, Andrew Regenscheid, Ryan Galluzzo e Justin Richer."
+    },
+    {
+      "persona": "davi",
+      "texto": "E isso vale pra mim, aqui no Brasil?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Não te obriga a nada. Ela foi escrita para os órgãos federais dos Estados Unidos, e outras organizações adotam por vontade própria. Eu uso como régua."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos começar pelo começo. Quando a gente fala em fator, de que estamos falando?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "São três categorias. Algo que você sabe, como uma senha. Algo que você tem, como um celular ou uma chave física. E algo que você é, que é a biometria. A norma também separa os tipos de autenticador. Tem a senha, os segredos de consulta, que são aquela lista de códigos de recuperação, o autenticador fora de banda, em que o segredo passa por um segundo canal, o gerador de código de uso único, como o seu aplicativo de seis dígitos, e os autenticadores criptográficos, que guardam uma chave e provam que têm essa chave."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a biometria, onde entra? O meu celular desbloqueia com o dedo."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Boa pergunta, porque aqui tem uma pegadinha. Pela norma, a biometria sozinha não é um autenticador. Ela só conta como fator junto com um autenticador físico. No seu celular, o dedo destrava uma chave que está guardada no aparelho. Quem prova a identidade é a chave. O dedo só prova que é você segurando o aparelho."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá. E como eu comparo esses tipos? Mais fatores é sempre melhor?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Mais fatores ajuda, mas a pergunta que eu gosto é outra: contra qual ataque cada um resiste? A primeira propriedade é resistência a replay. Se alguém captura o que você mandou, consegue reaproveitar depois?"
+    },
+    {
+      "persona": "davi",
+      "texto": "A senha, com certeza, consegue. Ela é a mesma toda vez."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso. A senha não resiste a replay. O código de uso único, os segredos de consulta e os autenticadores criptográficos resistem, porque o que vai pela rede muda a cada vez. Aí vem a segunda propriedade, a que importa no Demon Cookies: resistência a phishing."
+    },
+    {
+      "persona": "davi",
+      "texto": "E aí o código de uso único já não vai tão bem."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Não vai. A norma diz com todas as letras que senha, código de uso único e autenticador fora de banda não resistem a phishing. O código resiste a replay porque o verificador só aceita cada código uma vez, mas não resiste a alguém no meio que usa o código antes de você, naquele minuto."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o SMS? Eu já li em algum lugar que o NIST proibiu SMS."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso é um mito que circula muito. Não proibiu. O SMS e a ligação de voz pela rede telefônica são o que a norma chama de autenticador restrito. Pode usar, mas o verificador precisa avaliar o risco, oferecer uma alternativa que não seja restrita e avisar o usuário das limitações. O que a norma proíbe mesmo é usar e-mail como autenticador fora de banda."
+    },
+    {
+      "persona": "davi",
+      "texto": "E aquela notificação no celular em que você só toca em aprovar?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Na revisão quatro, só aprovar deixou de ser aceito. A pessoa precisa transferir um segredo entre os dois lados, digitando um código, por exemplo. O problema de só aprovar é a aprovação às cegas: você aprova porque quer que o celular pare de apitar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então, resumindo a comparação: senha é a mais fraca, o código de uso único segura replay mas cai em phishing, o SMS também cai, e o criptográfico segura os dois?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Quase. Resistir a phishing depende de como o protocolo amarra a resposta ao site certo. A gente chega lá. Antes, vamos consertar a sua senha."
+    },
+    {
+      "persona": "davi",
+      "texto": "Justo. Então, pela norma, qual é a regra de senha?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Se a senha é o único fator, o mínimo é quinze caracteres. Se ela faz parte de uma autenticação de múltiplos fatores, o mínimo cai pra oito. E o verificador deveria aceitar pelo menos sessenta e quatro caracteres, com espaço e com Unicode, que é pra pessoa poder usar uma frase inteira."
+    },
+    {
+      "persona": "davi",
+      "texto": "Quinze! E nenhuma regra de maiúscula, número, símbolo?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Nenhuma. Na revisão anterior isso era uma recomendação, um não deveria. Na quatro virou proibição: o verificador não pode impor regras de composição. E não pode exigir troca periódica. Troca forçada só quando há indício de que a senha foi comprometida."
+    },
+    {
+      "persona": "davi",
+      "texto": "Mas sem regra nenhuma, o que impede alguém de cadastrar um, dois, três, quatro?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "A lista de bloqueio. No cadastro e na troca, o verificador compara a senha inteira com uma lista de senhas comuns, vazadas, palavras de dicionário e termos do próprio contexto, como o nome do serviço ou o nome de usuário. E, se recusar, tem que dizer o motivo, pra pessoa não ficar chutando."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso eu gosto. É uma regra contra o que o atacante realmente tenta, e não contra a falta de um ponto de exclamação."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E tem mais três. O verificador tem que aceitar gerenciador de senhas e o preenchimento automático. Deveria permitir colar a senha. E deveria oferecer um botão pra mostrar a senha enquanto a pessoa digita."
+    },
+    {
+      "persona": "davi",
+      "texto": "Sério? Bloquear o colar é tão comum que eu achava que era boa prática.",
+      "estilo": "surpreso"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "É o contrário. Na minha experiência, quem cola a senha quase sempre está usando um gerenciador, que gera uma senha longa e única pra cada site. E a norma também proíbe dica de senha que alguém não autenticado consiga ver e proíbe pedir pergunta de segurança na hora de criar a senha."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "E, por fim, o limite de tentativas. O verificador tem que limitar as tentativas erradas, e a norma põe um teto: no máximo cem falhas seguidas na mesma conta. Se você lembra do episódio passado, aquele limite precisa estar em todo caminho que confere senha, e não só no login."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o porquê de tudo isso está na norma também?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Está no apêndice A, que é informativo. Vale a leitura, porque regra sem o porquê vira só mais um checklist."
+    },
+    {
+      "persona": "davi",
+      "texto": "Beleza. Senha consertada. Mas ela continua caindo no Demon Cookies."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Continua. Uma senha de quarenta caracteres digitada na página falsa é entregue inteirinha. Agora vem o que muda o jogo."
+    },
+    {
+      "persona": "davi",
+      "texto": "A resistência a phishing. O que ela é, exatamente?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "A norma define mais ou menos assim: o protocolo não entrega nem o segredo nem uma resposta válida para um verificador impostor, e faz isso sem depender de o usuário estar prestando atenção. Essa última parte é a mais importante.",
+      "estilo": "séria"
+    },
+    {
+      "persona": "davi",
+      "texto": "Porque o usuário nunca está prestando atenção."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Não é culpa dele. A defesa não pode ser torcer pra pessoa olhar o endereço do site. A norma descreve dois jeitos de conseguir isso. Um é a amarração ao canal, em inglês channel binding, em que a resposta fica presa à conexão segura que foi aberta. O outro é a amarração ao nome do verificador, verifier name binding, e o exemplo que a própria norma dá é o WebAuthn."
+    },
+    {
+      "persona": "davi",
+      "texto": "WebAuthn é a API das passkeys, né?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Isso. A especificação é Web Authentication: An API for accessing Public Key Credentials, nível três, do grupo de trabalho de Web Authentication do W3C, de agosto de dois mil e vinte e seis. Quando você cria uma credencial num site, ela fica presa ao identificador daquele site, o RP ID. RP é de relying party, o site que confia na credencial."
+    },
+    {
+      "persona": "davi",
+      "texto": "E aí, quando eu entro na página falsa..."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "O navegador sabe em que domínio você está. A credencial que você criou no domínio verdadeiro só serve pro domínio verdadeiro. Na página falsa, ela simplesmente não responde. Não tem código pra digitar errado, não tem segredo pra entregar. Você nem precisou perceber que o site era falso."
+    },
+    {
+      "persona": "davi",
+      "texto": "Que bonito isso. A proteção não depende de mim.",
+      "estilo": "empolgado"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "É por isso que eu digo que muda o jogo. Todos os outros fatores pedem que a pessoa seja o último guarda. Esse tira a pessoa do posto."
+    },
+    {
+      "persona": "davi",
+      "texto": "E passkey, então, é a mesma coisa que credencial do WebAuthn?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Na especificação, passkey é sinônimo de credencial descoberta pelo cliente, aquela que o próprio autenticador encontra sem você digitar o usuário. E tem a passkey sincronizada, que viaja entre os seus aparelhos pela conta do provedor. O WebAuthn tem até dois sinais pra isso: um diz se a credencial pode ter cópia de segurança, outro diz se ela já tem."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o NIST chama isso de passkey também?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Não. A oitocentos sessenta e três B não usa a palavra passkey. Ela fala em autenticador sincronizável, e trata dele no apêndice B. E aqui entra o primeiro trade-off. Como a chave de um autenticador sincronizável é exportável por natureza, a norma limita esse tipo ao nível dois de garantia de autenticação. Pro nível três, o mais alto, a chave tem que ser não exportável, como numa chave de segurança física."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então, se eu entendi, a passkey sincronizada troca um pouco de garantia por muita conveniência."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Boa forma de dizer. Perdeu o celular? A passkey está no outro aparelho. Isso é ótimo pra adoção, e a segurança dela passa a depender também da conta que sincroniza."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se eu quiser ser rigoroso, posso exigir passkey de todo mundo no nível dois?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Pode, mas a norma não exige isso no nível dois. Ela pede que o verificador ofereça pelo menos uma opção resistente a phishing. A pessoa pode escolher outra. Muita gente confunde e acha que o nível dois já obriga."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, agora eu quero os trade-offs completos. Porque eu já estou com vontade de jogar fora a senha amanhã.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Calma. Primeiro: a passkey protege a entrada. Se já tem malware na máquina roubando o cookie de uma sessão aberta, ela não ajuda. Segundo: a recuperação de conta."
+    },
+    {
+      "persona": "davi",
+      "texto": "Como assim?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Lembra da árvore de ataque? Se a sua conta aceita passkey OU um código por SMS pra recuperar o acesso, qual é o galho mais barato?"
+    },
+    {
+      "persona": "davi",
+      "texto": "O SMS. Então eu blindei uma porta e deixei a outra do jeito que estava. De novo."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "De novo. O nó OU fica com o filho mais barato. A norma mantém o SMS como restrito, e não proibido, porque ele ainda é necessário em alguns serviços abertos ao público. E, na minha leitura, tem o custo humano por trás disso: tem gente sem celular novo, gente que divide aparelho."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a chave física?"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "É a mais forte, porque a chave não sai dela. Mas custa dinheiro, logística e um plano pra quando ela se perde. Pra quem tem acesso de administrador, eu acho que vale cada centavo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu resumo com as minhas palavras. Os fatores são o que você sabe, o que você tem e o que você é. Pra comparar, eu pergunto contra o que cada um resiste. A senha não resiste nem a replay. O código de uso único segura replay, mas cai em phishing, como o SMS, que é restrito, e não proibido."
+    },
+    {
+      "persona": "davi",
+      "texto": "Na senha, eu paro de pedir símbolo e troca a cada noventa dias. Peço quinze caracteres, ou oito com segundo fator, confiro contra uma lista de senhas vazadas, libero o gerenciador e limito as tentativas."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o que muda o jogo é a resistência a phishing: a credencial fica presa ao site em que nasceu, e a proteção não depende de eu notar que o site é falso. Só que a passkey sincronizada fica no nível dois, a chave física vai pro três, e a recuperação de conta pode jogar tudo fora se for mais fraca que o login."
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Perfeito. Eu só acrescento uma coisa: o Demon Cookies não quebrou nenhum fator. Ele convenceu uma pessoa. A arquitetura boa é a que não precisa que essa pessoa seja convencida de nada.",
+      "estilo": "séria"
+    },
+    {
+      "persona": "davi",
+      "texto": "Fechado. Então vamos pro desafio. Pegue um sistema que você mantém e revise o cadastro, a troca de senha e o login contra a seção três ponto um ponto um da oitocentos sessenta e três B, revisão quatro. Olhe o tamanho mínimo, as regras de composição, a troca periódica, a lista de senhas proibidas, o gerenciador de senhas e o limite de tentativas. Liste o que você mudaria e diga se o sistema oferece alguma opção resistente a phishing."
+    },
+    {
+      "persona": "davi",
+      "texto": "Se você ainda não trabalha na área, faça o mesmo com a sua própria conta no GitHub ou no seu e-mail: crie uma senha de teste, veja o que a tela exige, se deixa colar, se aceita frase com espaço, e confira se dá pra cadastrar uma passkey."
+    },
+    {
+      "persona": "davi",
+      "texto": "Yasmin, muito obrigado. Eu vou sair daqui caçando o campo de senha que bloqueia o colar lá no trabalho.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "yasmin",
+      "texto": "Eu que agradeço, Davi. E você que ouviu até aqui: a melhor defesa contra phishing é a que funciona mesmo no dia em que você está distraído."
+    },
+    {
+      "persona": "davi",
+      "texto": "O próximo episódio da saga Segurança é sobre OAuth e OpenID Connect, ou como delegar acesso sem entregar a senha pra ninguém. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Esse foi o Pebacast. Obrigado por ouvir, e até a próxima!"
+    }
+  ],
+  "desafio": "Revise o cadastro, a troca de senha e o login de um sistema que você mantém contra a seção 3.1.1 da NIST SP 800-63B-4: tamanho mínimo, regras de composição, troca periódica, lista de senhas proibidas, gerenciador de senhas e limite de tentativas. Liste o que mudaria e diga se o sistema oferece alguma opção resistente a phishing.",
+  "desafio_iniciante": "Faça a mesma revisão com a sua própria conta no GitHub ou no seu e-mail: crie uma senha de teste e veja o tamanho mínimo e as regras de composição que a tela exige, se ela deixa colar, se aceita uma frase com espaços, e confira se dá para cadastrar uma passkey.",
+  "fontes": [
+    "NIST SP 800-63B-4: Digital Identity Guidelines, Authentication and Authenticator Management, Temoshok, Fenton, Choong, Lefkovitz, Regenscheid, Galluzzo e Richer, revisão 4, julho de 2025, seções 2.1 a 2.5, 3.1.1, 3.1.3, 3.1.7, 3.2.2, 3.2.5, 3.2.7, 3.2.9, 3.2.13 e apêndices A e B",
+    "Web Authentication: An API for accessing Public Key Credentials, Level 3, W3C Web Authentication Working Group, W3C Recommendation de 25 de agosto de 2026, seções 1, 1.2.1, 4 e 6.1.3"
+  ]
+}

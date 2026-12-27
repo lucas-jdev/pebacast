@@ -1,0 +1,276 @@
+{
+  "aprovado": true,
+  "roteiro_sha256": "24847b71a233a187de164cb98fd7a7dbb6358e1fc35201d4539f224f8d593483",
+  "afirmacoes": [
+    {
+      "fala": 0,
+      "afirmacao": "você que está aproveitando o último domingo do ano pra dar o play",
+      "veredito": "correta",
+      "fonte": "Calendário: 27/12/2026 é domingo, e 31/12/2026 é quinta-feira"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "Este é o sétimo episódio da saga Segurança. No episódio passado, a gente desenhou árvores de ataque, partindo do objetivo de quem ataca. E lá no terceiro episódio, sobre zero trust, a gente disse que identidade é o novo perímetro.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/seguranca.yaml: se-006 'Árvores de ataque: pensar no objetivo do atacante' e se-003 'Zero trust: identidade é o novo perímetro'"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "Ele saiu na CSO Online no dia vinte e três de dezembro. Uma empresa de segurança de e-mail chamada ZeroBEC encontrou um kit de phishing que ela batizou de Demon Cookies, feito pra roubar contas do Microsoft 365.",
+      "veredito": "correta",
+      "fonte": "CSO Online, 23/12/2026 (https://csoonline.com/article/4264772/demon-cookies-aitm-campaign-exploits-calendar-invites-to-keep-microsoft-365-phishing-links-alive.html): 'Cybersecurity firm ZeroBEC' identificou o kit Demon Cookies, que mira contas do Microsoft 365"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "No dia onze de dezembro, chegava um e-mail com um suposto contrato de financiamento em PDF e um convite de calendário pra um lembrete de pagamento. O convite estava programado pra disparar um lembrete dois dias depois. Então, quem ignorasse o e-mail, recebia uma segunda chance de clicar.",
+      "veredito": "correta",
+      "fonte": "CSO Online, 23/12/2026 (https://csoonline.com/article/4264772/demon-cookies-aitm-campaign-exploits-calendar-invites-to-keep-microsoft-365-phishing-links-alive.html): e-mail de 11 de dezembro com 'funding agreement' em PDF e convite de 'payment reminder' com lembrete dois dias depois, segunda chance para quem ignorou o e-mail"
+    },
+    {
+      "fala": 6,
+      "afirmacao": "Muita gente confia mais num convite de calendário do que num e-mail.",
+      "veredito": "correta",
+      "fonte": "CSO Online, 23/12/2026 (https://csoonline.com/article/4264772/demon-cookies-aitm-campaign-exploits-calendar-invites-to-keep-microsoft-365-phishing-links-alive.html): Pareekh Jain, 'Users tend to trust calendar invitations more than emails'"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "Abria uma página imitando o Adobe Sign, que pedia o e-mail da pessoa e mostrava um código de verificação. Só que esse código era gerado e conferido ali no próprio navegador, fora dos sistemas da Microsoft. Por isso, nos registros do Microsoft Entra, não aparecia nenhum pedido de autorização de dispositivo. Depois, a pessoa ia parar numa página falsa de login do Microsoft 365.",
+      "veredito": "correta",
+      "fonte": "CSO Online, 23/12/2026 (https://csoonline.com/article/4264772/demon-cookies-aitm-campaign-exploits-calendar-invites-to-keep-microsoft-365-phishing-links-alive.html): página falsa do Adobe Sign pede o e-mail, mostra código de nove caracteres gerado e validado localmente no navegador; sem pedido de device authorization nos logs do Entra; depois, login falso do Microsoft 365"
+    },
+    {
+      "fala": 8,
+      "afirmacao": "o Demon Cookies é um kit do tipo adversary-in-the-middle. Quer dizer que a página falsa fica no meio, entre a vítima e o serviço de verdade. A reportagem lembra que ataques assim conseguem roubar o cookie de sessão mesmo depois de a pessoa completar a autenticação de múltiplos fatores.",
+      "veredito": "correta",
+      "fonte": "CSO Online, 23/12/2026 (https://csoonline.com/article/4264772/demon-cookies-aitm-campaign-exploits-calendar-invites-to-keep-microsoft-365-phishing-links-alive.html): kits AiTM roubam cookies de sessão 'even after users complete multifactor authentication (MFA)'"
+    },
+    {
+      "fala": 10,
+      "afirmacao": "Um analista ouvido pela reportagem, o Pareekh Jain, recomendou adotar autenticação resistente a phishing, como passkeys e chaves de segurança físicas.",
+      "veredito": "correta",
+      "fonte": "CSO Online, 23/12/2026 (https://csoonline.com/article/4264772/demon-cookies-aitm-campaign-exploits-calendar-invites-to-keep-microsoft-365-phishing-links-alive.html): Pareekh Jain (Pareekh Consulting) recomendou 'phishing-resistant authentication such as passkeys and hardware security keys'"
+    },
+    {
+      "fala": 17,
+      "afirmacao": "Se eu estou no meio, eu repasso a senha e o código pro seu site de verdade, na hora, e quem fica com a sessão sou eu.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/), 3.2.5: saída digitada à mão não fica presa à sessão, e um verificador impostor pode repassá-la"
+    },
+    {
+      "fala": 21,
+      "afirmacao": "a norma de que eu vou falar hoje concorda com o diagnóstico: ela proíbe as duas coisas",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/), 3.1.1.2: SHALL NOT impor regras de composição e SHALL NOT exigir troca periódica"
+    },
+    {
+      "fala": 23,
+      "afirmacao": "A publicação especial oitocentos sessenta e três B do NIST, o instituto de padrões dos Estados Unidos, na revisão quatro, de julho de dois mil e vinte e cinco. Ela trata de autenticação e da gestão de autenticadores. Os autores são David Temoshok, James Fenton, Yee-Yin Choong, Naomi Lefkovitz, Andrew Regenscheid, Ryan Galluzzo e Justin Richer.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/seguranca.yaml, referencias_base nist-800-63b: 'Authentication and Authenticator Management', revisão 4 (julho de 2025), mesmos sete autores"
+    },
+    {
+      "fala": 25,
+      "afirmacao": "Não te obriga a nada. Ela foi escrita para os órgãos federais dos Estados Unidos, e outras organizações adotam por vontade própria.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4, escopo: sistemas do governo federal dos EUA; nota de curadoria do se-007 em curriculum/sagas/seguranca.yaml"
+    },
+    {
+      "fala": 27,
+      "afirmacao": "São três categorias. Algo que você sabe, como uma senha. Algo que você tem, como um celular ou uma chave física. E algo que você é, que é a biometria. A norma também separa os tipos de autenticador. Tem a senha, os segredos de consulta, que são aquela lista de códigos de recuperação, o autenticador fora de banda, em que o segredo passa por um segundo canal, o gerador de código de uso único, como o seu aplicativo de seis dígitos, e os autenticadores criptográficos, que guardam uma chave e provam que têm essa chave.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/), seções 2 e 3.1 (fatores e tipos de autenticador); 3.1.2: look-up secrets usados como códigos de recuperação"
+    },
+    {
+      "fala": 29,
+      "afirmacao": "Pela norma, a biometria sozinha não é um autenticador. Ela só conta como fator junto com um autenticador físico.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/): a característica biométrica não é reconhecida como autenticador por si só; 3.2.3: biometria SHALL ser usada só em MFA com autenticador físico"
+    },
+    {
+      "fala": 33,
+      "afirmacao": "A senha não resiste a replay. O código de uso único, os segredos de consulta e os autenticadores criptográficos resistem, porque o que vai pela rede muda a cada vez.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/), 3.2.7: 'Examples of replay-resistant authenticators include OTP authenticators, cryptographic authenticators, and look-up secrets'; a senha é a mesma a cada autenticação"
+    },
+    {
+      "fala": 35,
+      "afirmacao": "A norma diz com todas as letras que senha, código de uso único e autenticador fora de banda não resistem a phishing.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/), 3.1.1 (senhas não resistem a phishing) e 3.2.5: autenticadores de digitação manual, como out-of-band e OTP, SHALL NOT ser considerados resistentes a phishing"
+    },
+    {
+      "fala": 35,
+      "afirmacao": "O código resiste a replay porque o verificador só aceita cada código uma vez, mas não resiste a alguém no meio que usa o código antes de você, naquele minuto.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/), 3.1.4: 'accept a given OTP only once while it is valid'; 3.2.5: o código digitado pode ser repassado por um verificador impostor. Corrigido desde a revisão 1"
+    },
+    {
+      "fala": 37,
+      "afirmacao": "Não proibiu. O SMS e a ligação de voz pela rede telefônica são o que a norma chama de autenticador restrito. Pode usar, mas o verificador precisa avaliar o risco, oferecer uma alternativa que não seja restrita e avisar o usuário das limitações. O que a norma proíbe mesmo é usar e-mail como autenticador fora de banda.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/), 3.1.3.3 e 3.2.9 (PSTN restrito: avaliação de risco, alternativa não restrita, aviso ao usuário); 3.1.3.1: 'Email SHALL NOT be used for out-of-band authentication'"
+    },
+    {
+      "fala": 39,
+      "afirmacao": "Na revisão quatro, só aprovar deixou de ser aceito. A pessoa precisa transferir um segredo entre os dois lados, digitando um código, por exemplo. O problema de só aprovar é a aprovação às cegas: você aprova porque quer que o celular pare de apitar.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/), 3.1.3: aprovar sem transferir um segredo 'is no longer considered acceptable'; nota sobre 'authentication fatigue', em que o assinante aprova um pedido só para encerrar o incômodo"
+    },
+    {
+      "fala": 43,
+      "afirmacao": "Se a senha é o único fator, o mínimo é quinze caracteres. Se ela faz parte de uma autenticação de múltiplos fatores, o mínimo cai pra oito. E o verificador deveria aceitar pelo menos sessenta e quatro caracteres, com espaço e com Unicode",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/), 3.1.1.2: mínimo 15 (fator único) e 8 (só em MFA) em SHALL; máximo de pelo menos 64, espaço e Unicode em SHOULD"
+    },
+    {
+      "fala": 45,
+      "afirmacao": "Na revisão anterior isso era uma recomendação, um não deveria. Na quatro virou proibição: o verificador não pode impor regras de composição. E não pode exigir troca periódica. Troca forçada só quando há indício de que a senha foi comprometida.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/), 3.1.1.2 (SHALL NOT para composição e troca periódica; SHALL forçar a troca com evidência de comprometimento); SP 800-63B rev. 3, 5.1.1.2 (SHOULD NOT)"
+    },
+    {
+      "fala": 47,
+      "afirmacao": "No cadastro e na troca, o verificador compara a senha inteira com uma lista de senhas comuns, vazadas, palavras de dicionário e termos do próprio contexto, como o nome do serviço ou o nome de usuário. E, se recusar, tem que dizer o motivo",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/), 3.1.1.2: blocklist com senhas de vazamentos, palavras de dicionário e palavras do contexto (nome do serviço, nome de usuário); a senha inteira é comparada; SHALL informar o motivo da recusa"
+    },
+    {
+      "fala": 49,
+      "afirmacao": "O verificador tem que aceitar gerenciador de senhas e o preenchimento automático. Deveria permitir colar a senha. E deveria oferecer um botão pra mostrar a senha enquanto a pessoa digita.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/), 3.1.1.2: SHALL permitir gerenciador e autopreenchimento; SHOULD permitir colar; SHOULD oferecer a exibição da senha"
+    },
+    {
+      "fala": 51,
+      "afirmacao": "a norma também proíbe dica de senha que alguém não autenticado consiga ver e proíbe pedir pergunta de segurança na hora de criar a senha",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/), 3.1.1.2: SHALL NOT permitir dica acessível a requerente não autenticado; SHALL NOT pedir KBA ou perguntas de segurança ao escolher a senha"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "O verificador tem que limitar as tentativas erradas, e a norma põe um teto: no máximo cem falhas seguidas na mesma conta. Se você lembra do episódio passado, aquele limite precisa estar em todo caminho que confere senha, e não só no login.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/), 3.1.1.2 e 3.2.2 (no máximo 100 falhas consecutivas por conta); episodios/se-006/roteiro.json, fala 13: 'o limite existia, só não estava em todo caminho que conferia senha'"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "Está no apêndice A, que é informativo.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4, apêndice A 'Strength of Passwords': 'This appendix is informative'"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "o protocolo não entrega nem o segredo nem uma resposta válida para um verificador impostor, e faz isso sem depender de o usuário estar prestando atenção",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/), 3.2.5: impedir a revelação de segredos e saídas válidas a um verificador impostor 'without reliance on the vigilance of the claimant'"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "Um é a amarração ao canal, em inglês channel binding, em que a resposta fica presa à conexão segura que foi aberta. O outro é a amarração ao nome do verificador, verifier name binding, e o exemplo que a própria norma dá é o WebAuthn.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/), 3.2.5.1 (channel binding: identificador do canal protegido amarrado à saída do autenticador) e 3.2.5.2 (verifier name binding, com WebAuthn como exemplo)"
+    },
+    {
+      "fala": 62,
+      "afirmacao": "A especificação é Web Authentication: An API for accessing Public Key Credentials, nível três, do grupo de trabalho de Web Authentication do W3C, de agosto de dois mil e vinte e seis. Quando você cria uma credencial num site, ela fica presa ao identificador daquele site, o RP ID. RP é de relying party, o site que confia na credencial.",
+      "veredito": "correta",
+      "fonte": "WebAuthn Level 3 (https://www.w3.org/TR/2026/REC-webauthn-3-20260825/): W3C Recommendation de 25/08/2026, publicada pelo Web Authentication Working Group; seção 4: a credencial só serve para autenticar junto à entidade identificada pelo RP ID"
+    },
+    {
+      "fala": 64,
+      "afirmacao": "O navegador sabe em que domínio você está. A credencial que você criou no domínio verdadeiro só serve pro domínio verdadeiro. Na página falsa, ela simplesmente não responde.",
+      "veredito": "correta",
+      "fonte": "WebAuthn Level 3 (https://www.w3.org/TR/2026/REC-webauthn-3-20260825/), seção 1: 'the public key credential can only be accessed by origins belonging to that Relying Party'; seção 4: RP ID ligado ao domínio efetivo da origem"
+    },
+    {
+      "fala": 68,
+      "afirmacao": "Na especificação, passkey é sinônimo de credencial descoberta pelo cliente, aquela que o próprio autenticador encontra sem você digitar o usuário. E tem a passkey sincronizada, que viaja entre os seus aparelhos pela conta do provedor. O WebAuthn tem até dois sinais pra isso: um diz se a credencial pode ter cópia de segurança, outro diz se ela já tem.",
+      "veredito": "correta",
+      "fonte": "WebAuthn Level 3 (https://www.w3.org/TR/2026/REC-webauthn-3-20260825/), seção 4: 'Passkey' no mesmo grupo de termos de 'Client-side discoverable Credential', usável sem credential ID e sem digitar o usuário (6.2); 1.2.1: multi-device credentials 'commonly referred to as synced passkeys'; 6.1.3: flags BE (backup eligible) e BS (backup state)"
+    },
+    {
+      "fala": 70,
+      "afirmacao": "A oitocentos sessenta e três B não usa a palavra passkey. Ela fala em autenticador sincronizável, e trata dele no apêndice B. [...] Como a chave de um autenticador sincronizável é exportável por natureza, a norma limita esse tipo ao nível dois de garantia de autenticação. Pro nível três, o mais alto, a chave tem que ser não exportável, como numa chave de segurança física.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/) (página sem a palavra 'passkey'); 2.3: AAL3 exige chave não exportável e autenticadores sincronizáveis SHALL NOT ser usados em AAL3; apêndice B: até AAL2; nota de curadoria do se-007"
+    },
+    {
+      "fala": 72,
+      "afirmacao": "a segurança dela passa a depender também da conta que sincroniza",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4, apêndice B (segurança do sync fabric e da conta do provedor) e 3.1.7.4"
+    },
+    {
+      "fala": 74,
+      "afirmacao": "Pode, mas a norma não exige isso no nível dois. Ela pede que o verificador ofereça pelo menos uma opção resistente a phishing.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4, 2.2: 'Verifiers SHALL offer at least one phishing-resistant authentication option at AAL2'; exigência só para pessoal federal (nota de curadoria do se-007)"
+    },
+    {
+      "fala": 76,
+      "afirmacao": "a passkey protege a entrada. Se já tem malware na máquina roubando o cookie de uma sessão aberta, ela não ajuda.",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado: a autenticação resistente a phishing protege a autenticação; o cookie de sessão emitido depois pode ser roubado por malware no dispositivo"
+    },
+    {
+      "fala": 80,
+      "afirmacao": "O nó OU fica com o filho mais barato.",
+      "veredito": "correta",
+      "fonte": "Bruce Schneier, 'Attack Trees', Dr. Dobb's Journal, 1999 (referência do se-006): o valor do nó OU é o do filho mais barato"
+    },
+    {
+      "fala": 80,
+      "afirmacao": "A norma mantém o SMS como restrito, e não proibido, porque ele ainda é necessário em alguns serviços abertos ao público. E, na minha leitura, tem o custo humano por trás disso",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4 (https://pages.nist.gov/800-63-4/sp800-63b/authenticators/), 3.2.9: restricted authenticators 'remain necessary for some government-to-public applications'; o custo humano agora é leitura declarada da persona. Corrigido desde a revisão 1"
+    },
+    {
+      "fala": 82,
+      "afirmacao": "É a mais forte, porque a chave não sai dela.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4, 2.3: AAL3 exige chave privada não exportável, como nas chaves de segurança físicas"
+    },
+    {
+      "fala": 83,
+      "afirmacao": "A senha não resiste nem a replay. O código de uso único segura replay, mas cai em phishing, como o SMS, que é restrito, e não proibido.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4, 3.2.5, 3.2.7, 3.1.3.3 e 3.2.9"
+    },
+    {
+      "fala": 84,
+      "afirmacao": "Peço quinze caracteres, ou oito com segundo fator, confiro contra uma lista de senhas vazadas, libero o gerenciador e limito as tentativas.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4, 3.1.1.2 e 3.2.2"
+    },
+    {
+      "fala": 85,
+      "afirmacao": "a credencial fica presa ao site em que nasceu, e a proteção não depende de eu notar que o site é falso. Só que a passkey sincronizada fica no nível dois, a chave física vai pro três",
+      "veredito": "correta",
+      "fonte": "WebAuthn Level 3 (escopo de RP ID); NIST SP 800-63B-4, 3.2.5, 2.3 e apêndice B"
+    },
+    {
+      "fala": 86,
+      "afirmacao": "o Demon Cookies não quebrou nenhum fator. Ele convenceu uma pessoa.",
+      "veredito": "correta",
+      "fonte": "CSO Online, 23/12/2026 (https://csoonline.com/article/4264772/demon-cookies-aitm-campaign-exploits-calendar-invites-to-keep-microsoft-365-phishing-links-alive.html): a campanha depende de iscas (contrato falso, convite de calendário, página falsa), e o AiTM leva o cookie depois do MFA, sem quebrar o fator"
+    },
+    {
+      "fala": 87,
+      "afirmacao": "revise o cadastro, a troca de senha e o login contra a seção três ponto um ponto um da oitocentos sessenta e três B, revisão quatro. Olhe o tamanho mínimo, as regras de composição, a troca periódica, a lista de senhas proibidas, o gerenciador de senhas e o limite de tentativas.",
+      "veredito": "correta",
+      "fonte": "NIST SP 800-63B-4, 3.1.1.2: todos os itens estão na seção; o limite de tentativas aparece com remissão à 3.2.2"
+    },
+    {
+      "fala": 88,
+      "afirmacao": "Se você ainda não trabalha na área, faça o mesmo com a sua própria conta no GitHub ou no seu e-mail: crie uma senha de teste, veja o que a tela exige, se deixa colar, se aceita frase com espaço, e confira se dá pra cadastrar uma passkey.",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado: conta gratuita no GitHub ou num e-mail pessoal está ao alcance de qualquer pessoa, e o GitHub aceita passkeys desde 2023. A variante não exige emprego, time nem sistema privado e não cita arquivo"
+    },
+    {
+      "fala": 91,
+      "afirmacao": "O próximo episódio da saga Segurança é sobre OAuth e OpenID Connect, ou como delegar acesso sem entregar a senha pra ninguém.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/seguranca.yaml: se-008 'OAuth e OpenID Connect: delegar sem entregar a senha'"
+    }
+  ]
+}
