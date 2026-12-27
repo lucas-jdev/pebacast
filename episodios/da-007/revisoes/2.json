@@ -1,0 +1,283 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "951bc014de9a7458669c4b93c13ddd241e9f278cffb92e1dc98bc8bc06da6609",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Este é o sétimo episódio da saga Dados e Informação",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/dados.yaml (da-007 é o sétimo da saga)"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "no último, de privacidade desde a modelagem",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/dados.yaml (da-006: Privacidade desde a modelagem)"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "Até aqui a gente falou de dono do dado, de qualidade e linhagem, do ciclo de vida do dado, de data mesh",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/dados.yaml (da-002 a da-005)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "No dia vinte e um de dezembro, a OVHcloud, provedora de nuvem francesa, abriu no roadmap público dela, que fica no GitHub, um item chamado Lakehouse Beta",
+      "veredito": "correta",
+      "fonte": "https://github.com/ovh/public-cloud-roadmap/issues/1350"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "o cliente quer encomendar um Lakehouse, proteger e manter os dados, rodar a computação de forma previsível e pagar pelo que usa",
+      "veredito": "correta",
+      "fonte": "https://github.com/ovh/public-cloud-roadmap/issues/1350"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "a OVHcloud, provedora de nuvem francesa",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado (OVHcloud, sede em Roubaix, França)"
+    },
+    {
+      "fala": 4,
+      "afirmacao": "Máscaras de coluna e filtros de linha definidos uma vez e aplicados a toda consulta SQL",
+      "veredito": "correta",
+      "fonte": "https://github.com/ovh/public-cloud-roadmap/issues/1350"
+    },
+    {
+      "fala": 4,
+      "afirmacao": "Manutenção automática das tabelas, com compactação, expiração de snapshots e limpeza de arquivos não usados, e um registro do que rodou e quando",
+      "veredito": "correta",
+      "fonte": "https://github.com/ovh/public-cloud-roadmap/issues/1350"
+    },
+    {
+      "fala": 4,
+      "afirmacao": "Restaurar uma tabela apagada e voltar uma tabela para um snapshot anterior",
+      "veredito": "correta",
+      "fonte": "https://github.com/ovh/public-cloud-roadmap/issues/1350"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "O cliente pode limitar quanta computação o Lakehouse usa, e o uso é medido todo dia e aparece na fatura mensal",
+      "veredito": "correta",
+      "fonte": "https://github.com/ovh/public-cloud-roadmap/issues/1350"
+    },
+    {
+      "fala": 6,
+      "afirmacao": "alguém perguntou se dá para acessar tabelas Iceberg e como as consultas escalam",
+      "veredito": "correta",
+      "fonte": "https://github.com/ovh/public-cloud-roadmap/issues/1350 (comentário de MircoT, 22/12/2026)"
+    },
+    {
+      "fala": 6,
+      "afirmacao": "o cliente tem acesso ao Polaris, um catálogo, para mexer na camada de armazenamento por fora do Trino, que é o motor de consulta. Mas não tem acesso direto aos buckets",
+      "veredito": "correta",
+      "fonte": "https://github.com/ovh/public-cloud-roadmap/issues/1350 (comentário do colaborador thild42); Apache Polaris é um catálogo de tabelas Iceberg"
+    },
+    {
+      "fala": 6,
+      "afirmacao": "o produto está em Alpha e gratuito para testar, embora o título diga Beta",
+      "veredito": "correta",
+      "fonte": "https://github.com/ovh/public-cloud-roadmap/issues/1350"
+    },
+    {
+      "fala": 6,
+      "afirmacao": "A pergunta sobre Iceberg ficou sem um sim ou não explícito",
+      "veredito": "correta",
+      "fonte": "https://github.com/ovh/public-cloud-roadmap/issues/1350"
+    },
+    {
+      "fala": 14,
+      "afirmacao": "Joe Reis e Matt Housley partem da definição clássica de Bill Inmon: um warehouse é orientado a assunto, integrado, não volátil e variante no tempo",
+      "veredito": "correta",
+      "fonte": "Reis e Housley, Fundamentals of Data Engineering (2022), cap. 3, Data Warehouse; currículo curriculum/sagas/dados.yaml, notas de verificação do da-007"
+    },
+    {
+      "fala": 16,
+      "afirmacao": "O warehouse impõe esquema na entrada",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado (schema-on-write)"
+    },
+    {
+      "fala": 18,
+      "afirmacao": "É o esquema na leitura. O lake guarda dado em arquivos, estruturado ou não, num armazenamento barato, e quem lê decide como interpretar",
+      "veredito": "correta",
+      "fonte": "Reis e Housley, Fundamentals of Data Engineering (2022), cap. 3, Data Lake"
+    },
+    {
+      "fala": 18,
+      "afirmacao": "Reis e Housley contam o que aconteceu com muitos lakes da primeira geração: viraram o que o mercado chamou de data swamp, um pântano de dados, por falta de governança",
+      "veredito": "correta",
+      "fonte": "Reis e Housley, Fundamentals of Data Engineering (2022), cap. 3, Data Lake; currículo curriculum/sagas/dados.yaml, notas de verificação do da-007"
+    },
+    {
+      "fala": 22,
+      "afirmacao": "de Michael Armbrust, Ali Ghodsi, Reynold Xin e Matei Zaharia, apresentado na conferência CIDR em dois mil e vinte e um",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/dados.yaml, referencias_base lakehouse-cidr"
+    },
+    {
+      "fala": 22,
+      "afirmacao": "Na introdução, eles dizem, com outras palavras, que o lake resolveu o custo de armazenar, mas empurrou para depois os problemas de qualidade e de governança",
+      "veredito": "correta",
+      "fonte": "Armbrust et al., Lakehouse, CIDR 2021, seção 1 (data lakes 'offloaded the problems of data quality and governance downstream')"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "O artigo chama de arquitetura de duas camadas: o dado cai primeiro no lake, e um ETL contínuo copia uma parte para o warehouse",
+      "veredito": "correta",
+      "fonte": "Armbrust et al., Lakehouse, CIDR 2021, seções 1 e 2"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "O dado do warehouse fica atrasado em relação ao lake. Cada etapa de ETL é mais um lugar onde algo quebra. E você paga para guardar o mesmo dado duas vezes, além do ETL rodando o tempo todo",
+      "veredito": "correta",
+      "fonte": "Armbrust et al., Lakehouse, CIDR 2021, seção 2 (staleness, reliability, total cost of ownership)"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "A definição do artigo, na seção três, é um sistema de gestão de dados sobre armazenamento barato e de acesso direto, em formato aberto, que também oferece os recursos de um banco analítico: transações ACID, versionamento, auditoria, índices, cache e otimização de consulta",
+      "veredito": "correta",
+      "fonte": "Armbrust et al., Lakehouse, CIDR 2021, seção 3"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "O truque é uma camada de metadados por cima dos arquivos, que diz quais arquivos formam a versão atual de cada tabela. Delta Lake, Iceberg e Hudi são exemplos dessa camada",
+      "veredito": "correta",
+      "fonte": "Armbrust et al., Lakehouse, CIDR 2021, seção 3.1"
+    },
+    {
+      "fala": 27,
+      "afirmacao": "quando a OVHcloud promete voltar uma tabela para um snapshot anterior, isso é a camada de metadados apontando para um conjunto antigo de arquivos",
+      "veredito": "correta",
+      "fonte": "documentação de Apache Iceberg e Delta Lake (rollback/time travel por snapshot)"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "lakehouse é um padrão de arquitetura, não um produto de uma empresa",
+      "veredito": "correta",
+      "fonte": "Armbrust et al., Lakehouse, CIDR 2021 ('a new architectural pattern'); currículo curriculum/sagas/dados.yaml, notas de verificação do da-007"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "os quatro autores eram da Databricks e logo no começo do artigo apostam que o lakehouse vai substituir o warehouse como a gente conhece. Aposta, não fato",
+      "veredito": "correta",
+      "fonte": "Armbrust et al., Lakehouse, CIDR 2021, resumo ('the data warehouse architecture as we know it today will wither in the coming years and be replaced by [...] the Lakehouse') e afiliações; currículo, notas de verificação do da-007"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "computação e armazenamento acoplados no mesmo equipamento local, e você dimensionava pelo pico",
+      "veredito": "correta",
+      "fonte": "Armbrust et al., Lakehouse, CIDR 2021, seção 1 (appliance local, provisionar e pagar pelo pico)"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "Reis e Housley mostram como o warehouse em nuvem quebrou esse acoplamento, colocando o dado em object storage e deixando a computação subir e descer separada",
+      "veredito": "correta",
+      "fonte": "Reis e Housley, Fundamentals of Data Engineering (2022), cap. 3, Data Warehouse; currículo curriculum/sagas/dados.yaml, notas de verificação do da-007"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "No capítulo seis, a seção sobre separar computação de armazenamento resume a ideia: o armazenamento em objetos é durável e barato, e a computação é efêmera, liga quando precisa, escala e desliga",
+      "veredito": "correta",
+      "fonte": "Reis e Housley, Fundamentals of Data Engineering (2022), cap. 6, Separation of Compute from Storage; currículo curriculum/sagas/dados.yaml, notas de verificação do da-007"
+    },
+    {
+      "fala": 33,
+      "afirmacao": "no lakehouse da OVHcloud, o bucket é o armazenamento, e o Trino é a computação",
+      "veredito": "correta",
+      "fonte": "https://github.com/ovh/public-cloud-roadmap/issues/1350 (comentário de thild42: Trino como motor de consulta, Polaris para a camada de armazenamento, sem acesso direto aos buckets)"
+    },
+    {
+      "fala": 33,
+      "afirmacao": "E cada um pode crescer sem arrastar o outro",
+      "veredito": "imprecisa",
+      "correcao": "O item e os comentários não dizem que armazenamento e computação escalam de forma independente no produto da OVHcloud; a pergunta sobre como as consultas escalam ficou sem resposta. O que a notícia mostra é que a computação tem teto próprio. Apresente como propriedade geral do desenho, não do produto: 'em princípio, nesse desenho, cada um pode crescer sem arrastar o outro; a notícia não detalha como a OVHcloud escala cada parte'.",
+      "fonte": "https://github.com/ovh/public-cloud-roadmap/issues/1350; Reis e Housley, FDE, cap. 6, Separation of Compute from Storage (propriedade geral)"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "A notícia não detalha como cada parte é cobrada, então eu não vou chutar modelo de preço nem número. Ela diz que o uso é medido por dia e que dá para pôr um teto na computação",
+      "veredito": "correta",
+      "fonte": "https://github.com/ovh/public-cloud-roadmap/issues/1350 (critérios 6 e 7; o critério 1 só diz que as condições da Beta, preço incluído, aparecem antes da encomenda)"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "O livro fala também do arranjo híbrido: separar por durabilidade e custo, mas trazer parte do dado para perto da computação, num cache ou num disco local",
+      "veredito": "correta",
+      "fonte": "Reis e Housley, Fundamentals of Data Engineering (2022), cap. 6, Hybrid Separation and Colocation"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "mover dado entre lugares também se paga, em tempo e, dependendo do provedor, em dinheiro",
+      "veredito": "correta",
+      "fonte": "conhecimento consolidado (tarifas de egress dos provedores de nuvem)"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "o termo que o livro usa é data swamp. Sem dono é a minha forma de ligar com o segundo episódio da saga, sobre governança",
+      "veredito": "correta",
+      "fonte": "currículo curriculum/sagas/dados.yaml, notas de verificação do da-007 (da-002: Governança: dado sem dono é dado errado)"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "Arquivo não usado, para a camada de metadados, é arquivo que nenhuma versão da tabela referencia mais",
+      "veredito": "correta",
+      "fonte": "documentação do Apache Iceberg (expire snapshots, remove orphan files) e Delta Lake (VACUUM)"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "o livro, no mesmo capítulo seis, trata de duas coisas que não são ferramenta de armazenamento: o ciclo de vida e a retenção do dado, e o catálogo de dados",
+      "veredito": "correta",
+      "fonte": "Reis e Housley, Fundamentals of Data Engineering (2022), cap. 6, Data Storage Lifecycle and Data Retention; Data Catalog"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "O dado quente é consultado toda hora e precisa estar rápido. O morno é consultado de vez em quando. O frio quase nunca, e pode ir para uma camada bem mais barata",
+      "veredito": "correta",
+      "fonte": "Reis e Housley, Fundamentals of Data Engineering (2022), cap. 6, Data Storage Lifecycle and Data Retention"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "dado pessoal que não tem mais finalidade não deveria ficar guardado",
+      "veredito": "correta",
+      "fonte": "LGPD, arts. 15 e 16 (término do tratamento e eliminação)"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "O catálogo é um repositório central de metadados",
+      "veredito": "correta",
+      "fonte": "Reis e Housley, Fundamentals of Data Engineering (2022), cap. 6, Data Catalog"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "O livro fala em varredura automática para descobrir o que existe",
+      "veredito": "correta",
+      "fonte": "Reis e Housley, Fundamentals of Data Engineering (2022), cap. 6, Data Catalog"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "você continua precisando decidir dono e retenção, que nenhum formato de tabela decide por você",
+      "veredito": "correta",
+      "fonte": "currículo curriculum/sagas/dados.yaml, notas de verificação do da-007"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "A própria lista da OVHcloud mostra isso, porque compactação, expiração de snapshots e limpeza de arquivos aparecem logo nos critérios de aceite",
+      "veredito": "correta",
+      "fonte": "https://github.com/ovh/public-cloud-roadmap/issues/1350 (critério 3 de 9: manutenção automática com compactação, expiração de snapshots e limpeza de arquivos não usados)"
+    },
+    {
+      "fala": 63,
+      "afirmacao": "abra o repositório aberto do Pebacast, em github ponto com barra lucas traço jdev barra pebacast, classifique cada lugar onde ele guarda dado, como a pasta episodios e o banco D1 dos votos",
+      "veredito": "correta",
+      "fonte": "repositório público github.com/lucas-jdev/pebacast: existem episodios/, feedback/, experimentos/ e docs/adr/0007-votos-worker-d1.md; a tarefa não exige emprego nem sistema privado"
+    },
+    {
+      "fala": 67,
+      "afirmacao": "O próximo episódio da saga Dados e Informação é sobre modelagem dimensional, com fatos, dimensões e o esquema estrela",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/dados.yaml (da-008)"
+    }
+  ]
+}

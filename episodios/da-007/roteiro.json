@@ -1,0 +1,290 @@
+{
+  "episodio": "da-007",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Fala, pessoal, chega mais que o café ainda está quente! Seja bem-vindo ao Pebacast, o podcast pra quem quer entender arquitetura de verdade. Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje a pergunta é simples de fazer e difícil de responder: onde mora o dado que a empresa usa para decidir, e quanto custa guardar e consultar esse dado."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o sétimo episódio da saga Dados e Informação. Até aqui a gente falou de dono do dado, de qualidade e linhagem, do ciclo de vida do dado, de data mesh e, no último, de privacidade desde a modelagem. Hoje é a vez do armazenamento analítico: warehouse, lake e lakehouse. E quem volta pra conversa é a Camila, arquiteta de dados com treze anos de carreira, que começou como DBA numa operadora de telecom e montou o primeiro data lake de uma rede de farmácias."
+    },
+    {
+      "persona": "camila",
+      "texto": "Oi, Davi! Oi, você que está ouvindo. E já aviso: aquele primeiro lake da farmácia vai aparecer hoje, e não como exemplo de sucesso.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "Vou cobrar. Então bora pra notícia. No dia vinte e um de dezembro, a OVHcloud, provedora de nuvem francesa, abriu no roadmap público dela, que fica no GitHub, um item chamado Lakehouse Beta. É escrito como história de usuário: o cliente quer encomendar um Lakehouse, proteger e manter os dados, rodar a computação de forma previsível e pagar pelo que usa."
+    },
+    {
+      "persona": "camila",
+      "texto": "E o melhor do item são os critérios de aceite, porque eles mostram o que um fornecedor acha que é um lakehouse. Máscaras de coluna e filtros de linha definidos uma vez e aplicados a toda consulta SQL. Manutenção automática das tabelas, com compactação, expiração de snapshots e limpeza de arquivos não usados, e um registro do que rodou e quando. Restaurar uma tabela apagada e voltar uma tabela para um snapshot anterior."
+    },
+    {
+      "persona": "davi",
+      "texto": "E tem a parte do dinheiro, que me chamou atenção. O cliente pode limitar quanta computação o Lakehouse usa, e o uso é medido todo dia e aparece na fatura mensal."
+    },
+    {
+      "persona": "camila",
+      "texto": "Isso. E nos comentários alguém perguntou se dá para acessar tabelas Iceberg e como as consultas escalam. Um colaborador respondeu que o cliente tem acesso ao Polaris, um catálogo, para mexer na camada de armazenamento por fora do Trino, que é o motor de consulta. Mas não tem acesso direto aos buckets. E disse que o produto está em Alpha e gratuito para testar, embora o título diga Beta. A pergunta sobre Iceberg ficou sem um sim ou não explícito."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, e é aqui que eu já chego com a minha proposta. Lá na empresa de logística a gente tem um warehouse que é caro e lento pra mudar, e um bucket gigante onde todo sistema joga arquivo. Pelo que eu leio, lakehouse junta os dois. Então a ideia é: migra tudo pro lakehouse, desliga o warehouse, e como armazenamento é barato, a gente guarda tudo. Sem filtro. Um dia alguém vai querer.",
+      "estilo": "empolgado"
+    },
+    {
+      "persona": "camila",
+      "texto": "Tá, mas quem é o dono desse dado?",
+      "estilo": "divertida, mais devagar"
+    },
+    {
+      "persona": "davi",
+      "texto": "Do bucket? Ah, de todo mundo, né. Cada time joga o seu."
+    },
+    {
+      "persona": "camila",
+      "texto": "Então de ninguém. Mas antes de chegar nisso, deixa eu te fazer outras perguntas. Que pergunta de negócio esse warehouse responde hoje? Quem abre o relatório de entregas atrasadas na segunda de manhã? E quanto desse bucket alguém leu nos últimos seis meses?"
+    },
+    {
+      "persona": "davi",
+      "texto": "A primeira eu sei: o warehouse responde prazo de entrega por região, custo de frete, essas coisas. A segunda é a diretoria de operações. A terceira eu não faço a menor ideia."
+    },
+    {
+      "persona": "camila",
+      "texto": "Pois é. E a terceira é a mais importante do episódio. Mas vamos montar o vocabulário antes, porque essas três palavras são usadas de um jeito bem frouxo. Começa pelo warehouse. O que você acha que define um?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Um banco grande, colunar, onde a gente faz consulta analítica?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Isso é o motor, não a definição. No Fundamentals of Data Engineering, Joe Reis e Matt Housley partem da definição clássica de Bill Inmon: um warehouse é orientado a assunto, integrado, não volátil e variante no tempo. Orientado a assunto quer dizer organizado por entrega, cliente, frete, e não pelo sistema de origem. Integrado quer dizer que as fontes foram conciliadas. Não volátil, que o dado carregado não é reescrito toda hora. E variante no tempo, que você consegue olhar o histórico."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o warehouse é mais uma promessa do que um produto. A promessa de que o número já foi arrumado."
+    },
+    {
+      "persona": "camila",
+      "texto": "Gostei disso. O warehouse impõe esquema na entrada. Antes de o dado entrar, alguém decidiu o que cada coluna significa. Isso custa trabalho, e é por isso que ele é lento para mudar. Mas é também por isso que a diretoria confia no relatório de segunda."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o lake é o contrário. Joga tudo cru, decide depois."
+    },
+    {
+      "persona": "camila",
+      "texto": "É o esquema na leitura. O lake guarda dado em arquivos, estruturado ou não, num armazenamento barato, e quem lê decide como interpretar. Na época do Hadoop, a promessa era essa: não perca tempo modelando, guarde tudo, o valor aparece depois. E Reis e Housley contam o que aconteceu com muitos lakes da primeira geração: viraram o que o mercado chamou de data swamp, um pântano de dados, por falta de governança."
+    },
+    {
+      "persona": "davi",
+      "texto": "Pântano. Que é o meu bucket.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "camila",
+      "texto": "Que era o meu lake da farmácia. Em pouco mais de um ano a gente tinha milhares de pastas com nomes como exportação final dois, e um time inteiro gastava a primeira semana de cada projeto só descobrindo qual arquivo era o certo. O armazenamento custava pouco. O que custava caro era a dúvida."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. O problema do lake não é técnico. Os arquivos estão lá, inteiros. O problema é que ninguém sabe o que eles significam nem se ainda servem."
+    },
+    {
+      "persona": "camila",
+      "texto": "Exatamente. E aqui entra o artigo que é a outra referência do episódio: Lakehouse, A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics, de Michael Armbrust, Ali Ghodsi, Reynold Xin e Matei Zaharia, apresentado na conferência CIDR em dois mil e vinte e um. Na introdução, eles dizem, com outras palavras, que o lake resolveu o custo de armazenar, mas empurrou para depois os problemas de qualidade e de governança."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o que a maioria das empresas fez com isso? Porque a minha tem as duas coisas."
+    },
+    {
+      "persona": "camila",
+      "texto": "A mesma coisa que a sua. O artigo chama de arquitetura de duas camadas: o dado cai primeiro no lake, e um ETL contínuo copia uma parte para o warehouse, onde fica a consulta séria. Na seção de motivação, os autores listam os problemas desse arranjo. O dado do warehouse fica atrasado em relação ao lake. Cada etapa de ETL é mais um lugar onde algo quebra. E você paga para guardar o mesmo dado duas vezes, além do ETL rodando o tempo todo."
+    },
+    {
+      "persona": "davi",
+      "texto": "E aí o lakehouse diz: e se a gente tirasse a cópia?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Essa é a aposta. A definição do artigo, na seção três, é um sistema de gestão de dados sobre armazenamento barato e de acesso direto, em formato aberto, que também oferece os recursos de um banco analítico: transações ACID, versionamento, auditoria, índices, cache e otimização de consulta. O truque é uma camada de metadados por cima dos arquivos, que diz quais arquivos formam a versão atual de cada tabela. Delta Lake, Iceberg e Hudi são exemplos dessa camada."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então quando a OVHcloud promete voltar uma tabela para um snapshot anterior, isso é a camada de metadados apontando para um conjunto antigo de arquivos."
+    },
+    {
+      "persona": "camila",
+      "texto": "É uma boa leitura. E as máscaras de coluna e os filtros de linha aplicados a toda consulta são justamente o tipo de controle que você só tinha no warehouse. Uma coisa importante: lakehouse é um padrão de arquitetura, não um produto de uma empresa. E vale lembrar que os quatro autores eram da Databricks e logo no começo do artigo apostam que o lakehouse vai substituir o warehouse como a gente conhece. Aposta, não fato."
+    },
+    {
+      "persona": "davi",
+      "texto": "Anotado. Agora, o pedaço da notícia que eu mais quero entender é o do dinheiro. Por que o cliente limita a computação, e não o armazenamento?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Porque os dois foram separados, e cada um tem uma conta diferente. Me diz uma coisa: no seu warehouse antigo, se a diretoria quisesse rodar o fechamento do trimestre mais rápido, o que vocês faziam?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Antigamente, comprava uma máquina maior. E a máquina maior ficava parada o resto do trimestre."
+    },
+    {
+      "persona": "camila",
+      "texto": "Isso é o que o artigo descreve na primeira geração: computação e armazenamento acoplados no mesmo equipamento local, e você dimensionava pelo pico. No livro, Reis e Housley mostram como o warehouse em nuvem quebrou esse acoplamento, colocando o dado em object storage e deixando a computação subir e descer separada. No capítulo seis, a seção sobre separar computação de armazenamento resume a ideia: o armazenamento em objetos é durável e barato, e a computação é efêmera, liga quando precisa, escala e desliga."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então no lakehouse da OVHcloud, o bucket é o armazenamento, e o Trino é a computação. Pelo menos é o que eu entendi do comentário, porque a página não explica como cada parte escala."
+    },
+    {
+      "persona": "camila",
+      "texto": "A notícia não detalha como cada parte é cobrada, então eu não vou chutar modelo de preço nem número. Ela diz que o uso é medido por dia e que dá para pôr um teto na computação. E esse limite de computação existe porque é ali que a conta pode explodir. Armazenamento cresce devagar e de forma previsível. Computação depende de quem roda o quê. Um analista que esquece um filtro numa consulta sobre três anos de rastreio de entregas pode ler tudo de novo."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se eu deixar tudo separado, sempre, eu sempre ganho?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Não. O livro fala também do arranjo híbrido: separar por durabilidade e custo, mas trazer parte do dado para perto da computação, num cache ou num disco local, porque ler tudo do object storage toda vez é mais lento. Separar é a regra, colocar junto é a otimização. E tem um custo que pouca gente vê: mover dado entre lugares também se paga, em tempo e, dependendo do provedor, em dinheiro."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá. Agora volta pro meu plano, que eu estou sentindo que ele está ruindo. Eu disse: armazenamento é barato, guarda tudo.",
+      "estilo": "inseguro"
+    },
+    {
+      "persona": "camila",
+      "texto": "E isso é verdade por gigabyte. Mas me responde: quando você guarda tudo, quem paga para decidir o que é aquilo daqui a dois anos? Quem responde ao jurídico quando pedirem para apagar os dados de um cliente? E quem garante que o analista não vai usar a tabela de frete de dois mil e vinte e três achando que é a atual?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ninguém. Porque ninguém é dono."
+    },
+    {
+      "persona": "camila",
+      "texto": "Aí está o depósito sem dono. E quero ser precisa: o termo que o livro usa é data swamp. Sem dono é a minha forma de ligar com o segundo episódio da saga, sobre governança. Na minha experiência, o pântano não nasce de um erro técnico. Nasce de um monte de decisões razoáveis: cada time joga o arquivo dele, ninguém cadastra, ninguém apaga, e o custo de descobrir cresce todo mês."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a notícia ajuda com isso? Porque ela fala em limpeza automática de arquivos não usados."
+    },
+    {
+      "persona": "camila",
+      "texto": "Ajuda, mas num nível diferente, e essa diferença é a armadilha. Arquivo não usado, para a camada de metadados, é arquivo que nenhuma versão da tabela referencia mais. É lixo técnico, e é ótimo limpar sozinho. Agora, uma tabela inteira que ninguém consulta há um ano continua sendo referenciada pela versão atual dela mesma. Para a máquina, ela está viva. Só uma pessoa pode dizer que ela morreu."
+    },
+    {
+      "persona": "davi",
+      "texto": "Nossa. Então eu posso ter um lakehouse impecável, com transação, com versão, com snapshot, e ainda assim ter um pântano.",
+      "estilo": "surpreso"
+    },
+    {
+      "persona": "camila",
+      "texto": "Um pântano com controle de versão. Que é até pior, porque parece organizado. Por isso o livro, no mesmo capítulo seis, trata de duas coisas que não são ferramenta de armazenamento: o ciclo de vida e a retenção do dado, e o catálogo de dados."
+    },
+    {
+      "persona": "davi",
+      "texto": "Começa pelo ciclo de vida."
+    },
+    {
+      "persona": "camila",
+      "texto": "A ideia é que dado tem temperatura. O dado quente é consultado toda hora e precisa estar rápido. O morno é consultado de vez em quando. O frio quase nunca, e pode ir para uma camada bem mais barata, que demora mais para devolver. E retenção é decidir quanto tempo cada coisa fica, por valor e por obrigação legal. Se você lembra do episódio passado, dado pessoal que não tem mais finalidade não deveria ficar guardado."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o catálogo?"
+    },
+    {
+      "persona": "camila",
+      "texto": "O catálogo é um repositório central de metadados: que tabelas existem, o que cada coluna significa, de onde o dado veio e, para mim o campo mais importante, quem responde por ele. O livro fala em varredura automática para descobrir o que existe, mas a varredura só te diz que a tabela está lá. Quem preenche o dono é gente."
+    },
+    {
+      "persona": "davi",
+      "texto": "E aí eu consigo olhar o catálogo e perguntar: quais tabelas não têm dono e ninguém leu nos últimos seis meses?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Essa é a consulta que eu rodaria no primeiro dia de qualquer trabalho novo. Na farmácia, quando a gente fez isso, uma parte enorme das pastas não tinha nenhum leitor. A gente não apagou de cara. Mandou uma mensagem para cada time perguntando quem respondia por aquilo, com prazo. O que ficou sem resposta foi para a camada fria e, depois, para a lixeira."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então deixa eu refazer o meu plano com o que eu aprendi, e você me corrige. Primeiro, não desligo o warehouse no dia um. Descubro quais perguntas ele responde e quem depende delas. Segundo, escolho o lakehouse se o problema for a cópia duplicada e o atraso do ETL, e não porque é moda. Terceiro, antes de migrar qualquer pasta do bucket, cada conjunto de dados precisa de um dono no catálogo, ou não entra."
+    },
+    {
+      "persona": "camila",
+      "texto": "Só um ajuste no terceiro: não precisa ser antes de qualquer pasta. Começa pelas que alimentam os relatórios de segunda. O resto pode esperar com um prazo para ganhar dono."
+    },
+    {
+      "persona": "davi",
+      "texto": "Fechado. E agora os trade-offs, que eu quero ver lado a lado."
+    },
+    {
+      "persona": "camila",
+      "texto": "Vamos lá. O warehouse te dá confiança e desempenho para as perguntas conhecidas, com esquema na entrada. Você perde flexibilidade e paga mais para mudar e para guardar dado que não se encaixa em tabela. O lake te dá armazenamento barato, formato aberto e espaço para dado bruto e para ciência de dados. Você perde, se não cuidar, a capacidade de confiar e de achar as coisas."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o lakehouse?"
+    },
+    {
+      "persona": "camila",
+      "texto": "O lakehouse promete os controles do warehouse sobre o armazenamento barato do lake, sem a segunda cópia. Você ganha transação, versão e um só lugar. Mas você herda a complexidade de manter a camada de metadados: compactação, expiração de snapshots, limpeza de arquivos, catálogo. A própria lista da OVHcloud mostra isso, porque compactação, expiração de snapshots e limpeza de arquivos aparecem logo nos critérios de aceite. E você continua precisando decidir dono e retenção, que nenhum formato de tabela decide por você."
+    },
+    {
+      "persona": "davi",
+      "texto": "E separar computação de armazenamento?"
+    },
+    {
+      "persona": "camila",
+      "texto": "Ganha elasticidade e paga pelo uso. Perde previsibilidade se não houver limite, e pode perder desempenho se tudo tiver que vir do object storage. Por isso existe o teto de computação na notícia, e por isso existe cache."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu resumir com as minhas palavras. Warehouse é o armário arrumado: caro de montar, fácil de achar a camisa. Lake é o quarto da bagunça: cabe tudo e custa pouco por metro, mas na hora da reunião você não acha a gravata. Lakehouse é tentar ter as gavetas e as etiquetas do armário dentro do quarto grande, sem comprar dois móveis. E separar computação de armazenamento é pagar o quarto o mês todo, mas só acender a luz quando entra."
+    },
+    {
+      "persona": "camila",
+      "texto": "E o dono?",
+      "estilo": "provocando"
+    },
+    {
+      "persona": "davi",
+      "texto": "O dono é quem decide o que fica no quarto. Sem dono, não importa se é armário, quarto ou lakehouse: vira depósito. E a limpeza automática só joga fora o papel de bala, não a caixa que ninguém abre há dois anos."
+    },
+    {
+      "persona": "camila",
+      "texto": "Perfeito. Eu não teria resumido melhor."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos ao desafio. Descreva onde a sua empresa guarda o dado analítico e classifique a solução: warehouse, lake, lakehouse ou uma combinação. E aponte um conjunto de dados que ninguém sabe se ainda é usado. Se você ainda não trabalha na área, abra o repositório aberto do Pebacast, em github ponto com barra lucas traço jdev barra pebacast, classifique cada lugar onde ele guarda dado, como a pasta episodios e o banco D1 dos votos, e aponte uma pasta ou arquivo que você não sabe se ainda é lido por algum código."
+    },
+    {
+      "persona": "camila",
+      "texto": "E quando achar esse conjunto de dados sem leitor, não apague. Descubra primeiro quem responde por ele."
+    },
+    {
+      "persona": "davi",
+      "texto": "Camila, muito obrigado. Eu entrei querendo jogar tudo num bucket e saio querendo um catálogo."
+    },
+    {
+      "persona": "camila",
+      "texto": "Eu que agradeço, Davi. E você que ouviu até aqui: armazenar é barato, o caro é não saber o que você guardou."
+    },
+    {
+      "persona": "davi",
+      "texto": "O próximo episódio da saga Dados e Informação é sobre modelagem dimensional, com fatos, dimensões e o esquema estrela. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Esse foi o Pebacast. Obrigado por ouvir, e até a próxima!"
+    }
+  ],
+  "desafio": "Descreva onde a sua empresa guarda o dado analítico e classifique a solução: warehouse, lake, lakehouse ou uma combinação. Aponte um conjunto de dados que ninguém sabe se ainda é usado.",
+  "desafio_iniciante": "No repositório aberto do Pebacast, github.com/lucas-jdev/pebacast, classifique cada lugar onde ele guarda dado, como a pasta episodios, a pasta feedback e o banco D1 dos votos descrito em docs/adr/0007-votos-worker-d1.md, como warehouse, lake, lakehouse ou nenhum deles, e aponte uma pasta ou arquivo, por exemplo dentro de experimentos, que você não sabe se ainda é lido por algum código.",
+  "fontes": [
+    "Fundamentals of Data Engineering, Joe Reis e Matt Housley, 1ª edição (2022), caps. 3 e 6",
+    "Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics, Michael Armbrust, Ali Ghodsi, Reynold Xin e Matei Zaharia, CIDR 2021, seções 1, 2 e 3"
+  ]
+}
