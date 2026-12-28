@@ -1,0 +1,182 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "76ca99e94b8ff4684d9de64afd1ab8405bb5e387543a87a74aeb69078aa522e6",
+  "afirmacoes": [
+    {
+      "fala": 0,
+      "afirmacao": "Hoje o assunto é a lei de Conway, a ideia de que o desenho de um sistema acaba copiando o jeito como a organização se comunica.",
+      "veredito": "correta",
+      "fonte": "Conway (1968), How Do Committees Invent?; Team Topologies, cap. 1"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "Este é o sétimo episódio da saga Corporativa. No episódio passado a gente olhou o portfólio de aplicações e decidiu o que manter, migrar ou aposentar.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/corporativa.yaml (co-006, co-007)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "Hoje o caso é hipotético, então imagine comigo. Imagine uma varejista on-line de médio porte.",
+      "veredito": "correta",
+      "fonte": "episodios/co-007/noticia.json (tipo hipotetico)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "A tecnologia dela foi organizada por camada: um time de front-end, um time de back-end e um time de banco de dados. E tem um quarto time, o de integrações, que cuida sozinho de pagamentos, frete, notas fiscais, cupons e antifraude.",
+      "veredito": "correta",
+      "fonte": "episodios/co-007/noticia.json"
+    },
+    {
+      "fala": 16,
+      "afirmacao": "Em 1968, um programador chamado Melvin Conway publicou um artigo na revista Datamation com o título How Do Committees Invent?",
+      "veredito": "correta",
+      "fonte": "conway-1968: Datamation, abril de 1968"
+    },
+    {
+      "fala": 16,
+      "afirmacao": "A tese central é que uma organização que desenha um sistema tende a produzir um desenho que copia a estrutura de comunicação dessa própria organização.",
+      "veredito": "imprecisa",
+      "correcao": "Na tese do artigo, Conway não fala em tendência: escreveu que as organizações que desenham sistemas são 'constrained' (obrigadas, levadas) a produzir desenhos que copiam a sua estrutura de comunicação. Diga a tese com essa força e deixe a leitura como tendência para a opinião do Otávio, como já está na fala 22.",
+      "fonte": "Conway (1968), frase final da tese: 'organizations which design systems [...] are constrained to produce designs which are copies of the communication structures of these organizations'"
+    },
+    {
+      "fala": 18,
+      "afirmacao": "O organograma é o desenho oficial, as caixinhas e quem responde a quem. A estrutura de comunicação é quem de fato conversa com quem para o trabalho andar.",
+      "veredito": "correta",
+      "fonte": "Team Topologies (Skelton e Pais, 1ª ed., 2019), conforme notas de verificação em curriculum/sagas/corporativa.yaml, cap. 1, 'The Problem with Org Charts'"
+    },
+    {
+      "fala": 18,
+      "afirmacao": "O livro Team Topologies, do Matthew Skelton e do Manuel Pais, insiste nesse ponto logo no primeiro capítulo: o organograma não mostra como o trabalho realmente flui.",
+      "veredito": "correta",
+      "fonte": "Team Topologies (Skelton e Pais, 1ª ed., 2019), conforme notas de verificação em curriculum/sagas/corporativa.yaml, cap. 1, 'The Problem with Org Charts'"
+    },
+    {
+      "fala": 20,
+      "afirmacao": "Ele conta de uma organização que tinha oito pessoas para escrever dois compiladores, um de COBOL e outro de ALGOL. Cinco pessoas foram para o COBOL e três para o ALGOL. O compilador de COBOL saiu com cinco fases, e o de ALGOL, com três.",
+      "veredito": "correta",
+      "fonte": "Conway (1968): 'five people were assigned to the COBOL job and three to the ALGOL job. The resulting COBOL compiler ran in five phases, the ALGOL compiler ran in three'"
+    },
+    {
+      "fala": 22,
+      "afirmacao": "o próprio Conway conta que mandou o artigo primeiro para a Harvard Business Review, que recusou justamente por falta de prova.",
+      "veredito": "correta",
+      "fonte": "melconway.com (nota do autor sobre o artigo); notas do currículo co-007"
+    },
+    {
+      "fala": 22,
+      "afirmacao": "A evidência mais sistemática veio décadas depois, com pesquisas que compararam a estrutura de software e a estrutura das equipes que o fazem.",
+      "veredito": "correta",
+      "fonte": "MacCormack, Rusnak e Baldwin (2012), 'Exploring the duality between product and organizational architectures'"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "Esse exemplo está no Team Topologies, quando os autores explicam a chamada manobra inversa de Conway. Um único time de administradores de banco de dados tende a produzir um banco monolítico",
+      "veredito": "correta",
+      "fonte": "Team Topologies (Skelton e Pais, 1ª ed., 2019), conforme notas de verificação em curriculum/sagas/corporativa.yaml, cap. 2, 'The Reverse Conway Maneuver' (p. 18)"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "você muda primeiro a estrutura dos times e das conversas para que ela tenha o formato da arquitetura desejada. O sistema vem atrás. É essa a ideia que o livro descreve: mexer nos times antes do software.",
+      "veredito": "correta",
+      "fonte": "Team Topologies (Skelton e Pais, 1ª ed., 2019), conforme notas de verificação em curriculum/sagas/corporativa.yaml, cap. 2, 'The Reverse Conway Maneuver'"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "O Technology Radar da Thoughtworks [...] colocou a manobra inversa de Conway na faixa de experimentação, o anel chamado Trial, em julho de 2014 e de novo em janeiro de 2015.",
+      "veredito": "correta",
+      "fonte": "radar-inverse-conway (thoughtworks.com/radar/techniques/inverse-conway-maneuver), conforme referencias_base; site fora da rede desta sessão"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "Quem inventou o nome é uma discussão à parte, há mais de uma atribuição, então eu não vou cravar um autor.",
+      "veredito": "correta",
+      "fonte": "Team Topologies cita James Lewis (c. 2015); Fowler atribui a LeRoy e Simons (2010)"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "O Team Topologies tem uma seção sobre isso, sobre arquiteturas que favorecem o fluxo dentro do escopo de um time.",
+      "veredito": "correta",
+      "fonte": "Team Topologies (Skelton e Pais, 1ª ed., 2019), conforme notas de verificação em curriculum/sagas/corporativa.yaml, cap. 2, 'Software Architectures that Encourage Team-Scoped Flow'"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "O livro tem uma seção com um título direto: o desenho da organização exige conhecimento técnico.",
+      "veredito": "correta",
+      "fonte": "Team Topologies (Skelton e Pais, 1ª ed., 2019), conforme notas de verificação em curriculum/sagas/corporativa.yaml, cap. 2, 'Organization Design Requires Technical Expertise'"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "o livro também alerta para os usos ingênuos da lei de Conway. Um deles é exatamente esse, fazer reorganizações frequentes achando que cada slide novo vai consertar o sistema.",
+      "veredito": "correta",
+      "fonte": "Team Topologies (Skelton e Pais, 1ª ed., 2019), conforme notas de verificação em curriculum/sagas/corporativa.yaml, cap. 2, 'Beware: Naive Uses of Conway's Law' (reorganizações frequentes por conveniência da gestão)"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "Achar que todo mundo precisa conversar com todo mundo.",
+      "veredito": "imprecisa",
+      "correcao": "A fala 43 pergunta 'qual o outro uso ingênuo' e a resposta apresenta 'todo mundo conversar com todo mundo' como o segundo uso ingênuo listado pelo livro. Na seção 'Beware: Naive Uses of Conway's Law' o livro trata de outros pontos (escolha de ferramentas, muitos times de componente, reorganizações por conveniência da gestão); a ideia de que nem todos precisam conversar com todos está na seção 'Restrict Unnecessary Communication', que a fala 46 já cita. Tire o vínculo com 'usos ingênuos' (por exemplo, Davi pergunta 'e o contrário, todo mundo conversar com todo mundo?') ou atribua à seção certa.",
+      "fonte": "Team Topologies (Skelton e Pais, 1ª ed., 2019), conforme notas de verificação em curriculum/sagas/corporativa.yaml, cap. 2, seções 'Restrict Unnecessary Communication' e 'Beware: Naive Uses of Conway's Law'"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "O livro tem uma seção chamada, em tradução livre, restrinja a comunicação desnecessária. Se os times de checkout e de catálogo precisam conversar toda semana para entregar qualquer coisa, isso é um sinal de que a fronteira entre os sistemas deles está no lugar errado.",
+      "veredito": "correta",
+      "fonte": "Team Topologies (Skelton e Pais, 1ª ed., 2019), conforme notas de verificação em curriculum/sagas/corporativa.yaml, cap. 2, 'Restrict Unnecessary Communication'"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "O Team Topologies traz para os times um conceito da psicologia, a teoria da carga cognitiva, associada ao John Sweller. Ela separa três tipos de carga. A intrínseca, que é a dificuldade própria da tarefa. A estranha, que é o esforço gasto com o que não é a tarefa, como um deploy manual cheio de passos. E a pertinente, que é o esforço que gera aprendizado e valor de verdade.",
+      "veredito": "correta",
+      "fonte": "Team Topologies (Skelton e Pais, 1ª ed., 2019), conforme notas de verificação em curriculum/sagas/corporativa.yaml, cap. 3; Sweller, teoria da carga cognitiva (intrínseca, extrínseca, germane)"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "A teoria nasceu olhando o aprendizado individual, e levar a ideia para times é uma adaptação dos autores.",
+      "veredito": "correta",
+      "fonte": "Notas do currículo co-007; Sweller (1988 e anos 1990)"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "É o que o livro discute no primeiro capítulo, ligando carga cognitiva e gargalos: o time sobrecarregado vira o gargalo da empresa inteira.",
+      "veredito": "correta",
+      "fonte": "Team Topologies (Skelton e Pais, 1ª ed., 2019), conforme notas de verificação em curriculum/sagas/corporativa.yaml, cap. 1, 'Cognitive Load and Bottlenecks'"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "O livro defende times pequenos e duradouros como padrão. Ele dá uma faixa de cinco a nove pessoas, mas como heurística, e não como lei.",
+      "veredito": "correta",
+      "fonte": "Team Topologies (Skelton e Pais, 1ª ed., 2019), conforme notas de verificação em curriculum/sagas/corporativa.yaml, cap. 2, 'Use Small, Long-Lived Teams as the Standard'"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "O livro sugere o contrário: pergunte ao time. Tamanho de código diz pouco.",
+      "veredito": "correta",
+      "fonte": "Team Topologies (Skelton e Pais, 1ª ed., 2019), conforme notas de verificação em curriculum/sagas/corporativa.yaml, cap. 3, 'Good Boundaries Minimize Cognitive Load'"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "Aí entra a seção do capítulo três que diz que boas fronteiras minimizam a carga cognitiva. Você limita o tamanho do sistema e o número de domínios que cada time carrega ao que ele consegue sustentar.",
+      "veredito": "correta",
+      "fonte": "Team Topologies (Skelton e Pais, 1ª ed., 2019), conforme notas de verificação em curriculum/sagas/corporativa.yaml, cap. 3, 'Good Boundaries Minimize Cognitive Load' (p. 39)"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "O livro sugere algumas heurísticas sobre quantos domínios e de que tipo um time pode assumir, mas os próprios autores tratam isso como recomendação, e não como regra.",
+      "veredito": "correta",
+      "fonte": "Team Topologies (Skelton e Pais, 1ª ed., 2019), conforme notas de verificação em curriculum/sagas/corporativa.yaml, cap. 3"
+    },
+    {
+      "fala": 75,
+      "afirmacao": "E se você ainda não trabalha na área, abra o documento do fluxo do episódio, na pasta docs do repositório do Pebacast no GitHub, em lucas jdev barra pebacast. Ele divide o trabalho em faixas por quem executa: o curador humano, a rotina de inteligência artificial e o GitHub Actions.",
+      "veredito": "correta",
+      "fonte": "docs/fluxo-do-episodio.md existe e divide o fluxo em faixas: Lucas (humano), rotina do Claude (IA) e GitHub Actions (código); repositório público, dá para fazer sem trabalhar na área"
+    },
+    {
+      "fala": 78,
+      "afirmacao": "E o próximo episódio da saga Corporativa é sobre as topologias de times e os modos de interação",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/corporativa.yaml (co-008)"
+    }
+  ]
+}

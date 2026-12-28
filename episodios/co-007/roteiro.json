@@ -1,0 +1,336 @@
+{
+  "episodio": "co-007",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Opa, que bom te encontrar por aqui de novo! Bem-vindo ao Pebacast, o podcast pra quem estuda arquitetura de software. Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o assunto é a lei de Conway, a ideia de que o desenho de um sistema acaba copiando o jeito como a organização se comunica."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o sétimo episódio da saga Corporativa. No episódio passado a gente olhou o portfólio de aplicações e decidiu o que manter, migrar ou aposentar. Hoje a pergunta muda de lado: em vez de olhar os sistemas, a gente vai olhar os times que constroem esses sistemas. E quem está comigo de novo é o Otávio, arquiteto corporativo com vinte e cinco anos de carreira, que já foi desenvolvedor, gerente de TI de uma seguradora e coordenou a arquitetura de um órgão público. Otávio, seja bem-vindo."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Obrigado, Davi. E um bom fim de ano a você que está ouvindo. Hoje o assunto é de gente, mais do que de máquina."
+    },
+    {
+      "persona": "davi",
+      "texto": "Hoje o caso é hipotético, então imagine comigo. Imagine uma varejista on-line de médio porte. A tecnologia dela foi organizada por camada: um time de front-end, um time de back-end e um time de banco de dados. E tem um quarto time, o de integrações, que cuida sozinho de pagamentos, frete, notas fiscais, cupons e antifraude."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Já consigo adivinhar como é mudar alguma coisa no checkout."
+    },
+    {
+      "persona": "davi",
+      "texto": "Um sofrimento. Quer pôr um campo novo na tela de pagamento? Abre um chamado pro front, outro pro back, outro pro banco de dados, e reza pro time de integrações ter um tempinho.",
+      "estilo": "exasperado"
+    },
+    {
+      "persona": "otavio",
+      "texto": "E qual foi a proposta pra resolver?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Olha, eu vou ser sincero, a minha proposta seria a da moda. Reescreve tudo em microsserviços. Quebra o sistemão em pedaços pequenos, cada um com o seu deploy, e pronto. Pequeno, independente, rápido. Não é isso que todo mundo faz?",
+      "estilo": "empolgado"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Vamos devagar. Deixa eu te fazer uma pergunta antes. Quem vai construir esses microsserviços?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Os times que já existem, ué. O front, o back, o banco e o de integrações."
+    },
+    {
+      "persona": "otavio",
+      "texto": "E quem vai decidir onde passa a fronteira de cada serviço?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Imagino que cada time vai desenhar a parte dele."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Então me diz o que você espera que saia dali."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. O time de front faz os serviços de tela, o time de back faz os serviços de regra, o time de banco cuida dos dados de todo mundo... Ih. Vai sair a mesma arquitetura em camadas, só que agora espalhada pela rede.",
+      "estilo": "percebendo, mais devagar"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Exatamente. Você trocaria um monólito em camadas por camadas distribuídas. E cada mudança no checkout continuaria precisando dos mesmos quatro times, agora com mais chamadas de rede no meio. Isso tem nome."
+    },
+    {
+      "persona": "davi",
+      "texto": "A lei de Conway."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Ela mesma. Em 1968, um programador chamado Melvin Conway publicou um artigo na revista Datamation com o título How Do Committees Invent?, que dá pra traduzir como: como os comitês inventam? A tese central é forte: uma organização que desenha um sistema fica obrigada, nas palavras dele, a produzir um desenho que copia a estrutura de comunicação dessa própria organização."
+    },
+    {
+      "persona": "davi",
+      "texto": "Estrutura de comunicação. Não é o organograma?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Essa diferença é importante, e muita gente erra. O organograma é o desenho oficial, as caixinhas e quem responde a quem. A estrutura de comunicação é quem de fato conversa com quem para o trabalho andar. O livro Team Topologies, do Matthew Skelton e do Manuel Pais, insiste nesse ponto logo no primeiro capítulo: o organograma não mostra como o trabalho realmente flui. O título do nosso episódio fala em organograma por simplificação, mas o que o sistema copia é a conversa."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. Lá no meu trabalho, no organograma, o time de rotas e o time de faturamento são de diretorias diferentes. Mas eles almoçam juntos todo dia. E, olhando agora, os dois sistemas compartilham uma tabela que ninguém mais entende.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Aí está a lei em ação, no almoço. O próprio Conway dá um exemplo no artigo que eu gosto muito. Ele conta de uma organização que tinha oito pessoas para escrever dois compiladores, um de COBOL e outro de ALGOL. Cinco pessoas foram para o COBOL e três para o ALGOL. O compilador de COBOL saiu com cinco fases, e o de ALGOL, com três."
+    },
+    {
+      "persona": "davi",
+      "texto": "Não acredito. Uma fase por pessoa?",
+      "estilo": "surpreso"
+    },
+    {
+      "persona": "otavio",
+      "texto": "É o exemplo dele, e ele usa como ilustração, não como prova. Aliás, o próprio Conway conta que mandou o artigo primeiro para a Harvard Business Review, que recusou justamente por falta de prova. A evidência mais sistemática veio décadas depois, com pesquisas que compararam a estrutura de software e a estrutura das equipes que o fazem. Então eu prefiro chamar de lei com aspas: é uma tendência muito forte, observada várias vezes, e não uma lei da física."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas por que isso acontece? Ninguém senta e fala: vamos copiar o organograma no código."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Ninguém decide isso, e por isso ela é tão traiçoeira. Pensa numa cidade. Ninguém planeja que o bairro vai crescer em volta da estação de trem. Mas as pessoas passam por ali todo dia, o comércio abre onde passa gente, e daqui a vinte anos o bairro tem o formato da linha do trem. No software é igual. Duas pessoas que conversam toda hora acabam criando uma interface rica entre os módulos delas. Dois times que mal se falam criam uma fronteira dura, muitas vezes um contrato formal, uma fila, uma integração por arquivo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o meu time de banco de dados..."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Pergunta pra você mesmo. Se todo dado da empresa passa por um único time de banco, que tipo de banco você espera encontrar?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Um só. Um banco enorme, compartilhado por todo mundo."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Esse exemplo está no Team Topologies, quando os autores explicam a chamada manobra inversa de Conway. Um único time de administradores de banco de dados tende a produzir um banco monolítico, por mais que a arquitetura no papel diga outra coisa."
+    },
+    {
+      "persona": "davi",
+      "texto": "Manobra inversa. Essa eu não conheço. É ao contrário do quê?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Se a estrutura de comunicação molda o sistema, então dá para usar a lei a seu favor. Em vez de só desenhar a arquitetura que você quer e esperar que os times sigam, você muda primeiro a estrutura dos times e das conversas para que ela tenha o formato da arquitetura desejada. O sistema vem atrás. É essa a ideia que o livro descreve: mexer nos times antes do software."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então não é só uma ideia de livro, alguém usou isso de verdade?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "O Technology Radar da Thoughtworks, que acompanha técnicas que as equipes deles usam nos clientes, colocou a manobra inversa de Conway na faixa de experimentação, o anel chamado Trial, em julho de 2014 e de novo em janeiro de 2015. Quem inventou o nome é uma discussão à parte, há mais de uma atribuição, então eu não vou cravar um autor."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Na nossa varejista, em vez de reescrever em microsserviços com os mesmos quatro times, a empresa primeiro montaria times por fluxo de negócio. Um time de checkout, um de catálogo, um de entregas. Cada um com gente de tela, de regra e de dados dentro. E aí o sistema ia se partir nesses pedaços."
+    },
+    {
+      "persona": "otavio",
+      "texto": "É a direção. E repara que, para o time de checkout entregar sem depender de três filas, o software também precisa deixar. O Team Topologies tem uma seção sobre isso, sobre arquiteturas que favorecem o fluxo dentro do escopo de um time. A ideia é que um time consiga levar uma mudança da ideia até a produção sem passar a vez para outro time no meio. Se o banco continuar compartilhado, o time de checkout vai continuar abrindo chamado."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então eu tinha razão! É só mudar o organograma. A diretoria desenha os times novos num slide, segunda-feira todo mundo troca de mesa e acabou.",
+      "estilo": "empolgado"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Calma. Isso serve a qual capacidade do negócio?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Como assim?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Quem desenhou esse slide sabe onde estão as fronteiras do sistema hoje? Sabe que pagamento e antifraude estão costurados no mesmo módulo? Sabe que a nota fiscal depende de três tabelas do estoque?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Provavelmente não. Quem desenha slide de reorganização costuma ser o pessoal de gestão."
+    },
+    {
+      "persona": "otavio",
+      "texto": "E é aí que mora o perigo. O livro tem uma seção com um título direto: o desenho da organização exige conhecimento técnico. Se a lei de Conway vale, decidir quem fica em qual time é decidir a arquitetura. Uma reorganização feita só por gestão, sem quem conhece o sistema, é uma decisão de arquitetura tomada por quem não sabe que está tomando uma."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o arquiteto tem que estar na conversa da reorganização."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Tem. E o livro também alerta para os usos ingênuos da lei de Conway. Um deles é exatamente esse, fazer reorganizações frequentes achando que cada slide novo vai consertar o sistema. E o sistema leva tempo para seguir a nova estrutura. Se ela muda de novo no meio do caminho, você fica com os escombros das duas."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. E qual o outro uso ingênuo?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Os outros eu deixo pra quem for ler o livro. Mas tem um erro vizinho que eu vejo muito: achar que todo mundo precisa conversar com todo mundo. Tem gente que reage à lei de Conway dizendo: então vamos pôr todos os times em todas as reuniões, todo mundo no mesmo canal. Pela própria lei, isso produz um sistema em que tudo está ligado a tudo."
+    },
+    {
+      "persona": "davi",
+      "texto": "O famoso emaranhado.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Isso. O livro tem uma seção chamada, em tradução livre, restrinja a comunicação desnecessária. Se os times de checkout e de catálogo precisam conversar toda semana para entregar qualquer coisa, isso é um sinal de que a fronteira entre os sistemas deles está no lugar errado. Comunicação demais entre dois times é um sintoma de arquitetura, e não uma virtude."
+    },
+    {
+      "persona": "davi",
+      "texto": "Nossa, isso vai contra tudo que eu ouvi sobre colaboração."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Não é contra colaborar. É escolher onde a colaboração é necessária. Na cidade, você não quer que toda rua seja uma avenida. Algumas ruas são para o bairro, e a avenida liga os bairros. Se toda rua vira avenida, o trânsito para."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, agora eu quero falar do time de integrações. Pagamentos, frete, notas fiscais, cupons, antifraude. Pra mim parece só falta de gente. Contrata mais cinco pessoas e resolve."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Esse é o terceiro ponto do episódio, e talvez o mais esquecido: carga cognitiva. Me diz uma coisa, Davi. Quantos domínios diferentes um time precisa entender para mexer em pagamento e antifraude sem quebrar nada?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah, pagamento tem as regras das bandeiras, o estorno, o parcelamento. Antifraude tem os modelos, as regras de bloqueio. Nota fiscal tem a legislação de cada estado. Frete tem a negociação com cada transportadora. Cada um é um mundo."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Cada um é um bairro inteiro, e esse time é prefeito de cinco bairros ao mesmo tempo. O Team Topologies traz para os times um conceito da psicologia, a teoria da carga cognitiva, associada ao John Sweller. Ela separa três tipos de carga. A intrínseca, que é a dificuldade própria da tarefa. A estranha, que é o esforço gasto com o que não é a tarefa, como um deploy manual cheio de passos. E a pertinente, que é o esforço que gera aprendizado e valor de verdade."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o livro usa isso para times? Não é uma teoria sobre aprendizado de uma pessoa só?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Boa pergunta. A teoria nasceu olhando o aprendizado individual, e levar a ideia para times é uma adaptação dos autores. Mas a lógica se sustenta. Um time tem um limite do que consegue manter na cabeça. Quando você passa desse limite, o time deixa de dominar os sistemas e passa só a sobreviver a eles. É o que o livro discute no primeiro capítulo, ligando carga cognitiva e gargalos: o time sobrecarregado vira o gargalo da empresa inteira."
+    },
+    {
+      "persona": "davi",
+      "texto": "Que é exatamente o time de integrações da nossa varejista."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Exatamente. E contratar mais cinco pessoas nem sempre resolve. Um time que cresce demais começa a ter os mesmos problemas de comunicação que a gente acabou de discutir, só que dentro dele. O livro defende times pequenos e duradouros como padrão. Ele dá uma faixa de cinco a nove pessoas, mas como heurística, e não como lei."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como eu sei se um time está sobrecarregado? Conta as linhas de código?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Esse é um erro comum. O livro sugere o contrário: pergunte ao time. Tamanho de código diz pouco. Um módulo pequeno de regra fiscal pode pesar mais que dez telas de cadastro. O jeito mais honesto de medir é perguntar às pessoas se elas se sentem capazes de entender, mudar e operar o que mantêm."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se a resposta for não?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Aí entra a seção do capítulo três que diz que boas fronteiras minimizam a carga cognitiva. Você limita o tamanho do sistema e o número de domínios que cada time carrega ao que ele consegue sustentar. O livro sugere algumas heurísticas sobre quantos domínios e de que tipo um time pode assumir, mas os próprios autores tratam isso como recomendação, e não como regra. Na nossa varejista, eu começaria separando pagamento e antifraude de nota fiscal e frete. São domínios complexos, com ritmos de mudança diferentes."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então carga cognitiva vira critério de arquitetura. Não só de gestão de gente."
+    },
+    {
+      "persona": "otavio",
+      "texto": "É isso que eu queria que você levasse. Quando você decide onde termina um serviço, você está decidindo quanto um time vai ter que carregar. E quando você decide quanto um time carrega, você está desenhando o sistema. As duas coisas são a mesma decisão vista de dois andares do prédio."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, vamos pros trade-offs, porque eu sei que tem. O que a varejista ganha e o que perde montando times por fluxo de negócio?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Ganha velocidade naquele fluxo, porque o time de checkout consegue mudar o checkout sem fila. Ganha clareza de dono: quando o pagamento cai às três da manhã, todo mundo sabe quem chamar. Perde a especialização concentrada. O seu melhor especialista em banco de dados agora está espalhado, ou está num time só, e os outros times vão sentir falta dele."
+    },
+    {
+      "persona": "davi",
+      "texto": "E aí cada time pode acabar fazendo o banco de dados do seu jeito."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Pode. Você troca um gargalo por alguma duplicação e alguma divergência de padrões. Às vezes vale, às vezes não. Isso depende de onde a empresa precisa de velocidade. Se o checkout é o coração do negócio, eu aceito alguma duplicação ali. Se é uma área estável, que muda duas vezes por ano, um time por camada talvez nem seja o problema."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a manobra inversa? Tem preço também?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Tem, e alto. Mexer em time é mexer na vida das pessoas: chefe novo, colegas novos, domínio novo. Tem uma fase de queda de produtividade. E ela só funciona se você souber qual arquitetura quer. Fazer a manobra inversa sem uma direção clara é só uma reorganização com nome bonito."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o outro caminho, o meu, de reescrever em microsserviços sem mexer nos times?"
+    },
+    {
+      "persona": "otavio",
+      "texto": "Esse eu diria que tem o pior dos dois mundos. Você paga o custo de uma reescrita e de um sistema distribuído, com rede, versionamento e monitoramento, e continua com as mesmas fronteiras de antes, porque os times são os mesmos. A lei de Conway não tira férias durante a reescrita."
+    },
+    {
+      "persona": "davi",
+      "texto": "Doeu, mas é justo.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "otavio",
+      "texto": "E tem um caminho do meio, que é começar pequeno. Escolha um fluxo, o checkout por exemplo, monte um time estável com tudo que ele precisa, e ajuste a fronteira do software só ali. Observe por alguns meses. Se funcionar, você tem um caso para mostrar à diretoria, e não só um slide."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu resumir com as minhas palavras pra ver se eu peguei. A lei de Conway diz que o sistema tende a copiar quem conversa com quem na empresa, não o organograma oficial. Se você quer outra arquitetura, a manobra inversa sugere mexer primeiro nos times e nas conversas, e deixar o sistema vir atrás. Mas reorganizar só por slide, sem gente técnica na mesa, é tomar decisão de arquitetura sem saber. E comunicação demais entre times é sintoma de fronteira errada. Por fim, todo time tem um limite de carga cognitiva. Quando um time carrega domínios demais, vira gargalo, e a forma de saber é perguntar pro time, não contar linha de código."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Resumo melhor que o meu. Só acrescento uma coisa: o mapa de times e o mapa de sistemas deveriam ficar na mesma parede. Se eles não conversam, um dos dois está mentindo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Anotado. Agora o desafio de hoje. Desenhe os times da sua área e os sistemas que cada um mantém. Aponte onde o sistema copia uma divisão de times que não faz mais sentido e diga qual time mantém mais domínios do que consegue. E se você ainda não trabalha na área, abra o documento do fluxo do episódio, na pasta docs do repositório do Pebacast no GitHub, em lucas jdev barra pebacast. Ele divide o trabalho em faixas por quem executa: o curador humano, a rotina de inteligência artificial e o GitHub Actions. Aponte uma fronteira do sistema que copia essa divisão e diga qual dos três carrega mais responsabilidades."
+    },
+    {
+      "persona": "davi",
+      "texto": "Otávio, muito obrigado. Saio daqui querendo desenhar os times do meu trabalho num papel e comparar com o diagrama da arquitetura."
+    },
+    {
+      "persona": "otavio",
+      "texto": "Obrigado a você, Davi, e a quem ouviu até aqui. Faça esse desenho mesmo. Você vai se surpreender com o quanto as duas plantas da cidade se parecem."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o próximo episódio da saga Corporativa é sobre as topologias de times e os modos de interação, ou seja, que tipos de time existem e como eles devem trabalhar juntos. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Um abraço do Pebacast, e até a próxima!"
+    }
+  ],
+  "desafio": "Desenhe os times da sua área e os sistemas que cada um mantém. Aponte onde o sistema copia uma divisão de times que não faz mais sentido e diga qual time mantém mais domínios do que consegue.",
+  "desafio_iniciante": "Abra docs/fluxo-do-episodio.md no repositório do Pebacast, em github.com/lucas-jdev/pebacast, que divide o trabalho em faixas por quem executa: o Lucas, a rotina do Claude e o GitHub Actions. Aponte uma fronteira do sistema que copia essa divisão e diga qual dos três carrega mais responsabilidades.",
+  "fontes": [
+    "Team Topologies: Organizing Business and Technology Teams for Fast Flow, Matthew Skelton e Manuel Pais, caps. 1, 2 e 3",
+    "How Do Committees Invent?, Melvin E. Conway, Datamation, abril de 1968",
+    "Inverse Conway Maneuver, Technology Radar, Thoughtworks"
+  ]
+}
