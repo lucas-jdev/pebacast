@@ -1,0 +1,365 @@
+{
+ "duracao": 33.77,
+ "clipes": [
+  {
+   "id": "d1",
+   "persona": "davi",
+   "inicio": 0.45,
+   "fim": 1.88,
+   "texto": "Pra ser sincero, não sei.",
+   "palavras": [
+    [
+     "Pra",
+     0.52,
+     0.714
+    ],
+    [
+     "ser",
+     0.714,
+     0.907
+    ],
+    [
+     "sincero,",
+     0.907,
+     1.294
+    ],
+    [
+     "não",
+     1.294,
+     1.488
+    ],
+    [
+     "sei.",
+     1.488,
+     1.72
+    ]
+   ],
+   "episodio": "da-003"
+  },
+  {
+   "id": "d2",
+   "persona": "davi",
+   "inicio": 2.3,
+   "fim": 3.33,
+   "texto": "Também não sei.",
+   "palavras": [
+    [
+     "Também",
+     2.31,
+     2.689
+    ],
+    [
+     "não",
+     2.689,
+     2.926
+    ],
+    [
+     "sei.",
+     2.926,
+     3.21
+    ]
+   ],
+   "episodio": "co-006"
+  },
+  {
+   "id": "d3",
+   "persona": "davi",
+   "inicio": 3.73,
+   "fim": 4.81,
+   "texto": "Ah, sei lá.",
+   "palavras": [
+    [
+     "Ah,",
+     3.82,
+     4.1
+    ],
+    [
+     "sei",
+     4.1,
+     4.38
+    ],
+    [
+     "lá.",
+     4.38,
+     4.66
+    ]
+   ],
+   "episodio": "sw-007"
+  },
+  {
+   "id": "d4",
+   "persona": "davi",
+   "inicio": 5.15,
+   "fim": 5.92,
+   "texto": "Não sei.",
+   "palavras": [
+    [
+     "Não",
+     5.22,
+     5.465
+    ],
+    [
+     "sei.",
+     5.465,
+     5.76
+    ]
+   ],
+   "episodio": "co-006"
+  },
+  {
+   "id": "d5",
+   "persona": "davi",
+   "inicio": 6.14,
+   "fim": 6.91,
+   "texto": "Não sei.",
+   "palavras": [
+    [
+     "Não",
+     6.21,
+     6.455
+    ],
+    [
+     "sei.",
+     6.455,
+     6.75
+    ]
+   ],
+   "episodio": "co-003"
+  },
+  {
+   "id": "d6",
+   "persona": "davi",
+   "inicio": 7.66,
+   "fim": 8.89,
+   "texto": "Mas aí eu fico perdido.",
+   "palavras": [
+    [
+     "Mas",
+     7.75,
+     7.933
+    ],
+    [
+     "aí",
+     7.933,
+     8.079
+    ],
+    [
+     "eu",
+     8.079,
+     8.225
+    ],
+    [
+     "fico",
+     8.225,
+     8.444
+    ],
+    [
+     "perdido.",
+     8.444,
+     8.81
+    ]
+   ],
+   "episodio": "se-004"
+  },
+  {
+   "id": "l1",
+   "persona": "lucas",
+   "inicio": 9.89,
+   "fim": 16.53,
+   "texto": "Esse é o Davi. Cinquenta episódios perguntando o que eu nem sabia perguntar.",
+   "palavras": [
+    [
+     "Esse",
+     10.03,
+     10.33
+    ],
+    [
+     "é",
+     10.33,
+     10.55
+    ],
+    [
+     "o",
+     10.55,
+     10.62
+    ],
+    [
+     "Davi.",
+     10.62,
+     11.07
+    ],
+    [
+     "Cinquenta",
+     11.73,
+     12.47
+    ],
+    [
+     "episódios",
+     12.47,
+     13.55
+    ],
+    [
+     "perguntando",
+     13.69,
+     14.47
+    ],
+    [
+     "o",
+     14.47,
+     14.67
+    ],
+    [
+     "que",
+     14.67,
+     14.83
+    ],
+    [
+     "eu",
+     14.83,
+     14.93
+    ],
+    [
+     "nem",
+     14.93,
+     15.17
+    ],
+    [
+     "sabia",
+     15.17,
+     15.73
+    ],
+    [
+     "perguntar.",
+     15.73,
+     16.43
+    ]
+   ]
+  },
+  {
+   "id": "d7",
+   "persona": "davi",
+   "inicio": 16.98,
+   "fim": 17.69,
+   "texto": "Tô aprendendo.",
+   "palavras": [
+    [
+     "Tô",
+     17.03,
+     17.148
+    ],
+    [
+     "aprendendo.",
+     17.148,
+     17.53
+    ]
+   ],
+   "episodio": "sw-003"
+  },
+  {
+   "id": "l2",
+   "persona": "lucas",
+   "inicio": 18.54,
+   "fim": 26.49,
+   "texto": "Hoje, o Pebacast sai da beta. Está no ar a primeira versão oficial do Pebacast.",
+   "palavras": [
+    [
+     "Hoje,",
+     18.65,
+     19.02
+    ],
+    [
+     "o",
+     19.37,
+     19.52
+    ],
+    [
+     "Pebacast",
+     19.52,
+     20.22
+    ],
+    [
+     "sai",
+     20.34,
+     20.78
+    ],
+    [
+     "da",
+     20.78,
+     20.96
+    ],
+    [
+     "beta.",
+     20.96,
+     21.32
+    ],
+    [
+     "Está",
+     22.16,
+     22.41
+    ],
+    [
+     "no",
+     22.41,
+     22.57
+    ],
+    [
+     "ar",
+     22.57,
+     22.87
+    ],
+    [
+     "a",
+     23.27,
+     23.49
+    ],
+    [
+     "primeira",
+     23.49,
+     24.01
+    ],
+    [
+     "versão",
+     24.01,
+     24.55
+    ],
+    [
+     "oficial",
+     24.55,
+     25.31
+    ],
+    [
+     "do",
+     25.31,
+     25.61
+    ],
+    [
+     "Pebacast.",
+     25.65,
+     26.42
+    ]
+   ]
+  },
+  {
+   "id": "d8",
+   "persona": "davi",
+   "inicio": 26.94,
+   "fim": 27.87,
+   "texto": "Então bora.",
+   "palavras": [
+    [
+     "Então",
+     27.05,
+     27.39
+    ],
+    [
+     "bora.",
+     27.39,
+     27.73
+    ]
+   ],
+   "episodio": "sl-003"
+  }
+ ],
+ "fim_da_voz": 27.87,
+ "fim": 28.17
+}
