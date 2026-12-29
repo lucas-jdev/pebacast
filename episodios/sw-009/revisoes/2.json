@@ -1,0 +1,174 @@
+{
+  "aprovado": true,
+  "roteiro_sha256": "8460a23f452f662101624fa4401fbd1fccb777d3f38083b57d0371cd6e559d7d",
+  "afirmacoes": [
+    {
+      "fala": 0,
+      "afirmacao": "Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA",
+      "veredito": "correta",
+      "fonte": "rotina/revisor.md e fluxo do Pebacast"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "Este é o nono episódio da saga Software. No episódio anterior, a gente falou de agregados",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/software.yaml (sw-008 trata de agregados)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "No dia vinte e sete de dezembro, saiu um pull request no GitHub num projeto aberto chamado Drova. É um backend de corridas por aplicativo, feito em microsserviços que conversam pelo Kafka.",
+      "veredito": "correta",
+      "fonte": "https://github.com/Tim275/drova/pull/389 (descrição e diff de shared/messaging/kafka.go, commit ab2df91); README do Drova: 'Ridesharing backend built as Go microservices — Kafka, gRPC...'"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "quando um consumidor não conseguia processar uma mensagem, ele tentava jogar essa mensagem num tópico de nova tentativa. Tentava três vezes. Só que, com o Kafka fora do ar, as três falhavam. Aí o código desistia, marcava o offset como lido pra fila não travar, e seguia em frente. A mensagem simplesmente sumia.",
+      "veredito": "correta",
+      "fonte": "https://github.com/Tim275/drova/pull/389 (descrição e diff de shared/messaging/kafka.go, commit ab2df91): 'A failed message was dropped after three failed retry writes when Kafka was down'; log removido 'retry-publish gave up [...] committing to avoid consumer stall'"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "Agora o consumidor insiste, com espera crescente entre as tentativas, até conseguir publicar. E se o serviço for desligado no meio, ele não marca o offset, então a mensagem volta quando ele subir de novo.",
+      "veredito": "correta",
+      "fonte": "https://github.com/Tim275/drova/pull/389 (descrição e diff de shared/messaging/kafka.go, commit ab2df91): publishUntilDone usa withBackoff (1 s a 30 s, MaxRetries MaxInt32); 'On shutdown the offset stays uncommitted, the message comes back'"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "Pelo código do pull request, a única pista era uma linha no log. Então eu chuto que ninguém percebia.",
+      "veredito": "correta",
+      "fonte": "https://github.com/Tim275/drova/pull/389 (descrição e diff de shared/messaging/kafka.go, commit ab2df91): o código removido só registrava a desistência com log.Printf, sem métrica nem alarme; o 'ninguém percebia' agora é dedução declarada do Davi"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "No capítulo quatorze de Fundamentals of Software Architecture, Mark Richards e Neal Ford descrevem duas topologias principais pra arquitetura orientada a eventos. O que você desenhou é a primeira, a topologia broker.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed. (2020), cap. 14, seção Topology"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "Nela não existe um mediador central. O fluxo se espalha pelos processadores de eventos, numa espécie de corrente: um evento inicial chega, um processador faz a sua parte e anuncia o que fez, e outros processadores reagem a esse anúncio. Os autores recomendam que cada processador anuncie o que fez mesmo que, hoje, ninguém esteja escutando.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed. (2020), cap. 14, Broker Topology; notas do currículo (software.yaml, sw-009)"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "o livro lista mais coisas boas nessa topologia: processadores muito desacoplados, boa escala, alta responsividade, bom desempenho e tolerância a falhas.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed. (2020), cap. 14, Tabela 14-1"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "Os pontos fracos que os autores apontam são o controle do fluxo, o tratamento de erro, a capacidade de recuperar e de recomeçar uma transação de negócio, e a consistência dos dados. Ninguém sabe direito quando a transação de negócio terminou",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed. (2020), cap. 14, Tabela 14-1 e Broker Topology"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "Nela existe um mediador de eventos que conhece o fluxo inteiro. O evento inicial chega numa fila, o mediador pega e sabe os passos [...] Ele manda cada passo para um canal, e o processador daquele canal executa. O processador não sai anunciando o que fez pro resto do sistema. Ele responde ao mediador.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed. (2020), cap. 14, Mediator Topology"
+    },
+    {
+      "fala": 38,
+      "afirmacao": "E aqui vai uma leitura minha, não do livro. Na topologia broker, o que circula são fatos",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed. (2020), cap. 14; currículo pede não atribuir ao livro a distinção fatos/comandos, e a fala agora a marca como leitura da Helena"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "E também sabe em que passo cada corrida parou, pode tentar de novo a partir dali, e alguém consegue perguntar pra ele: como está a corrida tal? Controle do fluxo, tratamento de erro, recuperação.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed. (2020), cap. 14, Mediator Topology e Tabela 14-2"
+    },
+    {
+      "fala": 44,
+      "afirmacao": "Os autores apontam que, nessa topologia, os processadores ficam mais acoplados ao fluxo, a escala e o desempenho tendem a ser menores, e modelar um processo muito dinâmico dentro do mediador fica difícil. É por isso que costuma haver mais de um mediador, separados por domínio",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed. (2020), cap. 14, Tabela 14-2 e Mediator Topology (vários mediadores, em geral um por domínio ou grupo de eventos)"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "O livro cita desde ferramentas de integração, como Apache Camel e Spring Integration, até motores de processo de negócio, pra fluxos longos com intervenção humana.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed. (2020), cap. 14, Mediator Topology (Camel, Mule ESB, Spring Integration; BPEL; BPM como jBPM)"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "Controle do fluxo: no mediator, existe um lugar onde o fluxo está escrito. No broker, ele emerge da soma das reações. Tratamento de erro: no mediator, o erro volta pra quem conhece o contexto. No broker, o erro fica com o processador que falhou",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed. (2020), cap. 14, Tabelas 14-1 e 14-2"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "Agora ele insiste, e enquanto o Kafka não volta, aquele consumidor fica parado naquela mensagem.",
+      "veredito": "correta",
+      "fonte": "https://github.com/Tim275/drova/pull/389 (descrição e diff de shared/messaging/kafka.go, commit ab2df91): publishUntilDone só retorna quando publica ou no desligamento"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "O livro descreve um padrão pra erros em processamento assíncrono chamado workflow event pattern. Quando o consumidor encontra um erro, ele não tenta resolver ali. Ele delega o erro pra um processador de workflow e já segue pra próxima mensagem.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed. (2020), cap. 14, Error Handling"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "Tenta consertar a mensagem, às vezes com uma regra automática, e manda de volta pra fila original. Se não consegue, manda pra uma tela onde uma pessoa olha, corrige e reenvia.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed. (2020), cap. 14, Error Handling (reparo programático ou painel para intervenção humana)"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "Isso. A ordem muda.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed. (2020), cap. 14, Error Handling (mensagens reenviadas fora de ordem)"
+    },
+    {
+      "fala": 63,
+      "afirmacao": "Pelo horário dá errado, os relógios não batem.",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado de sistemas distribuídos (relógios não sincronizados)"
+    },
+    {
+      "fala": 64,
+      "afirmacao": "Um identificador de correlação, que alguém precisa lembrar de propagar em todo processador",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed. (2020), cap. 14, Tabela 14-3 (difícil de testar e depurar); conhecimento consolidado sobre correlation id"
+    },
+    {
+      "fala": 70,
+      "afirmacao": "Na leitura de Richards e Ford, requisição combina com pedidos bem estruturados, orientados a dados, em que você precisa de certeza e de controle do fluxo. Tipo consultar o perfil de um cliente. Evento combina com ações flexíveis, que precisam de muita responsividade e escala, e com processamento dinâmico e complexo.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed. (2020), cap. 14, Choosing Between Request-Based and Event-Based"
+    },
+    {
+      "fala": 72,
+      "afirmacao": "O livro aponta consistência eventual, menos controle sobre o fluxo, menos certeza sobre o resultado e dificuldade pra testar e depurar.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed. (2020), cap. 14, Tabela 14-3"
+    },
+    {
+      "fala": 81,
+      "afirmacao": "No broker, ninguém manda: cada processador reage e anuncia o que fez. Ganha desacoplamento, escala, responsividade e facilidade de estender. Perde controle do fluxo, tratamento de erro, recuperação e a noção de quando a coisa terminou.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed. (2020), cap. 14, Tabela 14-1"
+    },
+    {
+      "fala": 82,
+      "afirmacao": "Ganha controle, tratamento de erro e recuperação. Perde escala, porque o mediador pode virar gargalo, e os processadores ficam mais presos ao fluxo.",
+      "veredito": "correta",
+      "fonte": "Fundamentals of Software Architecture, Richards e Ford, 1ª ed. (2020), cap. 14, Tabela 14-2"
+    },
+    {
+      "fala": 86,
+      "afirmacao": "abra o docs barra fluxo do episódio, no repositório do Pebacast, e redesenhe como eventos a parte do GitHub Actions, da validação à publicação, dizendo se usaria broker ou mediator e o que ficaria mais difícil de acompanhar quando a síntese de voz falha.",
+      "veredito": "correta",
+      "fonte": "docs/fluxo-do-episodio.md existe no repositório público lucas-jdev/pebacast e descreve o bloco do GitHub Actions com a falha do Gemini TTS; dá para fazer sem emprego"
+    },
+    {
+      "fala": 89,
+      "afirmacao": "A fonte de hoje foi Fundamentals of Software Architecture, de Mark Richards e Neal Ford, capítulo quatorze. O próximo episódio da saga Software é sobre microsserviços: as fronteiras, o tamanho certo de cada serviço e quando não usar.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/software.yaml: referência fosa cap. 14 de sw-009; sw-010 'Microsserviços: fronteiras, granularidade e quando não usar'"
+    }
+  ]
+}

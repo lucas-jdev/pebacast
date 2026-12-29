@@ -1,0 +1,375 @@
+{
+  "episodio": "sw-009",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Oi, oi, você que está aqui no meio do caminho entre o Natal e o Ano Novo! Bem-vindo ao Pebacast. Antes de tudo, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o assunto é arquitetura orientada a eventos: o que muda quando ninguém manda no fluxo e todo mundo só reage."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o nono episódio da saga Software. No episódio anterior, a gente falou de agregados, a fronteira que protege uma regra de negócio dentro de uma transação. E lá no fim ficou uma pergunta no ar: e quando a regra atravessa vários pedaços do sistema? Pra conversar sobre isso, está de volta a Helena, arquiteta de software com quinze anos de carreira, que começou num monólito legado de banco e hoje é quem o time chama antes de uma decisão difícil."
+    },
+    {
+      "persona": "helena",
+      "texto": "Oi, Davi. Oi, você que está ouvindo, aqui é a Helena. Que bom passar essa semana meio parada do ano conversando sobre sistemas que nunca param."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos pro caso. No dia vinte e sete de dezembro, saiu um pull request no GitHub num projeto aberto chamado Drova. É um backend de corridas por aplicativo, feito em microsserviços que conversam pelo Kafka. O título é direto: sobreviver às quedas do Kafka."
+    },
+    {
+      "persona": "helena",
+      "texto": "E o que acontecia quando o Kafka caía?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Segundo a descrição, quando um consumidor não conseguia processar uma mensagem, ele tentava jogar essa mensagem num tópico de nova tentativa. Tentava três vezes. Só que, com o Kafka fora do ar, as três falhavam. Aí o código desistia, marcava o offset como lido pra fila não travar, e seguia em frente. A mensagem simplesmente sumia."
+    },
+    {
+      "persona": "helena",
+      "texto": "E qual foi a correção?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Agora o consumidor insiste, com espera crescente entre as tentativas, até conseguir publicar. E se o serviço for desligado no meio, ele não marca o offset, então a mensagem volta quando ele subir de novo."
+    },
+    {
+      "persona": "helena",
+      "texto": "Guarda essa troca, porque ela é o episódio inteiro. Antes, o consumidor escolhia não travar e perdia a mensagem. Agora ele escolhe não perder e aceita travar. Mas antes da correção: quem percebia que a mensagem tinha sumido?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Pelo código do pull request, a única pista era uma linha no log. Então eu chuto que ninguém percebia."
+    },
+    {
+      "persona": "helena",
+      "texto": "Uma linha no log de um serviço, sobre um passo de um fluxo que começou em outro serviço. Segura isso. Agora me conta: se você fosse desenhar o fluxo de uma corrida do zero, como faria?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah, eu ia de eventos, sem pensar duas vezes. O passageiro pede a corrida e sai um evento: corrida solicitada. O serviço de motoristas escuta e acha alguém. Publica: motorista encontrado. O de preço escuta e calcula. O de pagamento escuta e reserva o valor no cartão. O de notificação escuta tudo e avisa o celular. Ninguém chama ninguém. Cada serviço só reage. Desacoplado, escala sozinho, e se amanhã aparecer um serviço de fidelidade, é só ele começar a escutar. Bonito demais.",
+      "estilo": "empolgado"
+    },
+    {
+      "persona": "helena",
+      "texto": "É bonito mesmo. E quem sabe que a corrida terminou?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Como assim? O último serviço da cadeia."
+    },
+    {
+      "persona": "helena",
+      "texto": "Qual é o último?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. O de pagamento, eu acho. Ou o de notificação. Depende do caso."
+    },
+    {
+      "persona": "helena",
+      "texto": "E se o pagamento recusar o cartão depois que o motorista já aceitou?"
+    },
+    {
+      "persona": "davi",
+      "texto": "O pagamento publica um evento de pagamento recusado. E aí o de motoristas escuta e libera o motorista."
+    },
+    {
+      "persona": "helena",
+      "texto": "E o de preço, que já calculou? E a notificação, que já avisou o passageiro que o carro está a caminho? Quem decide a ordem de desfazer as coisas?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Cada um escuta o evento de recusa e desfaz a sua parte."
+    },
+    {
+      "persona": "helena",
+      "texto": "Então a regra de como cancelar uma corrida está espalhada em quantos lugares?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Em todos os serviços que participaram. Peraí, deixa eu ver se eu entendi. Eu tirei o fluxo de um lugar só e espalhei por quatro. Ele continua existindo, mas não está escrito em lugar nenhum.",
+      "estilo": "mais devagar"
+    },
+    {
+      "persona": "helena",
+      "texto": "Isso. E agora junta com o Drova. Se a mensagem de motorista encontrado some no meio do caminho, o que o passageiro vê?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Um aplicativo procurando motorista pra sempre."
+    },
+    {
+      "persona": "helena",
+      "texto": "E qual serviço está errado?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Nenhum! Cada um fez exatamente o que devia com o que recebeu. O problema mora entre eles."
+    },
+    {
+      "persona": "helena",
+      "texto": "Pois é. E isso tem nome. No capítulo quatorze de Fundamentals of Software Architecture, Mark Richards e Neal Ford descrevem duas topologias principais pra arquitetura orientada a eventos. O que você desenhou é a primeira, a topologia broker."
+    },
+    {
+      "persona": "davi",
+      "texto": "Broker de mensagens, tipo o próprio Kafka?"
+    },
+    {
+      "persona": "helena",
+      "texto": "O broker é a peça do meio, mas a topologia é mais que isso. Nela não existe um mediador central. O fluxo se espalha pelos processadores de eventos, numa espécie de corrente: um evento inicial chega, um processador faz a sua parte e anuncia o que fez, e outros processadores reagem a esse anúncio. Os autores recomendam que cada processador anuncie o que fez mesmo que, hoje, ninguém esteja escutando."
+    },
+    {
+      "persona": "davi",
+      "texto": "Por quê? Parece desperdício."
+    },
+    {
+      "persona": "helena",
+      "texto": "Me diz você: lembra do seu serviço de fidelidade que aparece amanhã?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah. Se o evento já existe, ele só começa a escutar. Ninguém precisa mexer no que já funciona."
+    },
+    {
+      "persona": "helena",
+      "texto": "Exatamente. É a extensibilidade que você elogiou. E o livro lista mais coisas boas nessa topologia: processadores muito desacoplados, boa escala, alta responsividade, bom desempenho e tolerância a falhas. Se o serviço de notificação cai, a corrida não para por causa disso."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então onde está o problema?"
+    },
+    {
+      "persona": "helena",
+      "texto": "No que a gente acabou de ver. Os pontos fracos que os autores apontam são o controle do fluxo, o tratamento de erro, a capacidade de recuperar e de recomeçar uma transação de negócio, e a consistência dos dados. Ninguém sabe direito quando a transação de negócio terminou, porque ninguém está olhando pra ela inteira."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a segunda topologia?"
+    },
+    {
+      "persona": "helena",
+      "texto": "A topologia mediator. Nela existe um mediador de eventos que conhece o fluxo inteiro. O evento inicial chega numa fila, o mediador pega e sabe os passos: primeiro acha o motorista, depois calcula o preço, depois reserva o pagamento. Ele manda cada passo para um canal, e o processador daquele canal executa. O processador não sai anunciando o que fez pro resto do sistema. Ele responde ao mediador."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso não é só uma orquestração com fila no meio?"
+    },
+    {
+      "persona": "helena",
+      "texto": "É bem perto disso. E aqui vai uma leitura minha, não do livro. Na topologia broker, o que circula são fatos: motorista encontrado, pagamento recusado. Coisas que já aconteceram. No mediator, o que o mediador manda parece mais uma ordem: encontre um motorista, reserve o pagamento. Coisas que precisam acontecer."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então se eu passo a corrida pra um mediador, o pagamento recusado volta pra ele, e ele decide o que desfazer e em que ordem."
+    },
+    {
+      "persona": "helena",
+      "texto": "E também sabe em que passo cada corrida parou, pode tentar de novo a partir dali, e alguém consegue perguntar pra ele: como está a corrida tal? Controle do fluxo, tratamento de erro, recuperação. Tudo que faltava no broker."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então mediator ganha. Fechou.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "helena",
+      "texto": "Tá, e qual é o trade-off?",
+      "estilo": "irônica"
+    },
+    {
+      "persona": "davi",
+      "texto": "Sabia que vinha. Deixa eu chutar: o mediador vira gargalo?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Pode virar. Pensa: toda corrida da cidade passa por ele. Os autores apontam que, nessa topologia, os processadores ficam mais acoplados ao fluxo, a escala e o desempenho tendem a ser menores, e modelar um processo muito dinâmico dentro do mediador fica difícil. É por isso que costuma haver mais de um mediador, separados por domínio, em vez de um mediador único pra empresa toda."
+    },
+    {
+      "persona": "davi",
+      "texto": "Um mediador pra corrida, outro pra cadastro de motorista, por exemplo."
+    },
+    {
+      "persona": "helena",
+      "texto": "Por exemplo. E eles podem ser simples ou complexos. O livro cita desde ferramentas de integração, como Apache Camel e Spring Integration, até motores de processo de negócio, pra fluxos longos com intervenção humana."
+    },
+    {
+      "persona": "davi",
+      "texto": "Spring Integration eu conheço de nome lá do trabalho. Nunca usei como mediador, confesso."
+    },
+    {
+      "persona": "helena",
+      "texto": "Então vamos comparar os dois pelos três critérios que importam aqui. Controle do fluxo: no mediator, existe um lugar onde o fluxo está escrito. No broker, ele emerge da soma das reações. Tratamento de erro: no mediator, o erro volta pra quem conhece o contexto. No broker, o erro fica com o processador que falhou, e ele só conhece o pedaço dele. Escala: no broker, cada processador escala sozinho e não há um ponto central. No mediator, o mediador é mais uma peça que precisa aguentar a carga inteira."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi o Drova com essa lente. O consumidor que falhou só conhecia o pedaço dele. Então ele tinha duas opções ruins: travar a fila ou largar a mensagem."
+    },
+    {
+      "persona": "helena",
+      "texto": "E percebe que nenhuma das duas é errada em absoluto? Antes ele largava, e a fila seguia andando. Agora ele insiste, e enquanto o Kafka não volta, aquele consumidor fica parado naquela mensagem. Pro Drova, perder uma mensagem de corrida deve ser pior que esperar. Num sistema de métricas, talvez perder um ponto seja aceitável."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então não tem como tratar erro direito no broker?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Tem jeitos, e todos têm custo. O livro descreve um padrão pra erros em processamento assíncrono chamado workflow event pattern. Quando o consumidor encontra um erro, ele não tenta resolver ali. Ele delega o erro pra um processador de workflow e já segue pra próxima mensagem."
+    },
+    {
+      "persona": "davi",
+      "texto": "E esse processador de workflow faz o quê?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Tenta consertar a mensagem, às vezes com uma regra automática, e manda de volta pra fila original. Se não consegue, manda pra uma tela onde uma pessoa olha, corrige e reenvia."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso parece a fila de mensagens mortas, a dead letter queue."
+    },
+    {
+      "persona": "helena",
+      "texto": "É parente, mas com alguém encarregado de consertar, e não só de guardar. E qual efeito colateral você imagina?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. A mensagem consertada volta pra fila depois das outras que vieram atrás dela."
+    },
+    {
+      "persona": "helena",
+      "texto": "Isso. A ordem muda. Se a ordem importa, tipo uma mudança de destino que chega antes da corrida existir, você precisa de mais cuidado. Cada remendo pro erro distribuído traz um custo novo."
+    },
+    {
+      "persona": "davi",
+      "texto": "E pra depurar? Porque no meu trabalho, quando dá problema, eu abro o log do serviço e vejo a pilha de chamadas."
+    },
+    {
+      "persona": "helena",
+      "texto": "Numa requisição orquestrada, a pilha conta a história. Num fluxo que ninguém orquestra, qual pilha você abre?"
+    },
+    {
+      "persona": "davi",
+      "texto": "A de cada serviço, e torço pra conseguir juntar."
+    },
+    {
+      "persona": "helena",
+      "texto": "Juntar como? Pelo horário?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Pelo horário dá errado, os relógios não batem. Teria que ter um identificador da corrida em cada evento, passando de mão em mão."
+    },
+    {
+      "persona": "helena",
+      "texto": "Um identificador de correlação, que alguém precisa lembrar de propagar em todo processador, pra sempre. E um teste de ponta a ponta que precise de todos os serviços e do broker de pé. Isso é o custo invisível do fluxo que ninguém orquestra. No diagrama não aparece. Aparece às três da manhã."
+    },
+    {
+      "persona": "davi",
+      "texto": "Você tem alguma história dessas, né?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Tenho. Num banco onde eu trabalhei, nós transformamos a abertura de conta numa cadeia de eventos. Funcionava lindamente nos testes. Em produção, um dos processadores começou a descartar eventos com um campo de endereço num formato que ele não esperava. Sem alarme, só uma linha de log, igualzinho ao Drova. Levamos semanas pra perceber, e só percebemos porque o atendimento reclamou de contas que nunca terminavam de abrir."
+    },
+    {
+      "persona": "davi",
+      "texto": "E vocês fizeram o quê? Trocaram por um mediador?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Pra esse fluxo, sim. Abertura de conta tem passos bem definidos, precisa de certeza no fim e alguém sempre vai perguntar em que pé está. Mas a notificação de movimentação continuou no broker. Ninguém precisava saber quando ela terminava."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então a pergunta nem é broker ou mediator. É se o fluxo devia ser evento ou requisição."
+    },
+    {
+      "persona": "helena",
+      "texto": "Essa é a pergunta anterior, e o capítulo trata dela. Na leitura de Richards e Ford, requisição combina com pedidos bem estruturados, orientados a dados, em que você precisa de certeza e de controle do fluxo. Tipo consultar o perfil de um cliente. Evento combina com ações flexíveis, que precisam de muita responsividade e escala, e com processamento dinâmico e complexo."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o preço de ir de evento?"
+    },
+    {
+      "persona": "helena",
+      "texto": "O livro aponta consistência eventual, menos controle sobre o fluxo, menos certeza sobre o resultado e dificuldade pra testar e depurar. Repara que é exatamente a lista do que você sofreu nos últimos dez minutos."
+    },
+    {
+      "persona": "davi",
+      "texto": "Sofri mesmo. E a consulta do preço da corrida antes de pedir? O passageiro quer ver o valor na tela."
+    },
+    {
+      "persona": "helena",
+      "texto": "Me diz você: ele precisa da resposta agora? Alguém mais precisa reagir a essa consulta?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Precisa agora, e ninguém mais liga. Então é requisição. Não tem porque virar evento."
+    },
+    {
+      "persona": "helena",
+      "texto": "E aí está o terceiro ponto que eu queria deixar. Desenhar com eventos não é só trocar chamada por mensagem. É pensar cada serviço como um processador que reage a um fato, em vez de um passo que alguém chama. O de motoristas deixa de ser chamado com encontre um motorista e passa a ouvir corrida solicitada. Isso muda quem é dono do quê."
+    },
+    {
+      "persona": "davi",
+      "texto": "Muda até o nome das coisas. Na requisição eu escrevo verbos no imperativo. No evento eu escrevo coisas que já aconteceram."
+    },
+    {
+      "persona": "helena",
+      "texto": "E quando você se pega escrevendo um evento chamado algo como faça o pagamento agora, desconfia. Provavelmente aquilo é um comando disfarçado, e talvez esse trecho quisesse um mediador ou uma simples requisição."
+    },
+    {
+      "persona": "davi",
+      "texto": "Isso é ótimo. E dá pra misturar? Parte broker, parte mediator?"
+    },
+    {
+      "persona": "helena",
+      "texto": "Dá, e é comum. Na minha opinião, o mais saudável é escolher por fluxo, e não pela empresa inteira. E registrar num ADR por que aquele fluxo foi pra cada lado, porque daqui a um ano alguém vai querer padronizar tudo, e essa pessoa precisa saber o que estava em jogo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu tentar resumir com as minhas palavras. Arquitetura orientada a eventos tem duas topologias principais. No broker, ninguém manda: cada processador reage e anuncia o que fez. Ganha desacoplamento, escala, responsividade e facilidade de estender. Perde controle do fluxo, tratamento de erro, recuperação e a noção de quando a coisa terminou."
+    },
+    {
+      "persona": "davi",
+      "texto": "No mediator, um mediador conhece os passos e manda cada processador fazer a sua parte. Ganha controle, tratamento de erro e recuperação. Perde escala, porque o mediador pode virar gargalo, e os processadores ficam mais presos ao fluxo."
+    },
+    {
+      "persona": "davi",
+      "texto": "E antes das duas vem a pergunta se aquilo devia ser evento. Se eu preciso de resposta agora e de certeza no resultado, requisição. E o Drova me ensinou que, num fluxo sem dono, o erro fica com quem só conhece o próprio pedaço, e aí é escolher entre travar e perder. De preferência, sabendo que está escolhendo."
+    },
+    {
+      "persona": "helena",
+      "texto": "Resumiu melhor que muito diagrama que eu já vi por aí.",
+      "estilo": "sorrindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "Agora o desafio. Escolha um fluxo de um sistema que você mantém e redesenhe-o como eventos. Diga se usaria broker ou mediator e o que ficaria mais difícil de acompanhar quando algo falha. Se o fluxo devesse continuar como requisição, diga por quê."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se você ainda não trabalha na área, abra o docs barra fluxo do episódio, no repositório do Pebacast, e redesenhe como eventos a parte do GitHub Actions, da validação à publicação, dizendo se usaria broker ou mediator e o que ficaria mais difícil de acompanhar quando a síntese de voz falha."
+    },
+    {
+      "persona": "davi",
+      "texto": "Helena, muito obrigado. Eu cheguei querendo transformar tudo em evento e saio sabendo que alguém precisa saber quando a corrida termina."
+    },
+    {
+      "persona": "helena",
+      "texto": "Obrigada você, Davi. E pra quem está ouvindo: antes de soltar um evento no mundo, pergunte quem vai perceber se ele sumir."
+    },
+    {
+      "persona": "davi",
+      "texto": "Esse foi o Pebacast. A fonte de hoje foi Fundamentals of Software Architecture, de Mark Richards e Neal Ford, capítulo quatorze. O próximo episódio da saga Software é sobre microsserviços: as fronteiras, o tamanho certo de cada serviço e quando não usar. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio."
+    }
+  ],
+  "desafio": "Escolha um fluxo de um sistema que você mantém e redesenhe-o como eventos. Diga se usaria broker ou mediator e o que ficaria mais difícil de acompanhar quando algo falha. Se o fluxo devesse continuar como requisição, diga por quê.",
+  "desafio_iniciante": "No repositório do Pebacast, em github.com/lucas-jdev/pebacast, abra docs/fluxo-do-episodio.md e redesenhe como eventos a parte do GitHub Actions, da validação à publicação. Diga se usaria broker ou mediator e o que ficaria mais difícil de acompanhar quando a síntese de voz falha.",
+  "fontes": [
+    "Fundamentals of Software Architecture, Mark Richards e Neal Ford, cap. 14"
+  ]
+}
