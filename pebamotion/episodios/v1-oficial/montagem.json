@@ -1,0 +1,18 @@
+{
+ "inicio": 0.35,
+ "cartaz_depois_da_voz": 0.3,
+ "duracao_do_cartaz": 5.6,
+ "ganho_final_db": -5,
+ "recortes": [
+  {"id": "d1", "persona": "davi", "episodio": "da-003", "entrada": 287.54, "saida": 288.97, "fala": [0.07, 1.27], "respiro": 0.1, "texto": "Pra ser sincero, não sei."},
+  {"id": "d2", "persona": "davi", "episodio": "co-006", "entrada": 120.65, "saida": 121.68, "fala": [0.01, 0.91], "respiro": 0.42, "texto": "Também não sei."},
+  {"id": "d3", "persona": "davi", "episodio": "sw-007", "entrada": 180.78, "saida": 181.86, "fala": [0.09, 0.93], "respiro": 0.4, "texto": "Ah, sei lá."},
+  {"id": "d4", "persona": "davi", "episodio": "co-006", "entrada": 109.86, "saida": 110.63, "fala": [0.07, 0.61], "respiro": 0.34, "texto": "Não sei."},
+  {"id": "d5", "persona": "davi", "episodio": "co-003", "entrada": 634.75, "saida": 635.52, "fala": [0.07, 0.61], "respiro": 0.22, "texto": "Não sei."},
+  {"id": "d6", "persona": "davi", "episodio": "se-004", "entrada": 258.91, "saida": 260.14, "fala": [0.09, 1.15], "respiro": 0.75, "texto": "Mas aí eu fico perdido."},
+  {"id": "l1", "persona": "lucas", "trechos": [[1.06, 7.7]], "respiro": 1.0, "palavras": [["Esse", 1.2, 1.5], ["é", 1.5, 1.72], ["o", 1.72, 1.79], ["Davi.", 1.79, 2.24], ["Cinquenta", 2.9, 3.64], ["episódios", 3.64, 4.72], ["perguntando", 4.86, 5.64], ["o", 5.64, 5.84], ["que", 5.84, 6.0], ["eu", 6.0, 6.1], ["nem", 6.1, 6.34], ["sabia", 6.34, 6.9], ["perguntar.", 6.9, 7.6]]},
+  {"id": "d7", "persona": "davi", "episodio": "sw-003", "entrada": 1019.03, "saida": 1019.74, "fala": [0.05, 0.55], "respiro": 0.45, "texto": "Tô aprendendo."},
+  {"id": "l2", "persona": "lucas", "trechos": [[8.62, 11.8], [12.35, 17.12]], "respiro": 0.85, "palavras": [["Hoje,", 8.73, 9.1], ["o", 9.45, 9.6], ["Pebacast", 9.6, 10.3], ["sai", 10.42, 10.86], ["da", 10.86, 11.04], ["beta.", 11.04, 11.4], ["Está", 12.79, 13.04], ["no", 13.04, 13.2], ["ar", 13.2, 13.5], ["a", 13.9, 14.12], ["primeira", 14.12, 14.64], ["versão", 14.64, 15.18], ["oficial", 15.18, 15.94], ["do", 15.94, 16.24], ["Pebacast.", 16.28, 17.05]]},
+  {"id": "d8", "persona": "davi", "episodio": "sl-003", "entrada": 47.13, "saida": 48.06, "fala": [0.11, 0.79], "respiro": 0.45, "texto": "Então bora."}
+ ]
+}

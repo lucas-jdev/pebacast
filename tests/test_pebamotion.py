@@ -98,6 +98,39 @@ def test_da_001_fala_literal_do_roteiro():
         assert any(trecho in fala for fala in falas), corte["id"]
 
 
+# ---------------------------------------------------------------- anúncio da v1 oficial
+
+@pytest.fixture(scope="module")
+def montagem():
+    pasta = pm.MODULO / "episodios" / "v1-oficial"
+    spec = importlib.util.spec_from_file_location("montagem_v1", pasta / "montagem.py")
+    modulo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(modulo)
+    return modulo
+
+
+def test_v1_oficial_linha_gravada_e_a_da_montagem(montagem):
+    gravada = json.loads((montagem.PASTA / "linha.json").read_text(encoding="utf-8"))
+    assert montagem.montar_linha(montagem.carregar()) == gravada
+
+
+def test_v1_oficial_fala_do_davi_e_literal_do_roteiro(montagem):
+    normalizar = lambda s: " ".join(re.sub(r"[^\w\s]", "", s.lower()).split())
+    for recorte in montagem.carregar()["recortes"]:
+        if recorte["persona"] != "davi":
+            continue
+        roteiro = json.loads((pm.RAIZ / "episodios" / recorte["episodio"] / "roteiro.json").read_text(encoding="utf-8"))
+        falas = [normalizar(f["texto"]) for f in roteiro["falas"] if f["persona"] == "davi"]
+        assert any(normalizar(recorte["texto"]) in fala for fala in falas), recorte["id"]
+
+
+def test_v1_oficial_pausa_cortada_da_gravacao_desloca_as_palavras_seguintes(montagem):
+    recorte = {"persona": "lucas", "trechos": [[1.0, 2.0], [3.0, 4.0]], "palavras": [["sai", 1.2, 1.5], ["está", 3.1, 3.4]]}
+    assert montagem.duracao_do_recorte(recorte) == pytest.approx(2.0)
+    assert [p for p, _, _ in montagem.palavras_do_recorte(recorte)] == ["sai", "está"]
+    assert montagem.palavras_do_recorte(recorte)[1][1:] == pytest.approx([1.1, 1.4])
+
+
 # ---------------------------------------------------------------- linha do tempo
 
 def test_alinhar_com_mesmo_numero_de_palavras_herda_os_tempos():

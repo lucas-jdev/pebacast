@@ -11,6 +11,7 @@ pebamotion/
     episodio.json         recortes de voz, trilha, variantes e limites de render
     linha.json            gerado: onde cada recorte e cada palavra caem no trailer
     cenas.js              as cenas do episódio
+  episodios/v1-oficial/   anúncio da primeira versão oficial, com montagem própria (ver no fim)
 scripts/pebamotion.py     CLI (transcrever, sugerir-cortes, linha, quadros, produzir)
 ```
 
@@ -62,3 +63,14 @@ Precisa do `ffmpeg` no PATH e da faixa inteira em `assets/vinheta.mp3` ([docs/vi
 ## Trilha no DA 001
 
 O trecho da introdução entra de forma que a banda chegue junto com o caso das clínicas (3,08 s da faixa no início do trailer), corta seco no painel preto de "O bug não liga pro banco" e volta no puxão do pregador a partir de 86,35 s, para a batida final da faixa (90,9 s) cair no carimbo "Pebacast". A voz abaixa a trilha (ducking de 60%), e o vídeo sai em −14 LUFS e −1,5 dBTP.
+
+## Anúncio da v1 oficial
+
+`episodios/v1-oficial/` é um vídeo de 34 s em 16:9 para apresentações, e não o trailer de um episódio. O Davi é recorte literal de sete episódios publicados, e as outras falas foram gravadas pelo Lucas. Por isso ele tem `montagem.json` e `montagem.py` no lugar do `episodio.json`:
+
+```sh
+python pebamotion/episodios/v1-oficial/montagem.py linha      # regrava o linha.json
+python pebamotion/episodios/v1-oficial/montagem.py produzir   # grava em pebamotion/saida/v1-oficial/
+```
+
+O `produzir` precisa da gravação original em `pebamotion/.cache/v1-oficial/gravacao.m4a`, que não vai para o Git. A trilha é a abertura e o final do SW 003, e o vídeo sai em −19 LUFS: −14, o padrão das redes, ficou alto demais em caixa de som. A foto é a do site (`site/criador.jpg`).
