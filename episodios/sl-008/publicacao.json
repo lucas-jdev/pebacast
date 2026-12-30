@@ -1,0 +1,12 @@
+{
+  "guid": "pebacast-sl-008",
+  "url_audio": "https://github.com/lucas-jdev/pebacast/releases/download/episodio-sl-008/pebacast-sl-008.mp3",
+  "tamanho_bytes": 8265644,
+  "duracao_segundos": 1033,
+  "publicado_em": "2026-12-30T22:18:00+00:00",
+  "tts": {
+    "provedor": "gemini-3.8-flash-tts",
+    "fallback": false
+  },
+  "vinheta": true
+}
