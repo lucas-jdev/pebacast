@@ -1,0 +1,248 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "50f58c1c645ae01c9adda03eb3a39e80f6321be5197aa9c676b59f43d59628a0",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Este é o oitavo episódio da saga Soluções. No anterior, a gente falou de tradutores de mensagem e do modelo canônico",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/solucoes.yaml: sl-007, 'Cada sistema fala uma língua: tradutores e modelo canônico'"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "O i-Educar é um sistema aberto de gestão escolar",
+      "veredito": "correta",
+      "fonte": "github.com/portabilis/i-educar (repositório público)"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "No dia vinte e dois de dezembro, alguém abriu um pull request num fork público do projeto com o título plano de modernização do núcleo do i-Educar.",
+      "veredito": "correta",
+      "fonte": "https://github.com/vanderleyrocha/i-educar/pull/1: aberto em 22/12/2026 por vanderleyrocha, título 'docs: plano de modernização do núcleo do i-Educar', ainda aberto"
+    },
+    {
+      "fala": 4,
+      "afirmacao": "É uma proposta para discussão, num fork pessoal. Não é uma decisão do projeto principal.",
+      "veredito": "correta",
+      "fonte": "docs/modernizacao/plano-de-modernizacao.md no PR #1 de vanderleyrocha/i-educar (https://github.com/vanderleyrocha/i-educar/pull/1, commit 5d84ecd): 'Status: proposta para discussão'; PR aberto no fork, não no upstream"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "conta duzentas e quarenta e seis páginas legadas numa pasta chamada intranet. Todas são servidas por um único controller, o LegacyController, através de rotas curinga.",
+      "veredito": "correta",
+      "fonte": "docs/modernizacao/plano-de-modernizacao.md no PR #1 de vanderleyrocha/i-educar (https://github.com/vanderleyrocha/i-educar/pull/1, commit 5d84ecd), seção 1.2; routes/web-authenticated.php (intranet/{uri}, module/{uri}, modules/{uri}); 246 arquivos .php em ieducar/intranet"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "Modernizar sem parar o sistema e sem reescrever do zero. Palavras dele, quase.",
+      "veredito": "correta",
+      "fonte": "docs/modernizacao/plano-de-modernizacao.md no PR #1 de vanderleyrocha/i-educar (https://github.com/vanderleyrocha/i-educar/pull/1, commit 5d84ecd): 'sem parar o sistema e sem uma reescrita do zero'"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "SQL montado concatenando texto, jQuery antigo, regra de negócio misturada com HTML",
+      "veredito": "correta",
+      "fonte": "docs/modernizacao/plano-de-modernizacao.md no PR #1 de vanderleyrocha/i-educar (https://github.com/vanderleyrocha/i-educar/pull/1, commit 5d84ecd), seção 1.2: SQL por concatenação, jQuery 1.8.3, formulário, consulta e HTML na mesma classe"
+    },
+    {
+      "fala": 22,
+      "afirmacao": "O nome vem de um texto do Martin Fowler, de dois mil e quatro, que se chamava Strangler Application. Depois ele trocou para Strangler Fig, e em dois mil e vinte e quatro reescreveu o artigo.",
+      "veredito": "correta",
+      "fonte": "Fowler, bliki Strangler Fig (original 'Strangler Application' de 29/06/2004, renomeado em 2019, reescrito em 22/08/2024); curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "Numa viagem à Austrália, nas florestas de Queensland, o Fowler viu as figueiras estranguladoras. A semente cai no alto de outra árvore, a figueira cresce, manda raízes até o chão e vai envolvendo a hospedeira.",
+      "veredito": "correta",
+      "fonte": "Fowler, Original Strangler Fig Application (2004): as figueiras de Queensland, vistas nas férias de 2001, germinam nos galhos altos e descem até enraizar no solo; curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "com pedaços pequenos, você começa a ter retorno muito antes, e aprende com o uso real em vez de aprender no dia da virada",
+      "veredito": "correta",
+      "fonte": "Fowler, Strangler Fig (2024): pedaços pequenos, valor e retorno mais cedo; curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "O Ian Cartwright, o Rob Horn e o James Lewis escreveram uma série de padrões chamada Patterns of Legacy Displacement, publicada no site do Fowler. Um deles é Event Interception",
+      "veredito": "correta",
+      "fonte": "Patterns of Legacy Displacement, martinfowler.com (2021 a 2024); curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "Pode ser uma fila, um proxy reverso, um API gateway, um script na página, até um trigger no banco. E eles observam que quem usa strangler fig acaba usando alguma forma de interceptação.",
+      "veredito": "correta",
+      "fonte": "Event Interception (Cartwright, Horn e Lewis); curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "No Azure Architecture Center, o texto sobre o padrão coloca uma fachada na frente, um proxy que recebe as requisições e encaminha cada uma para o legado ou para o novo.",
+      "veredito": "correta",
+      "fonte": "Azure Architecture Center, Strangler Fig pattern, seção Solution; curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "Para cada tela, o plano cria uma rota explícita, declarada antes das curingas.",
+      "veredito": "correta",
+      "fonte": "docs/modernizacao/plano-de-modernizacao.md no PR #1 de vanderleyrocha/i-educar (https://github.com/vanderleyrocha/i-educar/pull/1, commit 5d84ecd), Fase 3, passo 2: rota explícita em routes/web-authenticated.php antes das rotas curinga"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "O próprio texto do Azure diz que o padrão não serve quando você não consegue interceptar as requisições para o legado. E também lista outros casos: sistema pequeno, em que trocar tudo é mais simples",
+      "veredito": "correta",
+      "fonte": "Azure Architecture Center, Strangler Fig pattern, When to use this pattern; curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão"
+    },
+    {
+      "fala": 40,
+      "afirmacao": "Começa pelas listagens e pelas telas de detalhe, que são mais simples, antes dos cadastros. E o próximo passo que ele propõe é uma tela piloto de listagem de baixo risco, para validar o ciclo inteiro e ajustar o documento com o que aprenderem.",
+      "veredito": "correta",
+      "fonte": "docs/modernizacao/plano-de-modernizacao.md no PR #1 de vanderleyrocha/i-educar (https://github.com/vanderleyrocha/i-educar/pull/1, commit 5d84ecd), Fase 3 e seção 9, passo 3"
+    },
+    {
+      "fala": 42,
+      "afirmacao": "outro texto curto do Fowler, chamado Asset Capture. A ideia é mover o controle de cada ativo do negócio, um de cada vez, do sistema antigo para o novo. E começar por um ativo simples ou por um que o legado atende mal",
+      "veredito": "correta",
+      "fonte": "Fowler, Asset Capture (bliki, 2004); curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "Esse é o risco que o plano coloca em primeiro lugar na tabela dele: divergência de regra de negócio entre a tela antiga e a nova, nas notas, nas médias, na situação do aluno.",
+      "veredito": "correta",
+      "fonte": "docs/modernizacao/plano-de-modernizacao.md no PR #1 de vanderleyrocha/i-educar (https://github.com/vanderleyrocha/i-educar/pull/1, commit 5d84ecd), seção 8, primeira linha da tabela de riscos"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "um teste de caracterização registra o que ela faz hoje, e a tela nova precisa passar no mesmo teste. Depois, quando houver risco, a rota nova fica atrás de uma feature flag por instituição. E o banco é tratado como contrato: nada de mudar o esquema junto com a migração de uma tela.",
+      "veredito": "correta",
+      "fonte": "docs/modernizacao/plano-de-modernizacao.md no PR #1 de vanderleyrocha/i-educar (https://github.com/vanderleyrocha/i-educar/pull/1, commit 5d84ecd), seção 2, princípios 2, 3 e 5 (o terceiro ponto vem dos princípios, não da tabela de riscos, mas está no plano)"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "O texto do Azure insiste nisso também: enquanto você não apaga a parte antiga, dá para voltar.",
+      "veredito": "correta",
+      "fonte": "Azure Architecture Center, Strangler Fig pattern (reverter até apagar os objetos antigos); curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "redirecionamento permanente, o famoso três zero um, da URL antiga para a nova",
+      "veredito": "correta",
+      "fonte": "docs/modernizacao/plano-de-modernizacao.md no PR #1 de vanderleyrocha/i-educar (https://github.com/vanderleyrocha/i-educar/pull/1, commit 5d84ecd), Fase 3, passo 4, e tabela de riscos"
+    },
+    {
+      "fala": 55,
+      "afirmacao": "Remover o arquivo legado e os scripts que só ele usava.",
+      "veredito": "correta",
+      "fonte": "docs/modernizacao/plano-de-modernizacao.md no PR #1 de vanderleyrocha/i-educar (https://github.com/vanderleyrocha/i-educar/pull/1, commit 5d84ecd), Fase 3, passo 5"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "existe uma fase inteira, a quinta, só para desligar o legado: tirar as rotas curinga, apagar as classes antigas, remover o jQuery.",
+      "veredito": "correta",
+      "fonte": "docs/modernizacao/plano-de-modernizacao.md no PR #1 de vanderleyrocha/i-educar (https://github.com/vanderleyrocha/i-educar/pull/1, commit 5d84ecd), Fase 5"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "O Cartwright, o Horn e o Lewis descrevem isso como uma esteira de substituições. A empresa começa uma troca, entrega uma parte, o dinheiro ou a atenção acaba, e nada do antigo é desligado.",
+      "veredito": "correta",
+      "fonte": "Patterns of Legacy Displacement, The Legacy Replacement Treadmill; curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "Aí vem a próxima modernização, com outra tecnologia, e você termina com três gerações de sistema rodando juntas.",
+      "veredito": "imprecisa",
+      "correcao": "curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão; a nota registra só a esteira de substituições pela metade e o legado que segue em uso",
+      "fonte": "Na sequência de 'O Cartwright, o Horn e o Lewis descrevem isso', o detalhe das 'três gerações de sistema rodando juntas' fica atribuído aos autores, e as notas de curadoria não o registram. Eu não consegui confirmá-lo: o site estava bloqueado nesta sessão. Tirar o número ('e você pode acabar com várias gerações de sistema convivendo') ou deixar claro que é a experiência da Beatriz ('eu já vi empresa com três gerações rodando juntas')."
+    },
+    {
+      "fala": 58,
+      "afirmacao": "Eles comentam que é comum o legado seguir em uso no fim.",
+      "veredito": "correta",
+      "fonte": "Patterns of Legacy Displacement (hub); curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "o Premanand Chandrasekaran, num artigo da Thoughtworks sobre os prós e contras do padrão, aponta exatamente esse risco: a migração pode estancar num híbrido que é mais difícil de manter do que o sistema velho ou o novo sozinhos.",
+      "veredito": "correta",
+      "fonte": "Chandrasekaran, Embracing the Strangler Fig pattern for legacy modernization, part one (Thoughtworks, 2023), seção The pros and cons; curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão"
+    },
+    {
+      "fala": 62,
+      "afirmacao": "Um dos riscos da tabela se chama, literalmente, plano parar no meio. A mitigação é que cada fase entrega valor isolado, e que um painel no CI deixa o avanço visível.",
+      "veredito": "correta",
+      "fonte": "docs/modernizacao/plano-de-modernizacao.md no PR #1 de vanderleyrocha/i-educar (https://github.com/vanderleyrocha/i-educar/pull/1, commit 5d84ecd), seção 8"
+    },
+    {
+      "fala": 62,
+      "afirmacao": "Eles contam páginas legadas, leituras diretas de variáveis globais do PHP, chamadas de SQL concatenado. A meta das páginas legadas, ao fim da fase três, é zero.",
+      "veredito": "correta",
+      "fonte": "docs/modernizacao/plano-de-modernizacao.md no PR #1 de vanderleyrocha/i-educar (https://github.com/vanderleyrocha/i-educar/pull/1, commit 5d84ecd), Fase 0 (painel de progresso) e seção 7 (meta 0 ao fim da Fase 3)"
+    },
+    {
+      "fala": 64,
+      "afirmacao": "Na mesma série de padrões, eles falam de Transitional Architecture: o código que você escreve só para o velho e o novo conviverem.",
+      "veredito": "correta",
+      "fonte": "Patterns of Legacy Displacement, Transitional Architecture; curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão"
+    },
+    {
+      "fala": 66,
+      "afirmacao": "No texto original de dois mil e quatro, o Fowler conta de um projeto que, mesmo se parasse ali, já tinha dado retorno.",
+      "veredito": "correta",
+      "fonte": "Fowler, Original Strangler Fig Application (2004); curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão"
+    },
+    {
+      "fala": 70,
+      "afirmacao": "Eu uso dois, que conversam com o texto do Azure. Primeiro, ninguém mais depende da parte antiga [...] Segundo, a parte nova foi validada em uso real",
+      "veredito": "correta",
+      "fonte": "Azure Architecture Center, Strangler Fig pattern (desligar só sem dependências e com o novo validado); curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão"
+    },
+    {
+      "fala": 72,
+      "afirmacao": "O Azure lembra que essa fachada pode virar gargalo ou ponto único de falha se ninguém cuidar dela.",
+      "veredito": "correta",
+      "fonte": "Azure Architecture Center, Strangler Fig pattern, Problems and considerations"
+    },
+    {
+      "fala": 74,
+      "afirmacao": "O big bang ganha quando o sistema é pequeno, quando não dá para interceptar, ou quando o legado vai ser desligado de qualquer jeito em pouco tempo. Fora disso, eu prefiro estrangular.",
+      "veredito": "correta",
+      "fonte": "Opinião da persona, coerente com a lista do Azure de quando o padrão não serve; curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão"
+    },
+    {
+      "fala": 76,
+      "afirmacao": "O texto do Fowler de dois mil e vinte e quatro, apoiado no trabalho do Cartwright, do Horn e do Lewis, fala de quatro atividades: entender os resultados que o negócio quer, quebrar o problema em partes, entregar essas partes, e mudar a organização.",
+      "veredito": "correta",
+      "fonte": "Fowler, Strangler Fig (2024), que cita as quatro atividades de Cartwright, Horn e Lewis; curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão"
+    },
+    {
+      "fala": 76,
+      "afirmacao": "A última é a que mais se esquece. Se o time e o processo continuam iguais, o sistema novo acaba ficando parecido com o velho.",
+      "veredito": "imprecisa",
+      "correcao": "curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão; a nota registra só as quatro atividades",
+      "fonte": "Vem logo depois da citação ao texto do Fowler e a Cartwright, Horn e Lewis, então quem ouve entende que a conclusão é deles. Nem as notas de curadoria nem o que eu consegui conferir sustentam essa atribuição. Marcar como opinião da Beatriz ('na minha experiência, se o time e o processo continuam iguais...') ou tirar a frase."
+    },
+    {
+      "fala": 78,
+      "afirmacao": "Você pode estrangular um monólito antigo com um monólito novo, como o próprio plano do i-Educar faz, dentro do mesmo Laravel.",
+      "veredito": "correta",
+      "fonte": "docs/modernizacao/plano-de-modernizacao.md no PR #1 de vanderleyrocha/i-educar (https://github.com/vanderleyrocha/i-educar/pull/1, commit 5d84ecd), seção 3.1 (contextos em src/Modules dentro da mesma aplicação Laravel); curriculum/sagas/solucoes.yaml, notas de curadoria do sl-008 (fontes primárias conferidas em 2026-12-21); martinfowler.com, learn.microsoft.com e thoughtworks.com bloqueados nesta sessão (não tratar strangler fig como sinônimo de microsserviços)"
+    },
+    {
+      "fala": 78,
+      "afirmacao": "Na saga Software, mais para a frente, vai ter um episódio só sobre microsserviços.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/software.yaml: sw-010, 'Microsserviços: fronteiras, granularidade e quando não usar'"
+    },
+    {
+      "fala": 84,
+      "afirmacao": "abra no GitHub o repositório aberto do i-Educar, em portabilis barra i-educar. No arquivo routes barra web-authenticated ponto php, ache as rotas curinga que mandam tudo para o LegacyController, escolha uma tela da pasta ieducar barra intranet",
+      "veredito": "correta",
+      "fonte": "github.com/portabilis/i-educar (branch padrão): routes/web-authenticated.php, linhas 113 a 115, rotas curinga para o LegacyController; ieducar/intranet com 246 arquivos .php. Dá para fazer só com o repositório aberto, sem emprego nem time"
+    },
+    {
+      "fala": 88,
+      "afirmacao": "o próximo episódio da saga Soluções é sobre disponibilidade como requisito da solução",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/solucoes.yaml: sl-009, 'Disponibilidade como requisito da solução'"
+    }
+  ]
+}

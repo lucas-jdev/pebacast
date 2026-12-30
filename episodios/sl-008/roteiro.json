@@ -1,0 +1,379 @@
+{
+  "episodio": "sl-008",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Salve, salve, você que está fechando o ano com fone no ouvido! Bem-vindo ao Pebacast. Antes de tudo, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o tema é como trocar um sistema antigo sem desligar tudo de uma vez, com o padrão strangler fig."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o oitavo episódio da saga Soluções. No anterior, a gente falou de tradutores de mensagem e do modelo canônico, quando cada sistema fala uma língua diferente. Hoje a pergunta é outra: e quando um desses sistemas precisa sair de cena? Para conversar sobre isso, volta a Beatriz, arquiteta de soluções com doze anos de carreira, que começou como analista de negócios num hospital e hoje desenha iniciativas inteiras, da diretoria ao diagrama de integração. Beatriz, bem-vinda de volta!"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Obrigada, Davi! Oi, você que está ouvindo. Esse tema me dá um friozinho na barriga, porque eu já vi migração dar muito certo e já vi migração virar novela.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "Então bora pro caso. Ele vem do GitHub, e é um caso bem brasileiro. O i-Educar é um sistema aberto de gestão escolar, daqueles que cuidam de matrícula, turma, nota e falta. No dia vinte e dois de dezembro, alguém abriu um pull request num fork público do projeto com o título plano de modernização do núcleo do i-Educar."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E vale dizer logo o que ele é e o que não é. É uma proposta para discussão, num fork pessoal. Não é uma decisão do projeto principal. Mas o documento é tão bem feito que serve de aula."
+    },
+    {
+      "persona": "davi",
+      "texto": "Serve mesmo. O plano faz um levantamento do código e conta duzentas e quarenta e seis páginas legadas numa pasta chamada intranet. Todas são servidas por um único controller, o LegacyController, através de rotas curinga. Ou seja, qualquer endereço que começa com intranet cai lá dentro, e o código antigo resolve."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E o que o autor quer fazer com isso?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Modernizar sem parar o sistema e sem reescrever do zero. Palavras dele, quase. E é aqui que eu confesso uma coisa.",
+      "estilo": "mais baixo, confessional"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Pode confessar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Quando eu li a lista de problemas, SQL montado concatenando texto, jQuery antigo, regra de negócio misturada com HTML, a minha primeira reação foi: joga fora. Monta um time, reescreve tudo num stack moderno, com microsserviços, e no dia da virada desliga o velho. Corta o mal pela raiz."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Entendi. E eu não vou dizer que você está louco, porque muita gente sensata já pensou exatamente isso. Mas deixa eu te fazer umas perguntas antes. Que problema a gente tá resolvendo mesmo?"
+    },
+    {
+      "persona": "davi",
+      "texto": "O código é difícil de manter?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Isso é o que a TI sente. Mas quem usa o i-Educar? A secretaria da escola, o professor lançando nota. Enquanto o seu time reescreve, essas pessoas continuam precisando de quê?"
+    },
+    {
+      "persona": "davi",
+      "texto": "De que o sistema funcione. E provavelmente de coisas novas, porque o mundo não para."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Exatamente. Então segunda pergunta. Durante a reescrita, quem mantém o sistema velho?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. O mesmo time, imagino. Ou um pedaço dele."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E se alguém muda uma regra de média no velho, porque a rede de ensino pediu, quem lembra de mudar no novo?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. Eu teria dois sistemas andando ao mesmo tempo, um deles sem ninguém usando, tentando alcançar um alvo que se mexe."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Isso. E a terceira pergunta é a que mais dói. Quando você vai descobrir se o sistema novo funciona de verdade?"
+    },
+    {
+      "persona": "davi",
+      "texto": "No dia da virada.",
+      "estilo": "surpreso, mais devagar"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "No dia da virada. Com todo mundo usando ao mesmo tempo, com a data do fechamento de notas chegando. Eu acompanhei uma troca assim num hospital. Foram meses de desenvolvimento, e na primeira manhã do sistema novo a recepção descobriu que um tipo de convênio simplesmente não existia nele. Ninguém tinha perguntado como a recepção trabalhava. O sistema antigo voltou no mesmo dia e o projeto perdeu a confiança da diretoria."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, me convenceu de que o big bang é arriscado. Mas qual é a alternativa? Ficar com o velho para sempre também não dá."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Não dá. E é aí que entra o padrão do episódio. O nome vem de um texto do Martin Fowler, de dois mil e quatro, que se chamava Strangler Application. Depois ele trocou para Strangler Fig, e em dois mil e vinte e quatro reescreveu o artigo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Fig de figo? Figueira?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Figueira. Numa viagem à Austrália, nas florestas de Queensland, o Fowler viu as figueiras estranguladoras. A semente cai no alto de outra árvore, a figueira cresce, manda raízes até o chão e vai envolvendo a hospedeira. Com o tempo, a árvore original pode até morrer, e a figueira fica de pé no lugar dela."
+    },
+    {
+      "persona": "davi",
+      "texto": "Que imagem forte. Então o sistema novo cresce em volta do velho, e não no lugar dele."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Isso. Em vez de construir tudo do lado e trocar num dia, você vai construindo o novo em pedaços, em volta do antigo, e cada pedaço novo entra em produção cedo. O velho vai perdendo responsabilidade até poder ser desligado. A ideia que eu acho mais valiosa no texto do Fowler é essa: com pedaços pequenos, você começa a ter retorno muito antes, e aprende com o uso real em vez de aprender no dia da virada."
+    },
+    {
+      "persona": "davi",
+      "texto": "Beleza, mas na prática, como o pedido do usuário sabe se vai para o velho ou para o novo?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Essa é a pergunta certa, e ela tem nome. O Ian Cartwright, o Rob Horn e o James Lewis escreveram uma série de padrões chamada Patterns of Legacy Displacement, publicada no site do Fowler. Um deles é Event Interception: você intercepta o que ia para o sistema antigo e decide para onde mandar. Pode ser uma fila, um proxy reverso, um API gateway, um script na página, até um trigger no banco. E eles observam que quem usa strangler fig acaba usando alguma forma de interceptação."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a Microsoft tem aquela fachada, né? Eu lembro de ver um diagrama."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "No Azure Architecture Center, o texto sobre o padrão coloca uma fachada na frente, um proxy que recebe as requisições e encaminha cada uma para o legado ou para o novo. Quem chama nem sabe que existem dois sistemas atrás. Com o tempo, mais rotas apontam para o novo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Agora voltando para o i-Educar. Onde fica a interceptação lá?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Essa é a parte bonita do plano. Lembra das rotas curinga? O próprio roteador do Laravel vira o ponto de interceptação. Para cada tela, o plano cria uma rota explícita, declarada antes das curingas. Como o roteador olha primeiro para ela, o pedido daquela tela vai para o código novo, e todo o resto continua caindo no LegacyController."
+    },
+    {
+      "persona": "davi",
+      "texto": "Caramba, então eles não precisam de nenhuma peça nova de infraestrutura. A porta já estava lá."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "A porta já estava lá. E isso é o que eu mais procuro quando começo uma migração: onde é que os pedidos já passam por um lugar só? Às vezes é o roteador, às vezes é um balanceador, às vezes é uma fila de mensagens. Se não existe nenhum lugar assim, aí o jogo muda."
+    },
+    {
+      "persona": "davi",
+      "texto": "Muda como?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "O próprio texto do Azure diz que o padrão não serve quando você não consegue interceptar as requisições para o legado. E também lista outros casos: sistema pequeno, em que trocar tudo é mais simples, por exemplo. Strangler fig não é sempre melhor que reescrever. É melhor quando dá para fatiar e quando dá para interceptar."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, então primeira decisão: achar a porta. Segunda decisão: por qual tela eu começo? Eu começaria pela mais importante. Matrícula! Mostra serviço logo.",
+      "estilo": "empolgado"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Olha, eu entendo o impulso. Mas pensa comigo. Se a primeira fatia der errado, o que acontece com a matrícula?"
+    },
+    {
+      "persona": "davi",
+      "texto": "A escola não matricula ninguém. Tá, péssima ideia.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "O plano do i-Educar escolhe o contrário. Começa pelas listagens e pelas telas de detalhe, que são mais simples, antes dos cadastros. E o próximo passo que ele propõe é uma tela piloto de listagem de baixo risco, para validar o ciclo inteiro e ajustar o documento com o que aprenderem."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então a primeira fatia não é para mostrar valor, é para treinar o caminho."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "A primeira, sim. Ela testa a porta, o deploy, o teste, o desligamento. E tem um outro critério que eu gosto, que vem de outro texto curto do Fowler, chamado Asset Capture. A ideia é mover o controle de cada ativo do negócio, um de cada vez, do sistema antigo para o novo. E começar por um ativo simples ou por um que o legado atende mal, porque aí o usuário sente a melhora."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ativo de negócio tipo aluno, turma, nota?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Isso. Numa loja seria produto, pedido, cliente. Num banco, conta, cartão. A pergunta é: quem manda nesse dado agora, o velho ou o novo? E durante um tempo os dois precisam conviver."
+    },
+    {
+      "persona": "davi",
+      "texto": "E como eles convivem sem bagunçar? Porque, se a tela nova grava a matrícula de um jeito e a tela velha de outro..."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Esse é o risco que o plano coloca em primeiro lugar na tabela dele: divergência de regra de negócio entre a tela antiga e a nova, nas notas, nas médias, na situação do aluno. E a resposta tem três partes. Antes de mexer numa tela, um teste de caracterização registra o que ela faz hoje, e a tela nova precisa passar no mesmo teste. Depois, quando houver risco, a rota nova fica atrás de uma feature flag por instituição. E o banco é tratado como contrato: nada de mudar o esquema junto com a migração de uma tela."
+    },
+    {
+      "persona": "davi",
+      "texto": "A feature flag por instituição é esperta. Liga para uma rede de ensino, vê se dá problema, depois liga para as outras."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E desliga rápido se der errado. Isso é o que eu chamo de entrega reversível. O texto do Azure insiste nisso também: enquanto você não apaga a parte antiga, dá para voltar."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o usuário que tinha a tela velha nos favoritos?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "O plano pensou nisso: redirecionamento permanente, o famoso três zero um, da URL antiga para a nova. Detalhe pequeno, mas é o tipo de coisa que separa uma migração que o usuário nem percebe de uma que gera chamado no suporte."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá. Então eu tenho a porta, tenho a primeira fatia, tenho o teste, a flag, o redirecionamento. Parece que a história acaba bem."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Parece. E aqui vem a parte que quase ninguém coloca no slide para a diretoria.",
+      "estilo": "mais séria"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ih."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Qual é o último passo do ciclo de cada tela no plano?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu lembrar. Remover o arquivo legado e os scripts que só ele usava."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Isso. E existe uma fase inteira, a quinta, só para desligar o legado: tirar as rotas curinga, apagar as classes antigas, remover o jQuery. Agora me diz: numa empresa normal, quando o sistema novo já atende o usuário, quem pede para gastar mais um mês apagando o velho?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ninguém. O gerente já quer a próxima funcionalidade.",
+      "estilo": "pensativo"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Pois é. O Cartwright, o Horn e o Lewis descrevem isso como uma esteira de substituições. A empresa começa uma troca, entrega uma parte, o dinheiro ou a atenção acaba, e nada do antigo é desligado. Aí vem a próxima modernização, com outra tecnologia, e o legado continua lá. Eles comentam que é comum o legado seguir em uso no fim."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o risco do strangler fig não é dar errado. É dar meio certo."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "É uma ótima forma de dizer. E o Premanand Chandrasekaran, num artigo da Thoughtworks sobre os prós e contras do padrão, aponta exatamente esse risco: a migração pode estancar num híbrido que é mais difícil de manter do que o sistema velho ou o novo sozinhos."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o próprio plano do i-Educar sabe disso?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Sabe, e isso é o que eu mais admiro nele. Um dos riscos da tabela se chama, literalmente, plano parar no meio. A mitigação é que cada fase entrega valor isolado, e que um painel no CI deixa o avanço visível. Eles contam páginas legadas, leituras diretas de variáveis globais do PHP, chamadas de SQL concatenado. A meta das páginas legadas, ao fim da fase três, é zero."
+    },
+    {
+      "persona": "davi",
+      "texto": "Um número que tem que cair. Gostei, porque a parada no meio fica visível em vez de ficar escondida."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E tem um conceito que ajuda a não esquecer o desligamento. Na mesma série de padrões, eles falam de Transitional Architecture: o código que você escreve só para o velho e o novo conviverem. Uma ponte, um adaptador, uma sincronização. É andaime. Andaime é necessário, mas foi feito para sair. Se você não planeja tirar, ele vira parte do prédio."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ou seja, a ponte entre o velho e o novo também é dívida, só que dívida combinada."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Exatamente. Agora, para ser justa, tem um contraponto. No texto original de dois mil e quatro, o Fowler conta de um projeto que, mesmo se parasse ali, já tinha dado retorno. Então parar no meio nem sempre é fracasso. É fracasso quando você para sem decidir parar, e fica pagando os dois sistemas sem saber por quê."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. Parar pode ser uma decisão. Esquecer não."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E por isso eu sempre peço, desde a primeira fatia, um critério de desligamento. Não basta dizer que a tela nova está no ar. Tem que dizer quando a parte velha pode ser apagada."
+    },
+    {
+      "persona": "davi",
+      "texto": "E qual seria um bom critério?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Eu uso dois, que conversam com o texto do Azure. Primeiro, ninguém mais depende da parte antiga: nenhuma rota, nenhum relatório, nenhuma integração lendo dali. Segundo, a parte nova foi validada em uso real, com o volume e as exceções de verdade. No i-Educar isso é concreto: a rota curinga não atende mais aquela tela, o teste de caracterização passa na versão nova, e aí o arquivo legado sai."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu provocar então. Quanto custa essa abordagem? Porque parece mais trabalho do que reescrever.",
+      "estilo": "curioso"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E muitas vezes é mais trabalho no total. Você escreve código de transição que vai jogar fora, mantém dois sistemas por mais tempo, e a fachada ou o roteador vira uma peça crítica. O Azure lembra que essa fachada pode virar gargalo ou ponto único de falha se ninguém cuidar dela. E tem o dado compartilhado, que é sempre a parte mais difícil."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então por que alguém escolheria pagar mais?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Porque você troca um risco grande e concentrado num dia por vários riscos pequenos, espalhados e reversíveis. E porque começa a entregar valor cedo. O big bang ganha quando o sistema é pequeno, quando não dá para interceptar, ou quando o legado vai ser desligado de qualquer jeito em pouco tempo. Fora disso, eu prefiro estrangular."
+    },
+    {
+      "persona": "davi",
+      "texto": "E tem um detalhe que você falou lá no começo, sobre a recepção do hospital."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Tem. O texto do Fowler de dois mil e vinte e quatro, apoiado no trabalho do Cartwright, do Horn e do Lewis, fala de quatro atividades: entender os resultados que o negócio quer, quebrar o problema em partes, entregar essas partes, e mudar a organização. Na minha experiência, a última é a que mais se esquece. E eu já vi time e processo continuarem iguais e o sistema novo acabar ficando parecido com o velho."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah, e uma pergunta que me veio agora: strangler fig é a mesma coisa que migrar para microsserviços?"
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Não. Você pode estrangular um monólito antigo com um monólito novo, como o próprio plano do i-Educar faz, dentro do mesmo Laravel. O padrão fala de como trocar aos poucos, não de qual arquitetura vem depois. Na saga Software, mais para a frente, vai ter um episódio só sobre microsserviços."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ótimo. Deixa eu resumir com as minhas palavras, para ver se eu peguei."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Vai lá."
+    },
+    {
+      "persona": "davi",
+      "texto": "Primeiro, antes de pensar em tecnologia, pergunta que problema de negócio a troca resolve, e lembra que o usuário precisa do sistema funcionando o tempo todo. Segundo, em vez de reescrever tudo e virar num dia, você planeja a troca em fatias, e cada fatia vai para produção cedo. Terceiro, você procura a porta: o lugar por onde os pedidos já passam, como o roteador com as rotas curinga no i-Educar, um proxy, uma fila. Se não existe porta, talvez o padrão não sirva. Quarto, a primeira fatia é simples e de baixo risco, para treinar o caminho, com teste de caracterização, flag para voltar atrás e redirecionamento. Quinto, e mais importante, cada fatia nasce com um critério de desligamento, porque o perigo real é a migração parar no meio e você ficar pagando dois sistemas para sempre. E o código de transição é andaime: foi feito para sair."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Eu não teria resumido melhor. Só acrescento: se for parar, que seja uma decisão escrita, e não um esquecimento."
+    },
+    {
+      "persona": "davi",
+      "texto": "Anotado. E agora, o desafio do episódio. Escolha um sistema legado que você conhece e proponha a primeira fatia a ser substituída, com o ponto de interceptação e o critério para desligar a parte antiga dessa fatia."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se você ainda não trabalha na área, abra no GitHub o repositório aberto do i-Educar, em portabilis barra i-educar. No arquivo routes barra web-authenticated ponto php, ache as rotas curinga que mandam tudo para o LegacyController, escolha uma tela da pasta ieducar barra intranet e diga que rota nova entraria antes da curinga e o que precisa ser verdade para apagar o arquivo antigo."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "E uma dica: na hora de escolher a fatia, pense em quem usa aquela tela e no que acontece se ela sair do ar por uma hora. Isso já diz muito sobre o risco."
+    },
+    {
+      "persona": "davi",
+      "texto": "Boa demais. Beatriz, muito obrigado por mais essa conversa."
+    },
+    {
+      "persona": "beatriz",
+      "texto": "Eu que agradeço, Davi. Até a próxima, pessoal!"
+    },
+    {
+      "persona": "davi",
+      "texto": "E o próximo episódio da saga Soluções é sobre disponibilidade como requisito da solução: quanto tempo fora do ar o negócio aguenta, e como isso entra no desenho. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Este foi o Pebacast. Até a próxima!"
+    }
+  ],
+  "desafio": "Escolha um sistema legado que você conhece e proponha a primeira fatia a ser substituída, com o ponto de interceptação e o critério para desligar a parte antiga dessa fatia.",
+  "desafio_iniciante": "Abra o repositório aberto do i-Educar, github.com/portabilis/i-educar, e no arquivo routes/web-authenticated.php ache as rotas curinga que mandam as páginas para o LegacyController. Escolha uma tela da pasta ieducar/intranet e diga que rota nova entraria antes da curinga e o que precisa ser verdade para apagar o arquivo antigo.",
+  "fontes": [
+    "Strangler Fig, Martin Fowler, bliki, 2024",
+    "Original Strangler Fig Application, Martin Fowler, bliki, 2004",
+    "Asset Capture, Martin Fowler, bliki, 2004",
+    "Patterns of Legacy Displacement, Ian Cartwright, Rob Horn e James Lewis, martinfowler.com, 2021 a 2024 (The Legacy Replacement Treadmill, Event Interception, Transitional Architecture)",
+    "Strangler Fig pattern, Adnan Khan e Ovais Mehboob Ahmed Khan, Microsoft Azure Architecture Center",
+    "Embracing the Strangler Fig pattern for legacy modernization, part one, Premanand Chandrasekaran, Thoughtworks, 2023"
+  ]
+}

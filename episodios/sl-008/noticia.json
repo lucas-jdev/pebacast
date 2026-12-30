@@ -1,0 +1,9 @@
+{
+  "tipo": "noticia",
+  "titulo": "docs: plano de modernização do núcleo do i-Educar (pull request #1 no fork vanderleyrocha/i-educar)",
+  "url": "https://github.com/vanderleyrocha/i-educar/pull/1",
+  "fonte": "GitHub, fork público do projeto aberto i-Educar (upstream portabilis/i-educar)",
+  "data": "2026-12-22",
+  "nota_relevancia": 9,
+  "justificativa": "O pull request, aberto em 22/12 e ainda em discussão, propõe um plano para modernizar o núcleo do i-Educar, sistema aberto de gestão escolar, sem parar o sistema e sem reescrever do zero, pelo padrão strangler fig. O documento docs/modernizacao/plano-de-modernizacao.md conta 246 páginas legadas em ieducar/intranet servidas pelo LegacyController por rotas curinga, e define o ciclo por tela: teste de caracterização, rota Laravel explícita declarada antes das rotas curinga, versão nova, redirecionamento 301 da URL antiga e remoção do arquivo legado, com feature flag por instituição quando houver risco; começa pelas listagens e detalhes, mais simples, e propõe uma tela piloto de baixo risco. Liga direto aos três objetivos: plano de substituição gradual em fases (objetivo 1), ponto de interceptação na rota antes da curinga e escolha da primeira fatia (objetivo 2), e a Fase 5 de desligamento do legado mais o risco 'Plano parar no meio' listado na tabela de riscos (objetivo 3). Ressalvas: é uma proposta num fork pessoal, não uma decisão do projeto principal, e o roteiro diz isso. A janela de 7 dias só trouxe issues de projetos pequenos com ligação mais fraca; páginas de gov.br, como a do Novo SIAN do Arquivo Nacional, não abriram nesta sessão."
+}
