@@ -1,0 +1,277 @@
+{
+  "episodio": "si-008",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Feliz ano novo, você que abriu o primeiro dia do ano com o fone no ouvido! Bem-vindo ao Pebacast. Antes de tudo, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. O tema de hoje é a mensagem que chega duas vezes, ou fora de ordem, e o que fazer para isso não virar estrago."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o oitavo episódio da saga Sistemas. No episódio anterior, falamos de relógios que mentem e de uma tarefa que rodava três ou quatro vezes porque um servidor achava que o prazo da outra já tinha vencido. Hoje a pergunta é o que acontece do outro lado, com quem recebe a repetição. E quem está comigo de novo é o Rafael, engenheiro de sistemas distribuídos com catorze anos de carreira. Ele passou pela integração com o Pix numa empresa de pagamentos e já virou uma madrugada inteira caçando uma transação que foi processada duas vezes."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Oi, Davi. Oi, você que está ouvindo. E sim, aquela madrugada é o motivo de eu ter opinião forte sobre o assunto de hoje.",
+      "estilo": "seco, meio rindo"
+    },
+    {
+      "persona": "davi",
+      "texto": "Então, eu trouxe um caso fresquinho. É a issue seiscentos e noventa e seis do repositório aws barra amazon-ssm-agent, no GitHub, aberta no dia vinte e nove de dezembro de dois mil e vinte e seis. Contexto: a AWS tem o Session Manager, que deixa você abrir um terminal numa máquina da nuvem sem SSH. Do seu lado roda um plugin, e dentro da máquina roda um programa da AWS que recebe o que você digita e entrega para o shell."
+    },
+    {
+      "persona": "davi",
+      "texto": "O título da issue diz tudo: a entrada da sessão é processada duas vezes quando o canal de dados cai antes do envio da confirmação de recebimento. Você cola um texto, e ele aparece duplicado. Pior, um comando pode rodar duas vezes."
+    },
+    {
+      "persona": "rafael",
+      "texto": "E o autor não ficou só na teoria, que é o que eu mais gostei. Ele montou um teste de verdade numa instância EC2. Colou vinte mil linhas numeradas no terminal e, no meio, derrubou a conexão de propósito. Sem derrubar, deu vinte mil linhas nas três rodadas. Derrubando, em quatro rodadas, deu vinte mil trezentos e quarenta em três delas e vinte mil duzentos e cinquenta e cinco na outra."
+    },
+    {
+      "persona": "davi",
+      "texto": "Sobrou linha. Como sobra linha?",
+      "estilo": "surpreso"
+    },
+    {
+      "persona": "rafael",
+      "texto": "As linhas extras eram três ou quatro cópias de uma mesma mensagem de um kilobyte. Vamos montar o cenário passo a passo. O plugin manda uma mensagem com um número de sequência. Do lado da máquina, o programa confere se aquele é o número que ele espera, entrega o texto para o terminal, manda a confirmação e só depois avança o número esperado. Agora a rede cai bem entre entregar o texto e mandar a confirmação. Que acontece?"
+    },
+    {
+      "persona": "davi",
+      "texto": "A confirmação não sai. Então o número esperado não avança."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Isso. E o plugin, que não recebeu confirmação, faz o que foi feito para fazer: reenvia até alguém confirmar. Na conexão nova, a mensagem reenviada ainda tem o número que o programa espera. Ele olha, acha que é novidade e processa de novo. O autor conta ainda que o código tem um caminho para mensagem já processada, mas esse caminho só registra no log que vai reenviar a confirmação. E a janela de perigo, que normalmente é curtinha, cresce quando o programa do outro lado demora para ler a entrada, porque aí a escrita no terminal fica travada esperando."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas olha, minha primeira reação é: isso é bug de implementação, não de arquitetura. Coloca um sistema de mensagens decente no meio, um Kafka, que hoje em dia tem exactly-once, e acabou. A mensagem é entregue exatamente uma vez e ninguém precisa pensar nisso."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Beleza. E quando a rede cair? Antes de responder, me diz uma coisa: quem decide que a mensagem foi entregue? O remetente sabe disso como?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Pela confirmação. Ele manda, o outro lado responde que recebeu."
+    },
+    {
+      "persona": "rafael",
+      "texto": "E se a confirmação não chega, o remetente tem duas opções. Quais?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Reenviar ou desistir."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Pois é. Se ele desiste, você tem a garantia de no máximo uma vez: a mensagem pode se perder, mas nunca chega duplicada. Se ele reenvia até ouvir a confirmação, você tem ao menos uma vez: não se perde, mas pode chegar repetida. Repara que o remetente não tem como saber se o que se perdeu foi a mensagem ou a confirmação. Do lado dele, as duas coisas são o mesmo silêncio."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o plugin da AWS escolheu ao menos uma vez."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Escolheu, e escolheu certo para um terminal. Ninguém quer que metade do que você colou suma. O erro está no outro lado, que recebe a repetição e não percebe. Agora, o Kafka. A documentação de design do Kafka tem uma seção chamada Message Delivery Semantics que define essas mesmas três garantias. E ela mostra que, no consumidor, a escolha é a ordem de duas coisas. Se você grava a posição de leitura e depois processa, e cai no meio, a mensagem fica para trás: no máximo uma vez. Se processa e depois grava a posição, e cai no meio, você relê e processa de novo: ao menos uma vez."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. É exatamente o bug da AWS. Processar o texto e depois avançar o número é o mesmo que processar a mensagem e depois gravar a posição."
+    },
+    {
+      "persona": "rafael",
+      "texto": "É o mesmo desenho. E a própria documentação diz que o comportamento padrão do Kafka é ao menos uma vez. Não tem como escapar da escolha, só de esconder ela."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas e o exactly-once? Eu juro que li isso."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Leu, e ele existe, mas com um contorno bem desenhado. São duas peças. A primeira é o producer idempotente. O broker dá um identificador para o producer, e cada mensagem vai com um número de sequência. Se o producer reenvia porque não ouviu a confirmação, o broker vê que aquele número daquele producer já foi gravado e não grava de novo. Percebe que é o que faltou no caso da AWS? O número de sequência estava lá. Faltou usar para descartar a repetição."
+    },
+    {
+      "persona": "davi",
+      "texto": "Nossa. Tinha o número na mão."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Tinha. A segunda peça são as transações, que vieram com a proposta chamada KIP noventa e oito, Exactly Once Delivery and Transactional Messaging. Com elas, quem lê de um tópico, processa e grava em outro tópico consegue gravar a saída e a posição de leitura juntas, na mesma transação. Ou vai tudo, ou não vai nada."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então resolveu."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Resolveu para um caso: ler, processar e gravar dentro do Kafka. Agora me diz: o seu consumidor só grava em outro tópico? Ou ele manda e-mail, chama uma API de pagamento, grava num banco?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Quase sempre grava num banco. E às vezes manda notificação para o cliente."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Então a transação do Kafka não alcança o seu banco nem o e-mail. A documentação fala disso: para um destino fora do Kafka, ele precisa cooperar, e o jeito sugerido é gravar a posição de leitura junto com a saída, no próprio destino. E tem mais um detalhe, que a KIP noventa e oito deixa claro: a deduplicação do producer idempotente vale por sessão. Se o producer reinicia sem um identificador transacional, ele volta com outro identificador e o broker não reconhece as repetições antigas."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então quem me vendeu exactly-once ponta a ponta exagerou."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Quem vende assim exagera, sim. Na minha opinião, o nome mais honesto seria algo como effectively-once: a mensagem pode até ser processada mais de uma vez, mas o efeito final aparece uma vez só. O Martin Kleppmann, no Designing Data-Intensive Applications, vai por esse caminho no capítulo onze, na parte de tolerância a falhas em processamento de fluxos. Fora do processador, o que evita o efeito em dobro é um commit atômico de tudo junto ou idempotência."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá. Idempotência. Eu sei a definição de faculdade: fazer duas vezes dá o mesmo resultado que fazer uma. Mas como eu faço um consumidor assim na prática?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Vamos montar com um caso do seu mundo. Imagine um consumidor que recebe a mensagem entrega realizada e cobra a taxa de entrega do cliente. A mensagem chega duas vezes. Que tem que acontecer?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Cobrar uma vez só. Então eu guardo uma tabela com os identificadores de mensagem já processados, e antes de cobrar eu olho lá."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Bom começo. E quando a rede cair? Melhor: quando o processo cair. Você olha a tabela, não acha, cobra, e morre antes de gravar o identificador na tabela."
+    },
+    {
+      "persona": "davi",
+      "texto": "Volta tudo, a mensagem chega de novo, a tabela não tem nada, e eu cobro de novo. Caramba, é o bug da AWS outra vez.",
+      "estilo": "rindo, frustrado"
+    },
+    {
+      "persona": "rafael",
+      "texto": "É o bug da AWS em toda parte. A regra que resolve é esta: a marca de já processei e o efeito têm que ser gravados juntos, na mesma transação do mesmo banco. No livro, o Kleppmann descreve gravar, junto com o valor, a posição da mensagem que gerou aquele valor, para conferir depois se aquela atualização já foi aplicada. E o Malcolm Featonby, no artigo Making retries safe with idempotent APIs, da Amazon Builders' Library, diz a mesma coisa para APIs: o token de idempotência e a mudança vão na mesma transação."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. Se a cobrança e o identificador estão na mesma transação, ou existem os dois, ou não existe nenhum."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Exato. E repara que isso pede que o destino tenha transação. Se o efeito é um e-mail ou uma chamada para outra empresa, você não consegue gravar junto. Aí você precisa que o outro lado também aceite uma chave, ou aceita que, de vez em quando, sai um e-mail duplicado."
+    },
+    {
+      "persona": "davi",
+      "texto": "E qual é a chave? O identificador que o broker dá para a mensagem?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Pergunta boa, e é onde muita gente erra. Se quem publica reenvia a mesma intenção como uma mensagem nova, o identificador muda e a sua proteção não vê nada. A chave boa vem do negócio: a cobrança da entrega tal. No capítulo doze, o Kleppmann defende levar um identificador da operação desde o cliente até o banco, porque deduplicar só numa camada do meio não protege a ponta. É o tal argumento de ponta a ponta."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí. O Featonby falava de API, né? Isso vale para fila?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "O artigo dele é sobre APIs, não sobre filas. Mas eu acho que duas ideias dele servem muito bem para o consumidor. Uma é responder de forma equivalente quando a repetição chega: quem repetiu o pedido recebe o mesmo resultado da primeira vez, e não um erro dizendo que já foi feito. A outra é o que fazer quando chega o mesmo identificador com outros parâmetros. O mesmo token, só que cobrando um valor diferente."
+    },
+    {
+      "persona": "davi",
+      "texto": "Aí eu ignoro, porque já processei."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Esse é o perigo. O artigo defende recusar. Mesmo identificador com intenção diferente é sinal de erro de quem chamou, e engolir isso em silêncio esconde o problema."
+    },
+    {
+      "persona": "davi",
+      "texto": "Beleza, duplicata eu já sei tratar. E a ordem? No caso da AWS, o número de sequência também servia para isso, né?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Servia, e esse é o ponto bonito. O mesmo número que garante a ordem do fluxo do terminal poderia descartar a repetição. Agora, primeira pergunta: quando a ordem importa? Imagine as mensagens saiu para entrega e entregue, do mesmo pacote. Se o consumidor processa entregue primeiro e saiu para entrega depois, qual é o status final?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Saiu para entrega. O pacote já chegou e o sistema diz que está na rua."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Pois é. Agora, mensagens de pacotes diferentes, a ordem entre elas importa?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Não. O pacote A e o pacote B não têm nada a ver um com o outro."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Então você não precisa de ordem global, só de ordem por pacote. E é isso que um log particionado oferece. No Kafka, mensagens com a mesma chave vão para a mesma partição, e a ordem é garantida só dentro da partição. Cada partição é lida por um único consumidor do grupo, na ordem em que foi gravada. Se a chave é o identificador do pacote, os eventos de cada pacote saem em ordem."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se eu usar uma fila tradicional, com vários consumidores pegando mensagens?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Aí a ordem escapa. O Kleppmann mostra no capítulo onze que, numa fila com balanceamento de carga, se um consumidor cai e a mensagem dele é reentregue para outro, ela é processada depois de mensagens que vieram atrás dela. A reentrega, que é o que dá o ao menos uma vez, é a mesma coisa que bagunça a ordem."
+    },
+    {
+      "persona": "davi",
+      "texto": "Nossa. E no producer, a ordem pode quebrar também?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Pode. A documentação da configuração max.in.flight.requests.per.connection fala disso. Se o producer manda várias requisições sem esperar resposta e uma falha e é reenviada, sem idempotência ela pode ser gravada depois da seguinte, e os lotes trocam de lugar. Com o producer idempotente, o número de sequência evita essa inversão."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então é só colocar uma partição e pronto, tudo em ordem."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Uma partição te dá ordem total e tira o paralelismo, porque só um consumidor do grupo lê. Você trocou vazão por uma garantia que nem precisava. E escolher a chave também tem custo. Se meia dúzia de chaves concentram quase todo o volume, as partições delas ficam carregadas e as outras ficam à toa. E, para ser justo, mesmo com a chave certa, a repetição continua existindo, então o consumidor ainda precisa ser idempotente."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se eu não confiar na ordem e tratar isso no consumidor?"
+    },
+    {
+      "persona": "rafael",
+      "texto": "Também é um caminho. Cada evento leva um número de versão do pacote, e o consumidor ignora qualquer versão menor do que a que já está gravada. Você ganha independência da infraestrutura e paga em código e em estado guardado por chave. Não tem resposta grátis."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu resumir com as minhas palavras, para ver se eu pego tudo. Existem três garantias. No máximo uma vez: perde, mas não duplica. Ao menos uma vez: não perde, mas pode repetir, e é o padrão do Kafka. Exatamente uma vez, na prática, é o efeito aparecer uma vez só, e o Kafka entrega isso dentro dele, com producer idempotente e transações. Fora dele, quem garante sou eu."
+    },
+    {
+      "persona": "davi",
+      "texto": "Para garantir, meu consumidor precisa ser idempotente: uma chave que vem do negócio, gravada na mesma transação que o efeito, com resposta equivalente na repetição e recusa quando a mesma chave vem com outra intenção. E a ordem: primeiro eu pergunto se ela importa, e para qual entidade. Se importa por pacote, a chave de partição é o pacote. Ordem global quase nunca vale o que custa. E o caso da AWS mostra tudo junto: tinha número de sequência, tinha reenvio, só faltou gravar o avanço junto com o processamento."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Resumo melhor que o meu. Eu só acrescento que nenhum desses caminhos faz a falha sumir. Eles só decidem, antes, o que acontece quando ela vem."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos ao desafio. Escolha um consumidor de mensagens do seu sistema e descreva o que acontece se a mesma mensagem chegar duas vezes. Proponha a chave de idempotência e diga onde ela fica gravada. Diga também se a ordem dessas mensagens importa e qual chave de partição a preservaria. E se você ainda não trabalha na área, abra o arquivo votos barra src barra votos ponto js no repositório do Pebacast, compare as funções registrar e guardarRecado e diga o que acontece com cada uma se o mesmo pedido chegar duas vezes."
+    },
+    {
+      "persona": "davi",
+      "texto": "Rafael, muito obrigado por mais essa conversa. Agora eu sei que aquele exactly-once tem letra miúda."
+    },
+    {
+      "persona": "rafael",
+      "texto": "Eu que agradeço, Davi. E para você que ouviu: a mensagem vai chegar duas vezes. Decida hoje o que acontece quando chegar."
+    },
+    {
+      "persona": "davi",
+      "texto": "O próximo episódio da saga Sistemas é sobre transações distribuídas e sagas, para quando o efeito precisa acontecer em vários serviços ao mesmo tempo. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Este foi o Pebacast. Até a próxima!"
+    }
+  ],
+  "desafio": "Escolha um consumidor de mensagens do seu sistema e descreva o que acontece se a mesma mensagem chegar duas vezes. Proponha a chave de idempotência e diga onde ela fica gravada. Diga também se a ordem dessas mensagens importa e qual chave de partição a preservaria.",
+  "desafio_iniciante": "Abra votos/src/votos.js no repositório do Pebacast, github.com/lucas-jdev/pebacast, e compare as funções registrar e guardarRecado: diga o que acontece com cada uma se o mesmo pedido chegar duas vezes e proponha uma chave de idempotência para o recado.",
+  "fontes": [
+    "Designing Data-Intensive Applications, Martin Kleppmann, caps. 11 e 12",
+    "Apache Kafka Documentation: Design, Apache Software Foundation, seções Message Delivery Semantics, Using Transactions e Load balancing",
+    "Apache Kafka Documentation: Producer Configs, Apache Software Foundation, max.in.flight.requests.per.connection e enable.idempotence",
+    "KIP-98: Exactly Once Delivery and Transactional Messaging, Apache Kafka",
+    "Making retries safe with idempotent APIs, Malcolm Featonby, Amazon Builders' Library"
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "aprovado": true,
+  "roteiro_sha256": "12e04c6e6ad265b2c7486171735579038e36c6519785fef344146dad77d9798b",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Este é o oitavo episódio da saga Sistemas",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/sistemas.yaml (si-008 é o oitavo)"
+    },
+    {
+      "fala": 1,
+      "afirmacao": "uma tarefa que rodava três ou quatro vezes porque um servidor achava que o prazo da outra já tinha vencido",
+      "veredito": "correta",
+      "fonte": "episodios/si-007/roteiro.json, falas 5 e 7"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "É a issue seiscentos e noventa e seis do repositório aws barra amazon-ssm-agent, no GitHub, aberta no dia vinte e nove de dezembro de dois mil e vinte e seis",
+      "veredito": "correta",
+      "fonte": "https://github.com/aws/amazon-ssm-agent/issues/696"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "a AWS tem o Session Manager, que deixa você abrir um terminal numa máquina da nuvem sem SSH. Do seu lado roda um plugin, e dentro da máquina roda um programa da AWS que recebe o que você digita e entrega para o shell",
+      "veredito": "correta",
+      "fonte": "Documentação do AWS Systems Manager Session Manager; https://github.com/aws/amazon-ssm-agent/issues/696"
+    },
+    {
+      "fala": 4,
+      "afirmacao": "a entrada da sessão é processada duas vezes quando o canal de dados cai antes do envio da confirmação de recebimento",
+      "veredito": "correta",
+      "fonte": "https://github.com/aws/amazon-ssm-agent/issues/696"
+    },
+    {
+      "fala": 4,
+      "afirmacao": "Você cola um texto, e ele aparece duplicado. Pior, um comando pode rodar duas vezes",
+      "veredito": "correta",
+      "fonte": "https://github.com/aws/amazon-ssm-agent/issues/696 (seção Impact)"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "Ele montou um teste de verdade numa instância EC2. Colou vinte mil linhas numeradas no terminal e, no meio, derrubou a conexão de propósito",
+      "veredito": "correta",
+      "fonte": "https://github.com/aws/amazon-ssm-agent/issues/696 (reprodução com Amazon Linux 2023 e ss -K)"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "Sem derrubar, deu vinte mil linhas nas três rodadas. Derrubando, em quatro rodadas, deu vinte mil trezentos e quarenta em três delas e vinte mil duzentos e cinquenta e cinco na outra",
+      "veredito": "correta",
+      "fonte": "https://github.com/aws/amazon-ssm-agent/issues/696"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "As linhas extras eram três ou quatro cópias de uma mesma mensagem de um kilobyte",
+      "veredito": "correta",
+      "fonte": "https://github.com/aws/amazon-ssm-agent/issues/696"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "o programa confere se aquele é o número que ele espera, entrega o texto para o terminal, manda a confirmação e só depois avança o número esperado",
+      "veredito": "correta",
+      "fonte": "https://github.com/aws/amazon-ssm-agent/issues/696 (handleStreamDataMessage)"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "Na conexão nova, a mensagem reenviada ainda tem o número que o programa espera. Ele olha, acha que é novidade e processa de novo",
+      "veredito": "correta",
+      "fonte": "https://github.com/aws/amazon-ssm-agent/issues/696"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "o código tem um caminho para mensagem já processada, mas esse caminho só registra no log que vai reenviar a confirmação",
+      "veredito": "correta",
+      "fonte": "https://github.com/aws/amazon-ssm-agent/issues/696"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "a janela de perigo, que normalmente é curtinha, cresce quando o programa do outro lado demora para ler a entrada, porque aí a escrita no terminal fica travada esperando",
+      "veredito": "correta",
+      "fonte": "https://github.com/aws/amazon-ssm-agent/issues/696"
+    },
+    {
+      "fala": 15,
+      "afirmacao": "Se ele desiste, você tem a garantia de no máximo uma vez: a mensagem pode se perder, mas nunca chega duplicada. Se ele reenvia até ouvir a confirmação, você tem ao menos uma vez: não se perde, mas pode chegar repetida",
+      "veredito": "correta",
+      "fonte": "Apache Kafka Documentation: Design, Message Delivery Semantics"
+    },
+    {
+      "fala": 15,
+      "afirmacao": "o remetente não tem como saber se o que se perdeu foi a mensagem ou a confirmação",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado; DDIA cap. 8 (rede não confiável)"
+    },
+    {
+      "fala": 17,
+      "afirmacao": "A documentação de design do Kafka tem uma seção chamada Message Delivery Semantics que define essas mesmas três garantias",
+      "veredito": "correta",
+      "fonte": "Apache Kafka Documentation: Design, Message Delivery Semantics"
+    },
+    {
+      "fala": 17,
+      "afirmacao": "Se você grava a posição de leitura e depois processa, e cai no meio, a mensagem fica para trás: no máximo uma vez. Se processa e depois grava a posição, e cai no meio, você relê e processa de novo: ao menos uma vez",
+      "veredito": "correta",
+      "fonte": "Apache Kafka Documentation: Design, Message Delivery Semantics"
+    },
+    {
+      "fala": 19,
+      "afirmacao": "a própria documentação diz que o comportamento padrão do Kafka é ao menos uma vez",
+      "veredito": "correta",
+      "fonte": "Apache Kafka Documentation: Design, Message Delivery Semantics ('Kafka guarantees at-least-once delivery by default')"
+    },
+    {
+      "fala": 21,
+      "afirmacao": "O broker dá um identificador para o producer, e cada mensagem vai com um número de sequência. Se o producer reenvia porque não ouviu a confirmação, o broker vê que aquele número daquele producer já foi gravado e não grava de novo",
+      "veredito": "correta",
+      "fonte": "Apache Kafka Documentation: Design, Message Delivery Semantics; KIP-98"
+    },
+    {
+      "fala": 23,
+      "afirmacao": "A segunda peça são as transações, que vieram com a proposta chamada KIP noventa e oito, Exactly Once Delivery and Transactional Messaging",
+      "veredito": "correta",
+      "fonte": "KIP-98"
+    },
+    {
+      "fala": 23,
+      "afirmacao": "quem lê de um tópico, processa e grava em outro tópico consegue gravar a saída e a posição de leitura juntas, na mesma transação",
+      "veredito": "correta",
+      "fonte": "Apache Kafka Documentation: Design, Message Delivery Semantics, Using Transactions; KIP-98"
+    },
+    {
+      "fala": 27,
+      "afirmacao": "para um destino fora do Kafka, ele precisa cooperar, e o jeito sugerido é gravar a posição de leitura junto com a saída, no próprio destino",
+      "veredito": "correta",
+      "fonte": "Apache Kafka Documentation: Design, Message Delivery Semantics"
+    },
+    {
+      "fala": 27,
+      "afirmacao": "a deduplicação do producer idempotente vale por sessão. Se o producer reinicia sem um identificador transacional, ele volta com outro identificador e o broker não reconhece as repetições antigas",
+      "veredito": "correta",
+      "fonte": "KIP-98"
+    },
+    {
+      "fala": 29,
+      "afirmacao": "O Martin Kleppmann, no Designing Data-Intensive Applications, vai por esse caminho no capítulo onze, na parte de tolerância a falhas em processamento de fluxos",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications (Kleppmann), cap. 11; notas do currículo sistemas.yaml si-008 ('effectively-once')"
+    },
+    {
+      "fala": 29,
+      "afirmacao": "Fora do processador, o que evita o efeito em dobro é um commit atômico de tudo junto ou idempotência",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications (Kleppmann), cap. 11; notas do currículo sistemas.yaml si-008"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "fazer duas vezes dá o mesmo resultado que fazer uma",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado; DDIA cap. 11, Idempotence"
+    },
+    {
+      "fala": 35,
+      "afirmacao": "o Kleppmann descreve gravar, junto com o valor, a posição da mensagem que gerou aquele valor, para conferir depois se aquela atualização já foi aplicada",
+      "veredito": "correta",
+      "fonte": "Designing Data-Intensive Applications (Kleppmann), cap. 11; notas do currículo sistemas.yaml si-008"
+    },
+    {
+      "fala": 35,
+      "afirmacao": "o Malcolm Featonby, no artigo Making retries safe with idempotent APIs, da Amazon Builders' Library, diz a mesma coisa para APIs: o token de idempotência e a mudança vão na mesma transação",
+      "veredito": "correta",
+      "fonte": "Featonby, Making retries safe with idempotent APIs, Reducing client complexity; notas do currículo"
+    },
+    {
+      "fala": 39,
+      "afirmacao": "No capítulo doze, o Kleppmann defende levar um identificador da operação desde o cliente até o banco, porque deduplicar só numa camada do meio não protege a ponta",
+      "veredito": "correta",
+      "fonte": "DDIA cap. 12, The End-to-End Argument for Databases"
+    },
+    {
+      "fala": 41,
+      "afirmacao": "O artigo dele é sobre APIs, não sobre filas",
+      "veredito": "correta",
+      "fonte": "Featonby, Amazon Builders' Library"
+    },
+    {
+      "fala": 41,
+      "afirmacao": "Uma é responder de forma equivalente quando a repetição chega: quem repetiu o pedido recebe o mesmo resultado da primeira vez, e não um erro dizendo que já foi feito",
+      "veredito": "correta",
+      "fonte": "Featonby, Retries and semantic equivalence"
+    },
+    {
+      "fala": 43,
+      "afirmacao": "O artigo defende recusar. Mesmo identificador com intenção diferente é sinal de erro de quem chamou",
+      "veredito": "correta",
+      "fonte": "Featonby, Same client request ID, different intent"
+    },
+    {
+      "fala": 45,
+      "afirmacao": "O mesmo número que garante a ordem do fluxo do terminal poderia descartar a repetição",
+      "veredito": "correta",
+      "fonte": "https://github.com/aws/amazon-ssm-agent/issues/696; noticia.json"
+    },
+    {
+      "fala": 49,
+      "afirmacao": "No Kafka, mensagens com a mesma chave vão para a mesma partição, e a ordem é garantida só dentro da partição. Cada partição é lida por um único consumidor do grupo, na ordem em que foi gravada",
+      "veredito": "correta",
+      "fonte": "Apache Kafka Documentation: Design, Load balancing e Consumer Position; DDIA cap. 11, Partitioned Logs"
+    },
+    {
+      "fala": 51,
+      "afirmacao": "numa fila com balanceamento de carga, se um consumidor cai e a mensagem dele é reentregue para outro, ela é processada depois de mensagens que vieram atrás dela",
+      "veredito": "correta",
+      "fonte": "DDIA cap. 11, Messaging Systems (Acknowledgments and redelivery)"
+    },
+    {
+      "fala": 53,
+      "afirmacao": "Se o producer manda várias requisições sem esperar resposta e uma falha e é reenviada, sem idempotência ela pode ser gravada depois da seguinte, e os lotes trocam de lugar. Com o producer idempotente, o número de sequência evita essa inversão",
+      "veredito": "correta",
+      "fonte": "Apache Kafka Documentation: Producer Configs, max.in.flight.requests.per.connection e enable.idempotence"
+    },
+    {
+      "fala": 55,
+      "afirmacao": "Uma partição te dá ordem total e tira o paralelismo, porque só um consumidor do grupo lê",
+      "veredito": "correta",
+      "fonte": "Apache Kafka Documentation: Design; DDIA cap. 11"
+    },
+    {
+      "fala": 55,
+      "afirmacao": "Se meia dúzia de chaves concentram quase todo o volume, as partições delas ficam carregadas e as outras ficam à toa",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado (hot keys / skew); DDIA cap. 6"
+    },
+    {
+      "fala": 57,
+      "afirmacao": "Cada evento leva um número de versão do pacote, e o consumidor ignora qualquer versão menor do que a que já está gravada",
+      "veredito": "correta",
+      "fonte": "Conhecimento consolidado"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "Ao menos uma vez: não perde, mas pode repetir, e é o padrão do Kafka. Exatamente uma vez, na prática, é o efeito aparecer uma vez só, e o Kafka entrega isso dentro dele, com producer idempotente e transações",
+      "veredito": "correta",
+      "fonte": "Apache Kafka Documentation: Design, Message Delivery Semantics; KIP-98; DDIA cap. 11"
+    },
+    {
+      "fala": 59,
+      "afirmacao": "tinha número de sequência, tinha reenvio, só faltou gravar o avanço junto com o processamento",
+      "veredito": "correta",
+      "fonte": "https://github.com/aws/amazon-ssm-agent/issues/696 (o contador só avança depois do envio da confirmação)"
+    },
+    {
+      "fala": 61,
+      "afirmacao": "abra o arquivo votos barra src barra votos ponto js no repositório do Pebacast, compare as funções registrar e guardarRecado",
+      "veredito": "correta",
+      "fonte": "votos/src/votos.js no main de github.com/lucas-jdev/pebacast (público): registrar faz upsert por (episodio, visitante), idempotente; guardarRecado faz INSERT simples, duplica. Dá para fazer só lendo o código aberto"
+    },
+    {
+      "fala": 64,
+      "afirmacao": "O próximo episódio da saga Sistemas é sobre transações distribuídas e sagas",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/sistemas.yaml, si-009"
+    }
+  ]
+}
