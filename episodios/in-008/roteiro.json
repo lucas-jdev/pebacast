@@ -1,0 +1,330 @@
+{
+  "episodio": "in-008",
+  "falas": [
+    {
+      "persona": "davi",
+      "texto": "Bom dia, boa tarde, boa noite, você que começou o ano devendo um relatório pra alguém! Bem-vindo ao Pebacast, o podcast pra quem quer entender arquitetura de verdade. Antes de tudo, o aviso: Este episódio foi gerado por inteligência artificial, com fontes escolhidas à mão e afirmações revisadas por uma segunda IA. Hoje o tema é o que fazer depois que o incêndio apaga: o postmortem sem culpados."
+    },
+    {
+      "persona": "davi",
+      "texto": "Este é o oitavo episódio da saga Infraestrutura. No último, a gente falou de incidente, de quem comanda quando tudo pega fogo e de separar comando, operação e comunicação. Hoje é o dia seguinte. E quem segue comigo é o Jorge, que começou passando cabo num datacenter de universidade e hoje lidera o time de plataforma de um marketplace. Jorge, bem-vindo de volta!"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Obrigado, Davi. Oi, você que está ouvindo. Hoje é o assunto que separa o time que aprende com o incidente do time que só sobrevive a ele."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos ao caso real. É um pull request no GitHub, publicado no dia trinta de dezembro, no repositório do Aletheia ProofOS, um projeto aberto que serve pra manter registros de instituições verificáveis depois do fato. O pull request traz o postmortem público de uma queda que durou de vinte e sete a vinte e nove de dezembro."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E o que caiu?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Tudo. A demonstração pública, o site de uma clínica jurídica e uma instância dedicada a uma avaliação independente. Três aplicações separadas, fora do ar ao mesmo tempo. E no meio de um período de avaliação, em que a demonstração era a principal prova do projeto."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E a causa?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Essa é a parte que me pegou. O provedor de hospedagem congelou todos os projetos da conta porque o saldo ficou negativo. Negativo em dez dólares e três centavos.",
+      "estilo": "incrédulo"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Dez dólares derrubando três sistemas por quase três dias. O próprio documento diz que o tamanho do gatilho e o tamanho do efeito ficaram fora de proporção."
+    },
+    {
+      "persona": "davi",
+      "texto": "Pois é. O fundador pagou uma recarga no dia vinte e nove, no fim da tarde, e à noite estava tudo de volta, conferido aplicação por aplicação. No dia seguinte o plano renovou sozinho, no automático."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E tem uma frase no começo do documento que é o motivo de eu gostar desse caso. Ele diz que é sem culpados na forma: nomeia sistemas, estados e decisões, e não a falha de alguém."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas peraí. Eu vou ser sincero, porque é o que eu pensei na hora. Isso não é meio bonito demais? O saldo ficou negativo porque alguém não pagou. Tem uma pessoa ali. Se eu fosse o chefe, eu ia querer saber quem deixou o saldo zerar, colocar essa pessoa como responsável oficial pelo pagamento e deixar claro que, se acontecer de novo, tem consequência. E aí escreve uma lista de ações: melhorar o monitoramento, tomar mais cuidado com a conta. Pronto. Isso é responsabilidade, não é?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "É uma proposta honesta, e é o que a maioria das empresas faz. Vamos testar. Você acha a pessoa. Digamos que é o fundador. E agora, o que muda no sistema?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Ah, ele vai prestar mais atenção na conta."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E na próxima vez que ele estiver de férias, doente, ou ocupado com a avaliação, quem presta atenção?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Ninguém. Volta a depender dele lembrar."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Então a causa continua lá. Você mudou o humor de uma pessoa, não o sistema. O livro Site Reliability Engineering, de Betsy Beyer, Chris Jones, Jennifer Petoff e Niall Richard Murphy, tem um capítulo inteiro sobre a cultura de postmortem. E a ideia central ali é que um postmortem sem culpados procura as causas que contribuíram para o incidente sem acusar nenhuma pessoa nem nenhum time. Parte do princípio de que cada um agiu com boa intenção, com a informação que tinha naquela hora."
+    },
+    {
+      "persona": "davi",
+      "texto": "Mas isso não é passar a mão na cabeça?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Vamos chegar lá. Antes, uma pergunta. Quando alguém sabe que o postmortem vai terminar com um nome e uma punição, o que essa pessoa faz na próxima vez que errar?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Esconde. Ou conta só metade.",
+      "estilo": "mais devagar"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Exatamente o que o capítulo aponta: a culpa faz as pessoas esconderem problemas. E aí a organização fica cega justamente onde mais precisa enxergar. O livro tem um jeito de dizer isso que eu gosto, e vou dizer com as minhas palavras: você não conserta pessoas, mas conserta sistemas e processos. Então, quando alguém tomou uma decisão com informação errada ou incompleta, a pergunta útil é por que o sistema deixou essa pessoa com aquela informação."
+    },
+    {
+      "persona": "davi",
+      "texto": "Peraí, deixa eu ver se eu entendi. No caso do Aletheia, a pergunta não é quem não pagou. É por que um saldo de dez dólares conseguiu derrubar tudo sem ninguém perceber antes."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Isso. E olha o que o documento responde. Primeiro: uma conta só carrega as três aplicações, então um único estado de cobrança congelou todas de uma vez. Segundo: não existia um caminho alternativo. A página de aviso que eles publicaram durante a queda explica o que aconteceu, mas não serve a demonstração. Terceiro: a plataforma mandou avisos antes do congelamento, e a prática da época tratava aviso como algo que não pedia ação. E quarto, que é o mais honesto: a restauração dependeu de o fundador pagar do próprio bolso."
+    },
+    {
+      "persona": "davi",
+      "texto": "O documento diz isso? Que ele era um ponto único de falha?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Diz que era uma dependência de uma pessoa só, do mesmo tipo que a dependência de uma conta só. E que estava registrando isso em vez de suavizar. Repara: a pessoa está no texto. O que não está é o julgamento. O documento não diz que o fundador esqueceu de pagar. Diz que o estado da conta dava pra saber antes e que ninguém vigiava de um jeito que gerasse ação."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, isso muda a frase. Mas continua sendo o fundador, né?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Continua. E é aqui que entra a segunda ideia do episódio: responsabilização não é culpa. John Allspaw, num texto de dois mil e doze no blog de engenharia da Etsy, chamado Blameless PostMortems and a Just Culture, fala de uma cultura justa, que equilibra segurança e responsabilização. E ele é claro num ponto: quem errou não fica livre da responsabilidade."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ué. Então tem consequência?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Tem, mas a consequência é outra. Na visão dele, a pessoa responde pelo que fez contando em detalhe o que fez, o que viu, o que esperava que acontecesse. E ajudando a empresa a ficar mais segura depois. A responsabilidade é pelo relato e pela melhoria, não pelo castigo."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então, pra mim, a diferença é essa: culpa olha pra trás e pergunta quem. Responsabilização olha pra frente e pergunta quem vai contar o que aconteceu e quem vai cuidar de que não se repita."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Gostei da sua versão. E tem uma coisa que costuma confundir: sem culpados não quer dizer anônimo. Os exemplos de postmortem dos livros do Google nomeiam donos de ações e quem fez o quê na linha do tempo. O que some é o dedo apontado, não o nome."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, e como é que isso aparece na escrita? Porque dá pra escrever um texto cheio de culpa sem usar a palavra culpa."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Dá, e o The Site Reliability Workbook, de Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara e Stephen Thorne, mostra isso muito bem. O capítulo dez traz um caso real, com os nomes trocados, e dois postmortems do mesmo incidente: um ruim e um bom. No ruim, ele aponta coisas como ficar apontando o dedo, que eles chamam de counterproductive finger pointing, e linguagem carregada, dramática, que eles chamam de animated language."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tipo escrever que alguém cometeu um erro grosseiro."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Tipo isso. O bom fala do quê, e não de quem. Procura as lacunas no projeto do sistema, dá contexto pra quem não estava lá, explica os termos, traz números e é publicado rápido, enquanto a memória ainda está fresca."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o do Aletheia faz isso?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Na parte das causas, faz bem. Tem impacto de cada aplicação, linha do tempo com horário, o gatilho separado das condições que transformaram um detalhe de cobrança numa queda total. E tem até uma seção do que deu certo: eles avisaram publicamente durante a queda, em vez de deixar um link morto, e conferiram cada aplicação na volta, em vez de confiar que o provedor destravar era prova de recuperação."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então o postmortem deles é nota dez."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Na análise, quase. Agora vamos pra terceira parte, que é onde a maioria dos postmortems morre. As ações. Me diz, Davi, o que você escreveu lá atrás, na sua proposta?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Melhorar o monitoramento e tomar mais cuidado com a conta.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Como é que você sabe, daqui a três meses, se o monitoramento melhorou?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Hum. Não sei. Eu ia achar que melhorou."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E quem ia melhorar?"
+    },
+    {
+      "persona": "davi",
+      "texto": "O time, acho."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E quando?"
+    },
+    {
+      "persona": "davi",
+      "texto": "Quando sobrasse tempo. Que é nunca.",
+      "estilo": "rindo, meio sem graça"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Pois é. O Workbook chama isso de características essenciais das ações que estão faltando. Uma ação boa tem um resultado verificável, não um melhorar. Tem prioridade, e as ações não têm todas a mesma prioridade. Tem um ticket onde ela é acompanhada. E inclui ações que previnem, não só as que apagam o fogo. E tem outro problema que ele nomeia, a falta de dono: um dono do postmortem e um dono para cada ação. Ação sem dono tende a não sair do papel."
+    },
+    {
+      "persona": "davi",
+      "texto": "E o Aletheia? As ações deles têm isso?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Aqui o caso fica interessante, porque ele é honesto até sobre o que não fez. São seis ações, cada uma com status. Três estão feitas: a página de aviso, o saldo recarregado com a volta conferida e o plano na renovação automática. Uma quarta é uma vigia agendada do crédito de outra conta do projeto, a do provedor de inteligência artificial. Ela existe, mas está bloqueada porque não consegue entrar no console pra ler o saldo. E o documento diz, com todas as letras, uma frase que eu vou traduzir: a vigia existe, mas ainda não está vigiando."
+    },
+    {
+      "persona": "davi",
+      "texto": "Essa frase é ótima. E dói.",
+      "estilo": "rindo"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Dói porque é o retrato de muita ação de postmortem por aí. Alguém cria o alerta, marca como feito, e o alerta nunca dispara porque não tem permissão, ou porque aponta pro lugar errado. A quinta ação é uma vigia da integração contínua, que funciona, mas o próprio texto reconhece que ela não cobre o estado da conta de hospedagem. Nenhuma vigia cobre."
+    },
+    {
+      "persona": "davi",
+      "texto": "E a sexta?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "A sexta é a que atacaria a causa de verdade: um segundo caminho pra servir a demonstração, em outro provedor ou outra conta, pra que o saldo de uma conta só não derrube tudo junto. Está como proposta, e o texto diz que nenhum trabalho começou."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então, peraí. A única ação que remove a dependência é a que não tem nada feito."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E o documento não esconde. Tem uma seção de limitações que diz que a hospedagem continua dependendo de um provedor e de uma conta só, e que, se a conta congelar de novo, tudo cai de novo. Eu acho isso muito mais útil do que um postmortem que promete que nunca mais vai acontecer. Mas repara no que falta pra essa ação virar mudança."
+    },
+    {
+      "persona": "davi",
+      "texto": "Dono, prioridade e ticket. No texto, nenhuma das ações diz quem cuida, e quase nenhuma diz onde está sendo acompanhada. Só a página de aviso aponta pra um pull request."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Isso. E é aí que entra uma parte do Workbook que eu acho a mais importante, a dos incentivos da organização. Não adianta o texto estar perfeito se a empresa não dá tempo nem reconhecimento pra fechar as ações. Ele fala em dar o exemplo e cobrar o comportamento sem culpa, em recompensar quem fecha as ações e em acompanhar o postmortem depois, inclusive olhando os incidentes que se repetem. E o Workbook atribui a Ben Treynor Sloss uma regra de que eu gosto: toda queda que afeta o usuário gera pelo menos um bug de prioridade zero ou um."
+    },
+    {
+      "persona": "davi",
+      "texto": "Ou seja, a ação entra na mesma fila do trabalho de verdade, e não numa lista que ninguém abre."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Exatamente. E o capítulo do livro de SRE completa com a revisão. A ideia é que nenhum postmortem fique sem revisão, porque um documento que ninguém lê e ninguém cobra é quase como se não tivesse sido escrito. A revisão confere se as causas fazem sentido e se as correções têm a prioridade certa."
+    },
+    {
+      "persona": "davi",
+      "texto": "Tá, mas agora eu vou fazer a pergunta chata. Isso tudo custa tempo. Reunião, documento, revisão, ticket. Vale escrever postmortem pra qualquer probleminha?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Não, e o livro concorda com você. A sugestão é combinar os critérios antes do incidente, e não no calor da hora. Coisas como queda ou piora visível ao usuário acima de um limite, perda de dados, quando o plantão precisou intervir, quando a resolução passou de um certo tempo ou quando o monitoramento falhou. E qualquer pessoa interessada pode pedir um postmortem."
+    },
+    {
+      "persona": "davi",
+      "texto": "O do Aletheia bate em pelo menos três desses. Teve queda visível, a resolução levou dias e o monitoramento não pegou."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Pois é. Agora os trade-offs de verdade, porque nenhum caminho é de graça. O caminho da culpa é rápido e dá uma sensação de justiça. Você tem um nome, uma conversa dura, e o assunto fecha na mesma semana. O custo vem depois: as pessoas param de contar o que viram, e o próximo incidente chega com menos informação. Quanto isso custa às três da manhã?",
+      "estilo": "com ironia leve"
+    },
+    {
+      "persona": "davi",
+      "texto": "Custa a investigação. Porque quem sabe o que aconteceu vai ficar calado."
+    },
+    {
+      "persona": "jorge",
+      "texto": "O caminho sem culpados pede mais trabalho e mais maturidade. Exige que a liderança segure a vontade de achar um culpado, e exige tempo de verdade pra escrever e revisar. E tem um risco que eu vejo muito: virar teatro. O time escreve um postmortem lindo, sem culpados, com vinte ações, e nenhuma sai do lugar. Aí você tem a pior combinação: gastou o tempo e não mudou o sistema."
+    },
+    {
+      "persona": "davi",
+      "texto": "E nas ações? Tem trade-off também?"
+    },
+    {
+      "persona": "jorge",
+      "texto": "Tem. Logo depois do incidente dá vontade de prometer tudo, o sistema inteiro refeito. Na minha experiência, ação por impulso costuma sair cara demais e acaba abandonada. Às vezes é melhor uma mitigação barata agora, como a renovação automática do Aletheia, e a ação estrutural, como o segundo caminho, com dono e prioridade de verdade, mesmo que demore. O que não dá é a ação estrutural ficar como proposta pra sempre."
+    },
+    {
+      "persona": "davi",
+      "texto": "Faz sentido. A renovação automática resolve o sintoma de hoje. O segundo caminho resolve a doença, mas custa uma segunda hospedagem, uma segunda coisa pra manter."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E isso vai aparecer na fatura. Então talvez a decisão certa seja aceitar o risco, desde que por escrito e de olhos abertos. Aceitar um risco é uma decisão legítima. Fingir que ele não existe é que não é."
+    },
+    {
+      "persona": "davi",
+      "texto": "Deixa eu resumir, pra ver se eu saio daqui sabendo escrever um. Primeiro, o postmortem olha pro sistema, não pra pessoa. A pergunta não é quem errou, é por que o sistema deixou o erro acontecer e crescer. Separa o gatilho, no caso os dez dólares, das condições que transformaram o gatilho em queda total: uma conta só, nenhum caminho alternativo, aviso que ninguém tratava e uma pessoa só pra resolver. Segundo, sem culpados não é sem responsabilidade. A pessoa continua no texto e responde contando o que aconteceu e ajudando a melhorar, não levando castigo. E não precisa ser anônimo. Terceiro, a ação só vale se tiver dono, prioridade, um resultado que dá pra conferir e um ticket, e se alguém revisar e cobrar. Senão vira a vigia que existe mas não vigia."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Resumo perfeito. Eu só acrescento que a cultura vem de cima. Se quem lidera pergunta quem foi na primeira reunião, nenhum modelo de documento salva."
+    },
+    {
+      "persona": "davi",
+      "texto": "Então vamos ao desafio. Pegue um incidente recente e escreva o postmortem em uma página: impacto, causas e gatilho, linha do tempo resumida e ações. Troque nomes por papéis e não culpe ninguém. Confira se cada ação tem dono, prioridade, um resultado verificável e um ticket para acompanhar."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E um detalhe: trocar nomes por papéis é uma regra do exercício, pra você treinar o olhar no sistema. Os livros não pedem anonimato."
+    },
+    {
+      "persona": "davi",
+      "texto": "E se você ainda não trabalha na área, abra o arquivo docs barra fluxo do episódio, no repositório aberto do Pebacast, imagine que a cota do Gemini acabou e o episódio ficou aguardando, e escreva o postmortem desse dia em uma página, com as causas no sistema e ações com dono, prioridade, resultado verificável e ticket."
+    },
+    {
+      "persona": "jorge",
+      "texto": "E leia de novo no dia seguinte, procurando qualquer frase que aponte o dedo. Sempre aparece uma."
+    },
+    {
+      "persona": "davi",
+      "texto": "Jorge, muito obrigado por mais essa conversa. Da próxima vez que eu escrever melhorar o monitoramento numa lista de ações, eu vou ouvir a sua voz perguntando quem e como a gente confere."
+    },
+    {
+      "persona": "jorge",
+      "texto": "Faça isso, Davi. E pra você que ouviu até aqui: que as suas vigias vigiem de verdade. Obrigado."
+    },
+    {
+      "persona": "davi",
+      "texto": "Esse foi o Pebacast. O próximo episódio da saga Infraestrutura é sobre release engineering, tratar o deploy como um processo, e não como um evento. Conta pra gente o que achou: o link para votar e deixar um recado está na descrição do episódio. Valeu por ouvir!"
+    }
+  ],
+  "desafio": "Pegue um incidente recente e escreva o postmortem em uma página: impacto, causas e gatilho, linha do tempo resumida e ações. Troque nomes por papéis e não culpe ninguém. Confira se cada ação tem dono, prioridade, um resultado verificável e um ticket para acompanhar.",
+  "desafio_iniciante": "No repositório do Pebacast, github.com/lucas-jdev/pebacast, abra docs/fluxo-do-episodio.md, imagine que a cota do Gemini acabou e o episódio ficou aguardando, e escreva o postmortem desse dia em uma página, com as causas no sistema e ações com dono, prioridade, resultado verificável e ticket.",
+  "fontes": [
+    "Site Reliability Engineering: How Google Runs Production Systems, Betsy Beyer, Chris Jones, Jennifer Petoff e Niall Richard Murphy, cap. 15: Google's Postmortem Philosophy, Collaborate and Share Knowledge, Introducing a Postmortem Culture, Conclusion and Ongoing Improvements; apêndice D: Example Postmortem",
+    "The Site Reliability Workbook: Practical Ways to Implement SRE, Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara e Stephen Thorne, cap. 10: Case Study, Bad Postmortem, Good Postmortem, Organizational Incentives, Tools and Templates",
+    "Blameless PostMortems and a Just Culture, John Allspaw, Etsy Code as Craft, 2012"
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "aprovado": false,
+  "roteiro_sha256": "1d0543f6a10f0a4483fab620c97103a3f8f812d0ce3b73c39c109e56e1d36c45",
+  "afirmacoes": [
+    {
+      "fala": 1,
+      "afirmacao": "Este é o oitavo episódio da saga Infraestrutura. No último, a gente falou de incidente, de quem comanda quando tudo pega fogo e de separar comando, operação e comunicação.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/infraestrutura.yaml, in-007 e in-008"
+    },
+    {
+      "fala": 3,
+      "afirmacao": "É um pull request no GitHub, publicado no dia trinta de dezembro, no repositório do Aletheia ProofOS, um projeto aberto que serve pra manter registros de instituições verificáveis depois do fato. O pull request traz o postmortem público de uma queda que durou de vinte e sete a vinte e nove de dezembro.",
+      "veredito": "correta",
+      "fonte": "Postmortem público, docs/assurance/POSTMORTEM_2026-12-27_HOSTING_OUTAGE.md, PR #415 de Demo-Adamolekun/aletheia-proofos-commons (commit 37f572a, 2026-12-30); README do repositório"
+    },
+    {
+      "fala": 5,
+      "afirmacao": "A demonstração pública, o site de uma clínica jurídica e uma instância dedicada a uma avaliação independente. Três aplicações separadas, fora do ar ao mesmo tempo. E no meio de um período de avaliação, em que a demonstração era a principal prova do projeto.",
+      "veredito": "correta",
+      "fonte": "Postmortem público, docs/assurance/POSTMORTEM_2026-12-27_HOSTING_OUTAGE.md, PR #415 de Demo-Adamolekun/aletheia-proofos-commons (commit 37f572a, 2026-12-30), seções Impact e Root cause"
+    },
+    {
+      "fala": 7,
+      "afirmacao": "O provedor de hospedagem congelou todos os projetos da conta porque o saldo ficou negativo. Negativo em dez dólares e três centavos.",
+      "veredito": "correta",
+      "fonte": "Postmortem público, docs/assurance/POSTMORTEM_2026-12-27_HOSTING_OUTAGE.md, PR #415 de Demo-Adamolekun/aletheia-proofos-commons (commit 37f572a, 2026-12-30), Summary e Timeline (−$10.03)"
+    },
+    {
+      "fala": 8,
+      "afirmacao": "Dez dólares derrubando três sistemas por quase três dias. O próprio documento diz que o tamanho do gatilho e o tamanho do efeito ficaram fora de proporção.",
+      "veredito": "correta",
+      "fonte": "Postmortem público, docs/assurance/POSTMORTEM_2026-12-27_HOSTING_OUTAGE.md, PR #415 de Demo-Adamolekun/aletheia-proofos-commons (commit 37f572a, 2026-12-30), What did not go well ('for the better part of three days'; 'out of proportion')"
+    },
+    {
+      "fala": 9,
+      "afirmacao": "O fundador pagou uma recarga no dia vinte e nove, no fim da tarde, e à noite estava tudo de volta, conferido aplicação por aplicação. No dia seguinte o plano renovou sozinho, no automático.",
+      "veredito": "correta",
+      "fonte": "Postmortem público, docs/assurance/POSTMORTEM_2026-12-27_HOSTING_OUTAGE.md, PR #415 de Demo-Adamolekun/aletheia-proofos-commons (commit 37f572a, 2026-12-30), Timeline (17:42 recarga, 21:13 republicação verificada, renovação em 2026-12-30)"
+    },
+    {
+      "fala": 10,
+      "afirmacao": "Ele diz que é sem culpados na forma: nomeia sistemas, estados e decisões, e não a falha de alguém.",
+      "veredito": "correta",
+      "fonte": "Postmortem público, docs/assurance/POSTMORTEM_2026-12-27_HOSTING_OUTAGE.md, PR #415 de Demo-Adamolekun/aletheia-proofos-commons (commit 37f572a, 2026-12-30), parágrafo inicial ('blameless in form: it names systems, states, and decisions, not fault')"
+    },
+    {
+      "fala": 16,
+      "afirmacao": "O livro Site Reliability Engineering, de Betsy Beyer, Chris Jones, Jennifer Petoff e Niall Richard Murphy, tem um capítulo inteiro sobre a cultura de postmortem. E a ideia central ali é que um postmortem sem culpados procura as causas que contribuíram para o incidente sem acusar nenhuma pessoa nem nenhum time. Parte do princípio de que cada um agiu com boa intenção, com a informação que tinha naquela hora.",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering, cap. 15 (Postmortem Culture: Learning from Failure), sre.google, Google's Postmortem Philosophy"
+    },
+    {
+      "fala": 20,
+      "afirmacao": "Exatamente o que o capítulo aponta: a culpa faz as pessoas esconderem problemas.",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering, cap. 15 (Postmortem Culture: Learning from Failure), sre.google"
+    },
+    {
+      "fala": 20,
+      "afirmacao": "você não conserta pessoas, mas conserta sistemas e processos. Então, quando alguém tomou uma decisão com informação errada ou incompleta, a pergunta útil é por que o sistema deixou essa pessoa com aquela informação.",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering, cap. 15 (Postmortem Culture: Learning from Failure), sre.google ('You can't \"fix\" people, but you can fix systems and processes'; razões sistemáticas da informação incompleta ou incorreta)"
+    },
+    {
+      "fala": 22,
+      "afirmacao": "Primeiro: uma conta só carrega as três aplicações, então um único estado de cobrança congelou todas de uma vez. Segundo: não existia um caminho alternativo. A página de aviso que eles publicaram durante a queda explica o que aconteceu, mas não serve a demonstração. Terceiro: a plataforma mandou avisos antes do congelamento, e a prática da época tratava aviso como algo que não pedia ação. E quarto, que é o mais honesto: a restauração dependeu de o fundador pagar do próprio bolso.",
+      "veredito": "correta",
+      "fonte": "Postmortem público, docs/assurance/POSTMORTEM_2026-12-27_HOSTING_OUTAGE.md, PR #415 de Demo-Adamolekun/aletheia-proofos-commons (commit 37f572a, 2026-12-30), Root cause, Detection e What did not go well"
+    },
+    {
+      "fala": 23,
+      "afirmacao": "Ele mesmo escreveu isso? Que ele era um ponto único de falha?",
+      "veredito": "imprecisa",
+      "correcao": "O documento fala do fundador na terceira pessoa ('the founder') e o commit do PR #415 é da conta 'Santa Barbara Legal Clinic'; não dá para confirmar que o fundador escreveu o texto. Troque a pergunta e a resposta (falas 23 e 24, 'Escreveu', 'Ele não escreveu') por algo como 'O documento diz isso?' / 'O documento registra que...', sem atribuir a autoria ao fundador.",
+      "fonte": "Commit 37f572a do PR #415 (autor: Santa Barbara Legal Clinic); texto do postmortem em terceira pessoa"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "Escreveu que era uma dependência de uma pessoa só, do mesmo tipo que a dependência de uma conta só. E que estava registrando isso em vez de suavizar.",
+      "veredito": "correta",
+      "fonte": "Postmortem público, docs/assurance/POSTMORTEM_2026-12-27_HOSTING_OUTAGE.md, PR #415 de Demo-Adamolekun/aletheia-proofos-commons (commit 37f572a, 2026-12-30), What did not go well ('a single-person dependency of the same kind as the single-account dependency, and it is recorded here rather than smoothed over')"
+    },
+    {
+      "fala": 24,
+      "afirmacao": "Ele não escreveu o fundador esqueceu de pagar. Escreveu que o estado da conta dava pra saber antes e que ninguém vigiava de um jeito que gerasse ação.",
+      "veredito": "imprecisa",
+      "correcao": "O conteúdo confere ('The account state was knowable before it became an outage; it was not being watched in a way that produced action'), mas a autoria não: diga 'O documento não diz que o fundador esqueceu de pagar. Diz que o estado da conta dava pra saber antes...'.",
+      "fonte": "Postmortem público, docs/assurance/POSTMORTEM_2026-12-27_HOSTING_OUTAGE.md, PR #415 de Demo-Adamolekun/aletheia-proofos-commons (commit 37f572a, 2026-12-30), What did not go well; commit do PR de autoria da conta Santa Barbara Legal Clinic"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "John Allspaw, num texto de dois mil e doze no blog de engenharia da Etsy, chamado Blameless PostMortems and a Just Culture, fala de uma cultura justa, que equilibra segurança e responsabilização.",
+      "veredito": "correta",
+      "fonte": "John Allspaw, Blameless PostMortems and a Just Culture, Etsy Code as Craft, 22/05/2012"
+    },
+    {
+      "fala": 26,
+      "afirmacao": "E ele é claro num ponto: quem errou não sai impune, não sai livre do assunto.",
+      "veredito": "imprecisa",
+      "correcao": "Allspaw diz que sem culpa não quer dizer que o engenheiro fica 'off the hook', livre da responsabilidade, e propõe justamente não punir ('instead of punishing engineers'). 'Não sai impune' sugere punição. Diga: 'quem errou não fica livre da responsabilidade'.",
+      "fonte": "John Allspaw, Blameless PostMortems and a Just Culture, Etsy Code as Craft, 22/05/2012; notas do currículo in-008"
+    },
+    {
+      "fala": 28,
+      "afirmacao": "Na visão dele, a pessoa responde pelo que fez contando em detalhe o que fez, o que viu, o que esperava que acontecesse. E ajudando a empresa a ficar mais segura depois.",
+      "veredito": "correta",
+      "fonte": "John Allspaw, Blameless PostMortems and a Just Culture, Etsy Code as Craft, 22/05/2012"
+    },
+    {
+      "fala": 30,
+      "afirmacao": "Os exemplos de postmortem dos livros do Google nomeiam donos de ações e quem fez o quê na linha do tempo.",
+      "veredito": "correta",
+      "fonte": "SRE, apêndice D (Example Postmortem); Workbook cap. 10"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "The Site Reliability Workbook, de Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara e Stephen Thorne, mostra isso muito bem. O capítulo dez traz um caso real, com os nomes trocados, e dois postmortems do mesmo incidente: um ruim e um bom.",
+      "veredito": "correta",
+      "fonte": "The Site Reliability Workbook, cap. 10 (Postmortem Culture: Learning from Failure), sre.google, Case Study, Bad Postmortem, Good Postmortem"
+    },
+    {
+      "fala": 32,
+      "afirmacao": "No ruim, ele aponta coisas como ficar apontando o dedo, que eles chamam de counterproductive finger pointing, e linguagem carregada, dramática, que eles chamam de animated language.",
+      "veredito": "correta",
+      "fonte": "The Site Reliability Workbook, cap. 10 (Postmortem Culture: Learning from Failure), sre.google, Why Is This Postmortem Bad?"
+    },
+    {
+      "fala": 34,
+      "afirmacao": "O bom fala do quê, e não de quem. Procura as lacunas no projeto do sistema, dá contexto pra quem não estava lá, explica os termos, traz números e é publicado rápido, enquanto a memória ainda está fresca.",
+      "veredito": "correta",
+      "fonte": "The Site Reliability Workbook, cap. 10 (Postmortem Culture: Learning from Failure), sre.google, Why Is This Postmortem Better?"
+    },
+    {
+      "fala": 36,
+      "afirmacao": "Tem impacto de cada aplicação, linha do tempo com horário, o gatilho separado das condições que transformaram um detalhe de cobrança numa queda total. E tem até uma seção do que deu certo: eles avisaram publicamente durante a queda, em vez de deixar um link morto, e conferiram cada aplicação na volta, em vez de confiar que o provedor destravar era prova de recuperação.",
+      "veredito": "correta",
+      "fonte": "Postmortem público, docs/assurance/POSTMORTEM_2026-12-27_HOSTING_OUTAGE.md, PR #415 de Demo-Adamolekun/aletheia-proofos-commons (commit 37f572a, 2026-12-30), Impact, Timeline, Root cause e What went well"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "O Workbook chama isso de características essenciais das ações que estão faltando. Uma ação boa tem um resultado verificável, não um melhorar. Tem prioridade, e as ações não têm todas a mesma prioridade. Tem um ticket onde ela é acompanhada. E inclui ações que previnem, não só as que apagam o fogo.",
+      "veredito": "correta",
+      "fonte": "The Site Reliability Workbook, cap. 10 (Postmortem Culture: Learning from Failure), sre.google, Key action item characteristics missing"
+    },
+    {
+      "fala": 46,
+      "afirmacao": "a falta de dono: um dono do postmortem e um dono para cada ação. Ação sem dono tende a não sair do papel.",
+      "veredito": "correta",
+      "fonte": "The Site Reliability Workbook, cap. 10 (Postmortem Culture: Learning from Failure), sre.google, Missing ownership"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "São seis ações, cada uma com status. Três estão feitas: a página de aviso, o saldo recarregado com a volta conferida e o plano na renovação automática. Uma quarta é uma vigia agendada do crédito de outra conta do projeto, a do provedor de inteligência artificial. Ela existe, mas está bloqueada porque não consegue entrar no console pra ler o saldo.",
+      "veredito": "correta",
+      "fonte": "Postmortem público, docs/assurance/POSTMORTEM_2026-12-27_HOSTING_OUTAGE.md, PR #415 de Demo-Adamolekun/aletheia-proofos-commons (commit 37f572a, 2026-12-30), Action items 1 a 4"
+    },
+    {
+      "fala": 48,
+      "afirmacao": "a vigia existe, mas ainda não está vigiando.",
+      "veredito": "correta",
+      "fonte": "Postmortem público, docs/assurance/POSTMORTEM_2026-12-27_HOSTING_OUTAGE.md, PR #415 de Demo-Adamolekun/aletheia-proofos-commons (commit 37f572a, 2026-12-30), Action item 4 ('the watch exists; the watch is not yet watching')"
+    },
+    {
+      "fala": 50,
+      "afirmacao": "A quinta ação é uma vigia da integração contínua, que funciona, mas o próprio texto reconhece que ela não cobre o estado da conta de hospedagem. Nenhuma vigia cobre.",
+      "veredito": "correta",
+      "fonte": "Postmortem público, docs/assurance/POSTMORTEM_2026-12-27_HOSTING_OUTAGE.md, PR #415 de Demo-Adamolekun/aletheia-proofos-commons (commit 37f572a, 2026-12-30), Action item 5"
+    },
+    {
+      "fala": 52,
+      "afirmacao": "um segundo caminho pra servir a demonstração, em outro provedor ou outra conta, pra que o saldo de uma conta só não derrube tudo junto. Está como proposta, e o texto diz que nenhum trabalho começou.",
+      "veredito": "correta",
+      "fonte": "Postmortem público, docs/assurance/POSTMORTEM_2026-12-27_HOSTING_OUTAGE.md, PR #415 de Demo-Adamolekun/aletheia-proofos-commons (commit 37f572a, 2026-12-30), Action item 6"
+    },
+    {
+      "fala": 54,
+      "afirmacao": "Tem uma seção de limitações que diz que a hospedagem continua dependendo de um provedor e de uma conta só, e que, se a conta congelar de novo, tudo cai de novo.",
+      "veredito": "correta",
+      "fonte": "Postmortem público, docs/assurance/POSTMORTEM_2026-12-27_HOSTING_OUTAGE.md, PR #415 de Demo-Adamolekun/aletheia-proofos-commons (commit 37f572a, 2026-12-30), Limitations"
+    },
+    {
+      "fala": 55,
+      "afirmacao": "No texto, a maioria das ações não diz quem cuida nem onde está sendo acompanhada. Só a página de aviso aponta pra um pull request.",
+      "veredito": "imprecisa",
+      "correcao": "Nenhuma das seis ações nomeia um dono, e 'a maioria' sugere que algumas nomeiam. Diga: 'Nenhuma ação diz quem cuida, e só a página de aviso aponta pra um pull request, o 388.'",
+      "fonte": "Postmortem público, docs/assurance/POSTMORTEM_2026-12-27_HOSTING_OUTAGE.md, PR #415 de Demo-Adamolekun/aletheia-proofos-commons (commit 37f572a, 2026-12-30), Action items"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "Ele fala em dar o exemplo e cobrar o comportamento sem culpa, em recompensar quem fecha as ações e em acompanhar o postmortem depois, inclusive olhando os incidentes que se repetem.",
+      "veredito": "correta",
+      "fonte": "The Site Reliability Workbook, cap. 10 (Postmortem Culture: Learning from Failure), sre.google, Organizational Incentives (Model and Enforce Blameless Behavior, Reward Action Item Closeout, Postmortem follow-up, Repeating incidents)"
+    },
+    {
+      "fala": 56,
+      "afirmacao": "E o Workbook atribui a Ben Treynor Sloss uma regra de que eu gosto: toda queda que afeta o usuário gera pelo menos um bug de prioridade zero ou um.",
+      "veredito": "correta",
+      "fonte": "The Site Reliability Workbook, cap. 10 (Postmortem Culture: Learning from Failure), sre.google; notas do currículo in-008"
+    },
+    {
+      "fala": 58,
+      "afirmacao": "A ideia é que nenhum postmortem fique sem revisão, porque um documento que ninguém lê e ninguém cobra é quase como se não tivesse sido escrito. A revisão confere se as causas fazem sentido e se as correções têm a prioridade certa.",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering, cap. 15 (Postmortem Culture: Learning from Failure), sre.google, No Postmortem Left Unreviewed ('An unreviewed postmortem might as well never have existed')"
+    },
+    {
+      "fala": 60,
+      "afirmacao": "A sugestão é combinar os critérios antes do incidente, e não no calor da hora. Coisas como queda ou piora visível ao usuário acima de um limite, perda de dados, quando o plantão precisou intervir, quando a resolução passou de um certo tempo ou quando o monitoramento falhou. E qualquer pessoa interessada pode pedir um postmortem.",
+      "veredito": "correta",
+      "fonte": "Site Reliability Engineering, cap. 15 (Postmortem Culture: Learning from Failure), sre.google, Google's Postmortem Philosophy"
+    },
+    {
+      "fala": 61,
+      "afirmacao": "O do Aletheia bate em pelo menos três desses. Teve queda visível, a resolução levou dias e o monitoramento não pegou.",
+      "veredito": "correta",
+      "fonte": "Postmortem público, docs/assurance/POSTMORTEM_2026-12-27_HOSTING_OUTAGE.md, PR #415 de Demo-Adamolekun/aletheia-proofos-commons (commit 37f572a, 2026-12-30), Impact e Detection; Site Reliability Engineering, cap. 15 (Postmortem Culture: Learning from Failure), sre.google"
+    },
+    {
+      "fala": 72,
+      "afirmacao": "trocar nomes por papéis é uma regra do exercício, pra você treinar o olhar no sistema. Os livros não pedem anonimato.",
+      "veredito": "correta",
+      "fonte": "SRE apêndice D e Workbook cap. 10; notas do currículo in-008"
+    },
+    {
+      "fala": 73,
+      "afirmacao": "E se você ainda não trabalha na área, abra o arquivo docs barra fluxo do episódio, no repositório aberto do Pebacast, imagine que a cota do Gemini acabou e o episódio ficou aguardando",
+      "veredito": "correta",
+      "fonte": "docs/fluxo-do-episodio.md existe e é público (raw.githubusercontent.com/lucas-jdev/pebacast/main respondeu 200); a seção 'Gemini sem cota ou fora do ar' descreve o caso; não exige emprego nem sistema privado"
+    },
+    {
+      "fala": 77,
+      "afirmacao": "O próximo episódio da saga Infraestrutura é sobre release engineering, tratar o deploy como um processo, e não como um evento.",
+      "veredito": "correta",
+      "fonte": "curriculum/sagas/infraestrutura.yaml, in-009"
+    }
+  ]
+}
